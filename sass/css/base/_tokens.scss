@@ -1,0 +1,59 @@
+/* The site is light only. Values mirror the Logven app's neutral scale and semantic roles. */
+:root {
+  color-scheme: light;
+
+  --ink: #1d2027;
+  --text: #545862;
+  --muted: #6b6e78;
+  --quiet: #6b6e78;
+  --interactive: #245be7;
+  /* Filled buttons: near-black. */
+  --button: #1d2027;
+  --button-hover: #343841;
+  --button-text: #ffffff;
+
+  --paper: #ffffff;
+  --wash: #f7f7f9;
+  --hero: #f4f5f7;
+  --hero-surface: #f9fafb;
+  --mist: #eeeff2;
+  --line: #e9eaee;
+  --shade: #e2e3e8;
+  --shade-strong: #d9dbe0;
+  /* The light orb’s smoke: RGB 0.62, 0.64, 0.69 in orb.js. */
+  --orb-grey: #9ea3b0;
+  /* Night: the fixed dark palette for the code and Birdseye sections and the footer. */
+  --night: #17181a;
+  --night-raised: #1f2023;
+  --night-line: #2a2b2f;
+  --night-ink: #ededee;
+  --night-text: #a9abb0;
+  --night-muted: #74777e;
+  --ink-on-light: #1d2027;
+
+  /* Palette for the graphics: mostly blue, with violet and a warm orange and amber for movement.
+     Templates and scripts refer to these by name (ribbon.js reads them as hex). */
+  --blue: #4d7ff2;
+  --azure: #5b9cf5;
+  --sky: #7cb8f7;
+  --indigo: #6274f0;
+  --violet: #9a7af2;
+  --orange: #f59a6b;
+  --amber: #f2bf5e;
+  --green: #45b878;
+  --aqua: #59cfbf;
+
+  --tint: rgb(29 32 39 / 6%);
+  --tint-strong: rgb(29 32 39 / 10%);
+  --shadow-soft:
+    0 1px 0.1875rem rgb(15 20 35 / 0.04),
+    0 0.25rem 0.875rem rgb(15 20 35 / 0.05);
+
+  --radius: 0.5rem;
+  --radius-ctl: 0.3125rem;
+  --inset: clamp(1.25rem, 4.4vw, 5rem);
+  --gap: clamp(1rem, 2vw, 2rem);
+  --header-height: 3.5rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+

@@ -1,3 +1,33 @@
 {% extends "base.html" %}
-{% block css %}<link rel="stylesheet" href="/css/post.css">{% endblock css %}
-{% block main %}{% set e = page.extra %}{% set journal = get_section(path="journal/_index.md") %}{% set posts = journal.pages %}{% for p in posts %}{% if p.path == page.path %}{% set n = posts | length %}{% set i = loop.index % n %}{% set_global next = posts | nth(n=i) %}{% endif %}{% endfor %}{% set_global widths = [] %}{% for w in [800, 1400, 2000] %}{% if w < e.cover_width %}{% set_global widths = widths | concat(with=w) %}{% endif %}{% endfor %}{% if e.cover_width <= 2000 %}{% set_global widths = widths | concat(with=e.cover_width) %}{% endif %}<article class="post" data-s-post><header class="col post-head" data-s-post><a class="back" href="/#journal" data-s-post><span aria-hidden="true" data-s-post>←</span> Journal</a><p class="post-date" data-reveal data-s-post><time datetime="{{ page.date | date(format='%Y-%m-%dT00:00:00.000Z') }}" data-s-post>{{ page.date | date(format="%-d %B %Y") }}</time></p><h1 data-words data-s-post>{{ page.title }}</h1><p class="post-meta" data-reveal style="--d:.4s" data-s-post>{{ e.category }} · {% set m = page.word_count / 220 %}{% set m = m | round | int %}{% if m < 1 %}1{% else %}{{ m }}{% endif %} min read</p></header><figure class="col post-cover{% if e.cover_ratio %} tall{% endif %}" data-reveal style="--d:.2s{% if e.cover_ratio %}; --ratio:{{ e.cover_ratio }}{% endif %}" data-s-post><div class="photo" data-s-post><img src="/images/journal/{{ e.cover }}-{{ e.cover_width }}.webp" srcset="{% for w in widths %}/images/journal/{{ e.cover }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" alt="{{ e.cover_alt }}" sizes="(max-width: 768px) 100vw, 720px" loading="eager" style="object-position: {{ e.cover_position }}" data-s-post="true" decoding="async" width="{{ e.cover_width }}" height="{{ e.cover_height }}"></div></figure><div class="col post-body" data-s-post><aside class="toc" data-s-post><p class="toc-title" data-s-post>Contents</p><ol data-s-post>{% for h in page.toc %}<li data-s-post><a href="#{{ h.id }}" data-s-post><span data-s-post>{{ loop.index }}</span>{{ h.title }}</a></li>{% endfor %}</ol></aside><div class="prose" data-s-post><p class="lede" data-s-post>{{ page.description }}</p>{{ page.content | safe }}</div></div><nav class="col post-next" aria-label="Next post" data-s-post><a href="/journal/{{ next.slug }}/" data-s-post><span class="next-label" data-s-post>Next on the blog</span><span class="next-title" data-s-post>{{ next.title }}</span><span class="arrow" aria-hidden="true" data-s-post>→</span></a></nav></article>{% endblock main %}
+
+{% block content %}
+  {%- set hero = page.extra.model_hero %}
+  <section class="hero hero--model card__media card__media--{{ hero.style }}" aria-labelledby="page-title">
+    <canvas class="card__ribbon" data-ribbon data-ribbon-pose="0.36 0.34 0.52 1" aria-hidden="true"
+      data-ribbon-hue="{% if hero.style == 'language' %}0.86 0.28{% elif hero.style == 'vision' %}0.00 0.24{% elif hero.style == 'timeseries' %}0.40 0.24{% elif hero.style == 'decision' %}0.90 0.20{% else %}0.10 0.30{% endif %}"></canvas>
+    <div class="hero__content">
+      <h1 id="page-title" class="hero__title" data-reveal><span>{{ hero.title }}</span><span>{{ hero.subtitle }}</span></h1>
+    </div>
+  </section>
+
+  <div class="story">
+    {% for section in page.extra.sections %}
+      <section class="block block--page" aria-labelledby="section-{{ loop.index }}-title">
+        <div class="container grid">
+          <h2 id="section-{{ loop.index }}-title" class="block__label content-section__title" data-reveal>{{ section.title }}</h2>
+          <div class="content-section__copy">
+            {% for paragraph in section.body %}
+              <p data-reveal>{{ paragraph | markdown(inline=true) | safe }}</p>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+
+  {% include "partials/cta.html" %}
+{% endblock content %}
+
+{% block scripts %}
+  <script src="{{ get_url(path='js/ribbon.js', cachebust=true) }}" defer></script>
+{% endblock scripts %}

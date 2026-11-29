@@ -1,0 +1,125 @@
+/* Site header: transparent at the top of the page, with a soft blur once scrolled and light
+   type over dark sections (site-header.js). */
+
+.site-header {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+}
+
+/* The first hero slides up under the transparent header. */
+main > .hero:first-child {
+  margin-top: calc(-1 * var(--header-height));
+}
+
+/* Always transparent: a progressive blur, strongest at the top and gone by the bottom edge. */
+.site-header::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -1.25rem;
+  content: "";
+  pointer-events: none;
+  opacity: 0;
+  -webkit-backdrop-filter: blur(0.875rem);
+  backdrop-filter: blur(0.875rem);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  transition: opacity 300ms ease;
+}
+
+/* Clear at the top of the page; the blur fades in once the page scrolls (site-header.js). */
+.site-header.is-scrolled::before {
+  opacity: 1;
+}
+
+.site-header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: calc(90rem + 2 * var(--inset));
+  height: var(--header-height);
+  margin-inline: auto;
+  padding-inline: var(--inset);
+}
+
+.site-header__logo {
+  display: flex;
+  align-items: center;
+}
+
+.site-header__logo svg {
+  display: block;
+  width: auto;
+  height: 2.25rem;
+  overflow: visible;
+}
+
+/* The lockup's own colours; over dark sections they switch (below). */
+.logo__word {
+  fill: var(--logo-word, #151515);
+  transition: fill 300ms ease;
+}
+
+.logo__stop {
+  transition: stop-color 300ms ease, stop-opacity 300ms ease;
+}
+
+.logo__stop--top {
+  stop-color: var(--logo-star-top, #245be7);
+}
+
+.logo__stop--bottom {
+  stop-color: var(--logo-star-bottom, #acc3ff);
+  stop-opacity: var(--logo-star-fade, 1);
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
+}
+
+/* Links read like the footer's: plain text whose underline fades in on hover. */
+.site-header__nav a {
+  padding-block: 0.5rem;
+  color: var(--text);
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+
+.site-header__nav a:hover,
+.site-header__nav a:focus-visible,
+.site-header__nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+/* Model pages: the header sits on the page's ribbon hero, so it starts in plain ink. */
+.site-header--model:not(.is-scrolled) {
+  --ink: var(--ink-on-light);
+  --text: var(--ink-on-light);
+}
+
+.site-header--model:not(.is-scrolled) .site-header__logo svg {
+  filter: brightness(0);
+}
+
+/* Over a dark section (site-header.js marks it): a light wordmark and links, and the star's
+   gradient runs from blue into transparent instead of into pale blue. */
+.site-header.is-dark {
+  --logo-word: var(--night-ink);
+  --logo-star-top: #4f7ff0;
+  --logo-star-bottom: #4f7ff0;
+  --logo-star-fade: 0;
+}
+
+.site-header.is-dark .site-header__nav a {
+  color: var(--night-text);
+}
+
+.site-header.is-dark .site-header__nav a:hover {
+  color: var(--night-ink);
+}

@@ -1,0 +1,82 @@
+/* Call to action: dark type on a light surface, with a blue ribbon (ribbon.js) behind. */
+
+.cta-wrap {
+  padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+/* When the page ends on a washed section (pricing on the homepage), keep the same gap above the panel. */
+.story:has(> .block--wash:last-child) + .cta-wrap {
+  padding-top: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  row-gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--hero-surface);
+}
+
+.cta .button {
+  height: 2rem;
+  padding: 0 0.8rem;
+  font-size: 0.875rem;
+}
+
+/* Kept out of the grid flow, so the ribbon always covers the whole panel. */
+.cta .cta__ribbon {
+  grid-column: auto;
+}
+
+.cta__ribbon {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cta__ribbon canvas {
+  position: absolute;
+  /* Wider than the panel, so the blur doesn't fade the band at the sides. */
+  inset: -12% -2%;
+  display: block;
+  width: 104%;
+  height: 124%;
+  opacity: 0;
+  filter: blur(6px);
+  transition: opacity 2.4s var(--ease-out);
+}
+
+.cta__ribbon canvas.is-ready {
+  opacity: 0.6;
+}
+
+.cta__logo {
+  grid-column: 1 / -1;
+  width: 1.5rem;
+  height: auto;
+}
+
+.cta__copy {
+  display: grid;
+  grid-column: 1 / 7;
+  align-content: end;
+  gap: 1.5rem;
+}
+
+.cta__title {
+  max-width: 14em;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.75rem, 2.9vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+  /* Like the model cards' labels: letters take the ribbon's colour where it passes behind them. */
+  mix-blend-mode: luminosity;
+}
+

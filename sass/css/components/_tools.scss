@@ -1,0 +1,78 @@
+/* The real app's populated Home page, in a natural landscape browser viewport.
+   The stage bleeds to the right; its edges and bottom dissolve into the page. */
+.intro--flip .intro__copy {
+  grid-column: 8 / -1;
+  grid-row: 1;
+}
+
+#tools {
+  overflow: clip;
+}
+
+.tools-preview {
+  overflow: clip;
+  grid-column: 6 / -1;
+  grid-row: 1;
+  min-width: 0;
+  margin: -3rem calc(-1 * (max(var(--inset), (100vw - 90rem) / 2) + 8rem)) -3rem 0;
+  padding: 3rem 0 3rem 1.5rem;
+  pointer-events: none;
+  mask-image:
+    linear-gradient(to right, transparent, #000 9%, #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 72%, transparent 98%);
+  mask-composite: intersect;
+}
+
+.tools-preview__stage {
+  position: relative;
+  padding: 1.5rem 1.5rem 0 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -3rem;
+    background:
+      radial-gradient(ellipse at 40% 40%, rgb(77 127 242 / 0.07), transparent 65%),
+      radial-gradient(ellipse at 80% 70%, rgb(154 122 242 / 0.04), transparent 60%);
+  }
+}
+
+.tools-preview__stage::before {
+  translate: 0 calc(var(--p, 0) * 1.4rem);
+}
+
+.tools-preview__window {
+  position: relative;
+  translate: 0 calc(var(--p, 0) * -0.6rem);
+  overflow: hidden;
+  border-radius: 0.45rem;
+  background: var(--paper);
+  box-shadow: 0 -0.5rem 2.5rem -0.5rem rgb(15 20 35 / 0.07);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(15 20 35 / 0.07);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 1100px) {
+  .intro--flip .intro__copy,
+  .tools-preview {
+    grid-column: 1 / -1;
+  }
+
+  .tools-preview {
+    grid-row: 2;
+    max-width: 54rem;
+    margin: -2rem calc(-1 * var(--inset)) -3rem -1rem;
+  }
+}

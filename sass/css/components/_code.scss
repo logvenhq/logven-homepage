@@ -1,0 +1,255 @@
+/* Code: an ElevenLabs-style frame of hairlines. Rules run the full width of the page,
+   verticals mark the frame and its centre, and a small dot sits on each crossing. */
+
+.block--lined {
+  overflow: hidden;
+  padding-block: 0;
+  background: var(--night);
+  color: var(--night-text);
+}
+
+.block--lined .block__title,
+.block--lined .block__title strong {
+  color: var(--night-ink);
+}
+
+.lined {
+  position: relative;
+}
+
+.lined__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.5rem;
+  padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.25rem, 3vw, 2.5rem) clamp(2rem, 3.5vw, 3rem);
+}
+
+/* The frame starts at the first rule; the title sits above it, open. */
+.lined__row {
+  position: relative;
+  display: grid;
+  border-inline: 1px solid var(--night-line);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lined__row:last-child {
+  margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+/* The horizontal rule, extended to both edges of the page. */
+.lined__row::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  content: "";
+  background: var(--night-line);
+  transform: translateX(-50%);
+}
+
+.lined__row:last-child::after {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  content: "";
+  background: var(--night-line);
+  transform: translateX(-50%);
+}
+
+.lined__cell {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.lined__cell--code {
+  padding: clamp(0.75rem, 1.2vw, 1rem);
+  border-left: 1px solid var(--night-line);
+}
+
+/* Dots on the crossings: left edge, centre and right edge of each rule. */
+.lined__cell::before,
+.lined__cell--code::after {
+  position: absolute;
+  z-index: 1;
+  top: -1px;
+  width: 0.1875rem;
+  height: 0.1875rem;
+  content: "";
+  border-radius: 50%;
+  background: var(--night-line);
+}
+
+.lined__cell::before {
+  left: -2px;
+}
+
+/* Alternate rows put the code on the left. */
+.lined__row--flip .lined__cell--code {
+  order: -1;
+  border-right: 1px solid var(--night-line);
+  border-left: 0;
+}
+
+.lined__row--flip .lined__cell:not(.lined__cell--code)::after {
+  position: absolute;
+  z-index: 1;
+  top: -2px;
+  right: -2px;
+  width: 0.1875rem;
+  height: 0.1875rem;
+  content: "";
+  border-radius: 50%;
+  background: var(--night-line);
+}
+
+.lined__cell--code::after {
+  right: -2px;
+}
+
+.code-row__title {
+  margin: 0 0 0.6rem;
+  color: var(--night-ink);
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.code-row__text {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--night-text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin: 2rem 0 0;
+}
+
+.facts dt {
+  color: var(--night-ink);
+  font-size: 0.9375rem;
+}
+
+.facts dd {
+  margin: 0.3rem 0 0;
+  color: var(--night-text);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* Code card: a slightly raised night surface, with greyscale highlighting: keywords recede,
+   names and values carry the weight. */
+.code {
+  --code-keyword: #77797f;
+  --code-string: #9a9ca2;
+  --code-variable: #b9bbc0;
+  --code-function: #dcdcde;
+  --code-attribute: var(--night-ink);
+  --code-line-number: #4a4c52;
+  position: relative;
+  height: clamp(24rem, 32vw, 28.5rem);
+  overflow: hidden;
+  margin: 0;
+  border-radius: 0.5rem;
+  background: var(--night-raised);
+  box-shadow: none;
+}
+
+.code::after {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 9rem;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--night-raised));
+}
+
+.code__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem 0 1rem;
+  font-size: 0.875rem;
+}
+
+.code__file {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--night-ink);
+  font-weight: 600;
+}
+
+.code__tag {
+  margin-right: auto;
+  color: var(--night-muted);
+  font-size: 0.75rem;
+}
+
+.code__body {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0;
+  padding: 0.25rem 0 1rem;
+  color: var(--night-ink);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.6rem;
+  counter-reset: code-line;
+}
+
+.code__line {
+  position: relative;
+  display: block;
+  min-width: max-content;
+  padding: 0 1.25rem 0 3rem;
+  white-space: pre;
+}
+
+.code__line::before {
+  position: absolute;
+  left: 0;
+  width: 2.1rem;
+  color: var(--code-line-number);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  content: counter(code-line);
+  counter-increment: code-line;
+  user-select: none;
+}
+
+.code__keyword {
+  color: var(--code-keyword);
+}
+
+.code__string {
+  color: var(--code-string);
+}
+
+.code__ctx {
+  color: var(--code-variable);
+}
+
+.code__fn {
+  color: var(--code-function);
+}
+
+.code__const {
+  color: var(--code-attribute);
+}
