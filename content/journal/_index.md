@@ -1,5 +1,5 @@
 +++
-title = "Journal"
+title = "Blog"
 sort_by = "date"
 render = false
 +++
