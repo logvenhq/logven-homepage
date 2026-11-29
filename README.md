@@ -15,6 +15,7 @@ zola build   # writes the site to public/
 - `templates/page.html`: a Journal post, with contents, cover and the next post.
 - `content/journal/`: Journal posts in Markdown. Covers live in `static/images/journal/<name>-<width>.webp`; set `cover`, `cover_width` and `cover_height` in the front matter.
 - `static/css/`: `site.css` is shared; `home.css` and `post.css` load on their pages.
+- `static/images/social.jpg`: the 1200×630 link preview (`og:image`) for every page.
 - `static/js/`: `motion.js` (word and reveal animations) and `journal.js` (carousel).
 
 Cloudflare Workers Builds deploys `main`.
