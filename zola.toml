@@ -3,15 +3,14 @@ title = "Logven"
 description = "Logven turns your teams’ data work into one central data lake, keeps it organised and runs on your own servers."
 default_language = "en"
 
-# Sass compiles to the single /css/style.css asset.
-compile_sass = true
+compile_sass = false
 build_search_index = false
-generate_sitemap = true
-generate_robots_txt = true
-minify_html = true
+generate_sitemap = false
+generate_robots_txt = false
+minify_html = false
 
 [markdown]
 smart_punctuation = true
 
 [extra]
-tagline = "Centralise your teams’ data work"
+home_title = "Logven · Centralise your teams’ data work"
