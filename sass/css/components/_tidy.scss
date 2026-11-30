@@ -110,12 +110,6 @@
   transform: translateY(0.1rem);
 }
 
-.tidy__mark b {
-  margin-left: 0.35rem;
-  color: var(--ink);
-  font-weight: var(--w-strong);
-}
-
 /* Narrow screens and no script: the drawing stays, and the notes become a list under it. */
 .tidy:not(.is-wide) {
   height: auto;
