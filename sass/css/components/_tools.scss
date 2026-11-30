@@ -23,13 +23,13 @@
   border-radius: var(--radius) 0 0 var(--radius);
   background: var(--ink) url("../images/home/tools-backdrop.webp") 30% 30% / cover no-repeat;
 
-  /* A faint wash keeps the photo quiet next to the white page. */
+  /* A light white wash fades the photo slightly, so it sits quietly next to the white page. */
   &::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(160deg, rgb(255 255 255 / 0.08), rgb(29 32 39 / 0.18));
+    background: color-mix(in srgb, var(--paper) 22%, transparent);
   }
 }
 
