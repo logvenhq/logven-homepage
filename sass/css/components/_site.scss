@@ -273,7 +273,7 @@
   color: var(--muted);
 }
 
-/* Two pencil signatures, bottom right: thin grey strokes, a second fainter pass on the long lines. */
+/* Two pencil signatures, bottom right: thin grey strokes. */
 .s-foot__sign {
   flex: none;
   width: 180px;
@@ -287,11 +287,6 @@
   stroke-width: 1.1;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.s-foot__sign .s-foot__sign-echo {
-  stroke: var(--shade-strong);
-  stroke-width: 0.9;
 }
 
 @media (max-width: 720px) {
