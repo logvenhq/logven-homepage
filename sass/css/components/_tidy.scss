@@ -38,12 +38,12 @@
 
 /* Short dashes are fainter than solid lines, so they take a darker grey. */
 .tidy__wire--before {
-  stroke: var(--faint);
+  stroke: color-mix(in srgb, var(--faint) 45%, var(--shade-strong));
 }
 
 .tidy__ring {
   fill: var(--paper);
-  stroke: var(--faint);
+  stroke: color-mix(in srgb, var(--faint) 45%, var(--shade-strong));
   stroke-width: 1;
   stroke-dasharray: 2.5 2.5;
 }
