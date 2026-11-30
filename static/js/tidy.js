@@ -108,8 +108,8 @@
     for (let col = 0; ; col += 1) {
       const kind = KINDS[col % KINDS.length];
       const width = kind.width;
-      if (col > 0) el("path", { d: `M${r(x)} ${top}L${r(x)} ${bottom}`, class: "tidy__wire" }, wires);
       if (x >= end) break;
+      if (col > 0) el("path", { d: `M${r(x)} ${top}L${r(x)} ${bottom}`, class: "tidy__wire" }, wires);
       LANES.slice(1).forEach((laneShare, index) => {
         const y = (Y(LANES[index]) + Y(laneShare)) / 2;
         const n = index * 13 + col * 5 + 1;
