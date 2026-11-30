@@ -146,20 +146,26 @@
   text-wrap: balance;
 }
 
-/* Phones: the hero fills the first screen. The photo keeps its shape at full screen width, so the
-   hands stay large without zooming into the blur, and the copy sits at the bottom. */
+/* Phones: the hero fills the first screen. The photo is drawn larger than the screen and runs off
+   the right edge, so you see the hands up close; the copy sits at the bottom. */
 @media (max-width: 720px) {
   .s-hero {
-    min-height: 560px;
-    padding-bottom: 8svh;
+    width: 100vw;
+    height: auto;
+    min-height: 100svh;
+    padding: 0 calc((100vw - var(--col)) / 2) 8svh;
+    overflow-x: clip;
   }
 
   .s-hero__img {
     flex: none;
-    width: 100vw;
+    width: 165vw;
+    max-width: none;
     height: auto;
-    margin: 0 calc((100% - 100vw) / 2) auto;
-    aspect-ratio: 1;
+    margin: 0 0 auto calc((var(--col) - 100vw) / 2);
+    /* Off the right edge already, so only the lower edge melts into the page. */
+    mask-image: linear-gradient(to top, #000 80%, transparent);
+    -webkit-mask-image: linear-gradient(to top, #000 80%, transparent);
   }
 }
 
