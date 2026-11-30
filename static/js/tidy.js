@@ -2,8 +2,8 @@
 // one sits in the wrong lane and crosses over to its own, two copies of a list run side by side
 // and merge, and one wire that nobody uses fades out, dashed. A thin dark line in the middle
 // is the nightly check. Past it the wires run on as even, parallel lanes to the right edge.
-// Packets drift along the left side in the connectors' hues, each at its own pace; on the right
-// they all move at one steady speed, and the automated lanes carry trains of black dots.
+// Past the check the lanes run on to the right edge as the rows of a plain sheet: vertical
+// hairlines make the columns and the cells hold ordinary data. Nothing moves.
 // Small hairline ticks, like the hero ledger's rules, tie each finding to its note.
 // Everything is drawn at the size it's shown, so lines, dots and dashes stay crisp. Below 720px
 // the notes become a plain list under the drawing.
@@ -19,21 +19,29 @@
   const LANES = [0.22, 0.33, 0.44, 0.55, 0.66, 0.77];
   const GATE = 0.56;
   const SETTLE = 0.38; // where the wires have found their lane
-  // Each incoming wire: where it starts, which lane it ends in, its hue and its pace.
+  // Each incoming wire: where it starts and which lane it ends in.
   const WIRES = [
-    { from: 0.25, lane: 0, hue: "orange", duration: 6.2, delay: 0.4 },
-    { from: 0.3, lane: 1, hue: "violet", duration: 7.6, delay: 3.1 },
-    { from: 0.4, lane: 2, hue: "indigo", duration: 5.4, delay: 1.2 },
-    { from: 0.49, lane: 2, hue: "blue", duration: 6.8, delay: 4.4, merge: true },
-    { from: 0.6, lane: 3, hue: "sky", duration: 5.9, delay: 2.2 },
-    { from: 0.09, lane: 4, hue: "azure", duration: 7.1, delay: 0.9, moved: true },
-    { from: 0.8, lane: 5, hue: "amber", duration: 6.5, delay: 5.3 },
+    { from: 0.25, lane: 0 },
+    { from: 0.3, lane: 1 },
+    { from: 0.4, lane: 2 },
+    { from: 0.49, lane: 2, merge: true },
+    { from: 0.6, lane: 3 },
+    { from: 0.09, lane: 4, moved: true },
+    { from: 0.8, lane: 5 },
   ];
   const STALE = { from: 0.9, end: 0.33 };
-  const AUTOMATED = [1, 5];
-  const PACKET_LENGTH = 34;
-  // On the right everything moves at this speed, in pixels per second.
-  const SPEED = 46;
+  // Plain sheet data: columns cycle through these kinds, and each cell picks a value from its
+  // row and column, so nothing repeats in view.
+  const ITEMS = ["Oak shelf", "Linen sofa", "Desk lamp", "Wool rug", "Bed frame", "Side table", "Wall mirror", "Dining chair", "Bookcase", "Floor lamp", "Armchair"];
+  const STORES = ["Oslo", "Lyon", "Leeds", "Ghent", "Turin", "Porto", "Malmö", "Graz", "Cork", "Bonn"];
+  const KINDS = [
+    { width: 92, cell: (n) => `HW-${20400 + ((n * 97) % 600)}` },
+    { width: 104, cell: (n) => ITEMS[(n * 7) % ITEMS.length] },
+    { width: 72, cell: (n) => STORES[(n * 3) % STORES.length] },
+    { width: 56, num: true, cell: (n) => String(4 + ((n * 37) % 140)) },
+    { width: 96, num: true, cell: (n) => `€${(19 + ((n * 131) % 1300)).toLocaleString("en")}.${n % 2 ? "90" : "00"}` },
+    { width: 76, num: true, cell: (n) => `${1 + ((n * 11) % 28)} Nov` },
+  ];
 
   const el = (name, attributes = {}, parent = svg) => {
     const node = document.createElementNS(NS, name);
@@ -42,13 +50,6 @@
     return node;
   };
   const r = (value) => Math.round(value * 10) / 10;
-
-  // One crisp short line, matching the packets used throughout the other section graphics.
-  const packet = (parent, d, className, style) => {
-    const path = el("path", { d, class: className }, parent);
-    path.style.cssText = style(PACKET_LENGTH);
-    path.style.setProperty("--tail", `${PACKET_LENGTH}px`);
-  };
 
   const draw = () => {
     const box = svg.getBoundingClientRect();
@@ -76,8 +77,7 @@
     el("stop", { offset: 1, "stop-color": "#c9cbd1", "stop-opacity": 0.35 }, fade);
 
     const wires = el("g", { class: "tidy__wires" });
-    const packets = el("g");
-    // Ticks and their dots sit above the wires and packets.
+    // Ticks and their dots sit above the wires.
     const ticks = el("g", { class: "tidy__ticks" });
 
     // Incoming wires, from the window edge into their lanes.
@@ -91,15 +91,6 @@
       // A merged copy only runs until it has joined its twin.
       const visible = wire.merge ? `M0 ${s}${bend}L${X(0.44)} ${lane}` : d;
       el("path", { d: visible, class: "tidy__wire" }, wires);
-      const length = (() => {
-        const probe = el("path", { d: visible }, defs);
-        const value = probe.getTotalLength();
-        probe.remove();
-        return value;
-      })();
-      packet(packets, visible, "tidy__packet", (tail) =>
-        `--hue:var(--${wire.hue});stroke-dasharray:${tail} ${length + 200};--length:${r(length + 40)}px;--duration:${wire.duration}s;--delay:-${wire.delay}s`,
-      );
     });
 
     // The wire nobody uses: dashed, fading, ending in a dashed ring.
@@ -107,28 +98,31 @@
     el("path", { d: `M0 ${staleY}L${X(STALE.end) - 5} ${staleY}`, class: "tidy__wire tidy__wire--stale", stroke: "url(#tidy-fade)" }, wires);
     el("circle", { cx: X(STALE.end), cy: staleY, r: 4.5, class: "tidy__ring" }, wires);
 
-    // Ordered lanes after the check, to the right edge.
-    LANES.forEach((laneShare, index) => {
+    // After the check: the lanes run on to the edge as sheet rows.
+    LANES.forEach((laneShare) => {
       const y = Y(laneShare);
-      const d = `M${gate} ${y}L${W + 40} ${y}`;
-      el("path", { d, class: "tidy__wire" }, wires);
-      if (AUTOMATED.includes(index)) {
-        const period = 66;
-        const dots = el("path", { d, class: "tidy__dots" }, packets);
-        dots.style.cssText = `stroke-dasharray:0 ${period};--period:${period}px;--duration:${period / SPEED}s`;
-      } else {
-        const period = 230;
-        const offset = (index * 71) % period;
-        packet(packets, d, "tidy__beat", (tail) =>
-          `stroke-dasharray:${tail} ${period - tail};--period:${period}px;--duration:${period / SPEED}s;--delay:-${r(offset / SPEED)}s`,
-        );
-      }
-      // Where each lane meets the check.
+      el("path", { d: `M${gate} ${y}L${W + 40} ${y}`, class: "tidy__wire" }, wires);
       el("circle", { cx: gate, cy: y, r: 2, class: "tidy__port" }, ticks);
     });
+    // Columns: vertical hairlines between the first and last lane, cells filled with data.
+    const top = Y(LANES[0]);
+    const bottom = Y(LANES[LANES.length - 1]);
+    const cells = el("g", { class: "tidy__cells" });
+    let x = gate;
+    for (let col = 0; x < W; col += 1) {
+      const kind = KINDS[col % KINDS.length];
+      const width = kind.width;
+      if (col > 0) el("path", { d: `M${r(x)} ${top}L${r(x)} ${bottom}`, class: "tidy__wire" }, wires);
+      LANES.slice(1).forEach((laneShare, index) => {
+        const y = (Y(LANES[index]) + Y(laneShare)) / 2;
+        const n = index * 13 + col * 5 + 1;
+        el("text", { x: r(kind.num ? x + width - 8 : x + 8), y: r(y), class: kind.num ? "is-num" : "" }, cells).textContent = kind.cell(n);
+      });
+      x += width;
+    }
 
-    // The nightly check: a thin dark line.
-    el("rect", { x: gate - 0.75, y: Y(0.12), width: 1.5, height: Y(0.76), rx: 0.75, class: "tidy__check" });
+    // The nightly check: a hairline like the rest.
+    el("path", { d: `M${gate} ${Y(0.12)}L${gate} ${Y(0.88)}`, class: "tidy__check" });
 
     // Notes: a dot on the finding and a hairline up or down to its label.
     const note = (name, x, y, to) => {

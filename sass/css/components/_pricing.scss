@@ -1,40 +1,37 @@
-/* Pricing: three white plan cards inset in one frame with narrow gutters, under a bar with a
-   note. Each card: the name with who it's for, a large price, label and value rows,
-   then a hairline and the card's action at the bottom. */
-
-.plans {
-  padding: 0.375rem;
-  border-radius: 1rem;
-  background: var(--mist);
-}
+/* Pricing: the site's minimal table look on the same three-column layout. One hairline frame
+   with a small radius, plans split by hairlines, no fills; a note above, right-aligned.
+   Each column: the name with who it's for, the price, label and value rows, then the action. */
 
 .plans__bar {
   display: flex;
   justify-content: flex-end;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.55rem 1.1rem 0.85rem;
+  padding: 0 0 0.6rem;
 }
 
 .plans__note {
   margin: 0;
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: var(--t-small);
 }
 
 .plans__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.375rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .plan {
   display: flex;
   flex-direction: column;
-  min-height: 22rem;
-  padding: clamp(1.25rem, 2vw, 1.75rem);
-  border-radius: 0.75rem;
-  background: var(--paper);
+  min-height: 19rem;
+  padding: 1.25rem 1.25rem 1rem;
+  font-size: var(--t-text);
+  line-height: var(--lh-text);
+}
+
+.plan + .plan {
+  border-left: 1px solid var(--line);
 }
 
 .plan__head {
@@ -47,48 +44,46 @@
 .plan__name {
   margin: 0;
   color: var(--ink);
-  font-size: 1.375rem;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-size: var(--t-text);
+  font-weight: var(--w-strong);
 }
 
 .plan__for {
   margin: 0;
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: var(--t-small);
   text-align: right;
 }
 
 .plan__price {
   display: flex;
   align-items: baseline;
-  gap: 0.35rem;
-  margin: 1.75rem 0 0;
+  gap: 0.3rem;
+  margin: 1.25rem 0 0;
   color: var(--muted);
-  font-size: 1.0625rem;
+  font-size: var(--t-text);
 }
 
 .plan__price strong {
   color: var(--ink);
-  font-size: clamp(2rem, 3vw, 2.625rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-size: var(--t-body);
+  font-weight: var(--w-text);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
 
 .plan__facts {
   display: grid;
-  gap: 0.6rem;
-  margin: 1.75rem 0 0;
+  margin: 1.25rem 0 0;
 }
 
 .plan__facts div {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  font-size: 1rem;
-  line-height: 1.5;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line);
 }
 
 .plan__facts dt {
@@ -102,12 +97,11 @@
   text-align: right;
 }
 
-/* The action sits at the foot of the card, under a hairline. */
 .plan__action {
-  align-self: stretch;
+  align-self: start;
   margin-top: auto;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+  font-size: var(--t-text);
 }
 
 @media (max-width: 922px) {
@@ -119,8 +113,9 @@
     min-height: 0;
   }
 
-  .plan__action {
-    margin-top: 1.75rem;
+  .plan + .plan {
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 }
 
@@ -138,12 +133,10 @@
    choosing monthly swaps every [data-billing] value without JavaScript. */
 .billing-switch {
   display: inline-flex;
-  gap: 0.125rem;
+  gap: 1rem;
   margin: 0;
-  padding: 0.1875rem;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: var(--shade);
 }
 
 .billing-switch label {
@@ -161,15 +154,14 @@
   white-space: nowrap;
 }
 
+/* Plain words: the active period is dark and underlined, the other faint. */
 .billing-switch span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.875rem;
-  padding-inline: 0.95rem;
-  border-radius: 999px;
   color: var(--muted);
-  font-size: 0.875rem;
-  transition: color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  font-size: var(--t-small);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.35em;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 
 .billing-switch label:hover span {
@@ -178,12 +170,11 @@
 
 .billing-switch input:checked + span {
   color: var(--ink);
-  background: var(--paper);
-  box-shadow: var(--shadow-soft);
+  text-decoration-color: currentColor;
 }
 
 .billing-switch input:focus-visible + span {
-  outline: 0.125rem solid var(--interactive);
+  outline: 0.125rem solid var(--accent);
   outline-offset: 0.125rem;
 }
 

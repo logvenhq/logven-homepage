@@ -1,0 +1,104 @@
+{#- "Every source comes in": four kinds of source, one tile each. Each source is a single window
+    entering the tile from its bottom-right corner, with a square-and-title header like the app's
+    cards, zebra rows instead of borders. One story throughout: Hearthwood Home's inbound
+    containers and the customers they supply. Decorative. -#}
+{%- set csv_rows = [
+  "container,supplier,eta,units,status",
+  "HHU-48259,Anhui Board Co.,2026-12-16,459,at_sea",
+  "HHU-48266,Porto Textiles,2026-12-18,596,at_port",
+  "HHU-48273,Saigon Rattan,2026-12-20,733,at_sea",
+  "HHU-48280,Gdańsk Metalform,2026-12-22,870,delivered",
+  "HHU-48287,Izmir Cotton Mills,2026-12-24,1007,booked",
+  "HHU-48294,Baltic Timber Works,2026-12-26,1144,at_sea",
+  "HHU-48301,Anhui Board Co.,2026-12-28,1281,customs_hold",
+  "HHU-48308,Porto Textiles,2026-12-30,518,at_sea",
+  "HHU-48315,Saigon Rattan,2027-01-01,655,at_sea",
+  "HHU-48322,Gdańsk Metalform,2027-01-03,792,at_port",
+  "HHU-48329,Izmir Cotton Mills,2027-01-05,929,at_sea"
+] %}
+<div class="sources">
+
+  <figure class="source">
+    <div class="source__tile" aria-hidden="true">
+      <div class="win">
+        <header class="win__head"><i class="win__icon"></i><span>inbound_containers.csv</span></header>
+        <div class="win__lines">
+          {%- for row in csv_rows %}<p{% if loop.first %} class="is-head"{% endif %}>{{ row }}</p>{% endfor -%}
+        </div>
+      </div>
+    </div>
+    <figcaption>
+      <h3 class="source__name">Spreadsheets</h3>
+      <p class="source__text">The trackers each team already keeps. Logven reads them and keeps them in sync.</p>
+    </figcaption>
+  </figure>
+
+  <figure class="source">
+    <div class="source__tile" aria-hidden="true">
+      <div class="win">
+        <header class="win__head"><i class="win__icon"></i><span>Booking BC-27114.pdf</span></header>
+        <div class="letter">
+          <p class="letter__title">Booking confirmation</p>
+          <p>Anhui Board Co. confirms the containers below for loading at Ningbo and discharge at Rotterdam, on the vessel CMA Lyra. Container HHU-48301 is estimated to arrive on 28 December 2026.</p>
+          <p>Estimated arrival dates can change with port congestion and customs clearance at destination. The commercial invoice, packing list and certificate of origin travel with each container.</p>
+          <p>Please check every detail and tell us of any change within 48 hours of this confirmation.</p>
+        </div>
+      </div>
+    </div>
+    <figcaption>
+      <h3 class="source__name">Documents and emails</h3>
+      <p class="source__text">PDFs, scans and emails. Models read them, and code checks every field they return.</p>
+    </figcaption>
+  </figure>
+
+  <figure class="source">
+    <div class="source__tile" aria-hidden="true">
+      <div class="win">
+        <header class="win__head"><i class="win__icon"></i><span>Orders</span><em>Search orders</em></header>
+        <div class="win__table">
+          <b>Order</b><b>Customer</b><b class="is-num">Total</b>
+          {%- for row in [
+            "#10482|Northgate Interiors|€4,180", "#10481|Marlow & Finch|€1,260", "#10480|Casa Verde Hotels|€9,745",
+            "#10479|Northgate Interiors|€2,310", "#10478|Oakridge Lofts|€860", "#10477|Harbour Studio|€3,420",
+            "#10476|Casa Verde Hotels|€5,105", "#10475|Linden & Rowe|€1,940", "#10474|Marlow & Finch|€2,775"
+          ] %}
+          {%- set c = row | split(pat="|") %}<span>{{ c[0] }}</span><span>{{ c[1] }}</span><span class="is-num">{{ c[2] }}</span>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+    <figcaption>
+      <h3 class="source__name">The software you use</h3>
+      <p class="source__text">Your shop, ERP, CRM and accounting tools. If a connection is missing, we build it.</p>
+    </figcaption>
+  </figure>
+
+  <figure class="source">
+    <div class="source__tile" aria-hidden="true">
+      <div class="win">
+        <header class="win__head"><i class="win__icon"></i><span>Warehouse sensors</span></header>
+        <div class="win__lines win__lines--log">
+          {%- for line in [
+            "09:41:07  DC Rotterdam  Bay 4    18.2 °C  54 %",
+            "09:41:02  DC Rotterdam  Dock 2   door open",
+            "09:40:55  DC Lyon       Bay 1    17.9 °C  51 %",
+            "09:40:48  DC Rotterdam  Scale 3  412.6 kg",
+            "09:40:41  DC Lyon       Bay 6    18.4 °C  49 %",
+            "09:40:36  DC Rotterdam  Dock 2   door closed",
+            "09:40:29  DC Rotterdam  Bay 4    18.3 °C  55 %",
+            "09:40:22  DC Lyon       Scale 1  96.0 kg",
+            "09:40:15  DC Lyon       Bay 2    18.0 °C  50 %",
+            "09:40:08  DC Rotterdam  Bay 5    18.6 °C  53 %",
+            "09:40:01  DC Rotterdam  Dock 1   door open",
+            "09:39:54  DC Lyon       Bay 3    17.8 °C  52 %"
+          ] %}<p>{{ line }}</p>{% endfor -%}
+        </div>
+      </div>
+    </div>
+    <figcaption>
+      <h3 class="source__name">Everything else</h3>
+      <p class="source__text">Sensor readings, forms and photos. If your teams use it, it comes in.</p>
+    </figcaption>
+  </figure>
+
+</div>

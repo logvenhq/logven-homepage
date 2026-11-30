@@ -1,77 +1,5 @@
-/* Inner pages: sections follow each other in one quiet column, closer together. */
-
-.block--page {
-  padding-block: clamp(1.75rem, 3vw, 2.75rem);
-}
-
-.story > .block--page:first-child {
-  padding-top: clamp(3.5rem, 6vw, 5rem);
-}
-
-.story > .block--page:last-child {
-  padding-bottom: clamp(3.5rem, 6vw, 5rem);
-}
-
-.content-section__title {
-  grid-column: 1 / 4;
-}
-
-.content-section__copy {
-  display: grid;
-  grid-column: 4 / 11;
-  gap: 1rem;
-}
-
-.content-section__copy p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 1.1875rem;
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.content-section__copy strong {
-  color: var(--ink);
-  font-weight: inherit;
-}
-
-.content-section__copy a {
-  text-decoration-color: var(--shade-strong);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  transition: color 200ms ease, text-decoration-color 200ms ease;
-}
-
-.content-section__copy a:hover,
-.content-section__copy a:focus-visible {
-  color: var(--interactive);
-  text-decoration-color: currentColor;
-}
-
-/* Model pages open on their model's ribbon. */
-.hero--model {
-  padding: calc(var(--header-height) + clamp(5rem, 10vw, 8rem)) var(--inset)
-    clamp(2rem, 4.2vw, 3.5rem);
-  aspect-ratio: auto;
-  border-radius: 0;
-}
-
-.hero--model .hero__title {
-  color: var(--ink);
-  font-weight: 400;
-}
-
-.hero--model .hero__title span {
-  display: block;
-}
-
-.hero--model .hero__title span + span {
-  color: var(--muted);
-}
-
-/* Contact: one quiet column. The title and line, the address large and light with its copy
-   button, the actions, then a hairline strip on starting a pilot whose three points are set like
-   the hero ledger: a thin rule, a small index and the text. */
+/* Contact: one column. The title and line, the address large with its copy button, the actions,
+   then a hairline strip on starting a pilot with its three points. */
 
 .contact {
   padding-block: clamp(4rem, 8vw, 7rem) clamp(4rem, 7vw, 6rem);
@@ -80,10 +8,10 @@
 .contact__title {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(1.875rem, 3.1vw, 3.125rem);
-  font-weight: 300;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: var(--t-display);
+  font-weight: var(--w-strong);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -91,8 +19,8 @@
   max-width: 34rem;
   margin: 1rem 0 0;
   color: var(--muted);
-  font-size: 1.1875rem;
-  line-height: 1.55;
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
   text-wrap: pretty;
 }
 
@@ -105,20 +33,20 @@
 
 .contact__address a {
   color: var(--ink);
-  font-size: clamp(2rem, 4.2vw, 3.5rem);
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  font-size: var(--t-display);
+  font-weight: var(--w-strong);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   text-decoration: underline;
   text-decoration-color: var(--shade);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
-  transition: color 200ms ease, text-decoration-color 200ms ease;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 
 .contact__address a:hover,
 .contact__address a:focus-visible {
-  color: var(--interactive);
+  color: var(--accent);
   text-decoration-color: currentColor;
 }
 
@@ -144,7 +72,7 @@
 }
 
 .copy-button:hover {
-  background: var(--tint);
+  background: var(--mist);
 }
 
 .copy-button:active {
@@ -175,14 +103,14 @@
   max-width: 40rem;
   margin: 0;
   color: var(--muted);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-size: var(--t-text);
+  line-height: var(--lh-text);
   text-wrap: pretty;
 }
 
 .contact__pilot-intro strong {
   color: var(--ink);
-  font-weight: 450;
+  font-weight: var(--w-strong);
 }
 
 .contact__steps {
@@ -202,17 +130,15 @@
   padding: 0.1rem 1rem 0 0.75rem;
   border-left: 1px solid var(--shade-strong);
   color: var(--ink);
-  font-size: 1.0625rem;
-  line-height: 1.5;
+  font-size: var(--t-text);
+  line-height: var(--lh-text);
   text-wrap: pretty;
 }
 
 .contact__step-index {
-  color: var(--quiet);
-  font-size: 0.6875rem;
+  color: var(--faint);
+  font-size: var(--t-label);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
-  opacity: 0.8;
 }
 
 @media (max-width: 760px) {

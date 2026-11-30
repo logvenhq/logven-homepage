@@ -6,7 +6,7 @@ aliases = ["/start-a-pilot/"]
 
 [extra]
 heading = "Talk to us"
-lede = "Write to us about a pilot, pricing or anything else. A founder reads every message and replies."
+lede = "Ask us anything. A founder reads every message and writes back."
 email = "info@logven.com"
 
 links = [
@@ -16,10 +16,10 @@ links = [
 
 [extra.pilot]
 title = "Starting a pilot"
-body = "A pilot is paid and runs with one team on its real data. Tell us three things and we’ll come back with a plan."
+body = "One team, its real data, a paid pilot. Tell us three things and we’ll send a plan."
 steps = [
   "The team that would start, and what they do.",
-  "The data they work with and where it lives today: spreadsheets, databases, files.",
+  "The data they use and where it lives today.",
   "One task they repeat every week.",
 ]
 subject = "Pilot"

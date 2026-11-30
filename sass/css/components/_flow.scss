@@ -1,15 +1,14 @@
-/*
- * Problem section: loose hairline paths for spreadsheets, email, documents and systems converge
- * into one stream. Coloured packets move at different speeds, echoing the housekeeping drawing's
- * visual language while keeping the work visibly scattered. Plain SVG in templates/index.html.
- */
+/* Problem section: loose hairlines for spreadsheets, email, documents and systems meet in one
+   stream. Small labels sit on ticks.
+   Static SVG in templates/index.html. */
 
 .flow {
   position: relative;
   grid-column: 1 / 8;
   grid-row: 1;
   align-self: center;
-  margin-left: calc(-1 * (max(0px, (100vw - 90rem - 2 * var(--inset)) / 2) + var(--inset)));
+  margin-left: calc((var(--col) - 100vw) / 2);
+  /* The lines come out of the page on the left and fade before the copy on the right. */
   mask-image: linear-gradient(to right, transparent, #000 12%, #000 94%, transparent);
 }
 
@@ -22,29 +21,24 @@
 
 .flow__wire,
 .flow__spine,
-.flow__tick,
-.flow__packet {
+.flow__tick {
   fill: none;
   vector-effect: non-scaling-stroke;
 }
 
-.flow__wire,
-.flow__spine {
+.flow__wire {
   stroke: var(--shade);
   stroke-width: 1;
 }
 
-.flow__spine {
-  stroke: var(--shade-strong);
-}
-
+.flow__spine,
 .flow__tick {
   stroke: var(--shade-strong);
   stroke-width: 1;
 }
 
 .flow__anchor {
-  fill: color-mix(in srgb, var(--ink) 45%, white);
+  fill: var(--faint);
 }
 
 .flow__marks {
@@ -60,20 +54,20 @@
   position: absolute;
   padding-left: 0.6rem;
   color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 400;
+  font-size: var(--t-label);
   line-height: 1.2;
   white-space: nowrap;
 }
 
 .flow__mark[data-side="above"] {
-  transform: translateY(-0.1rem);
+  translate: 0 -0.1rem;
 }
 
 .flow__mark[data-side="below"] {
-  transform: translateY(0.1rem);
+  translate: 0 0.1rem;
 }
 
+/* Positions match the ticks' ends in the 900 x 480 viewBox. */
 .flow__mark--spreadsheet {
   top: 29.583%;
   left: 20.667%;
@@ -94,52 +88,10 @@
   left: 60.889%;
 }
 
-.flow__packet {
-  stroke: var(--hue);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-opacity: 0.52;
-  stroke-dasharray: 7 93;
-  animation: flow-packet var(--duration) cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  animation-delay: var(--delay);
-}
-
-@keyframes flow-packet {
-  0% {
-    opacity: 0;
-    stroke-dashoffset: 100;
-  }
-
-  12% {
-    opacity: 1;
-  }
-
-  82% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-    stroke-dashoffset: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flow__packet {
-    animation: none;
-    opacity: 0.52;
-    stroke-dashoffset: var(--rest);
-  }
-}
-
-/* Below wide laptops the copy and the illustration stack, as before. */
+/* Below wide laptops the copy and the drawing stack. */
 @media (max-width: 1100px) {
-  .intro__copy,
   .flow {
     grid-column: 1 / -1;
-  }
-
-  .flow {
     grid-row: 2;
   }
 }

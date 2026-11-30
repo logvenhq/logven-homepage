@@ -1,4 +1,5 @@
-/* FAQ: tonal rows instead of rules. */
+/* FAQ, as on logven-site: every question open, the question in strong ink, the answer muted below.
+   No rows, rules or toggles. Title on the left, the questions in one column on the right. */
 
 .faq__label {
   grid-column: 1 / 4;
@@ -7,110 +8,39 @@
 .faq {
   display: grid;
   grid-column: 4 / -1;
-  gap: 0.375rem;
+  gap: 1.75rem;
+  max-width: 42rem;
+  margin: 0;
 }
 
 .faq__item {
-  border-radius: var(--radius);
-  background: var(--wash);
-  transition: background-color 250ms ease;
-}
-
-.faq__item:hover,
-.faq__item:focus-within,
-.faq__item[open] {
-  background: var(--hero);
-}
-
-.block--wash .faq__item {
-  background: var(--paper);
-}
-
-.block--wash .faq__item:hover,
-.block--wash .faq__item[open] {
-  background: var(--paper);
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
 }
 
 .faq__question {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1rem 1.25rem;
   color: var(--ink);
-  font-size: 1rem;
-  line-height: 1.45;
-  list-style: none;
-  cursor: pointer;
-}
-
-.faq__question::-webkit-details-marker {
-  display: none;
-}
-
-.faq__icon {
-  position: relative;
-  flex: none;
-  width: 0.7rem;
-  height: 0.7rem;
-  color: var(--muted);
-  transition: color 200ms ease, transform 250ms var(--ease-out);
-}
-
-.faq__question:hover .faq__icon,
-.faq__question:focus-visible .faq__icon {
-  color: var(--interactive);
-  transform: scale(1.15);
-}
-
-.faq__question:active .faq__icon {
-  transform: scale(0.9);
-}
-
-.faq__icon::before,
-.faq__icon::after {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  content: "";
-  background: currentColor;
-  transition: transform 350ms var(--ease-out);
-}
-
-.faq__icon::after {
-  transform: rotate(90deg);
-}
-
-.faq__item[open] .faq__icon::after {
-  transform: rotate(0deg);
+  font-size: var(--t-text);
+  font-weight: var(--w-strong);
+  line-height: var(--lh-text);
 }
 
 .faq__answer {
-  max-width: 42rem;
   margin: 0;
-  padding: 0 1.25rem 1.15rem;
   color: var(--muted);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: var(--t-text);
+  line-height: var(--lh-text);
+  text-wrap: pretty;
 }
 
-@supports (interpolate-size: allow-keywords) {
-  :root {
-    interpolate-size: allow-keywords;
+@media (max-width: 922px) {
+  .faq__label {
+    grid-column: 1 / -1;
+    margin-bottom: 1.5rem;
   }
 
-  .faq__item::details-content {
-    height: 0;
-    overflow: clip;
-    transition:
-      height 450ms var(--ease-out),
-      content-visibility 450ms allow-discrete;
-  }
-
-  .faq__item[open]::details-content {
-    height: auto;
+  .faq {
+    grid-column: 1 / -1;
   }
 }
-

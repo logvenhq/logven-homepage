@@ -1,4 +1,5 @@
-/* Reduced motion */
+/* Motion: the hero's word fade is the only animation. Everything else changes colour on hover,
+   and reduced motion stops even that from easing. */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -9,21 +10,6 @@
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
-  }
-
-  [data-reveal-text].is-visible {
-    animation: none;
-  }
-
-  [data-reveal-text] {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* Keep state feedback, with stationary cards and controls. */
-  .card__ribbon,
-  .faq__question .faq__icon,
-  .text-link span {
-    transform: none !important;
+    animation: none !important;
   }
 }

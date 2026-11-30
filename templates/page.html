@@ -1,33 +1,42 @@
 {% extends "base.html" %}
-
 {% block content %}
-  {%- set hero = page.extra.model_hero %}
-  <section class="hero hero--model card__media card__media--{{ hero.style }}" aria-labelledby="page-title">
-    <canvas class="card__ribbon" data-ribbon data-ribbon-pose="0.36 0.34 0.52 1" aria-hidden="true"
-      data-ribbon-hue="{% if hero.style == 'language' %}0.86 0.28{% elif hero.style == 'vision' %}0.00 0.24{% elif hero.style == 'timeseries' %}0.40 0.24{% elif hero.style == 'decision' %}0.90 0.20{% else %}0.10 0.30{% endif %}"></canvas>
-    <div class="hero__content">
-      <h1 id="page-title" class="hero__title" data-reveal><span>{{ hero.title }}</span><span>{{ hero.subtitle }}</span></h1>
+  {%- set e = page.extra -%}
+  {%- set journal = get_section(path="journal/_index.md") -%}
+  {%- set posts = journal.pages -%}
+  {%- set n = posts | length -%}
+  {%- set_global next = posts | first -%}
+  {%- for p in posts %}{% if p.path == page.path %}{% set_global next = posts | nth(n=loop.index % n) %}{% endif %}{% endfor -%}
+  {%- set_global widths = [] -%}
+  {%- for w in [800, 1400, 2000] %}{% if w < e.cover_width %}{% set_global widths = widths | concat(with=w) %}{% endif %}{% endfor -%}
+  {%- if e.cover_width <= 2000 %}{% set_global widths = widths | concat(with=e.cover_width) %}{% endif -%}
+  {%- set big = widths | last -%}
+  {%- set minutes = page.word_count / 220 -%}{%- set minutes = minutes | round | int -%}
+  <article class="col post">
+    <header>
+      <a class="post__back" href="{{ get_url(path='@/_index.md') }}#journal"><span aria-hidden="true">←</span> Blog</a>
+      <p class="post__date"><time datetime="{{ page.date }}">{{ page.date | date(format="%-d %B %Y") }}</time></p>
+      <h1 class="post__title">{{ page.title }}</h1>
+      <p class="post__meta">{{ e.category }} · {% if minutes < 1 %}1{% else %}{{ minutes }}{% endif %} min read</p>
+    </header>
+    <figure class="post__cover{% if e.cover_ratio %} is-tall{% endif %}"{% if e.cover_ratio %} style="--ratio: {{ e.cover_ratio }}"{% endif %}>
+      <div class="photo"><img src="{{ get_url(path='images/journal/' ~ e.cover ~ '-' ~ big ~ '.webp') }}" srcset="{% for w in widths %}{{ get_url(path='images/journal/' ~ e.cover ~ '-' ~ w ~ '.webp') }} {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="(max-width: 768px) 100vw, 46rem" alt="{{ e.cover_alt }}" style="object-position: {{ e.cover_position }}" decoding="async"></div>
+    </figure>
+    <div class="post__body">
+      {%- if page.toc %}
+      <aside class="post__toc">
+        <p class="post__toc-title">Contents</p>
+        <ol>{% for h in page.toc %}<li><a href="#{{ h.id }}"><span>{{ loop.index }}</span>{{ h.title }}</a></li>{% endfor %}</ol>
+      </aside>
+      {%- endif %}
+      <div class="post__prose">
+        <p class="post__lede">{{ page.description }}</p>
+        {{ page.content | safe }}
+      </div>
     </div>
-  </section>
-
-  <div class="story">
-    {% for section in page.extra.sections %}
-      <section class="block block--page" aria-labelledby="section-{{ loop.index }}-title">
-        <div class="container grid">
-          <h2 id="section-{{ loop.index }}-title" class="block__label content-section__title" data-reveal>{{ section.title }}</h2>
-          <div class="content-section__copy">
-            {% for paragraph in section.body %}
-              <p data-reveal>{{ paragraph | markdown(inline=true) | safe }}</p>
-            {% endfor %}
-          </div>
-        </div>
-      </section>
-    {% endfor %}
-  </div>
-
-  {% include "partials/cta.html" %}
+    {%- if next.path != page.path %}
+    <nav class="post__next" aria-label="Next post">
+      <a href="{{ next.permalink | safe }}"><span class="post__next-label">Next on the blog</span><span class="post__next-title">{{ next.title }}</span><span class="post__next-arrow" aria-hidden="true">→</span></a>
+    </nav>
+    {%- endif %}
+  </article>
 {% endblock content %}
-
-{% block scripts %}
-  <script src="{{ get_url(path='js/ribbon.js', cachebust=true) }}" defer></script>
-{% endblock scripts %}
