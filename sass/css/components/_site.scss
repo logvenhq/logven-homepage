@@ -77,6 +77,12 @@
   .s-head__nav {
     display: none;
   }
+
+  /* Phones: the blur alone leaves text readable under the chips, so the band also washes to
+     white and fades out with the same mask. */
+  .s-head::before {
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+  }
 }
 
 /* Hero: the keyboard photo turned upside down, so the arms come in from the top. */
