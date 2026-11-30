@@ -36,14 +36,12 @@
 .tools-preview__window {
   overflow: hidden;
   border-radius: 0.45rem;
+  background: var(--paper);
   box-shadow: var(--shadow);
-  /* The capture is barely see-through, over a blurred copy of the photo behind it. */
-  backdrop-filter: blur(24px);
 
   img {
     width: 100%;
     height: auto;
-    opacity: 0.95;
   }
 }
 
