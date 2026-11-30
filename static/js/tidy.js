@@ -138,7 +138,7 @@
       const end = Y(to);
       const start = name === "flagged" ? y + Math.sign(end - y) * 4.5 : y;
       el("path", { d: `M${x} ${start}L${x} ${end}`, class: "tidy__tick" }, ticks);
-      if (!["check", "flagged"].includes(name)) el("circle", { cx: x, cy: y, r: 2.5, class: "tidy__anchor" }, ticks);
+      if (name !== "flagged") el("circle", { cx: x, cy: y, r: 2.5, class: "tidy__anchor" }, ticks);
       const above = end < y;
       mark.style.left = `${x}px`;
       mark.style.top = above ? `${end}px` : "";
@@ -148,7 +148,6 @@
     note("moved", X(0.05), Y(0.09), 0.02);
     note("merged", X(0.44), Y(LANES[2]), 0.02);
     note("flagged", X(STALE.end), staleY, 0.98);
-    note("check", gate, Y(0.88), 0.98);
 
     root.classList.add("is-drawn");
   };
