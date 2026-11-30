@@ -1,6 +1,6 @@
 base_url = "https://logven.com"
 title = "Logven"
-description = "Logven brings your teams’ data work into one tidy data lake. Simple tools, no data project, on your own servers or in our European cloud."
+description = "Logven gathers what your teams already work with into one tidy data lake. No data project, on your own servers or in our European cloud."
 default_language = "en"
 
 # Sass compiles to the single /css/style.css asset.
@@ -14,4 +14,4 @@ minify_html = true
 smart_punctuation = true
 
 [extra]
-tagline = "Centralise your teams’ data work"
+tagline = "Bring your teams’ data work into one place"
