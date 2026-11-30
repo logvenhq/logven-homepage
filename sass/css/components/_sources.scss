@@ -88,6 +88,12 @@
   background: var(--shade-strong);
 }
 
+/* Each window's square carries one autumn tint: orange, red, green, gold. */
+.source:nth-child(1) .win__icon { background: var(--tint-orange); }
+.source:nth-child(2) .win__icon { background: var(--tint-red); }
+.source:nth-child(3) .win__icon { background: var(--tint-green); }
+.source:nth-child(4) .win__icon { background: var(--tint-gold); }
+
 /* The pill sits at the visible right edge, not the window's hidden one. */
 .win__head > span { flex: 0 1 auto; white-space: nowrap; }
 .win__head > em { margin-left: auto; margin-right: calc(23% + 0.2em); white-space: nowrap; }

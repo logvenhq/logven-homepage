@@ -20,6 +20,12 @@
 
   --accent: #245be7;
 
+  /* Soft autumn tints, for the small square in each source window only. */
+  --tint-orange: #eccfb4;
+  --tint-red: #e7c4bc;
+  --tint-green: #cfd8c0;
+  --tint-gold: #e8daa9;
+
 
   /* One soft shadow, for app captures and windows. */
   --shadow: 0 1.5rem 3.5rem -1.5rem rgb(29 32 39 / 0.2);
