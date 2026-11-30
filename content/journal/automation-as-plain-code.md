@@ -1,5 +1,5 @@
 +++
-title = "Why every automation should be plain code"
+title = "Every automation should be plain code"
 description = "An automation you can read is one you can trust. Here is why every Logven worker is written as code, and where models fit in."
 date = 2026-11-10
 

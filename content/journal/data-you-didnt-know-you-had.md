@@ -1,5 +1,5 @@
 +++
-title = "The data you didn’t know you had"
+title = "Your best data is already in your company"
 description = "Most companies already own the data behind their next decision. It sits in a spreadsheet one team keeps, a PDF in a shared folder, an email thread from last spring."
 date = 2026-11-24
 

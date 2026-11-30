@@ -1,5 +1,5 @@
 +++
-title = "Running a pilot with one team"
+title = "Start with one team, not the whole company"
 description = "What a Logven pilot looks like, from the first email to the weekly check-ins, and what we ask you to bring."
 date = 2026-10-13
 

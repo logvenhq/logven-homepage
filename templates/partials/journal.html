@@ -1,10 +1,10 @@
 {%- set journal = get_section(path="journal/_index.md") -%}
-<section class="col journal" id="journal" aria-labelledby="journal-title">
+<section class="col journal" id="beliefs" aria-labelledby="journal-title">
   <div class="journal__top">
-    <h2 id="journal-title" class="journal__title">Blog</h2>
+    <h2 id="journal-title" class="journal__title">What we believe</h2>
     <div class="journal__controls">
-      <button class="journal__nav" type="button" data-prev aria-label="Previous posts" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
-      <button class="journal__nav" type="button" data-next aria-label="Next posts"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+      <button class="journal__nav" type="button" data-prev aria-label="Previous" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+      <button class="journal__nav" type="button" data-next aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
     </div>
   </div>
   <ul class="journal__track" data-track role="list">
@@ -15,7 +15,6 @@
         <div class="photo"><img src="{{ get_url(path='images/journal/' ~ e.cover ~ '-800.webp') }}" srcset="{{ get_url(path='images/journal/' ~ e.cover ~ '-480.webp') }} 480w, {{ get_url(path='images/journal/' ~ e.cover ~ '-800.webp') }} 800w" sizes="(max-width: 720px) 82vw, 34rem" alt="{{ e.cover_alt }}" loading="lazy" decoding="async" style="object-position: {{ e.cover_position }}"></div>
         <h3>{{ post.title }}</h3>
         <p>{{ post.description }}</p>
-        <time datetime="{{ post.date }}">{{ post.date | date(format="%Y.%m.%d") }}</time>
       </a>
     </li>
     {%- endfor %}

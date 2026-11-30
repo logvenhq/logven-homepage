@@ -1,5 +1,5 @@
 +++
-title = "Small, private models for real work"
+title = "Small, private models do the real work"
 description = "You don’t need a giant model in someone else’s cloud to read a PDF or forecast a sensor. Small models on your own hardware do the job and keep the data at home."
 date = 2026-10-27
 

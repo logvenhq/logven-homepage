@@ -1,4 +1,4 @@
-/* Blog, from logven-site: a two-up carousel of posts on the homepage, and the post page. */
+/* What we believe, from logven-site's blog: a two-up carousel of essays on the homepage, and the essay page. */
 
 .journal {
   /* The same gap as between blocks (.block padding), so the CTA panel sits evenly between sections. */
@@ -108,14 +108,6 @@
   font-size: var(--t-small);
   line-height: var(--lh-text);
   text-wrap: pretty;
-}
-
-.journal__track time {
-  display: block;
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: var(--t-small);
-  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 720px) {

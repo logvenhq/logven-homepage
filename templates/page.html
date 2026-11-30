@@ -13,7 +13,7 @@
   {%- set minutes = page.word_count / 220 -%}{%- set minutes = minutes | round | int -%}
   <article class="col post">
     <header>
-      <a class="post__back" href="{{ get_url(path='@/_index.md') }}#journal"><span aria-hidden="true">←</span> Blog</a>
+      <a class="post__back" href="{{ get_url(path='@/_index.md') }}#beliefs"><span aria-hidden="true">←</span> What we believe</a>
       <p class="post__date"><time datetime="{{ page.date }}">{{ page.date | date(format="%-d %B %Y") }}</time></p>
       <h1 class="post__title">{{ page.title }}</h1>
       <p class="post__meta">{{ e.category }} · {% if minutes < 1 %}1{% else %}{{ minutes }}{% endif %} min read</p>
