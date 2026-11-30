@@ -20,6 +20,6 @@ The site sells one idea: **centralise your teams' data work.** Each person gets 
 ## Graphics
 
 - Every section graphic uses one fineline language: 1px grey hairlines (`--shade-strong`), small solid grey dots (`--faint`) and short ticks with small labels. No filled bands, gradients, blurred ribbons or solid black dots.
-- Every colour is a token in `sass/css/base/_tokens.scss`; no hex or rgb literals in components. Graphics are grey only. Blue (`--accent`) is for focus and link hover only.
+- Every colour is a token in `sass/css/base/_tokens.scss`; no hex or rgb literals in components. Graphics are grey only, except the source tiles, which carry soft autumn tints (`--tint-*`). Blue (`--accent`) is for focus and link hover only.
 - Header, hero, blog and footer follow logven-site: chip navigation, the upside-down keyboard photo, a two-up blog strip and a washed footer panel, all in one centred column (`--col`). Type is the system font stack at the site's scale (`--t-*`, `--w-*`).
 - App mockups are welcome when they show the real app: capture it from the running app (2x WebP in `static/images/home/`) rather than redrawing it. Compose them Linear-style on white: real windows overlapping, the back ones quieter, edges fading out, the stage bleeding off the page. Use small radii, a barely-there ring instead of dark borders, one soft wide shadow and faint gradients on and around the surfaces. Use the site font only, with no fake window chrome (no macOS dots). Supporting windows, like a spreadsheet or a document, carry data that matches the capture.
