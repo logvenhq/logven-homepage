@@ -26,10 +26,11 @@
   p { margin: 0; }
 }
 
-.source:nth-child(1) .source__tile { background: var(--tint-orange); }
-.source:nth-child(2) .source__tile { background: var(--tint-red); }
-.source:nth-child(3) .source__tile { background: var(--tint-green); }
-.source:nth-child(4) .source__tile { background: var(--tint-gold); }
+.source:nth-child(1) { --tint: var(--tint-orange); --tint-strong: var(--tint-orange-strong); }
+.source:nth-child(2) { --tint: var(--tint-red); --tint-strong: var(--tint-red-strong); }
+.source:nth-child(3) { --tint: var(--tint-green); --tint-strong: var(--tint-green-strong); }
+.source:nth-child(4) { --tint: var(--tint-gold); --tint-strong: var(--tint-gold-strong); }
+.source__tile { background: var(--tint, var(--mist)); }
 
 /* Name and description: the same type as the blog strip's cards. */
 .source__name {
@@ -90,7 +91,7 @@
   width: 1.05em;
   height: 1.05em;
   border-radius: 0.25em;
-  background: var(--shade-strong);
+  background: var(--tint-strong, var(--shade-strong));
 }
 
 /* The pill sits at the visible right edge, not the window's hidden one. */
