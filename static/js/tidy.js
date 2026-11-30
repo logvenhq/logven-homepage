@@ -87,13 +87,11 @@
       const bend = wire.moved
         ? `L${X(0.08)} ${s}C${X(0.24)} ${s} ${X(0.22)} ${lane} ${X(SETTLE)} ${lane}`
         : `L${X(0.12)} ${s}C${X(0.22)} ${s} ${X(0.26)} ${lane} ${X(SETTLE)} ${lane}`;
-      // The moved sheet: dashed where it sat in the wrong place, solid from the dot on.
-      const start = wire.moved ? X(0.05) : 0;
-      if (wire.moved) el("path", { d: `M0 ${s}L${start} ${s}`, class: "tidy__wire tidy__wire--stale" }, wires);
-      const d = `M${start} ${s}${bend}L${gate} ${lane}`;
+      const d = `M0 ${s}${bend}L${gate} ${lane}`;
       // A merged copy only runs until it has joined its twin.
       const visible = wire.merge ? `M0 ${s}${bend}L${X(0.44)} ${lane}` : d;
-      el("path", { d: visible, class: "tidy__wire" }, wires);
+      // Before the check every wire is dashed; past it the sheet is solid.
+      el("path", { d: visible, class: "tidy__wire tidy__wire--before" }, wires);
     });
 
     // The wire nobody uses: dashed, fading, ending in a dashed ring.

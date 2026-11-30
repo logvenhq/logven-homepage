@@ -1,7 +1,7 @@
 /*
  * Housekeeping: the same hairlines as the connectors, before and after a night's check. Wires
  * come in from the left edge unevenly spaced: one crosses into its own lane, two copies merge,
- * one nobody uses fades out dashed. A hairline is the check; past it the wires run
+ * one nobody uses fades out. Everything before the check is dashed. A hairline is the check; past it the wires run
  * on to the edge as the rows of a plain sheet, with vertical hairlines and data in the cells.
  * Nothing moves. static/js/tidy.js draws it at the size it's shown and places the notes on their
  * hairline ticks. Without the script, or below 720px, the notes are a plain list.
@@ -31,6 +31,7 @@
   stroke-width: 1;
 }
 
+.tidy__wire--before,
 .tidy__wire--stale {
   stroke-dasharray: 3 4;
 }
