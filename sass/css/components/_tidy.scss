@@ -33,7 +33,12 @@
 
 .tidy__wire--before,
 .tidy__wire--stale {
-  stroke-dasharray: 8 5;
+  stroke-dasharray: 3 4;
+}
+
+/* Short dashes are fainter than solid lines, so they take a darker grey. */
+.tidy__wire--before {
+  stroke: var(--faint);
 }
 
 .tidy__ring {
