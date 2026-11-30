@@ -162,11 +162,12 @@
     width: 165vw;
     max-width: none;
     margin: 0 0 1.5rem calc((var(--col) - 100vw) / 2);
-    /* Crops from the top (the sleeve) instead, so the whole keyboard stays clear of the fade. */
-    object-position: 50% 0%;
+    /* Drops the photo up to 20vw so the keyboard sits just above the title, but never further than
+       the photo overflows its box (100%), so no gap opens at the top. */
+    object-position: 50% max(-20vw, 100%);
     /* Off the right edge already, so only the lower edge melts into the page. */
-    mask-image: linear-gradient(to top, #000 80%, transparent);
-    -webkit-mask-image: linear-gradient(to top, #000 80%, transparent);
+    mask-image: linear-gradient(to top, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(to top, #000 88%, transparent);
   }
 }
 
