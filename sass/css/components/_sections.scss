@@ -137,9 +137,9 @@
 
 /* In the hero the stroke stays fine but takes the doubled-back variant, and fades in with the keyword's last word. */
 .s-hero__title strong::after {
-  bottom: -0.1em;
-  height: 0.18em;
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M4 5.8C50 4.4 96 7.6 140 6.6S184 5 194 6.2C199 6.9 198.5 8.6 193 8.9C181 9.3 166 8.8 152 8.9' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  bottom: -0.14em;
+  height: 0.22em;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M4 4.2C50 3 96 5.6 140 4.8S184 3.6 194 4.6C199.5 5.6 199 9.2 193 9.6C181 10 166 9.5 152 9.7' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .js-words .s-hero__title strong::after {
