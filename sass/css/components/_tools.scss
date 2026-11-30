@@ -58,3 +58,22 @@
     padding: 1.5rem 0 0 1.5rem;
   }
 }
+
+/* Phones: the photo is a full-bleed band and the window sits large inside it, showing one corner. */
+@media (max-width: 720px) {
+  .tools-preview {
+    margin: 0 calc((var(--col) - 100vw) / 2) -1rem;
+    padding: 0;
+    max-width: none;
+  }
+
+  .tools-preview__stage {
+    height: 92vw;
+    padding: 2.5rem 0 0 calc((100vw - var(--col)) / 2 + 1rem);
+    border-radius: 0;
+  }
+
+  .tools-preview__window {
+    width: 190vw;
+  }
+}

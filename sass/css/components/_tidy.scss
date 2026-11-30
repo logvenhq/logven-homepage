@@ -138,4 +138,20 @@
   position: static;
   padding: 0;
   white-space: normal;
+  transform: none;
+}
+
+/* Phones: the drawing runs to both screen edges; the notes stay in the column. */
+@media (max-width: 720px) {
+  .tidy {
+    margin-inline: calc((var(--col) - 100vw) / 2);
+  }
+
+  .tidy:not(.is-wide) .tidy__art {
+    overflow: hidden;
+  }
+
+  .tidy:not(.is-wide) .tidy__marks {
+    padding-inline: calc((100vw - var(--col)) / 2);
+  }
 }

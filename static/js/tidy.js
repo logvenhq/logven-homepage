@@ -4,7 +4,7 @@
 // become the rows of a plain sheet that ends on its last whole column. Nothing moves.
 // Small hairline ticks, like the hero ledger's rules, tie each finding to its note.
 // Everything is drawn at the size it's shown, so lines, dots and dashes stay crisp. Below 720px
-// the notes become a plain list under the drawing.
+// the drawing runs edge to edge and the notes become a plain list under it.
 (() => {
   const root = document.querySelector("[data-tidy]");
   if (!root) return;
@@ -94,9 +94,11 @@
     el("path", { d: `M0 ${staleY}L${X(STALE.end) - 5} ${staleY}`, class: "tidy__wire tidy__wire--before" }, wires);
     el("circle", { cx: X(STALE.end), cy: staleY, r: 4.5, class: "tidy__ring" }, wires);
 
-    // After the check: the lanes run on as sheet rows, ending on the last whole column.
+    // After the check: the lanes run on as sheet rows, ending on the last whole column. On
+    // phones the sheet runs off the right edge instead, like the other drawings.
     let end = gate;
-    for (let col = 0; end + KINDS[col % KINDS.length].width <= W; col += 1) end += KINDS[col % KINDS.length].width;
+    const fits = (col) => (wide ? end + KINDS[col % KINDS.length].width <= W : end < W);
+    for (let col = 0; fits(col); col += 1) end += KINDS[col % KINDS.length].width;
     LANES.forEach((laneShare) => {
       const y = Y(laneShare);
       el("path", { d: `M${gate} ${y}L${end} ${y}`, class: "tidy__wire" }, wires);
