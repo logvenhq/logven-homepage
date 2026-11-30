@@ -1,9 +1,7 @@
-// Housekeeping: hair-thin grey wires run in from the left edge of the window, unevenly spaced:
-// one sits in the wrong lane and crosses over to its own, two copies of a list run side by side
-// and merge, and one wire that nobody uses fades out, dashed. A thin dark line in the middle
-// is the nightly check. Past it the wires run on as even, parallel lanes to the right edge.
-// Past the check the lanes run on to the right edge as the rows of a plain sheet: vertical
-// hairlines make the columns and the cells hold ordinary data. Nothing moves.
+// Housekeeping, inside the content column: dashed grey wires come in from the left, unevenly
+// spaced: one sits in the wrong lane and crosses over to its own, two copies of a list merge,
+// and one nobody uses stops at a dashed ring. A hairline is the nightly check. Past it the lanes
+// become the rows of a plain sheet that ends on its last whole column. Nothing moves.
 // Small hairline ticks, like the hero ledger's rules, tie each finding to its note.
 // Everything is drawn at the size it's shown, so lines, dots and dashes stay crisp. Below 720px
 // the notes become a plain list under the drawing.
@@ -59,7 +57,7 @@
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.replaceChildren();
 
-    // The content column inside the full-bleed drawing.
+    // The content column.
     const container = root.parentElement;
     const column = container.getBoundingClientRect();
     const style = getComputedStyle(container);
@@ -70,11 +68,6 @@
     const gate = X(GATE);
     const wide = W >= 720;
     root.classList.toggle("is-wide", wide);
-
-    const defs = el("defs");
-    const fade = el("linearGradient", { id: "tidy-fade", gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: X(STALE.end), y2: 0 }, defs);
-    el("stop", { offset: 0.3, "stop-color": "#c9cbd1", "stop-opacity": 1 }, fade);
-    el("stop", { offset: 1, "stop-color": "#c9cbd1", "stop-opacity": 0.35 }, fade);
 
     const wires = el("g", { class: "tidy__wires" });
     // Ticks and their dots sit above the wires.
@@ -96,13 +89,15 @@
 
     // The wire nobody uses: dashed, fading, ending in a dashed ring.
     const staleY = Y(STALE.from);
-    el("path", { d: `M0 ${staleY}L${X(STALE.end) - 5} ${staleY}`, class: "tidy__wire tidy__wire--stale", stroke: "url(#tidy-fade)" }, wires);
+    el("path", { d: `M0 ${staleY}L${X(STALE.end) - 5} ${staleY}`, class: "tidy__wire tidy__wire--before" }, wires);
     el("circle", { cx: X(STALE.end), cy: staleY, r: 4.5, class: "tidy__ring" }, wires);
 
-    // After the check: the lanes run on to the edge as sheet rows.
+    // After the check: the lanes run on as sheet rows, ending on the last whole column.
+    let end = gate;
+    for (let col = 0; end + KINDS[col % KINDS.length].width <= W; col += 1) end += KINDS[col % KINDS.length].width;
     LANES.forEach((laneShare) => {
       const y = Y(laneShare);
-      el("path", { d: `M${gate} ${y}L${W + 40} ${y}`, class: "tidy__wire" }, wires);
+      el("path", { d: `M${gate} ${y}L${end} ${y}`, class: "tidy__wire" }, wires);
       el("circle", { cx: gate, cy: y, r: 2, class: "tidy__port" }, ticks);
     });
     // Columns: vertical hairlines between the first and last lane, cells filled with data.
@@ -110,10 +105,11 @@
     const bottom = Y(LANES[LANES.length - 1]);
     const cells = el("g", { class: "tidy__cells" });
     let x = gate;
-    for (let col = 0; x < W; col += 1) {
+    for (let col = 0; ; col += 1) {
       const kind = KINDS[col % KINDS.length];
       const width = kind.width;
       if (col > 0) el("path", { d: `M${r(x)} ${top}L${r(x)} ${bottom}`, class: "tidy__wire" }, wires);
+      if (x >= end) break;
       LANES.slice(1).forEach((laneShare, index) => {
         const y = (Y(LANES[index]) + Y(laneShare)) / 2;
         const n = index * 13 + col * 5 + 1;
