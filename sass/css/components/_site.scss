@@ -77,11 +77,6 @@
   .s-head__nav {
     display: none;
   }
-
-  /* Keep the blur to the bar, so it doesn't smear page titles that start close under it. */
-  .s-head::before {
-    height: var(--header-height);
-  }
 }
 
 /* Hero: the keyboard photo turned upside down, so the arms come in from the top. */
