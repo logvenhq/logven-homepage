@@ -95,3 +95,17 @@
     grid-row: 2;
   }
 }
+
+/* Phones: drawn at a readable size and centred on the labels, so they don't collide; the page
+   clips the overflowing ends, which already fade out. */
+@media (max-width: 720px) {
+  .flow {
+    width: 600px;
+    margin-left: -128px;
+    mask-image: linear-gradient(to right, transparent 12%, #000 19%, #000 80%, transparent 95%);
+  }
+
+  .block:has(> .intro > .flow) {
+    overflow-x: clip;
+  }
+}

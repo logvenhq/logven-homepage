@@ -77,6 +77,11 @@
   .s-head__nav {
     display: none;
   }
+
+  /* Keep the blur to the bar, so it doesn't smear page titles that start close under it. */
+  .s-head::before {
+    height: var(--header-height);
+  }
 }
 
 /* Hero: the keyboard photo turned upside down, so the arms come in from the top. */
@@ -127,6 +132,22 @@
   line-height: var(--lh-text);
   letter-spacing: -0.005em;
   text-wrap: balance;
+}
+
+/* Phones: the photo keeps a fixed shape instead of filling the screen, so the copy sits right under
+   the hands rather than below an empty, faded desk. */
+@media (max-width: 720px) {
+  .s-hero {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .s-hero__img {
+    flex: none;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
 }
 
 .s-hero .actions {
@@ -238,11 +259,39 @@
   color: var(--ink);
 }
 
-.s-foot__copy {
+.s-foot__end {
   grid-column: 1 / -1;
   align-self: end;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.s-foot__copy {
   margin: 0;
   color: var(--muted);
+}
+
+/* Two pencil signatures, bottom right: thin grey strokes, a second fainter pass on the long lines. */
+.s-foot__sign {
+  flex: none;
+  width: 180px;
+  height: auto;
+  overflow: visible;
+}
+
+.s-foot__sign path {
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.s-foot__sign .s-foot__sign-echo {
+  stroke: var(--shade-strong);
+  stroke-width: 0.9;
 }
 
 @media (max-width: 720px) {
