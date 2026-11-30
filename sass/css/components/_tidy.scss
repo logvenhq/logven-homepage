@@ -77,6 +77,12 @@
   text-anchor: end;
 }
 
+/* The store column's enum circles, in the source windows' autumn tints. */
+.tidy__dot--orange { fill: var(--tint-orange); }
+.tidy__dot--red { fill: var(--tint-red); }
+.tidy__dot--green { fill: var(--tint-green); }
+.tidy__dot--gold { fill: var(--tint-gold); }
+
 /* Notes in small type, each on the end of its tick. */
 .tidy__marks {
   position: absolute;

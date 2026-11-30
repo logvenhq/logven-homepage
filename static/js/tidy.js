@@ -32,10 +32,12 @@
   // row and column, so nothing repeats in view.
   const ITEMS = ["Oak shelf", "Linen sofa", "Desk lamp", "Wool rug", "Bed frame", "Side table", "Wall mirror", "Dining chair", "Bookcase", "Floor lamp", "Armchair"];
   const STORES = ["Oslo", "Lyon", "Leeds", "Ghent", "Turin", "Porto", "Malmö", "Graz", "Cork", "Bonn"];
+  // Stores read like an enum column: each one keeps its own small coloured circle.
+  const TINTS = ["orange", "red", "green", "gold"];
   const KINDS = [
     { width: 92, cell: (n) => `HW-${20400 + ((n * 97) % 600)}` },
     { width: 104, cell: (n) => ITEMS[(n * 7) % ITEMS.length] },
-    { width: 72, cell: (n) => STORES[(n * 3) % STORES.length] },
+    { width: 86, dot: true, cell: (n) => STORES[(n * 3) % STORES.length] },
     { width: 56, num: true, cell: (n) => String(4 + ((n * 37) % 140)) },
     { width: 96, num: true, cell: (n) => `€${(19 + ((n * 131) % 1300)).toLocaleString("en")}.${n % 2 ? "90" : "00"}` },
     { width: 76, num: true, cell: (n) => `${1 + ((n * 11) % 28)} Nov` },
@@ -113,7 +115,14 @@
       LANES.slice(1).forEach((laneShare, index) => {
         const y = (Y(LANES[index]) + Y(laneShare)) / 2;
         const n = index * 13 + col * 5 + 1;
-        el("text", { x: r(kind.num ? x + width - 8 : x + 8), y: r(y), class: kind.num ? "is-num" : "" }, cells).textContent = kind.cell(n);
+        const value = kind.cell(n);
+        let tx = kind.num ? x + width - 8 : x + 8;
+        if (kind.dot) {
+          const tint = TINTS[STORES.indexOf(value) % TINTS.length];
+          el("circle", { cx: r(tx + 3.5), cy: r(y), r: 3.5, class: `tidy__dot tidy__dot--${tint}` }, cells);
+          tx += 13;
+        }
+        el("text", { x: r(tx), y: r(y), class: kind.num ? "is-num" : "" }, cells).textContent = value;
       });
       x += width;
     }
