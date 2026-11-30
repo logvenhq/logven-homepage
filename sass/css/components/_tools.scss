@@ -21,7 +21,7 @@
   height: clamp(26rem, 42vw, 40rem);
   padding: 2.5rem 0 0 2.5rem;
   border-radius: var(--radius) 0 0 var(--radius);
-  background: var(--ink) url("../images/home/tools-backdrop.webp") 50% 40% / cover no-repeat;
+  background: var(--ink) url("../images/home/tools-backdrop.webp") 30% 30% / cover no-repeat;
 
   /* A faint wash keeps the photo quiet next to the white page. */
   &::after {
