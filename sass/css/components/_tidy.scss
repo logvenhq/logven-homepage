@@ -43,7 +43,7 @@
 
 .tidy__ring {
   fill: var(--paper);
-  stroke: color-mix(in srgb, var(--faint) 45%, var(--shade-strong));
+  stroke: var(--faint);
   stroke-width: 1;
   stroke-dasharray: 2.5 2.5;
 }
