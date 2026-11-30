@@ -1,6 +1,11 @@
-// From logven-site: the hero title's words fade in one after another, and the blog strip pages
-// two posts at a time.
+// From logven-site: the hero title's words fade in one after another, and the beliefs strip pages
+// two essays at a time. The page is marked once it scrolls, so phones only haze the header then.
 (() => {
+  const root = document.documentElement;
+  const mark = () => root.classList.toggle("is-scrolled", window.scrollY > 4);
+  window.addEventListener("scroll", mark, { passive: true });
+  mark();
+
   const title = document.querySelector("[data-words]");
   if (title && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     title.setAttribute("aria-label", title.textContent.trim());

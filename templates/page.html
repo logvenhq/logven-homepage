@@ -14,9 +14,9 @@
   <article class="col post">
     <header>
       <a class="post__back" href="{{ get_url(path='@/_index.md') }}#beliefs"><span aria-hidden="true">←</span> What we believe</a>
-      <p class="post__date"><time datetime="{{ page.date }}">{{ page.date | date(format="%-d %B %Y") }}</time></p>
+      <p class="post__kicker">We believe</p>
       <h1 class="post__title">{{ page.title }}</h1>
-      <p class="post__meta">{{ e.category }} · {% if minutes < 1 %}1{% else %}{{ minutes }}{% endif %} min read</p>
+      <p class="post__meta">{% if minutes < 1 %}1{% else %}{{ minutes }}{% endif %} min read</p>
     </header>
     <figure class="post__cover{% if e.cover_ratio %} is-tall{% endif %}"{% if e.cover_ratio %} style="--ratio: {{ e.cover_ratio }}"{% endif %}>
       <div class="photo"><img src="{{ get_url(path='images/journal/' ~ e.cover ~ '-' ~ big ~ '.webp') }}" srcset="{% for w in widths %}{{ get_url(path='images/journal/' ~ e.cover ~ '-' ~ w ~ '.webp') }} {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="(max-width: 768px) 100vw, 46rem" alt="{{ e.cover_alt }}" style="object-position: {{ e.cover_position }}" decoding="async"></div>
@@ -34,8 +34,8 @@
       </div>
     </div>
     {%- if next.path != page.path %}
-    <nav class="post__next" aria-label="Next post">
-      <a href="{{ next.permalink | safe }}"><span class="post__next-label">Next on the blog</span><span class="post__next-title">{{ next.title }}</span><span class="post__next-arrow" aria-hidden="true">→</span></a>
+    <nav class="post__next" aria-label="Next belief">
+      <a href="{{ next.permalink | safe }}"><span class="post__next-label">Next belief</span><span class="post__next-title">{{ next.title }}</span><span class="post__next-arrow" aria-hidden="true">→</span></a>
     </nav>
     {%- endif %}
   </article>
