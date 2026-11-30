@@ -146,23 +146,22 @@
   text-wrap: balance;
 }
 
-/* Phones: the hero fills the first screen. The photo is drawn larger than the screen and runs off
-   the right edge, so you see the hands up close; the copy sits at the bottom. */
+/* Phones: the hero is exactly the first screen, buttons included. The photo is drawn larger than
+   the screen and runs off the right edge, so you see the hands up close; it takes whatever height
+   the copy leaves and crops the empty desk first. */
 @media (max-width: 720px) {
   .s-hero {
     width: 100vw;
-    height: auto;
-    min-height: 100svh;
-    padding: 0 calc((100vw - var(--col)) / 2) 16svh;
+    height: 100svh;
+    min-height: 560px;
+    padding: 0 calc((100vw - var(--col)) / 2) 8svh;
     overflow-x: clip;
   }
 
   .s-hero__img {
-    flex: none;
     width: 165vw;
     max-width: none;
-    height: auto;
-    margin: 0 0 auto calc((var(--col) - 100vw) / 2);
+    margin: 0 0 1.5rem calc((var(--col) - 100vw) / 2);
     /* Off the right edge already, so only the lower edge melts into the page. */
     mask-image: linear-gradient(to top, #000 80%, transparent);
     -webkit-mask-image: linear-gradient(to top, #000 80%, transparent);
