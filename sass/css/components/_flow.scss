@@ -7,9 +7,6 @@
   grid-column: 1 / 8;
   grid-row: 1;
   align-self: center;
-  margin-left: calc((var(--col) - 100vw) / 2);
-  /* The lines come out of the page on the left and fade before the copy on the right. */
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 94%, transparent);
 }
 
 .flow__art {
