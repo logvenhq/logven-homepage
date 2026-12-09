@@ -1,5 +1,13 @@
 /* Base */
 
+@font-face {
+  font-family: Holtz;
+  src: url("../fonts/holtz.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {

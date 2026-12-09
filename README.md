@@ -36,7 +36,7 @@ tar -czf /tmp/logven-homepage.tar.gz -C public .
 - `content/` holds page copy in TOML front matter: the homepage FAQ, the contact page and the model pages. Copy follows the product description: data work, the central data lake, automations that become traceable software, and data that stays yours.
 - `sass/css/style.scss` imports the stylesheet partials in cascade order. Zola compiles them to `/css/style.css`.
 - `static/js/` contains `site.js` (hero word fade, the blog strip and the email copy button) and `tidy.js`, which draws the housekeeping graphic. The problem section's hairlines are static SVG in `templates/index.html`.
-- Type is the system font stack, as on logven-site. `fonts-src/` keeps the old Geist source; it isn't deployed.
+- Type uses the self-hosted Holtz variable font in `static/fonts/` with the system font stack as a fallback. `fonts-src/` keeps the old Geist source; it isn't deployed.
 - The tools section in `templates/index.html` uses `static/images/home/app-home.webp`, a 2x landscape capture (1440 × 900 viewport) of the real app’s Home page on `main`, signed in to the local demo, with the workspace, operation and worker names swapped in the page for Hearthwood Home (a fictional home furnishings retailer) just before the capture; preserve the browser viewport’s proportions and keep the greeting, reviews and operation activity visible.
 - `static/images/` and `static/brand/` contain the images, icons and logo files used by the site. The logo files come from [`logvenhq/logven-identity`](https://github.com/logvenhq/logven-identity). `brand/logven-lockup.png` isn't referenced by the site; it's published for the email signature. Assets in `static/` are copied directly into the build.
 
