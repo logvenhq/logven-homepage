@@ -35,28 +35,9 @@
             </li>
           {% endfor %}
         </ol>
-        <div class="actions steps__actions">
-          <a class="button" href="{{ mailto }}">Email us about a pilot</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="next" class="block" aria-labelledby="next-title">
-      <div class="container lake-copy">
-        <h2 id="next-title" class="block__title">{{ c.next.title | markdown(inline=true) | safe }}</h2>
-        <p class="block__body">{{ c.next.body }}</p>
-      </div>
-    </section>
-
-    <section id="faq" class="block" aria-labelledby="faq-title">
-      <div class="container grid">
-        <h2 id="faq-title" class="block__title faq__label">Questions</h2>
-        {% set section = get_section(path="_index.md") %}
-        {% include "partials/faq.html" %}
       </div>
     </section>
   </div>
-  {% include "partials/journal.html" %}
 {% endblock content %}
 
 {% block scripts %}

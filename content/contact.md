@@ -19,8 +19,4 @@ steps = [
 ]
 subject = "Pilot"
 mail_body = "Team:\n\nData and where it lives:\n\nA task we repeat every week:\n"
-
-[extra.next]
-title = "A founder **writes back**"
-body = "We read every message ourselves. You get a short plan: what the team connects, what runs on its own and what it costs. No data project, no month-long setup."
 +++
