@@ -1,5 +1,6 @@
 {% set meta_title = config.title ~ " — " ~ config.extra.tagline %}
 {% set meta_description = config.description %}
+{% set url = current_url | default(value=config.base_url ~ "/") %}
 {% if page is defined %}
   {% set meta_title = page.title ~ " — " ~ config.title %}
   {% set meta_description = page.description | default(value=config.description) %}
@@ -11,11 +12,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     <meta name="description" content="{{ meta_description }}">
-    <meta name="robots" content="index,follow">
+    <meta name="robots" content="{% if current_url is defined %}index,follow{% else %}noindex{% endif %}">
     <meta property="og:site_name" content="{{ config.title }}">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ current_url }}">
-    <link rel="canonical" href="{{ current_url }}">
+    <meta property="og:url" content="{{ url }}">
+    <link rel="canonical" href="{{ url }}">
     <meta property="og:title" content="{{ meta_title }}">
     <meta property="og:description" content="{{ meta_description }}">
     <meta property="og:image" content="{{ get_url(path='images/home/social-preview.png') }}">
@@ -47,7 +48,7 @@
           <a class="s-head__chip" href="{{ home }}#pricing">Pricing</a>
           <a class="s-head__chip" href="{{ home }}#beliefs">What we believe</a>
         </nav>
-        <a class="s-head__chip s-head__end" href="{{ get_url(path='@/contact.md') }}"{% if current_path == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+        <a class="s-head__chip s-head__end" href="{{ get_url(path='@/contact.md') }}"{% if current_path is defined and current_path == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
       </div>
     </header>
 
@@ -69,7 +70,7 @@
           </nav>
           <div class="s-foot__contact">
             <a href="mailto:info@logven.com">info@logven.com</a>
-            <a href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
+            <a href="{{ get_url(path='@/contact.md') }}#pilot">Start a pilot</a>
           </div>
         </div>
         <div class="s-foot__end">

@@ -1,60 +1,24 @@
-/* Contact: one column. The title and line, the address large with its copy button, the actions,
-   then a hairline strip on starting a pilot with its three points. */
+/* Inner pages (contact, 404): the homepage's pieces. A hero without the photo, then blocks. */
 
-.contact {
-  padding-block: clamp(4rem, 8vw, 7rem) clamp(4rem, 7vw, 6rem);
+.s-hero.s-hero--page {
+  justify-content: center;
+  height: auto;
+  min-height: 0;
+  padding-block: calc(var(--header-height) + clamp(4rem, 9vw, 8rem)) clamp(2rem, 4vw, 3rem);
 }
 
-.contact__title {
-  margin: 0;
-  color: var(--ink);
-  font-size: var(--t-display);
-  font-weight: var(--w-strong);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+.s-hero--page .actions {
+  margin-top: 2rem;
 }
 
-.contact__lede {
-  max-width: 34rem;
-  margin: 1rem 0 0;
-  color: var(--muted);
-  font-size: var(--t-body);
-  line-height: var(--lh-body);
-  text-wrap: pretty;
-}
-
+/* The address as a tinted button, with the app's micro copy button beside it. */
 .contact__address {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  gap: 0.25rem;
 }
 
-.contact__address a {
-  color: var(--ink);
-  font-size: var(--t-display);
-  font-weight: var(--w-strong);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  text-decoration: underline;
-  text-decoration-color: var(--shade);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
-  transition: color 150ms ease, text-decoration-color 150ms ease;
-}
-
-.contact__address a:hover,
-.contact__address a:focus-visible {
-  color: var(--accent);
-  text-decoration-color: currentColor;
-}
-
-.contact__actions {
-  margin-top: clamp(1.5rem, 2.5vw, 2rem);
-}
-
-/* Copies the address (copy.js): the app's micro button. */
+/* Copies the address (copy.js). */
 .copy-button {
   display: inline-grid;
   place-items: center;
@@ -93,61 +57,84 @@
   opacity: 1;
 }
 
-.contact__pilot {
-  margin-top: clamp(4rem, 8vw, 6.5rem);
-  padding-top: clamp(1.5rem, 2.5vw, 2rem);
-  border-top: 1px solid var(--line);
-}
-
-.contact__pilot-intro {
-  max-width: 40rem;
+/* Pilot steps: one hairline across the column, a dot and a short tick per step with its number. */
+.steps {
+  position: relative;
   margin: 0;
-  color: var(--muted);
-  font-size: var(--t-text);
-  line-height: var(--lh-text);
-  text-wrap: pretty;
-}
-
-.contact__pilot-intro strong {
-  color: var(--ink);
-  font-weight: var(--w-strong);
-}
-
-.contact__steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem var(--gap);
-  margin: clamp(2rem, 3.5vw, 2.75rem) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.contact__steps li {
-  display: grid;
-  align-content: start;
-  gap: 1.75rem;
-  min-height: 7.5rem;
-  padding: 0.1rem 1rem 0 0.75rem;
-  border-left: 1px solid var(--shade-strong);
-  color: var(--ink);
-  font-size: var(--t-text);
-  line-height: var(--lh-text);
-  text-wrap: pretty;
+.steps::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--shade-strong);
 }
 
-.contact__step-index {
+.steps__item {
+  position: relative;
+  grid-column: span 4;
+  padding-top: 2.75rem;
+}
+
+.steps__item::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.steps__item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 1px;
+  height: 1.75rem;
+  background: var(--shade-strong);
+}
+
+.steps__index {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.6rem;
   color: var(--faint);
   font-size: var(--t-label);
   font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
-@media (max-width: 760px) {
-  .contact__steps {
-    grid-template-columns: 1fr;
+/* Stacked: each step sits on its own hairline. */
+@media (max-width: 922px) {
+  .steps {
+    row-gap: 2.5rem;
   }
 
-  .contact__steps li {
-    min-height: 0;
-    gap: 0.75rem;
+  .steps::before {
+    display: none;
   }
+
+  .steps__item {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--shade-strong);
+  }
+
+  .steps__item::before {
+    top: -3px;
+  }
+}
+
+.steps__actions {
+  margin-top: clamp(2rem, 3.5vw, 3rem);
+}
+
+/* Not found. */
+.lost .actions {
+  justify-content: center;
 }

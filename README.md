@@ -2,7 +2,7 @@
 
 The marketing site for [logven.com](https://logven.com). Logven centralises teams' data work: each person gets simple tools for their own data work, and Logven turns that work into one central data lake, keeps it organised and shows the data you need, including the data you didn't know you had. It runs on your own servers or in the cloud with European data residency, on small, private AI models.
 
-The site is built with [Zola](https://www.getzola.org/) and Sass. It has the homepage, the contact page (`/start-a-pilot/` redirects there) and the blog (`content/journal/`). No Node.js dependencies are needed to build or serve it.
+The site is built with [Zola](https://www.getzola.org/) and Sass. It has the homepage, the contact page (`/start-a-pilot/` redirects there), the blog (`content/journal/`) and a 404 page. Inner pages reuse the homepage's pieces: a hero without the photo, blocks, the FAQ, the call to action and the blog strip. No Node.js dependencies are needed to build or serve it.
 
 ## Local development
 
@@ -31,7 +31,7 @@ tar -czf /tmp/logven-homepage.tar.gz -C public .
 
 ## Structure
 
-- `templates/base.html` contains the shared header, footer and page metadata. `index.html` renders the homepage, `contact.html` the contact page and `page.html` the blog posts.
+- `templates/base.html` contains the shared header, footer and page metadata. `index.html` renders the homepage, `contact.html` the contact page, `page.html` the blog posts and `404.html` the not-found page.
 - `templates/partials/` contains the inline logo, pricing, the FAQ and the shared call to action.
 - `content/` holds page copy in TOML front matter: the homepage FAQ, the contact page and the model pages. Copy follows the product description: data work, the central data lake, automations that become traceable software, and data that stays yours.
 - `sass/css/style.scss` imports the stylesheet partials in cascade order. Zola compiles them to `/css/style.css`.

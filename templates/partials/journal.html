@@ -1,7 +1,7 @@
 {%- set journal = get_section(path="journal/_index.md") -%}
 <section class="col journal" id="beliefs" aria-labelledby="journal-title">
   <div class="journal__top">
-    <h2 id="journal-title" class="journal__title">What we believe</h2>
+    <h2 id="journal-title" class="journal__title">{% if page is defined and page.path is starting_with("/journal/") %}More of what we believe{% else %}What we believe{% endif %}</h2>
     <div class="journal__controls">
       <button class="journal__nav" type="button" data-prev aria-label="Previous" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
       <button class="journal__nav" type="button" data-next aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
@@ -9,6 +9,7 @@
   </div>
   <ul class="journal__track" data-track role="list">
     {%- for post in journal.pages %}
+    {%- if page is defined and post.path == page.path %}{% continue %}{% endif %}
     {%- set e = post.extra %}
     <li>
       <a href="{{ post.permalink | safe }}">

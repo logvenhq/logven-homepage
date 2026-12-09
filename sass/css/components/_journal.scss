@@ -122,7 +122,14 @@
 .post {
   max-width: 46rem;
   margin-inline: auto;
-  padding-top: 4rem;
+  padding-top: calc(var(--header-height) + clamp(3rem, 7vw, 6rem));
+}
+
+/* Centred like the hero: the way back, the title and the reading time. */
+.post__head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
 }
 
 .post__back {
@@ -139,15 +146,8 @@
   color: var(--ink);
 }
 
-.post__kicker {
-  margin: 40px 0 0;
-  color: var(--muted);
-  font-size: var(--t-label);
-  font-weight: var(--w-strong);
-}
-
 .post__title {
-  margin: 0.75rem 0 0;
+  margin: 2rem 0 0;
   color: var(--ink);
   font-size: var(--t-display);
   font-weight: var(--w-strong);
@@ -267,38 +267,7 @@
   font-weight: var(--w-strong);
 }
 
-.post__next {
-  margin-top: 6rem;
-}
-
-.post__next a {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  gap: 6px 24px;
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
-  text-decoration: none;
-}
-
-.post__next-label {
-  grid-column: 1;
-  color: var(--muted);
-  font-size: var(--t-small);
-  font-weight: var(--w-strong);
-}
-
-.post__next-title {
-  grid-column: 1;
-  color: var(--ink);
-  font-size: var(--t-body);
-  font-weight: var(--w-strong);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-.post__next-arrow {
-  grid-area: 1 / 2 / span 2;
-  color: var(--ink);
-  font-size: 24px;
+/* The homepage's ending: the call to action, then the other beliefs. */
+.post__end {
+  margin-top: clamp(4rem, 8vw, 6.5rem);
 }

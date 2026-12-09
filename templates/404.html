@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="col s-hero s-hero--page lost" aria-labelledby="page-title">
+    <h1 id="page-title" class="s-hero__title">This page <strong>went missing</strong>.</h1>
+    <p class="s-hero__body">The link may be old, or the page has moved. Everything else is where you left it.</p>
+    <div class="actions">
+      <a class="button" href="{{ get_url(path='@/_index.md') }}">Back to the homepage</a>
+      <a class="button button--tint" href="{{ get_url(path='@/contact.md') }}">Contact</a>
+    </div>
+  </section>
+  {% include "partials/journal.html" %}
+{% endblock content %}

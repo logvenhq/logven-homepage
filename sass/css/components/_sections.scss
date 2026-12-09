@@ -22,8 +22,7 @@
 /* A highlighted phrase wraps as a unit, unless it alone is wider than the line. */
 .s-hero__title strong,
 .block__title strong,
-.cta__title strong,
-.contact__title strong {
+.cta__title strong {
   display: inline-block;
   font-weight: inherit;
 }
@@ -32,8 +31,7 @@
    different on every second and third keyword so they don't look stamped. */
 .s-hero__title strong,
 .block__title strong,
-.cta__title strong,
-.contact__title strong {
+.cta__title strong {
   position: relative;
 
   &::after {
