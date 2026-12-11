@@ -50,19 +50,30 @@
       </div>
     </section>
 
-    <section id="how-it-works" class="block tools" aria-labelledby="tools-title">
-      <div class="container grid intro">
-        <div class="tools-preview">
-          <div class="tools-preview__stage">
-            <div class="tools-preview__window">
-              <img src="{{ get_url(path='images/home/app-home.webp', cachebust=true) }}" width="2880" height="1800" loading="lazy" decoding="async" alt="Logven’s homepage for Hearthwood Home, a home furnishings retailer, with reviews, operations and thirty days of activity.">
-            </div>
-          </div>
+    <section id="how-it-works" class="block" aria-labelledby="tools-title">
+      <div class="container">
+        <div class="grid section-top">
+          <h2 id="tools-title" class="block__title section-top__title">Give each team <strong>simple tools</strong> for <strong>its own data work</strong></h2>
+          <p class="block__body section-top__intro">Teams keep working the way they do now, minus the copying, pasting and chasing. No data project and no month-long setup: a team can start this week.</p>
         </div>
-        <div class="intro__copy">
-          <h2 id="tools-title" class="block__title">Give each team <strong>simple tools</strong> for <strong>its own data work</strong></h2>
-          <p class="block__body">Teams keep working the way they do now, minus the copying, pasting and chasing. The repetitive steps run on their own.</p>
-          <p class="block__body">No data project and no month-long setup. A team can start this week.</p>
+        <div class="sources sources--shots">
+          {%- for t in [
+            "sheets|Sheets|Each team keeps its data in sheets it shapes itself. Filter, sort and save the view it needs.|A Logven sheet of component health records, with its saved views open.",
+            "boards|Boards|Any sheet becomes the numbers and charts the team checks every morning.|A Logven board with two key numbers and a vibration trend chart.",
+            "workers|Workers|Repeated steps become small programs that run on their own, every step written down.|A Logven worker that watches a vibration trend, with its permissions and spec.",
+            "build|Just ask|Describe what you need in plain words. Logven builds it, or changes it.|Logven’s prompt asking what to build today, next to a worker’s spec."
+          ] %}
+          {%- set t = t | split(pat="|") %}
+          <figure class="source">
+            <div class="source__tile source__tile--shot">
+              <img src="{{ get_url(path='images/home/tools-' ~ t[0] ~ '.webp', cachebust=true) }}" width="1920" height="1280" loading="lazy" decoding="async" alt="{{ t[3] }}">
+            </div>
+            <figcaption>
+              <h3 class="source__name">{{ t[1] }}</h3>
+              <p class="source__text">{{ t[2] }}</p>
+            </figcaption>
+          </figure>
+          {%- endfor %}
         </div>
       </div>
     </section>
