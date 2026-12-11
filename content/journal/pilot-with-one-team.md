@@ -4,11 +4,11 @@ description = "Big rollouts stall. One team with its real data shows what works 
 date = 2026-10-13
 
 [extra]
-cover = "ming"
-cover_width = 1599
-cover_height = 2400
-cover_alt = "A man working on a laptop at a café table by the window"
-cover_position = "50% 42%"
+cover = "tommao"
+cover_width = 2400
+cover_height = 1600
+cover_alt = "People reading and working at long tables in a bookshop café"
+cover_position = "35% 50%"
 +++
 
 Company-wide software projects take months of meetings before anyone does real work. By the time they’re ready, the people who asked for them have moved on.

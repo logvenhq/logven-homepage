@@ -4,11 +4,11 @@ description = "You should be able to read every automation that runs your work. 
 date = 2026-11-10
 
 [extra]
-cover = "tommao"
-cover_width = 2400
-cover_height = 1600
-cover_alt = "People reading and working at long tables in a bookshop café"
-cover_position = "35% 50%"
+cover = "ming"
+cover_width = 1599
+cover_height = 2400
+cover_alt = "A man working on a laptop at a café table by the window"
+cover_position = "50% 42%"
 +++
 
 When a task repeats every week, someone asks if it can run on its own. The answer is usually yes. The real question is whether you can rely on it a year later.
