@@ -53,10 +53,6 @@
                   <path class="d-rule" d="M470 170V126"/><circle class="d-dot" cx="470" cy="170" r="2.5"/>
                   <path class="d-rule" d="M548 218V154"/><circle class="d-dot" cx="548" cy="218" r="2.5"/>
                 </g>
-                <g class="d-packets">
-                  <path id="flow-out" d="M720 241H900"/>
-                  <circle class="d-packet" r="2.5"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#flow-out"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.7;1" dur="3.2s" repeatCount="indefinite"/></circle>
-                </g>
               </svg>
               <ul class="d-marks" role="list">
                 <li class="d-mark" style="--x: 20.667%; --y: 29.583%; --d: 1.9s">Spreadsheet</li>
@@ -111,12 +107,6 @@
                   <path class="d-rule" d="M840 234V290"/>
                   <path class="d-rule" d="M1050 170V126"/><circle class="d-dot" cx="1050" cy="170" r="2.5"/>
                 </g>
-                <g class="d-packets">
-                  {%- for i in [1, 2, 3, 4] %}
-                  <circle class="d-packet" r="2.5"><animateMotion dur="5s" begin="{{ (i - 1) * 1.25 }}s" repeatCount="indefinite"><mpath href="#lake-{{ i }}"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="5s" begin="{{ (i - 1) * 1.25 }}s" repeatCount="indefinite"/></circle>
-                  {%- endfor %}
-                  <circle class="d-packet" r="2.5"><animateMotion dur="3.6s" begin="0.6s" repeatCount="indefinite"><mpath href="#lake-out"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.7;1" dur="3.6s" begin="0.6s" repeatCount="indefinite"/></circle>
-                </g>
               </svg>
               <ul class="d-marks" role="list">
                 <li class="d-mark d-mark--start" style="--x: 3.333%; --y: 14.7%; --d: 1.2s">Spreadsheets</li>
@@ -147,7 +137,7 @@
               <p class="slide__body" data-in style="--d: 0.6s">Every night Logven checks your data and suggests fixes. Nothing changes until you say yes.</p>
             </div>
             <div class="d-notes">
-              <div class="d-notes__rail" aria-hidden="true"><i class="d-notes__sweep"></i></div>
+              <div class="d-notes__rail" aria-hidden="true"></div>
               <p class="d-notes__night" data-in style="--d: 1s">Every night</p>
               {%- set notes = [
                 "Everything in its place|Logven spots sheets that sit apart from their process and suggests where they belong.",
@@ -239,9 +229,6 @@
                   <circle class="d-dot" cx="{{ x }}" cy="150" r="2.5"/>
                 </g>
                 {%- endfor %}
-                <g class="d-packets">
-                  <circle class="d-packet" r="2.5"><animateMotion dur="4.5s" begin="0s" repeatCount="indefinite"><mpath href="#runs-line"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.85;1" dur="4.5s" repeatCount="indefinite"/></circle>
-                </g>
               </svg>
               <ul class="d-marks" role="list">
                 <li class="d-mark" style="--x: 21.83%; --y: 23.33%; --d: 1.5s">By hand, every Monday</li>
@@ -282,9 +269,6 @@
                   <rect class="d-node" x="390" y="245" width="10" height="10"/>
                   <path class="d-rule" d="M200 312V362"/>
                   <path class="d-rule" d="M395 255V362"/>
-                </g>
-                <g class="d-packets">
-                  <circle class="d-packet" r="2.5"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"><mpath href="#private-link"/></animateMotion></circle>
                 </g>
               </svg>
               <ul class="d-marks" role="list">

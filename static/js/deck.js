@@ -18,8 +18,11 @@
   // together, and its pencil underline draws once its last word is in.
   slides.forEach((slide) => {
     slide.querySelectorAll("[data-words]").forEach((title) => {
+      // The closing slide keeps its slower words; the others move along quicker.
+      const close = slide.classList.contains("slide--close");
+      const [start, step, line] = close ? [0.15, 0.055, 0.35] : [0.1, 0.03, 0.25];
       let i = 0;
-      const delay = () => `${(0.15 + i++ * 0.055).toFixed(2)}s`;
+      const delay = () => `${(start + i++ * step).toFixed(2)}s`;
       const split = (text) =>
         text
           .split(/(\s+)/)
@@ -30,7 +33,7 @@
         .map((node) => {
           if (node.nodeType === Node.TEXT_NODE) return split(node.textContent);
           const inner = split(node.textContent);
-          return `<${node.localName} style="--u:${(0.35 + i * 0.055).toFixed(2)}s">${inner}</${node.localName}>`;
+          return `<${node.localName} style="--u:${(line + i * step).toFixed(2)}s">${inner}</${node.localName}>`;
         })
         .join("");
       [...title.children].forEach((child) => child.setAttribute("aria-hidden", "true"));
@@ -48,9 +51,9 @@
         el.textContent = format(target);
         return;
       }
-      const delay = parseFloat(getComputedStyle(el.closest("[style*='--d']") ?? el).getPropertyValue("--d")) || 0.6;
+      const delay = parseFloat(getComputedStyle(el.closest("[style*='--d']") ?? el).getPropertyValue("--d")) * 0.45 || 0.3;
       const start = performance.now() + delay * 1000;
-      const length = 1400;
+      const length = 800;
       el.textContent = format(0);
       const step = (now) => {
         const t = Math.min(Math.max((now - start) / length, 0), 1);
@@ -60,12 +63,6 @@
       counters.set(el, requestAnimationFrame(step));
     });
   };
-
-  const pauseDrawings = (slide, play) =>
-    slide.querySelectorAll("svg").forEach((svg) => {
-      if (typeof svg.pauseAnimations !== "function") return;
-      play && !still.matches ? svg.unpauseAnimations() : svg.pauseAnimations();
-    });
 
   // Going forward the old slide fades out over the new one; going back the previous slide fades
   // in over the old one, which waits underneath.
@@ -97,7 +94,6 @@
       slide.inert = i !== current && !isOverview();
       if (i !== current) {
         slide.classList.remove("is-play");
-        pauseDrawings(slide, false);
       }
     });
 
@@ -108,7 +104,6 @@
       void slide.offsetWidth;
       slide.classList.add("is-play");
       countUp(slide);
-      pauseDrawings(slide, true);
     }
 
     if (was !== current) history.replaceState(null, "", current ? `#${current + 1}` : location.pathname);

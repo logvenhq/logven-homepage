@@ -289,8 +289,7 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   stroke-dasharray: 3 4;
 }
 
-.d-dot,
-.d-packet {
+.d-dot {
   fill: var(--faint);
 }
 
@@ -299,10 +298,6 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   stroke: var(--faint);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
-}
-
-.d-packets path {
-  fill: none;
 }
 
 .d-marks {
@@ -473,17 +468,6 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   height: 1px;
   background: var(--shade-strong);
   transform-origin: 0 50%;
-}
-
-.d-notes__sweep {
-  position: absolute;
-  top: -0.25cqi;
-  left: 0;
-  width: 0.5cqi;
-  height: 0.5cqi;
-  border-radius: 50%;
-  background: var(--faint);
-  opacity: 0;
 }
 
 .d-notes__night {
@@ -853,83 +837,88 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   }
 }
 
-/* What plays each time a slide comes in (.is-play, set by deck.js). Fills run backwards only, so
-   a slide on its way out keeps its finished look. */
-.js-deck .slide.is-play {
+/* What plays each time a slide comes in (.is-play, set by deck.js). Lean: short fades, a few
+   pixels of rise, lines drawn once, delays kept tight. Fills run backwards only, so a slide on its
+   way out keeps its finished look. */
+.js-deck .slide.is-play:not(.slide--close) {
   [data-in],
   .d-mark,
   .d-note,
   .d-step,
   .d-plan,
   .source {
-    animation: d-rise 0.9s $ease var(--d, 0.15s) backwards;
+    animation: d-rise 0.6s $ease calc(var(--d, 0.1s) * 0.45) backwards;
   }
 
   .d-later {
-    animation: d-fade 0.8s ease var(--d, 0.5s) backwards;
-  }
-
-  .d-packets {
-    animation: d-fade 0.8s ease 2.4s backwards;
+    animation: d-fade 0.5s ease calc(var(--d, 0.4s) * 0.45) backwards;
   }
 
   [pathLength] {
     stroke-dasharray: 1;
-    animation: d-draw var(--t, 1.3s) cubic-bezier(0.45, 0, 0.2, 1) var(--d, 0.3s) backwards;
+    animation: d-draw 0.8s cubic-bezier(0.45, 0, 0.2, 1) calc(var(--d, 0.3s) * 0.45) backwards;
   }
 
   .word {
-    animation: s-word-in 0.7s ease-out backwards;
+    animation: s-word-in 0.5s ease-out backwards;
   }
 
-  /* The pencil underline draws itself after its last word. */
   .slide__title strong::after,
   .slide__display strong::after {
-    animation: d-underline 0.6s cubic-bezier(0.45, 0, 0.2, 1) var(--u, 0.6s) backwards;
+    animation: d-underline 0.45s cubic-bezier(0.45, 0, 0.2, 1) var(--u, 0.4s) backwards;
   }
 
-  .source .win {
-    animation: d-window 1.1s $ease calc(var(--d, 0.15s) + 0.15s) backwards;
-  }
-
-  .d-shot {
-    animation: d-fade 0.9s ease 0.35s backwards;
-  }
-
-  .d-shot__window {
-    animation: d-window 1.3s $ease 0.55s backwards;
-  }
-
+  .d-shot,
   .cover__img {
-    animation: d-fade 1.4s ease 0.05s backwards;
+    animation: d-fade 0.6s ease 0.1s backwards;
   }
 
   .d-notes__rail,
   .d-steps::before {
-    animation: d-grow 1.4s cubic-bezier(0.45, 0, 0.2, 1) 0.8s backwards;
-  }
-
-  .d-notes__sweep {
-    animation: d-sweep 2.6s cubic-bezier(0.45, 0, 0.2, 1) 1.1s;
-  }
-
-  .close__sign path {
-    --t: 0.7s;
+    animation: d-grow 0.8s cubic-bezier(0.45, 0, 0.2, 1) 0.3s backwards;
   }
 }
 
 .js-deck .slide--sources.is-play .source {
   @for $i from 1 through 4 {
     &:nth-child(#{$i}) {
-      --d: #{0.7s + $i * 0.15s};
+      --d: #{0.6s + $i * 0.12s};
     }
+  }
+}
+
+/* The closing slide keeps its slower entrance: the words, then the address, then both signatures
+   drawn stroke by stroke. */
+.js-deck .slide--close.is-play {
+  [data-in] {
+    animation: d-rise-close 0.9s $ease var(--d, 0.15s) backwards;
+  }
+
+  [pathLength] {
+    stroke-dasharray: 1;
+    animation: d-draw 0.7s cubic-bezier(0.45, 0, 0.2, 1) var(--d, 0.3s) backwards;
+  }
+
+  .word {
+    animation: s-word-in 0.7s ease-out backwards;
+  }
+
+  .slide__display strong::after {
+    animation: d-underline 0.6s cubic-bezier(0.45, 0, 0.2, 1) var(--u, 0.6s) backwards;
+  }
+}
+
+@keyframes d-rise-close {
+  from {
+    opacity: 0;
+    transform: translateY(0.8cqi);
   }
 }
 
 @keyframes d-rise {
   from {
     opacity: 0;
-    transform: translateY(0.8cqi);
+    transform: translateY(0.4cqi);
   }
 }
 
@@ -959,38 +948,12 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   }
 }
 
-@keyframes d-window {
-  from {
-    opacity: 0;
-    transform: translate(4%, 6%);
-  }
-}
-
 @keyframes d-grow {
   from {
     transform: scaleX(0);
   }
 }
 
-@keyframes d-sweep {
-  0% {
-    left: 0;
-    opacity: 0;
-  }
-
-  8% {
-    opacity: 1;
-  }
-
-  88% {
-    opacity: 1;
-  }
-
-  100% {
-    left: 100%;
-    opacity: 0;
-  }
-}
 
 /* ---------------------------------------------------------------------------------------------
    Overview: every slide at once, in a grid. deck.js morphs between the two with view transitions
@@ -1031,9 +994,6 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
     }
   }
 
-  .d-packets {
-    display: none;
-  }
 }
 
 @media (max-width: 900px) {
@@ -1077,9 +1037,6 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
 
 /* Reduced motion: the slides swap without moving and every drawing is already there. */
 @media (prefers-reduced-motion: reduce) {
-  .d-packets {
-    display: none;
-  }
 
   .js-deck .slide {
     transform: none !important;
@@ -1110,9 +1067,7 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
     padding: 0;
   }
 
-  .d-packets {
-    display: none !important;
-  }
+
 
   .deck__stage,
   .js-deck .deck__stage {
