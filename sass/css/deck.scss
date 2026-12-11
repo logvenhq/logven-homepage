@@ -1,0 +1,9 @@
+// The sales deck's own stylesheet, compiled to /css/deck.css and loaded only by templates/deck.html.
+// It borrows the site's tokens, base, title underlines and source windows; the homepage's
+// style.css stays untouched.
+@import "base/tokens";
+@import "base/base";
+@import "components/sections";
+@import "components/sources";
+@import "components/deck";
+@import "components/motion";
