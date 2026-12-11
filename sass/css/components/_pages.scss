@@ -11,52 +11,6 @@
   margin-top: 2rem;
 }
 
-/* The address as a tinted button, with the app's micro copy button beside it. */
-.contact__address {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-/* Copies the address (copy.js). */
-.copy-button {
-  display: inline-grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-ctl);
-  color: var(--muted);
-  background: transparent;
-  cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    transform 150ms ease;
-}
-
-.copy-button:hover {
-  background: var(--mist);
-}
-
-.copy-button:active {
-  transform: scale(0.96);
-}
-
-.copy-button__icon {
-  display: block;
-  width: 0.875rem;
-  height: 0.875rem;
-  background: currentColor;
-  -webkit-mask: url("../images/blocks/copy.svg") center / contain no-repeat;
-  mask: url("../images/blocks/copy.svg") center / contain no-repeat;
-  opacity: 0.6;
-}
-
-.copy-button[data-copied] .copy-button__icon {
-  opacity: 1;
-}
-
 /* Not found. */
 .lost .actions {
   justify-content: center;

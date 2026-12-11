@@ -7,14 +7,7 @@
     <p class="s-hero__body">{{ c.lede }}</p>
     <div class="actions">
       <a class="button" href="mailto:{{ c.email }}">Email us</a>
-      <span class="contact__address">
-        <a class="button button--tint" id="contact-email" href="mailto:{{ c.email }}">{{ c.email }}</a>
-        <button class="copy-button" type="button" data-copy="contact-email" aria-label="Copy email address"><span class="copy-button__icon" aria-hidden="true"></span></button>
-      </span>
+      <a class="button button--tint" href="mailto:{{ c.email }}">{{ c.email }}</a>
     </div>
   </section>
 {% endblock content %}
-
-{% block scripts %}
-  <script src="{{ get_url(path='js/copy.js', cachebust=true) }}" defer></script>
-{% endblock scripts %}
