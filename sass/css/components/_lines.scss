@@ -1,0 +1,132 @@
+/* Lines: the fineline drawings of the automations and management sections. Hairlines, small
+   grey dots and short ticks with labels, like the problem section's flow.
+   Static SVG in templates/index.html; each label sits at its tick's end through --x and --y,
+   given as a share of the viewBox. */
+
+.lines {
+  position: relative;
+  margin: clamp(3.5rem, 6vw, 5.5rem) 0 0;
+}
+
+.lines__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.lines__wire,
+.lines__rule,
+.lines__ring {
+  fill: none;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.lines__wire {
+  stroke: var(--shade);
+}
+
+.lines__rule,
+.lines__ring {
+  stroke: var(--shade-strong);
+}
+
+.lines__dot {
+  fill: var(--faint);
+}
+
+/* Like housekeeping's wires before the check: short dashes, a shade darker. */
+.lines__wire--dashed {
+  stroke: color-mix(in srgb, var(--faint) 45%, var(--shade-strong));
+  stroke-dasharray: 3 4;
+}
+
+/* A step in a process: a small open square on the line. */
+.lines__node {
+  fill: var(--paper);
+  stroke: var(--faint);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.lines__marks {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.lines__mark {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  padding-left: 0.6rem;
+  color: var(--muted);
+  font-size: var(--t-label);
+  line-height: 1.2;
+  white-space: nowrap;
+  translate: 0 -0.1rem;
+}
+
+/* Centred on its point, without a tick: step names and counts. */
+.lines__mark--mid {
+  padding-left: 0;
+  translate: -50% 0;
+}
+
+.lines__mark--count {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A label under its tick: --y is then measured from the bottom. */
+.lines__mark[data-side="below"] {
+  top: auto;
+  bottom: var(--y);
+  translate: 0 0.1rem;
+}
+
+/* Under a centred statement, across the column. */
+.lines--wide {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* One quiet line under a drawing. */
+.lines__caption {
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  color: var(--muted);
+  font-size: var(--t-small);
+  text-align: center;
+}
+
+
+/* Phones: the drawing runs to both screen edges at full length, and the labels become a list
+   under it, like housekeeping's. */
+@media (max-width: 720px) {
+  .lines {
+    margin-inline: calc((var(--col) - 100vw) / 2);
+  }
+
+  .lines__marks {
+    position: static;
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem calc((100vw - var(--col)) / 2) 0;
+  }
+
+  /* Step names and counts stay in the wide drawing only. */
+  .lines__mark--mid {
+    display: none;
+  }
+
+  .lines__mark,
+  .lines__mark[data-side="below"] {
+    position: static;
+    padding: 0;
+    white-space: normal;
+    translate: none;
+  }
+}

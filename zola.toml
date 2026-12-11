@@ -1,6 +1,6 @@
 base_url = "https://logven.com"
 title = "Logven"
-description = "Logven gathers what your teams already work with into one tidy data lake. No data project, on your own servers or in our European cloud."
+description = "Logven gathers what your teams already work with into one tidy data lake, turns repeated work into software you can trust and shows managers the whole company. On your own servers or in our European cloud."
 default_language = "en"
 
 # Sass compiles to the single /css/style.css asset.

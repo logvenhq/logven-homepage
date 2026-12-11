@@ -3,7 +3,7 @@
   <section class="col s-hero" aria-labelledby="hero-title">
     <img class="s-hero__img" src="{{ get_url(path='images/hero-typing.webp') }}" width="1448" height="1086" alt="Two hands typing on a white keyboard." fetchpriority="high">
     <h1 id="hero-title" class="s-hero__title" data-words>Bring your teams’ data work into <strong>one place</strong>.</h1>
-    <p class="s-hero__body">Logven gathers what your teams already work with into one tidy data lake.</p>
+    <p class="s-hero__body">Logven gathers what your teams already work with into one tidy data lake, then runs the work they repeat.</p>
     <div class="actions">
       <a class="button" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
       <a class="button button--tint" href="#how-it-works">How it works</a>
@@ -116,6 +116,104 @@
             <p class="note__text">Steps your team repeats every week come back as a suggested automation. Approve it and it runs.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="management" class="block" aria-labelledby="management-title">
+      <div class="container lake-copy">
+        <h2 id="management-title" class="block__title">See the <strong>whole company</strong> from above</h2>
+        <p class="block__body">As teams work, Logven draws how the company really runs. Managers can chart anything and see where work waits, without asking for a report.</p>
+      </div>
+      <div class="container">
+        {#- The order-to-cash process seen from above: the usual path as one hairline with its counts,
+            and the detours dashed. -#}
+        <figure class="lines lines--wide" aria-hidden="true">
+          <svg class="lines__art" viewBox="0 0 1200 330" focusable="false">
+            <g>
+              <path class="lines__wire lines__wire--dashed" d="M0 110H30C70 110 84 170 120 170"/>
+              <path class="lines__wire lines__wire--dashed" d="M0 170H120"/>
+              <path class="lines__wire lines__wire--dashed" d="M0 230H30C70 230 84 170 120 170"/>
+              <path class="lines__wire lines__wire--dashed" d="M540 170C500 90 370 90 330 170"/>
+              <path class="lines__wire lines__wire--dashed" d="M540 170C620 170 660 270 750 270C840 270 870 170 930 170"/>
+              <path class="lines__rule" d="M120 170H1200"/>
+            </g>
+            <g>
+              <rect class="lines__node" x="115" y="165" width="10" height="10"/>
+              <rect class="lines__node" x="325" y="165" width="10" height="10"/>
+              <rect class="lines__node" x="535" y="165" width="10" height="10"/>
+              <rect class="lines__node" x="745" y="165" width="10" height="10"/>
+              <rect class="lines__node" x="925" y="165" width="10" height="10"/>
+              <rect class="lines__node" x="1105" y="165" width="10" height="10"/>
+              <rect class="lines__node" x="745" y="265" width="10" height="10"/>
+            </g>
+            <g>
+              <path class="lines__rule" d="M16 110V60"/>
+              <circle class="lines__dot" cx="16" cy="110" r="2.5"/>
+              <path class="lines__rule" d="M435 110V60"/>
+              <circle class="lines__dot" cx="435" cy="110" r="2.5"/>
+              <path class="lines__rule" d="M750 275V316"/>
+            </g>
+          </svg>
+          <ul class="lines__marks" role="list">
+            <li class="lines__mark" style="--x: 1.33%; --y: 18.18%">Email, phone and web shop</li>
+            <li class="lines__mark" style="--x: 36.25%; --y: 18.18%">Quotes sent back, one in three</li>
+            <li class="lines__mark" data-side="below" style="--x: 62.5%; --y: 4.24%">Back-ordered, waits four days</li>
+            <li class="lines__mark lines__mark--mid" style="--x: 10.00%; --y: 56.36%">Enquiry</li>
+            <li class="lines__mark lines__mark--mid" style="--x: 27.50%; --y: 56.36%">Quote</li>
+            <li class="lines__mark lines__mark--mid" style="--x: 45.00%; --y: 56.36%">Order</li>
+            <li class="lines__mark lines__mark--mid" style="--x: 62.50%; --y: 56.36%">Picked</li>
+            <li class="lines__mark lines__mark--mid" style="--x: 77.50%; --y: 56.36%">Shipped</li>
+            <li class="lines__mark lines__mark--mid" style="--x: 92.50%; --y: 56.36%">Paid</li>
+            <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 18.75%; --y: 44.85%">1,240</li>
+            <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 36.25%; --y: 44.85%">610</li>
+            <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 53.75%; --y: 44.85%">480</li>
+            <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 70.00%; --y: 44.85%">480</li>
+            <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 85.00%; --y: 44.85%">596</li>
+          </ul>
+        </figure>
+        <p class="lines__caption">Counted by team, never by person.</p>
+      </div>
+    </section>
+
+    <section id="automations" class="block" aria-labelledby="automations-title">
+      <div class="container">
+        <div class="grid section-top">
+          <h2 id="automations-title" class="block__title section-top__title">The work you repeat <strong>runs itself</strong></h2>
+          <p class="block__body section-top__intro">Logven writes each weekly task down as plain code. It runs the same way every time, and you can click any number to see where it came from.</p>
+        </div>
+        {#- Hand-done weeks, each a little different, settle into one steady line of runs. -#}
+        <figure class="lines lines--runs" aria-hidden="true">
+          <svg class="lines__art" viewBox="0 0 1200 300" focusable="false">
+            <g>
+              <path class="lines__wire" d="M0 78C110 58 170 128 262 112S388 74 470 150"/>
+              <path class="lines__wire" d="M0 150C96 182 168 122 270 160S392 192 470 150"/>
+              <path class="lines__wire" d="M0 226C128 244 190 178 284 206S402 232 470 150"/>
+              <path class="lines__rule" d="M470 150H1200"/>
+            </g>
+            <g>
+              <path class="lines__rule" d="M262 112V70"/>
+              <circle class="lines__dot" cx="262" cy="112" r="2.5"/>
+              <path class="lines__rule" d="M470 150V196"/>
+              <circle class="lines__dot" cx="470" cy="150" r="2.5"/>
+              <path class="lines__rule" d="M640 150V112"/>
+              <circle class="lines__dot" cx="640" cy="150" r="2.5"/>
+              <path class="lines__rule" d="M800 150V112"/>
+              <path class="lines__rule" d="M800 150V196"/>
+              <circle class="lines__dot" cx="800" cy="150" r="2.5"/>
+              <path class="lines__rule" d="M960 150V112"/>
+              <circle class="lines__dot" cx="960" cy="150" r="2.5"/>
+              <circle class="lines__dot" cx="1120" cy="150" r="2.5"/>
+            </g>
+          </svg>
+          <ul class="lines__marks" role="list">
+            <li class="lines__mark" style="--x: 21.83%; --y: 23.33%">By hand, every Monday</li>
+            <li class="lines__mark" data-side="below" style="--x: 39.17%; --y: 34.67%">Approved once</li>
+            <li class="lines__mark" style="--x: 53.33%; --y: 37.33%">Mon 2 Dec</li>
+            <li class="lines__mark" style="--x: 66.67%; --y: 37.33%">Mon 9 Dec</li>
+            <li class="lines__mark" style="--x: 80%; --y: 37.33%">Mon 16 Dec</li>
+            <li class="lines__mark" data-side="below" style="--x: 66.67%; --y: 34.67%">412 rows, each traced to its source</li>
+          </ul>
+        </figure>
       </div>
     </section>
 

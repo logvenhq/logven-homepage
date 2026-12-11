@@ -1,5 +1,5 @@
-/* One palette, light only. Neutrals follow the Logven app's grey scale; the brand blue (the logo's)
-   is the only accent and marks focus and link hover. */
+/* One palette, light only. Neutrals follow the Logven app's grey scale. No accent colour: hovers
+   and focus stay grey and ink; the only blue is the logo's own. */
 :root {
   color-scheme: light;
 
@@ -17,8 +17,6 @@
   --line: #e9eaee;
   --shade: #e2e3e8;
   --shade-strong: #d9dbe0;
-
-  --accent: #245be7;
 
   /* Soft autumn tints, for the small square in each source window only. */
   --tint-orange: #eccfb4;
