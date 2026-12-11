@@ -2,42 +2,17 @@
 
 {% block content %}
   {% set c = page.extra %}
-  {% set pilot = c.pilot %}
-  {% set subject = pilot.subject | urlencode_strict %}
-  {% set body = pilot.mail_body | urlencode_strict %}
-  {% set mailto = "mailto:" ~ c.email ~ "?subject=" ~ subject ~ "&body=" ~ body %}
   <section class="col s-hero s-hero--page" aria-labelledby="page-title">
     <h1 id="page-title" class="s-hero__title">{{ c.heading | markdown(inline=true) | safe }}</h1>
     <p class="s-hero__body">{{ c.lede }}</p>
     <div class="actions">
-      <a class="button" href="{{ mailto }}">Email us about a pilot</a>
+      <a class="button" href="mailto:{{ c.email }}">Email us</a>
       <span class="contact__address">
         <a class="button button--tint" id="contact-email" href="mailto:{{ c.email }}">{{ c.email }}</a>
         <button class="copy-button" type="button" data-copy="contact-email" aria-label="Copy email address"><span class="copy-button__icon" aria-hidden="true"></span></button>
       </span>
     </div>
   </section>
-
-  <div class="story">
-    <section id="pilot" class="block" aria-labelledby="pilot-title">
-      <div class="container">
-        <div class="grid section-top">
-          <h2 id="pilot-title" class="block__title section-top__title">{{ pilot.title | markdown(inline=true) | safe }}</h2>
-          <p class="block__body section-top__intro">{{ pilot.body }}</p>
-        </div>
-        {#- One hairline, a dot and a tick per point, numbered like the labels on the homepage graphics. -#}
-        <ol class="grid notes steps" role="list">
-          {% for step in pilot.steps %}
-            <li class="note steps__item">
-              <span class="steps__index" aria-hidden="true">0{{ loop.index }}</span>
-              <h3 class="note__name">{{ step.name }}</h3>
-              <p class="note__text">{{ step.text }}</p>
-            </li>
-          {% endfor %}
-        </ol>
-      </div>
-    </section>
-  </div>
 {% endblock content %}
 
 {% block scripts %}
