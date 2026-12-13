@@ -223,6 +223,11 @@
 }
 
 @media (max-width: 720px) {
+  .s-hero__window { min-width: 760px; }
+  .s-hero__preview { padding-top: 2rem; }
+  .s-foot__sign { width: min(45%, 180px); }
+  .s-foot__links { column-gap: 1rem; }
+
   .s-foot__inner {
     grid-template-columns: 1fr;
     min-height: 380px;

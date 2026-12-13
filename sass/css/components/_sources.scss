@@ -199,6 +199,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.25em 0.75em;
+  text-wrap: balance;
 
   b { color: var(--ink); font-weight: 600; }
   span { color: var(--faint); }

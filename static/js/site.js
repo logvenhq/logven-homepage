@@ -6,7 +6,12 @@
 
   // Start narrow screens on the dashboard, with both sidebars a swipe away.
   const preview = document.querySelector(".s-hero__preview");
-  if (preview) preview.scrollLeft = (preview.scrollWidth - preview.clientWidth) / 2;
+  if (preview) {
+    // The left sidebar occupies one sixth of the capture. Keep the greeting in view.
+    const capture = preview.querySelector(".s-hero__window");
+    const dashboard = capture.offsetLeft - preview.offsetLeft + capture.clientWidth / 6;
+    preview.scrollLeft = Math.min(dashboard, (preview.scrollWidth - preview.clientWidth) / 2);
+  }
 
   // Hero: the title's words fade in one after another.
   const title = document.querySelector("[data-words]");

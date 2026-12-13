@@ -224,8 +224,6 @@
 
   img {
     flex: none;
-    width: 20px;
-    height: 20px;
   }
 
   b {
@@ -389,7 +387,8 @@
     inset: var(--header-height) 0 0;
     display: none;
     flex-direction: column;
-    padding: 12px 48px 48px;
+    padding: 12px 28px calc(48px + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
     overflow-y: auto;
     background: var(--nav-solid);
   }
@@ -471,6 +470,7 @@
     inset: var(--header-height) 0 0;
     z-index: 2;
     overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--nav-solid);
     transform: translateX(100%);
     transition: transform 320ms var(--ease-nav), visibility 320ms steps(1);
@@ -486,7 +486,7 @@
     margin-left: 0;
     flex-direction: column;
     gap: 24px;
-    padding: 8px 40px 48px;
+    padding: 8px 20px calc(48px + env(safe-area-inset-bottom));
   }
 
   .gnav__group,
@@ -499,12 +499,18 @@
 
   .gnav__card b { font-size: 17px; }
 
+  .gnav__card,
+  .gnav__soon,
+  .gnav__more {
+    min-height: 44px;
+  }
+
   .js .gnav__back {
     display: grid;
     place-content: center;
     width: 44px;
     height: 44px;
-    margin: 4px 0 0 34px;
+    margin: 4px 0 0 12px;
     padding: 0;
     border: 0;
     background: none;

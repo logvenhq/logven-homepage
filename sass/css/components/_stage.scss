@@ -31,8 +31,13 @@
 }
 
 @media (max-width: 720px) {
+  .lake-map {
+    width: 100%;
+    overflow-x: clip;
+  }
+
   .lake-map__window {
-    width: 180%;
-    margin-left: -10%;
+    width: 170%;
+    margin-left: -20px;
   }
 }
