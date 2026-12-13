@@ -103,6 +103,7 @@
 .tile__shot--plan img {
   left: 50%;
   width: min(82%, 24rem);
+  min-height: 0;
   border-radius: var(--radius-card) var(--radius-card) 0 0;
   translate: -50% 0;
 }

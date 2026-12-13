@@ -123,6 +123,7 @@
 
 
 .feature__stage--tidy {
+  --anchor: 58%;
   --stage: 54rem;
 
   > .tidy {
@@ -175,6 +176,7 @@
     --zoom: 1;
     --edge: 14cqw;
   }
+
 
   .chapter .feature__stage--lines {
     --stage: 48rem;

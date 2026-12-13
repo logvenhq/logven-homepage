@@ -99,8 +99,8 @@ question = "How long does the review take?"
 answer = "A few minutes on most mornings. Most items need a yes or a no."
 
 [[extra.more]]
-page = "product/operations.md"
-text = "Group the sheets, workers and reports behind one job."
+page = "product/workers.md"
+text = "Turn a repeated check into a job that runs on a schedule."
 
 [[extra.more]]
 page = "product/map.md"

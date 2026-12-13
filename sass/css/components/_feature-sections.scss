@@ -241,8 +241,7 @@
 .piece__review,
 .piece__perms,
 .piece__bars,
-.piece__stats,
-.piece__counts {
+.piece__stats {
   max-width: 34em;
 }
 
@@ -416,27 +415,6 @@
   max-width: 30em;
 }
 
-/* An operation's hub: counts, then its parts. */
-.piece__counts {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.6em;
-  padding: 0 1.4em 0.8em;
-
-  p {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    column-gap: 0.55em;
-    padding: 0.8em 0.95em;
-    border-radius: var(--radius-card);
-    background: var(--card);
-  }
-
-  img { grid-row: span 2; width: 18px; height: 18px; }
-  b { color: var(--ink); font-size: 1.3em; font-weight: 600; line-height: 1.1; }
-  small { color: var(--muted); }
-}
 
 .piece__table img { width: 14px; height: 14px; }
 

@@ -42,7 +42,7 @@
 
 /* A step in a process: a small open square on the line. */
 .lines__node {
-  fill: var(--paper);
+  fill: var(--card);
   stroke: var(--faint);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;

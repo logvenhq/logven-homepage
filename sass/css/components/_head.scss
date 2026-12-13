@@ -334,6 +334,12 @@ html:not(.js) .gnav__caret { display: none; }
 /* Park each menu on its side of the active menu. Transitions reverse from the current
    frame when the pointer changes direction during a swap. */
 @media (min-width: 834px) {
+  .gnav__aside {
+    align-self: stretch;
+
+    .gnav__soon { padding-block: 5px; }
+  }
+
   .gnav__fly {
     max-height: calc(100dvh - var(--header-height));
     overflow: hidden auto;

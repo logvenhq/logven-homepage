@@ -13,7 +13,7 @@ summary = "Ask about a sheet or plan a new tool in plain words."
 title = "Ask about <strong>the work in front of you</strong>."
 body = "The Assistant can read a sheet, look across a team’s work or propose a new report. You choose what it sees."
 image = "assistant-hero"
-alt = "Beside Store Stock, the Assistant shows the three sheets it checked and predicts when Aarhus Tilst and Copenhagen Valby will run out of STRAND laundry baskets."
+alt = "The Assistant shows the three sheets it checked and predicts when Aarhus Tilst and Copenhagen Valby will run out of STRAND laundry baskets."
 overlay = "assistant-settings"
 overlay_alt = "Assistant settings show the main agent, its nine tools, three skills and one subagent."
 

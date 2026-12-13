@@ -103,8 +103,8 @@ page = "product/data-lake.md"
 text = "Connect orders, files and invoices across teams."
 
 [[extra.more]]
-page = "product/operations.md"
-text = "Group the sheets, workers and reports behind one job."
+page = "product/workers.md"
+text = "Turn a repeated check into a job that runs on a schedule."
 
 [[extra.more]]
 page = "product/housekeeping.md"

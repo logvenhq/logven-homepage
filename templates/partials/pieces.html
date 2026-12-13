@@ -77,29 +77,6 @@
     {%- endfor %}
   </ol>
 </div>
-{%- elif f.piece == "operations" %}
-<div class="piece">
-  <p class="piece__bar"><img src="{{ icons }}operation-container.svg" alt="">Retail Operations <small>Hub</small></p>
-  <div class="piece__counts">
-    <p><img src="{{ icons }}boards-cube.svg" alt=""><b>1</b><small>Board</small></p>
-    <p><img src="{{ icons }}sheets-cube.svg" alt=""><b>4</b><small>Sheets</small></p>
-    <p><img src="{{ icons }}workers-cube.svg" alt=""><b>1</b><small>Worker</small></p>
-    <p><img src="{{ icons }}runs-ticket.svg" alt=""><b>3</b><small>Runs today</small></p>
-  </div>
-  <div class="piece__table" style="--cols: 1.6fr 1fr 1fr">
-    <b>Name</b><b>Type</b><b>Updated</b>
-    {%- for row in [
-      "boards-cube|Retail Performance|Board|Today, 07:02",
-      "sheets-cube|Store Stock|Sheet|Today, 07:01",
-      "sheets-cube|Stores|Sheet|3 Dec",
-      "sheets-cube|Weekly Store Sales|Sheet|Yesterday",
-      "workers-cube|Store Replenishment|Worker|Today, 07:00",
-      "sheets-cube|Purchase Orders|Sheet|Today, 07:01"
-    ] %}
-    {%- set c = row | split(pat="|") %}<span class="is-key"><img src="{{ icons }}{{ c[0] }}.svg" alt="" width="14" height="14">{{ c[1] }}</span><span>{{ c[2] }}</span><span>{{ c[3] }}</span>
-    {%- endfor %}
-  </div>
-</div>
 {%- elif f.piece == "lake" %}
 <div class="piece piece--chain">
   {%- for rec in [

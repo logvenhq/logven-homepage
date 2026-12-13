@@ -16,7 +16,7 @@
   // Heights as shares of the drawing; x positions as shares of the content column.
   const LANES = [0.22, 0.33, 0.44, 0.55, 0.66, 0.77];
   const GATE = 0.56;
-  const SETTLE = 0.38; // where the wires have found their lane
+  const SETTLE = 0.52; // where the wires have found their lane
   // Each incoming wire: where it starts and which lane it ends in.
   const WIRES = [
     { from: 0.25, lane: 0 },
@@ -83,11 +83,11 @@
       const s = Y(wire.from);
       const lane = Y(LANES[wire.lane]);
       const bend = wire.moved
-        ? `L${X(0.08)} ${s}C${X(0.24)} ${s} ${X(0.22)} ${lane} ${X(SETTLE)} ${lane}`
-        : `L${X(0.12)} ${s}C${X(0.22)} ${s} ${X(0.26)} ${lane} ${X(SETTLE)} ${lane}`;
+        ? `L${X(0.22)} ${s}C${X(0.38)} ${s} ${X(0.36)} ${lane} ${X(SETTLE)} ${lane}`
+        : `L${X(0.26)} ${s}C${X(0.36)} ${s} ${X(0.40)} ${lane} ${X(SETTLE)} ${lane}`;
       const d = `M0 ${s}${bend}L${gate} ${lane}`;
       // A merged copy only runs until it has joined its twin.
-      const visible = wire.merge ? `M0 ${s}${bend}L${X(0.44)} ${lane}` : d;
+      const visible = wire.merge ? `M0 ${s}${bend}L${X(SETTLE)} ${lane}` : d;
       // Before the check every wire is dashed; past it the sheet is solid.
       el("path", { d: visible, class: "tidy__wire tidy__wire--before" }, wires);
     });
@@ -155,8 +155,8 @@
       mark.style.bottom = above ? "" : `${H - end}px`;
       mark.dataset.side = above ? "above" : "below";
     };
-    note("moved", X(0.05), Y(0.09), 0.02);
-    note("merged", X(0.44), Y(LANES[2]), 0.02);
+    note("moved", X(0.21), Y(0.09), 0.02);
+    note("merged", X(SETTLE), Y(LANES[2]), 0.02);
     note("flagged", X(STALE.end), staleY, 0.98);
 
     root.classList.add("is-drawn");

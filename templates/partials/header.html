@@ -33,10 +33,9 @@
             {% endfor %}
             <div class="gnav__group gnav__aside">
               <p class="gnav__head">Coming soon</p>
-              <a class="gnav__soon" href="{{ home }}#soon">Libraries <i>Soon</i></a>
-              <a class="gnav__soon" href="{{ home }}#soon">Forecasts <i>Soon</i></a>
-              <a class="gnav__soon" href="{{ home }}#soon">Matching <i>Soon</i></a>
-              <a class="gnav__soon" href="{{ home }}#soon">Photos and calls <i>Soon</i></a>
+              {% for name in ["Libraries", "Forecasts", "Photos and calls", "Matching", "Targets", "Smart columns"] %}
+              <a class="gnav__soon" href="{{ home }}#soon">{{ name }} <i>Soon</i></a>
+              {% endfor %}
               <a class="gnav__more" href="{{ home }}#soon">See what’s next <span aria-hidden="true">→</span></a>
             </div>
           </div>

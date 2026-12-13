@@ -189,7 +189,8 @@
 
 .s-foot__links {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
   gap: 2.5rem var(--gap);
   margin-top: 5px;
 
@@ -221,7 +222,6 @@
   align-items: center;
   gap: var(--gap);
   padding-top: 2rem;
-  border-top: 1px solid var(--shade);
   font-size: var(--t-button);
 }
 
