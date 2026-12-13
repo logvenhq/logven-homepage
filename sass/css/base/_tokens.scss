@@ -59,7 +59,7 @@
 
   /* The header, as on apple.com: a frosted bar, solid while a flyout is open, the blurred curtain
      over the page, and the eases of its flyouts and of switching between them. */
-  --select: #b3d7ff; /* macOS text selection */
+  --select: oklch(0.575 0.165 259 / 0.13); /* the logo blue, faint: a quiet text selection */
   --nav: rgb(255 255 255 / 0.8); /* apple.com globalnav */
   --nav-solid: #fafafc;
   --curtain: rgb(232 232 237 / 0.4);

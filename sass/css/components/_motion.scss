@@ -21,7 +21,6 @@
   transition: background-size 550ms var(--ease) 250ms;
 }
 
-.js-reveal :is(.block__title, .cta__title) strong::before,
 .js-reveal :is(.block__title, .cta__title) strong::after {
   opacity: 0;
 }
@@ -30,7 +29,6 @@
 .js-reveal .is-in > :is(.block__title, .cta__title) strong {
   background-size: 100% 100%;
 
-  &::before,
   &::after {
     opacity: 1;
   }

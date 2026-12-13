@@ -37,31 +37,18 @@
   padding-inline: 0.06em;
   background: linear-gradient(var(--select), var(--select)) 0 0 / 100% 100% no-repeat;
 
-  /* The selection's two handles, small: a hairline caret on each end, a dot on top of the first
-     and under the last. */
-  &::before,
+  /* One fine caret at the selection's end, like a text cursor. */
   &::after {
-    --dot: max(5px, 0.11em);
     content: "";
     position: absolute;
-    top: calc(-1 * var(--dot));
-    bottom: calc(-1 * var(--dot));
-    width: var(--dot);
-    background:
-      radial-gradient(circle closest-side, var(--app-blue) 96%, transparent) var(--at) / var(--dot) var(--dot) no-repeat,
-      linear-gradient(var(--app-blue), var(--app-blue)) 50% 50% / 1.5px calc(100% - var(--dot)) no-repeat;
+    top: 0.04em;
+    bottom: 0.04em;
+    right: -1px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--app-blue);
     pointer-events: none;
     transition: opacity 300ms var(--ease) 650ms;
-  }
-
-  &::before {
-    left: calc(var(--dot) / -2);
-    --at: 50% 0;
-  }
-
-  &::after {
-    right: calc(var(--dot) / -2);
-    --at: 50% 100%;
   }
 }
 
@@ -147,7 +134,6 @@
   animation: select-in 500ms var(--ease) both;
   animation-delay: var(--d, 0s);
 
-  &::before,
   &::after {
     animation: s-word-in 300ms var(--ease) both;
     animation-delay: calc(var(--d, 0s) + 450ms);
