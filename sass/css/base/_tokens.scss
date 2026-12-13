@@ -23,6 +23,9 @@
 
   /* Brand: the buttons' blue, the logo star's gradient and the Soon badge. */
   --blue-primary: #0171e3;
+  --blue-primary-hover: oklch(from var(--blue-primary) calc(l + 0.04) calc(c - 0.005) h);
+  --control-secondary: #eeeeee;
+  --control-secondary-hover: #e7e7e7;
   --blue-soon: #3c5fd0;
   --blue-soon-bg: #e8eefc;
   --logo-top: #245be7;
@@ -62,9 +65,9 @@
 
   /* Actions. */
   --button-primary: var(--blue-primary);
-  --button-primary-hover: var(--ink);
-  --button-secondary: var(--shade);
-  --button-secondary-hover: var(--shade-strong);
+  --button-primary-hover: var(--blue-primary-hover);
+  --button-secondary: var(--control-secondary);
+  --button-secondary-hover: var(--control-secondary-hover);
   --soon-ink: var(--blue-soon);
   --soon-bg: var(--blue-soon-bg);
 
