@@ -1,7 +1,5 @@
 {% extends "base.html" %}
 {% import "partials/feature-parts.html" as parts %}
-{#- One page of a product, platform or team: the homepage's parts in the homepage's order.
-    Front matter holds the words and images only; a block that is missing is left out. -#}
 {% block content %}
   {% set e = page.extra %}
   {% set directory = get_section(path=page.ancestors | last) %}
@@ -18,7 +16,6 @@
       <p class="s-hero__body">{{ e.hero.body }}</p>
       <div class="actions">
         <a class="button" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
-        {% if e.how %}<a class="button button--tint" href="#how">How it works</a>{% endif %}
       </div>
     </div>
     <figure class="feature-hero__shot{% if e.hero.image == "assistant-hero" %} feature-hero__shot--chat{% endif %}">
@@ -27,131 +24,11 @@
   </section>
 
   <div class="story">
-    {% if e.problem %}
-    <section class="block" aria-labelledby="problem-title">
-      <div class="container grid feature feature--flip" data-reveal>
-        <div class="feature__card feature-page__drawing">
-          <div class="feature__art">
-            <div class="feature__stage feature__stage--{{ e.problem.art }}">
-              {% include "partials/feature-art.html" %}
-            </div>
-          </div>
-        </div>
-        <div class="feature__copy">
-          <h2 id="problem-title" class="block__title">{{ e.problem.title | safe }}</h2>
-          {% for p in e.problem.body %}<p class="block__body">{{ p }}</p>{% endfor %}
-        </div>
-      </div>
-    </section>
-    {% endif %}
-
-    {% if e.how %}
-    <section id="how" class="block" aria-labelledby="how-title">
-      <div class="container">
-        <div class="grid section-top" data-reveal>
-          <h2 id="how-title" class="block__title section-top__title">{{ e.how.title | safe }}</h2>
-          <p class="block__body section-top__intro">{{ e.how.intro }}</p>
-        </div>
-        {#- Five tiles in the homepage's bento: the first wide, the second tall, three small below. -#}
-        <div class="bento">
-          {% for tile in e.how.tiles %}
-          <article class="tile{% if loop.index == 1 %} tile--wide{% elif loop.index == 2 %} tile--tall{% endif %}" data-reveal>
-            <div class="tile__copy">
-              <img class="tile__icon" src="{{ icons }}{{ tile.icon }}.svg" alt="" width="44" height="44">
-              <p class="tile__text">{{ tile.text | safe }}</p>
-            </div>
-            {% if tile.diagram | default(value="") == "board-sources" %}
-              {% include "partials/art/board-sources.html" %}
-            {% elif tile.diagram and tile.diagram is starting_with("order-") %}
-              {% include "partials/art/orders.html" %}
-            {% elif tile.diagram %}
-              {% include "partials/art/examples.html" %}
-            {% else %}
-              {% if loop.index <= 2 %}{% set kind = "sheet" %}{% else %}{% set kind = "worker" %}{% endif %}
-              {{ parts::shot(src=tile.image, alt=tile.alt, kind=kind) }}
-            {% endif %}
-          </article>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-    {% endif %}
-
-    {% if e.story %}
-    <section id="story" class="block chapter-strip" aria-labelledby="story-title" data-carousel>
-      <div class="container">
-        <div class="soon-strip__top" data-reveal>
-          <div>
-            <h2 id="story-title" class="block__title">{{ e.story.title | safe }}</h2>
-            {% if e.story.intro %}<p class="block__body soon-strip__intro">{{ e.story.intro }}</p>{% endif %}
-          </div>
-          {{ parts::nav() }}
-        </div>
-      </div>
-      <ol class="carousel-track chapter-strip__track" data-track role="list" data-reveal>
-        {% for step in e.story.steps %}
-        <li class="chapter">
-          <p class="chapter__text">{{ step.text | safe }}</p>
-          {{ parts::shot(src=step.image, alt=step.alt) }}
-        </li>
-        {% endfor %}
-      </ol>
-    </section>
-    {% endif %}
-
-    {% if e.lake %}
-    <section id="story" class="block" aria-labelledby="lake-title">
-      <div class="container lake-copy" data-reveal>
-        <h2 id="lake-title" class="block__title">{{ e.lake.title | safe }}</h2>
-        <p class="block__body">{{ e.lake.body }}</p>
-      </div>
-      <div class="container lake-map" data-reveal>
-        <figure class="lake-map__window">
-          {{ parts::image(src=e.lake.image, alt=e.lake.alt) }}
-        </figure>
-      </div>
-    </section>
-    {% endif %}
-
-    {% if e.trio %}
-    <section class="block" aria-labelledby="trio-title">
-      <div class="container lake-copy" data-reveal>
-        <h2 id="trio-title" class="block__title">{{ e.trio.title | safe }}</h2>
-        {% if e.trio.body %}<p class="block__body">{{ e.trio.body }}</p>{% endif %}
-      </div>
-      <div class="container trio">
-        {% for item in e.trio.items %}
-        <div class="trio__item" data-reveal>
-          <img class="icon-grey" src="{{ icons }}{{ item.icon }}.svg" alt="" width="24" height="24">
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.text }}</p>
-        </div>
-        {% endfor %}
-      </div>
-    </section>
-    {% endif %}
-
-    {% if e.faq %}
-    <section id="faq" class="block" aria-labelledby="faq-title">
-      <div class="container grid">
-        <h2 id="faq-title" class="block__title faq__label">Questions</h2>
-        <dl class="faq">
-          {%- for item in e.faq.items %}
-          <div class="faq__item">
-            <dt class="faq__question">{{ item.question }}</dt>
-            <dd class="faq__answer">{{ item.answer }}</dd>
-          </div>
-          {%- endfor %}
-        </dl>
-      </div>
-    </section>
-    {% endif %}
-
     {% if e.more %}
     <section class="block soon-strip" aria-labelledby="more-title" data-carousel>
       <div class="container">
         <div class="soon-strip__top" data-reveal>
-          <h2 id="more-title" class="block__title">Where to <strong>go next</strong></h2>
+          <h2 id="more-title" class="block__title">See other <strong>features</strong></h2>
           {{ parts::nav() }}
         </div>
       </div>
@@ -169,5 +46,4 @@
     {% endif %}
   </div>
   </article>
-  {% include "partials/cta.html" %}
 {% endblock content %}

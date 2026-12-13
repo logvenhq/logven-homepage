@@ -292,7 +292,7 @@ html:not(.js) .gnav__caret { display: none; }
 .gnav__group:not(.gnav__aside) .gnav__more {
   padding-inline: 8px;
 
-  &:hover { color: var(--button-primary-hover); }
+  &:hover { color: var(--link-hover); }
 }
 
 /* Opening, each line fades down after the one before (--i, from site.js); closing, they fade at

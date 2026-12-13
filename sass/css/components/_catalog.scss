@@ -74,7 +74,7 @@
   color: var(--muted);
 
   &:hover, &:focus-visible {
-    .directory__name, .directory__arrow { color: var(--button-primary); }
+    .directory__name, .directory__arrow { color: var(--link-hover); }
   }
 }
 

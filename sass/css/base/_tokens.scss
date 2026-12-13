@@ -2,14 +2,17 @@
 :root {
   color-scheme: light;
 
-  --button-primary: #3676da;
-  --button-primary-hover: #306ac4;
+  --button-primary: #0071e3;
 
   /* Text, darkest to lightest. */
   --ink: #1d2027;
   --text: #545862;
   --muted: #6b6e78;
   --faint: #9ea3b0;
+
+  /* Hover feedback stays neutral across links and buttons. */
+  --link-hover: var(--text);
+  --button-primary-hover: var(--ink);
 
   /* Surfaces and lines, lightest to darkest. */
   --paper: #ffffff;
