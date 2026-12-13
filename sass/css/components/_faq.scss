@@ -53,21 +53,17 @@
     height: auto;
     border-radius: var(--radius-card);
     background: var(--paper);
-    mask-image: linear-gradient(to bottom, #000 55%, transparent 95%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 95%);
+    mask-image: linear-gradient(to bottom, var(--ink) 55%, transparent 95%);
+    -webkit-mask-image: linear-gradient(to bottom, var(--ink) 55%, transparent 95%);
   }
 
   /* The lens: the window blurs softly as it fades out at the foot. */
   &::after {
-    content: "";
-    position: absolute;
+    @include lens;
     inset: 50% auto 0 0;
     width: 56rem;
-    backdrop-filter: blur(1.5px);
-    -webkit-backdrop-filter: blur(1.5px);
-    mask-image: linear-gradient(to bottom, transparent, #000 70%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 70%);
-    pointer-events: none;
+    mask-image: linear-gradient(to bottom, transparent, var(--ink) 70%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, var(--ink) 70%);
   }
 }
 

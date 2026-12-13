@@ -13,23 +13,16 @@
 /* The piece: white, one hairline and a soft shadow, entering from the lower right at the copy's
    inset and fading into the tile, like the bento's captures. */
 .mock {
-  position: absolute;
-  top: 0;
-  left: clamp(1.5rem, 2.4vw, 2.25rem);
+  @include tile-window;
   display: flex;
   flex-direction: column;
   width: 130%;
   height: 30rem;
   overflow: hidden;
-  border-radius: var(--radius-card) 0 0 0;
   background: var(--paper);
-  box-shadow: 0 0 0 1px var(--ring), var(--shadow);
   color: var(--text);
   font-size: 11px;
   line-height: 1.3;
-  mask-image: linear-gradient(to bottom, #000 45%, transparent 92%), linear-gradient(to right, #000 55%, transparent 95%);
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
 
   p { margin: 0; }
 }
@@ -42,7 +35,7 @@
   width: auto;
   border-radius: 0;
   box-shadow: 0 -1px 0 var(--ring);
-  mask-image: linear-gradient(to bottom, #000 45%, transparent 92%);
+  mask-image: linear-gradient(to bottom, var(--ink) 45%, transparent 92%);
 }
 
 .mock.sheet {
@@ -66,7 +59,7 @@
   }
 
   > :not(:nth-child(6n + 1)) { border-left: 1px solid var(--line); }
-  > :nth-child(6n + 1) { padding-left: clamp(1.5rem, 2.4vw, 2.25rem); }
+  > :nth-child(6n + 1) { padding-left: var(--tile-inset); }
 
   b {
     color: var(--faint);
@@ -239,7 +232,7 @@
 
 .tile__shot--term .mock.term {
   top: auto;
-  right: clamp(1.5rem, 2.4vw, 2.25rem);
+  right: var(--tile-inset);
   bottom: 0;
   left: 0;
   width: auto;
@@ -284,10 +277,9 @@
 .tile--wall {
   background: var(--card) var(--wall) center / cover no-repeat;
 
-  /* The window stays whole, no fade: only the lens blur toward its far edges. */
   /* The window runs off the right and the bottom, its table filling it, no fade. */
   .mock {
-    width: calc(100% - clamp(1.5rem, 2.4vw, 2.25rem) + 1.75rem);
+    width: calc(100% - var(--tile-inset) + 1.75rem);
     box-shadow: var(--shadow);
     font-size: 12px;
     mask-image: none;
@@ -297,8 +289,6 @@
   .mock__table--orders {
     grid-template-columns: max-content 1fr max-content max-content;
   }
-
-
 
   .tile__text {
     color: var(--on-wall-muted);

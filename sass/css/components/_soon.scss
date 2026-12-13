@@ -94,7 +94,7 @@
   background: var(--card);
   color: var(--ink);
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+  transition: background-color var(--feedback), color var(--feedback), transform var(--feedback);
 
   &:hover:not(:disabled) {
     background: var(--shade);

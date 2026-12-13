@@ -73,13 +73,9 @@
   }
 
   &::after {
-    content: "";
-    position: absolute;
+    @include lens(3px);
     inset: 72% 0 0;
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
     mask-image: linear-gradient(to bottom, transparent, var(--ink));
-    pointer-events: none;
   }
 }
 
@@ -189,7 +185,7 @@
   justify-self: start;
   color: var(--text);
   text-decoration: none;
-  transition: color 150ms ease;
+  transition: color var(--feedback);
 }
 
 .s-foot__links a:hover {

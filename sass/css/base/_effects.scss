@@ -1,0 +1,26 @@
+// The same cropped window frames both app captures and illustrated sources.
+@mixin tile-window {
+  position: absolute;
+  top: 0;
+  left: var(--tile-inset);
+  border-radius: var(--radius-card) 0 0 0;
+  box-shadow: 0 0 0 1px var(--ring), var(--shadow);
+  mask-image: linear-gradient(to bottom, var(--ink) 45%, transparent 92%),
+              linear-gradient(to right, var(--ink) 55%, transparent 95%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+// Keep the mask but suspend the expensive blur while scrolling.
+@mixin lens($blur: 1.5px) {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur($blur);
+  backdrop-filter: blur($blur);
+
+  .is-scrolling & {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

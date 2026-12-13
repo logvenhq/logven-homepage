@@ -64,7 +64,7 @@ button {
   background: var(--ink);
   font-size: var(--t-label);
   text-decoration: none;
-  transition: transform 180ms ease;
+  transition: transform 180ms var(--ease);
 }
 
 .skip-link:focus {

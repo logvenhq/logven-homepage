@@ -102,7 +102,7 @@
   font-size: var(--t-small);
   font-weight: var(--w-strong);
   text-decoration: none;
-  transition: color 150ms ease;
+  transition: color var(--feedback);
 }
 
 .post__back:hover {
@@ -170,7 +170,7 @@
   font-weight: var(--w-strong);
   line-height: 1.4;
   text-decoration: none;
-  transition: color 150ms ease;
+  transition: color var(--feedback);
 }
 
 .post__toc a:hover {

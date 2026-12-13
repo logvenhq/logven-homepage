@@ -187,7 +187,7 @@
   color: var(--text);
   font-size: 13px;
   font-weight: 500;
-  transition: color 150ms ease, background-color 150ms ease;
+  transition: color var(--feedback), background-color var(--feedback);
 }
 
 .billing-switch label:hover span {
@@ -229,8 +229,8 @@
   display: inline-block;
   height: 1.3em;
   overflow: hidden;
-  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, var(--ink) 22%, var(--ink) 78%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--ink) 22%, var(--ink) 78%, transparent);
 }
 
 .roll__strip {

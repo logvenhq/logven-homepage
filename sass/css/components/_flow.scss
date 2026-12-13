@@ -99,7 +99,7 @@
   .flow {
     width: 600px;
     margin-left: -128px;
-    mask-image: linear-gradient(to right, transparent 12%, #000 19%, #000 80%, transparent 95%);
+    mask-image: linear-gradient(to right, transparent 12%, var(--ink) 19%, var(--ink) 80%, transparent 95%);
   }
 
   .block:has(> .intro > .flow) {

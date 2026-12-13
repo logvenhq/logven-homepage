@@ -35,7 +35,7 @@
       .map((node) => {
         if (node.nodeType === Node.TEXT_NODE) return split(node.textContent);
         const inner = split(node.textContent);
-        return `<${node.localName} style="--d:${((i - 1) * 0.06).toFixed(2)}s">${inner}</${node.localName}>`;
+        return `<${node.localName}>${inner}</${node.localName}>`;
       })
       .join("");
     [...title.children].forEach((child) => child.setAttribute("aria-hidden", "true"));

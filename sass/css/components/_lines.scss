@@ -16,8 +16,7 @@
 }
 
 .lines__wire,
-.lines__rule,
-.lines__ring {
+.lines__rule {
   fill: none;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
@@ -27,8 +26,7 @@
   stroke: var(--shade);
 }
 
-.lines__rule,
-.lines__ring {
+.lines__rule {
   stroke: var(--shade-strong);
 }
 
@@ -93,15 +91,6 @@
 .lines--wide {
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
-
-/* One quiet line under a drawing. */
-.lines__caption {
-  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
-  color: var(--muted);
-  font-size: var(--t-small);
-  text-align: center;
-}
-
 
 /* Phones: the drawing runs to both screen edges at full length, and the labels become a list
    under it, like housekeeping's. */

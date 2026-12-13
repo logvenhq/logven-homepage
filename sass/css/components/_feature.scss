@@ -77,15 +77,11 @@
 .chapter__art {
   &::before,
   &::after {
-    content: "";
-    position: absolute;
+    @include lens;
     inset-block: 0;
     width: 14%;
     z-index: 1;
-    backdrop-filter: blur(1.5px);
-    -webkit-backdrop-filter: blur(1.5px);
     mask-image: linear-gradient(to right, var(--ink), transparent);
-    pointer-events: none;
   }
 
   &::before { left: 0; }
@@ -104,7 +100,7 @@
   /* The fade sits on the card's edges, measured from the point of the drawing at the card's
      centre (--anchor). */
   scale: var(--zoom);
-  mask-image: linear-gradient(to right, transparent calc(var(--anchor) - var(--half)), #000 calc(var(--anchor) - var(--half) + 8rem), #000 calc(var(--anchor) + var(--half) - 8rem), transparent calc(var(--anchor) + var(--half)));
+  mask-image: linear-gradient(to right, transparent calc(var(--anchor) - var(--half)), var(--ink) calc(var(--anchor) - var(--half) + 8rem), var(--ink) calc(var(--anchor) + var(--half) - 8rem), transparent calc(var(--anchor) + var(--half)));
   --anchor: 50%;
   --zoom: 1;
   --half: calc(50cqw / var(--zoom)); /* half the card, in the drawing's own scale */
