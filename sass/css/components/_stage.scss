@@ -11,18 +11,22 @@
    company graph seen only in its middle, coming in from the left and leaving to the right. */
 .lake-map__canvas {
   position: relative;
-  width: min(100vw, 92rem);
+  width: fit-content;
+  max-width: 100vw;
   margin: 0 0 0 50%;
   translate: -50% 0;
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 70%, transparent);
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
 
+  /* A 2x capture shown a little under the app's size; its groups are cut at both ends and fade into
+     the page, so the graph seems to run on past either side. */
   img {
     display: block;
-    width: 100%;
+    width: 1110px;
+    max-width: none;
     height: auto;
+    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 72%, transparent);
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in;
   }
 
   /* The lens: the sides and the bottom blur softly as they fade. */
@@ -68,14 +72,7 @@
   }
 }
 
-@media (max-width: 720px) {
-  .lake-map__canvas img {
-    width: 200vw;
-    max-width: none;
-    margin-left: 50%;
-    translate: -50% 0;
-  }
-}
+
 
 /* The automations section's code window: the same fade, a little narrower. */
 .code-window {

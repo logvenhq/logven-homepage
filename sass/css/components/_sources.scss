@@ -272,11 +272,9 @@
   background: var(--card) var(--wall) center / cover no-repeat;
 
   /* The window stays whole, no fade: only the lens blur toward its far edges. */
-  /* A whole window sized to its table, top corners round, running off the bottom only. */
+  /* The window runs off the right and the bottom, its table filling it, no fade. */
   .mock {
-    right: clamp(1.5rem, 2.4vw, 2.25rem);
-    width: auto;
-    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    width: calc(100% - clamp(1.5rem, 2.4vw, 2.25rem) + 1.75rem);
     box-shadow: var(--shadow);
     font-size: 12px;
     mask-image: none;
@@ -287,10 +285,7 @@
     grid-template-columns: max-content 1fr max-content max-content;
   }
 
-  .tile__shot::after {
-    mask-image: linear-gradient(to bottom, transparent 65%, #000);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 65%, #000);
-  }
+
 
   .tile__text {
     color: var(--on-wall-muted);
