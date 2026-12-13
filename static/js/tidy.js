@@ -53,10 +53,12 @@
   const r = (value) => Math.round(value * 10) / 10;
 
   const draw = () => {
+    // Layout sizes, not the box on screen: a card may show the drawing scaled.
     const box = svg.getBoundingClientRect();
-    const W = Math.round(box.width);
-    const H = Math.round(box.height);
+    const W = Math.round(root.offsetWidth);
+    const H = Math.round(root.offsetHeight);
     if (!W || !H) return;
+    const k = box.width / W;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.replaceChildren();
 
@@ -64,8 +66,8 @@
     const container = root.parentElement;
     const column = container.getBoundingClientRect();
     const style = getComputedStyle(container);
-    const x0 = column.left + parseFloat(style.paddingLeft) - box.left;
-    const cw = column.width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const x0 = (column.left - box.left) / k + parseFloat(style.paddingLeft);
+    const cw = column.width / k - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     const X = (f) => r(x0 + f * cw);
     const Y = (f) => r(f * H);
     const gate = X(GATE);

@@ -93,8 +93,11 @@
   translate: calc(-1 * var(--anchor)) -50%;
   /* The fade sits on the card's edges, measured from the point of the drawing at the card's
      centre (--anchor). */
-  mask-image: linear-gradient(to right, transparent calc(var(--anchor) - 50cqw), #000 calc(var(--anchor) - 50cqw + 8rem), #000 calc(var(--anchor) + 50cqw - 8rem), transparent calc(var(--anchor) + 50cqw));
+  scale: var(--zoom);
+  mask-image: linear-gradient(to right, transparent calc(var(--anchor) - var(--half)), #000 calc(var(--anchor) - var(--half) + 8rem), #000 calc(var(--anchor) + var(--half) - 8rem), transparent calc(var(--anchor) + var(--half)));
   --anchor: 50%;
+  --zoom: 1;
+  --half: calc(50cqw / var(--zoom)); /* half the card, in the drawing's own scale */
 
   /* The drawings keep their own look; only their page spacing goes. */
   > .flow,
@@ -117,6 +120,12 @@
   > .tidy {
     height: 17rem;
   }
+}
+
+/* In the carousel the housekeeping drawing is shown larger, type and all. */
+.chapter .feature__stage--tidy {
+  --zoom: 1.3;
+  --anchor: 46%;
 }
 
 .feature__stage--lines {
