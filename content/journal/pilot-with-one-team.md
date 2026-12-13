@@ -7,7 +7,7 @@ date = 2026-10-13
 cover = "team"
 cover_width = 1536
 cover_height = 1024
-cover_alt = "Four people’s hands around one white laptop, seen from above"
+cover_alt = "A drawing of a sprout in a blue wire pot, with three small sprouts beside it"
 cover_position = "50% 50%"
 +++
 
