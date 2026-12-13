@@ -1,6 +1,6 @@
 {#- The header, like apple.com's: one thin frosted bar, the star and the links on the left of the
     column, the pilot button on the right.
-    Hovering Product, Who it’s for or Resources drops a full-width flyout with the app's icons: the bar's backdrop
+    Hovering Product or Resources drops a full-width flyout with the app's icons: the bar's backdrop
     grows to fit it, its lines fade in one after another, moving between menus slides the content
     sideways, and the page behind blurs (static/js/site.js).
     On phones a two-line button opens the links full screen; a menu's links slide in as their own
@@ -38,25 +38,6 @@
               <a class="gnav__soon" href="{{ home }}#soon">Matching <i>Soon</i></a>
               <a class="gnav__soon" href="{{ home }}#soon">Photos and calls <i>Soon</i></a>
               <a class="gnav__more" href="{{ home }}#soon">See what’s next <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="gnav__item">
-        <a class="gnav__link" href="{{ teams.permalink | safe }}" data-menu="teams">Who it’s for<svg class="gnav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4 5 6.5 7.5 4"/></svg></a>
-        <div class="gnav__fly" id="nav-teams" data-fly="teams">
-          <button class="gnav__back" type="button" data-back aria-label="Back to the menu"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg></button>
-          <div class="gnav__inner">
-            <div class="gnav__group gnav__group--teams">
-              <p class="gnav__head">Teams</p>
-              <div class="gnav__teams">
-                {% for item in teams.pages %}
-                <a class="gnav__card" href="{{ item.permalink | safe }}"{% if here == item.path %} aria-current="page"{% endif %}>
-                  <img src="{{ icons }}{{ item.extra.icon }}.svg" alt="" width="20" height="20"><b>{{ item.title }}</b>
-                </a>
-                {% endfor %}
-                <a class="gnav__more" href="{{ teams.permalink | safe }}">Explore all teams <span aria-hidden="true">→</span></a>
-              </div>
             </div>
           </div>
         </div>

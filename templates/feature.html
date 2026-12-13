@@ -99,30 +99,6 @@
     </section>
     {% endif %}
 
-    {#- A team's week: one card a day, each with a calendar icon showing the day's letter. -#}
-    {% if e.week %}
-    <section id="week" class="block soon-strip" aria-labelledby="week-title" data-carousel>
-      <div class="container">
-        <div class="soon-strip__top" data-reveal>
-          <div>
-            <h2 id="week-title" class="block__title">{{ e.week.title | safe }}</h2>
-            {% if e.week.intro %}<p class="block__body soon-strip__intro">{{ e.week.intro }}</p>{% endif %}
-          </div>
-          {{ parts::nav() }}
-        </div>
-      </div>
-      <ol class="carousel-track soon-strip__track" data-track role="list" data-reveal>
-        {% for day in e.week.days %}
-        <li class="soon day">
-          <img class="day__icon" src="{{ icons }}day-{{ day.day | truncate(length=1, end="") | lower }}.svg" alt="" width="40" height="40">
-          <h3 class="soon__name">{{ day.day }}</h3>
-          <p class="soon__text">{{ day.text | safe }}</p>
-        </li>
-        {% endfor %}
-      </ol>
-    </section>
-    {% endif %}
-
     {% if e.lake %}
     <section id="story" class="block" aria-labelledby="lake-title">
       <div class="container lake-copy" data-reveal>

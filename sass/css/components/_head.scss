@@ -1,5 +1,5 @@
 /* The header, like apple.com's globalnav. A 44px frosted bar in the site's column: the star and the
-   links (the site's small size and weight) on the left, the pilot button on the right. Product, Who it’s for and Resources each drop a full-width flyout: the backdrop
+   links (the site's small size and weight) on the left, the pilot button on the right. Product and Resources each drop a full-width flyout: the backdrop
    (.gnav__sheet) grows to the flyout's height (--fly-n, from site.js) and turns solid, the flyout's
    links fade down one after another, and a blurred curtain covers the page. Phones get a
    two-line button that opens every link full screen. */
@@ -338,15 +338,6 @@ html:not(.js) .gnav__caret { display: none; }
     max-height: calc(100dvh - var(--header-height));
     overflow: hidden auto;
     overscroll-behavior: contain;
-  }
-
-  .gnav__group--teams { width: calc(37rem + 8px); }
-
-  .gnav__teams {
-    columns: 2;
-    column-gap: 8px;
-
-    a { break-inside: avoid; }
   }
 
   .gnav__fly:not(.is-active) { pointer-events: none; }

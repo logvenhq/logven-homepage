@@ -195,36 +195,6 @@
   .tile__shot--workers-trigger img { width: 110%; }
 }
 
-/* Operations team: eight stores' counts coming together by hand into one list. */
-.feature__stage--teams-operations {
-  --stage: 48rem;
-  --anchor: 52%;
-}
-
-@media (max-width: 720px) {
-  .feature__stage--teams-operations {
-    --stage: 34rem;
-    --anchor: 45%;
-    --edge: 14cqw;
-  }
-}
-
-/* A team's week: the roadmap's cards, one a day, the day's calendar on top. */
-.day {
-  grid-template-rows: auto auto 1fr;
-  align-content: start;
-  aspect-ratio: auto;
-  min-height: 17rem;
-
-  .soon__text b { color: var(--ink); font-weight: var(--w-strong); }
-}
-
-.day__icon {
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-bottom: 4.5rem;
-}
-
 /* The labels on these drawings sit within the middle half of the canvas. */
 .feature-page__drawing .feature__stage:has(svg[viewBox="0 0 800 400"]) {
   --stage: clamp(26rem, 125cqw, 50rem);
@@ -249,14 +219,6 @@
 @container (max-width: 36rem) {
   .feature-page__drawing .feature__art {
     &::before, &::after { width: 5%; }
-  }
-
-  .feature__stage--teams-operations {
-    --stage: min(31rem, 145cqw);
-    --anchor: 53%;
-    --edge: 5cqw;
-
-    .lines__art { height: 16rem; }
   }
 
   .feature__stage--sheets,

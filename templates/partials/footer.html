@@ -7,11 +7,10 @@
     </div>
 
     <nav class="s-foot__links" aria-label="Footer">
-      {% for group in [tools, platform, teams.pages] %}
-      <div{% if loop.last %} class="s-foot__teams"{% endif %}>
+      {% for group in [tools, platform] %}
+      <div>
         <h2>
           {% if loop.first %}<a href="{{ products.permalink | safe }}">Product</a>
-          {% elif loop.last %}<a href="{{ teams.permalink | safe }}">Who it’s for</a>
           {% else %}Platform{% endif %}
         </h2>
         {% for item in group %}
