@@ -11,8 +11,7 @@
     </div>
     <div class="tile__shot tile__shot--sheet" aria-hidden="true">
       <div class="mock sheet">
-        <i></i><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i>
-        <i>1</i><b>Container</b><b>Supplier</b><b>Port</b><b>ETA</b><b class="is-num">Units</b><b>Status</b>
+        <b>Container</b><b>Supplier</b><b>Port</b><b>ETA</b><b class="is-num">Units</b><b>Status</b>
         {%- for row in [
           "HHU-48259|Anhui Board Co.|Ningbo|16 Dec|459|At sea|info",
           "HHU-48266|Porto Textiles|Leixões|18 Dec|596|At port|warn",
@@ -23,7 +22,7 @@
           "HHU-48301|Anhui Board Co.|Ningbo|28 Dec|1,281|Customs|bad",
           "HHU-48308|Porto Textiles|Leixões|30 Dec|518|At sea|info"
         ] %}
-        {%- set c = row | split(pat="|") %}<i>{{ loop.index + 1 }}</i><span class="is-key">{{ c[0] }}</span><span>{{ c[1] }}</span><span>{{ c[2] }}</span><span>{{ c[3] }}</span><span class="is-num">{{ c[4] }}</span><span><em class="badge badge--{{ c[6] }}">{{ c[5] }}</em></span>
+        {%- set c = row | split(pat="|") %}<span class="is-key">{{ c[0] }}</span><span>{{ c[1] }}</span><span>{{ c[2] }}</span><span>{{ c[3] }}</span><span class="is-num">{{ c[4] }}</span><span><em class="badge badge--{{ c[6] }}">{{ c[5] }}</em></span>
         {%- endfor %}
       </div>
     </div>
