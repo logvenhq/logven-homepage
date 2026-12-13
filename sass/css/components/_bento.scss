@@ -92,10 +92,13 @@
 
 /* Pieces that only fade at the bottom only blur there. */
 .tile__shot--plan::after,
-.tile__shot--sheet::after,
-.tile__shot--term::after {
+.tile__shot--sheet::after {
   mask-image: linear-gradient(to bottom, transparent 65%, #000);
   -webkit-mask-image: linear-gradient(to bottom, transparent 65%, #000);
+}
+
+.tile__shot--term::after {
+  display: none;
 }
 
 .tile__shot--board::after {
