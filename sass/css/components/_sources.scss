@@ -35,7 +35,6 @@
   width: auto;
   border-radius: 0;
   box-shadow: 0 -1px 0 var(--ring);
-  mask-image: linear-gradient(to bottom, var(--ink) 45%, transparent 92%);
 }
 
 .mock.sheet {
@@ -242,7 +241,6 @@
   justify-content: flex-end;
   border-radius: 0 0 var(--radius-card) 0;
   box-shadow: none;
-  mask-image: none;
 }
 
 /* The terminal: dark and monospaced, a stream of readings. */
@@ -282,8 +280,6 @@
     width: calc(100% - var(--tile-inset) + 1.75rem);
     box-shadow: var(--shadow);
     font-size: 12px;
-    mask-image: none;
-    -webkit-mask-image: none;
   }
 
   .mock__table--orders {

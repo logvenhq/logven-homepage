@@ -415,6 +415,8 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 
 /* Sources: the homepage's four windows, sized to the slide. */
+.tile__shot { @include tile-fade; }
+
 .slide .sources {
   --tile-inset: 1.2cqi;
   display: grid;

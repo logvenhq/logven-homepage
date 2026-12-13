@@ -5,10 +5,26 @@
   left: var(--tile-inset);
   border-radius: var(--radius-card) 0 0 0;
   box-shadow: 0 0 0 1px var(--ring), var(--shadow);
-  mask-image: linear-gradient(to bottom, var(--ink) 45%, transparent 92%),
-              linear-gradient(to right, var(--ink) 55%, transparent 95%);
-  mask-composite: intersect;
+}
+
+// Fade the visible crop, independent of the dimensions of the image inside it.
+@mixin tile-fade {
+  --fade-bottom: linear-gradient(to bottom, var(--ink) 60%, transparent);
+  mask-image: var(--fade-bottom), linear-gradient(to right, var(--ink) 70%, transparent);
   -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+
+  &--plan,
+  .sources &--sheet {
+    mask-image: var(--fade-bottom);
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+
+  &--orders,
+  &--term {
+    mask-image: none;
+  }
 }
 
 @mixin lens($blur: 1.5px) {

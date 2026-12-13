@@ -61,34 +61,35 @@
   flex: 1;
   min-height: 12rem;
 
+  @include tile-fade;
+
   img {
     @include tile-window;
     width: 150%;
     max-width: none;
     height: auto;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: top left;
   }
 }
 
-/* The lens: a soft blur that grows toward the edges the capture fades into, as an elegant touch. */
+/* Keep the visible corner sharp and soften only the edges that bleed. */
 .tile__shot::after {
   @include lens;
   inset: 0;
   z-index: 1;
-  mask-image: linear-gradient(to right, transparent 70%, var(--ink)), linear-gradient(to bottom, transparent 65%, var(--ink));
-  -webkit-mask-image: linear-gradient(to right, transparent 70%, var(--ink)), linear-gradient(to bottom, transparent 65%, var(--ink));
+  --blur-bottom: linear-gradient(to bottom, transparent 65%, var(--ink));
+  mask-image: var(--blur-bottom), linear-gradient(to right, transparent 70%, var(--ink));
 }
 
-/* Pieces that only fade at the bottom only blur there. */
 .tile__shot--plan::after,
-.tile__shot--sheet::after {
-  top: 65%;
-  mask-image: linear-gradient(to bottom, transparent, var(--ink));
-  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--ink));
+.sources .tile__shot--sheet::after {
+  mask-image: var(--blur-bottom);
 }
 
 .tile__shot--term::after {
   mask-image: linear-gradient(to left, transparent 86%, var(--term)), linear-gradient(to top, transparent 75%, var(--term));
-  -webkit-mask-image: linear-gradient(to left, transparent 86%, var(--term)), linear-gradient(to top, transparent 75%, var(--term));
 }
 
 .tile__shot--sheet img {
@@ -100,7 +101,6 @@
   width: min(82%, 24rem);
   border-radius: var(--radius-card) var(--radius-card) 0 0;
   translate: -50% 0;
-  mask-image: linear-gradient(to bottom, var(--ink) 50%, transparent 95%);
 }
 
 .tile__shot--worker img {
