@@ -1,15 +1,23 @@
-{% extends "hub.html" %}
+{% extends "base.html" %}
 {% import "partials/directory-card.html" as catalog %}
 
-{% block entries %}
-  <div class="directory__groups" style="--entries: {{ [tools | length, platform | length] | sort | last }}">
-    <section>
-      <h2>Tools</h2>
-      {{ catalog::entries(items=tools) }}
-    </section>
-    <section>
-      <h2>Platform</h2>
-      {{ catalog::entries(items=platform) }}
-    </section>
+{% block content %}
+  <div class="col directory">
+    <header class="directory__head">
+      <h1 class="s-hero__title" data-words>{{ section.extra.headline | default(value=section.title) }}</h1>
+      <p>{{ section.description }}</p>
+    </header>
+    <div data-reveal>
+      <div class="directory__groups" style="--entries: {{ [tools | length, platform | length] | sort | last }}">
+        <section>
+          <h2>Tools</h2>
+          {{ catalog::entries(items=tools) }}
+        </section>
+        <section>
+          <h2>Platform</h2>
+          {{ catalog::entries(items=platform) }}
+        </section>
+      </div>
+    </div>
   </div>
-{% endblock entries %}
+{% endblock content %}

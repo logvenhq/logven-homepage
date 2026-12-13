@@ -123,7 +123,7 @@
     --edge: 5cqw;
   }
 
-  .feature__card--bare .feature__art {
+  .feature__card .feature__art {
     min-height: 12rem;
 
     &::before, &::after { width: 5%; }

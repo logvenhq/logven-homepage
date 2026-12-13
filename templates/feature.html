@@ -3,63 +3,59 @@
 {% block content %}
   {% set e = page.extra %}
   {% set directory = get_section(path=page.ancestors | last) %}
-  {% set icons = get_url(path="images/icons") ~ "/" %}
 
   <article class="feature-page">
-  {#- The homepage's hero, split across the full height: the words on the left, in line with the
-      header's logo, and a large capture coming up from the bottom-right corner, running off the page.
-      Not .s-hero--home: that class widens the header at the top of the homepage only. -#}
-  <section class="s-hero feature-hero" aria-labelledby="hero-title">
-    <div class="feature-hero__copy">
-      <a class="feature-page__eyebrow" href="{{ directory.permalink | safe }}"><img src="{{ icons }}{{ e.icon }}.svg" alt="" width="20" height="20">{{ page.title }}</a>
-      <h1 id="hero-title" class="s-hero__title" data-words>{{ e.hero.title | safe }}</h1>
-      <p class="s-hero__body">{{ e.hero.body }}</p>
-      <div class="actions">
-        <a class="button" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
-      </div>
-    </div>
-    <figure class="feature-hero__shot{% if e.hero.overlay %} feature-hero__shot--chat{% endif %}">
-      {{ parts::image(src=e.hero.image, alt=e.hero.alt, lead=true) }}
-      {% if e.hero.overlay %}
-        <div class="feature-hero__overlay">{{ parts::image(src=e.hero.overlay, alt=e.hero.overlay_alt, lead=true) }}</div>
-      {% endif %}
-    </figure>
-  </section>
-
-  <div class="story">
-    {% if e.features %}{% include "partials/showcase.html" %}{% endif %}
-
-    {% if e.compare %}{% include "partials/compare.html" %}{% endif %}
-
-    {% if e.faq %}
-    <section class="block feature-faq" aria-labelledby="faq-title">
-      <div class="container grid" data-reveal>
-        <h2 id="faq-title" class="block__title faq__label">Questions</h2>
-        {% include "partials/faq.html" %}
-      </div>
-    </section>
-    {% endif %}
-
-    {% if e.more %}
-    <section class="block soon-strip" aria-labelledby="more-title" data-carousel>
-      <div class="container">
-        <div class="soon-strip__top" data-reveal>
-          <h2 id="more-title" class="block__title">See other <strong>features</strong></h2>
-          {{ parts::nav() }}
+    <section class="s-hero feature-hero" aria-labelledby="hero-title">
+      <div class="feature-hero__copy">
+        <a class="feature-page__eyebrow" href="{{ directory.permalink | safe }}"><img src="{{ icons }}{{ e.icon }}.svg" alt="" width="20" height="20">{{ page.title }}</a>
+        <h1 id="hero-title" class="s-hero__title" data-words>{{ e.hero.title | safe }}</h1>
+        <p class="s-hero__body">{{ e.hero.body }}</p>
+        <div class="actions">
+          <a class="button" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
         </div>
       </div>
-      <ul class="carousel-track soon-strip__track" data-track role="list" data-reveal>
-        {% for item in e.more %}
-        {% set next = get_page(path=item.page) %}
-        <li class="soon">
-          <img class="soon__icon" src="{{ icons }}{{ next.extra.icon }}.svg" alt="" width="56" height="56">
-          <h3 class="soon__name"><a class="feature-page__card-link" href="{{ next.permalink | safe }}">{{ next.title }}</a></h3>
-          <p class="soon__text">{{ item.text }}</p>
-        </li>
-        {% endfor %}
-      </ul>
+      <figure class="feature-hero__shot{% if e.hero.overlay %} feature-hero__shot--chat{% endif %}">
+        {{ parts::image(src=e.hero.image, alt=e.hero.alt) }}
+        {% if e.hero.overlay %}
+          <div class="feature-hero__overlay">{{ parts::image(src=e.hero.overlay, alt=e.hero.overlay_alt) }}</div>
+        {% endif %}
+      </figure>
     </section>
-    {% endif %}
-  </div>
+
+    <div class="story">
+      {% if e.features %}{% include "partials/showcase.html" %}{% endif %}
+
+      {% if e.compare %}{% include "partials/compare.html" %}{% endif %}
+
+      {% if e.faq %}
+      <section class="block feature-faq" aria-labelledby="faq-title">
+        <div class="container grid" data-reveal>
+          <h2 id="faq-title" class="block__title faq__label">Questions</h2>
+          {% include "partials/faq.html" %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if e.more %}
+      <section class="block soon-strip" aria-labelledby="more-title" data-carousel>
+        <div class="container">
+          <div class="soon-strip__top" data-reveal>
+            <h2 id="more-title" class="block__title">See other <strong>features</strong></h2>
+            {{ parts::nav() }}
+          </div>
+        </div>
+        <ul class="carousel-track soon-strip__track" data-track role="list" data-reveal>
+          {% for item in e.more %}
+          {% set next = get_page(path=item.page) %}
+          <li class="soon">
+            <img class="soon__icon" src="{{ icons }}{{ next.extra.icon }}.svg" alt="" width="56" height="56">
+            <h3 class="soon__name"><a class="feature-page__card-link" href="{{ next.permalink | safe }}">{{ next.title }}</a></h3>
+            <p class="soon__text">{{ item.text }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
   </article>
 {% endblock content %}

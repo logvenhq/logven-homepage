@@ -1,8 +1,8 @@
 {#- A real capture from images/home/, its size read from the file. -#}
-{% macro image(src, alt, lead=false) %}
+{% macro image(src, alt) %}
 {%- set path = "images/home/" ~ src ~ ".webp" -%}
 {%- set meta = get_image_metadata(path=path) -%}
-<img src="{{ get_url(path=path, cachebust=true) }}" width="{{ meta.width }}" height="{{ meta.height }}"{% if lead %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" alt="{{ alt }}">
+<img src="{{ get_url(path=path, cachebust=true) }}" width="{{ meta.width }}" height="{{ meta.height }}" fetchpriority="high" decoding="async" alt="{{ alt }}">
 {%- endmacro %}
 
 {% macro nav() %}

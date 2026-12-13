@@ -3,7 +3,7 @@ title = "Logven"
 description = "Logven gathers what your teams already work with into one tidy data lake, turns repeated work into software you can trust and shows managers the whole company. On your own servers or in our European cloud."
 default_language = "en"
 
-# Sass compiles to the single /css/style.css asset.
+# Sass compiles to /css/style.css and /css/deck.css.
 compile_sass = true
 build_search_index = false
 generate_sitemap = true

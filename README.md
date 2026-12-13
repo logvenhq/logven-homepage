@@ -33,8 +33,8 @@ tar -czf /tmp/logven-homepage.tar.gz -C public .
 
 - `templates/base.html` sets page metadata and reads the product and legal sections for the shared navigation and footer. Weights control link order. The product groups are `tools` and `platform`.
 - `content/product/` supplies the product directory and detail pages. These share `templates/feature.html`. Use Workers as an example.
-- Feature pages contain a hero and links to other features. The directories share `templates/hub.html` and `templates/partials/directory-card.html`. Product groups links by tools and platform. Product summaries live in each page’s front matter.
-- `templates/partials/plans.html` and `pricing.html` supply the same billing switch and prices on the homepage and the pricing page. `templates/hub.html` renders the shared directory layout.
+- Feature pages share a hero, showcase, comparison, FAQ and related products. `templates/product/index.html` groups the directory by tools and platform using `templates/partials/directory-card.html`.
+- `templates/partials/plans.html` and `pricing.html` supply the same billing switch and prices on the homepage and the pricing page.
 - The legal notices are public review drafts with placeholders. Confirm the entity, providers, retention rules and terms before approval. Then update the draft copy and label in `templates/legal.html`, remove the legal noindex flags and update the sitemap exclusion.
 - `sass/css/style.scss` imports the stylesheet partials in cascade order. Zola compiles them to `/css/style.css`.
 - `static/js/` contains `site.js` (hero word fade, header menus, reveals and carousels) and `tidy.js`, which draws the housekeeping graphic. The problem, automations and management drawings are static SVG in `templates/index.html`; the last two share `sass/css/components/_lines.scss`.

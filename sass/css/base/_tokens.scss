@@ -40,13 +40,7 @@
   /* Apple-style surfaces: a cool grey card, its hover, and the frosted header. */
   --card: #f5f5f7;
   --card-hover: #efeff2;
-  --frost: rgb(255 255 255 / 0.78);
   --scrim: rgb(29 32 39 / 0.18);
-
-  /* Window chrome: the three macOS lights, kept soft. */
-  --light-close: #ff6159;
-  --light-min: #ffbd2e;
-  --light-max: #28c941;
 
   /* The app's status tones, for the dots in the source cards' badges. */
   --tone-ok: var(--app-green);
@@ -82,12 +76,10 @@
   --soon-bg: #e8eefc;
 
 
-  /* One soft shadow, for app captures and windows; a wider one for menus. */
+  /* Soft shadows for captures and windows. */
   --shadow: 0 1.5rem 3.5rem -1.5rem rgb(29 32 39 / 0.2);
-  --shadow-wide: 0 0 0 1px rgb(29 32 39 / 0.06), 0 2.5rem 5rem -1.5rem rgb(13 30 80 / 0.35);
   --shadow-window: 0 0.75rem 2.5rem -0.25rem rgb(29 32 39 / 0.12);
   --shadow-drop: 0 0.75rem 1.75rem rgb(29 32 39 / 0.1);
-  --shadow-menu: 0 0 0 1px rgb(29 32 39 / 0.06), 0 1rem 2.5rem -0.75rem rgb(29 32 39 / 0.18);
 
   /* Shared interaction and layout timings. */
   --tile-inset: clamp(1.5rem, 2.4vw, 2.25rem);
@@ -101,7 +93,6 @@
 
   --radius: 0.5rem;
   --radius-ctl: 0.3125rem;
-  --inset: clamp(1.25rem, 4.4vw, 5rem);
   --gap: clamp(1rem, 2vw, 2rem);
   --header-height: 44px;
   --hero-pad: clamp(20px, 3vw, 3rem);

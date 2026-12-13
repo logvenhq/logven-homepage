@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "partials/feature-parts.html" as parts %}
 {% block content %}
   <section class="col s-hero s-hero--home" aria-labelledby="hero-title">
     <h1 id="hero-title" class="s-hero__title" data-words>Bring your teams’ data work into <strong>one place</strong>.</h1>
@@ -16,8 +17,8 @@
 
   <div class="story">
     <section id="product" class="block" aria-labelledby="problem-title">
-      <div class="container grid feature feature--flip" data-reveal>
-        <div class="feature__card feature__card--bare">
+      <div class="container grid feature" data-reveal>
+        <div class="feature__card">
           <div class="feature__art">
             <div class="feature__stage feature__stage--flow">
             {#- Loose hairlines, one per source, meeting in one stream. -#}
@@ -136,10 +137,7 @@
       <div class="container">
         <div class="soon-strip__top" data-reveal>
           <h2 id="running-title" class="block__title">Then it <strong>keeps itself running</strong></h2>
-          <div class="carousel-nav">
-            <button class="carousel-nav__btn" type="button" data-prev aria-label="Previous" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
-            <button class="carousel-nav__btn" type="button" data-next aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
-          </div>
+          {{ parts::nav() }}
         </div>
       </div>
       <ul class="carousel-track chapter-strip__track" data-track role="list" data-reveal>
@@ -261,10 +259,7 @@
             <h2 id="soon-title" class="block__title">What we’re <strong>building next</strong></h2>
             <p class="block__body soon-strip__intro">We build Logven with the teams who use it. This is what’s on the way.</p>
           </div>
-          <div class="carousel-nav">
-            <button class="carousel-nav__btn" type="button" data-prev aria-label="Previous" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
-            <button class="carousel-nav__btn" type="button" data-next aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
-          </div>
+          {{ parts::nav() }}
         </div>
       </div>
       <ul class="carousel-track soon-strip__track" data-track role="list" data-reveal>
