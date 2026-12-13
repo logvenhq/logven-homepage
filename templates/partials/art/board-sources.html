@@ -1,0 +1,17 @@
+<div class="board-sources">
+  <ul class="board-sources__sheets" aria-label="Source sheets" role="list">
+    {% for source in tile.sources %}
+    <li class="board-sources__node">
+      <img src="{{ icons }}sheets-cube.svg" width="22" height="22" alt="">
+      <span>{{ source.name }}<small>{{ source.records }} records</small></span>
+    </li>
+    {% endfor %}
+  </ul>
+  <svg class="board-sources__links" viewBox="0 0 160 200" preserveAspectRatio="none" aria-hidden="true">
+    <path class="lines__rule" d="M0 0C80 0 52 100 130 100H160M0 100H160M0 200C80 200 52 100 130 100"/>
+  </svg>
+  <div class="board-sources__node">
+    <img src="{{ icons }}boards-cube.svg" width="22" height="22" alt="">
+    <span>{{ tile.board }}<small>Board</small></span>
+  </div>
+</div>

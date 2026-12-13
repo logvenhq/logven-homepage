@@ -9,7 +9,7 @@
     </div>
     <div class="s-hero__preview">
       <div class="s-hero__window">
-        <img src="{{ get_url(path='images/home/app-hero.webp') }}" width="2880" height="1800" fetchpriority="high" alt="Nordhem’s Logven home with store operations, reviews and activity charts. The Assistant reads stock levels and the store directory to prepare weekly reorder emails.">
+        <img src="{{ get_url(path='images/home/app-hero.webp', cachebust=true) }}" width="2880" height="1800" fetchpriority="high" alt="Nordhem’s dashboard with Map in the sidebar, Supply Chain expanded and the Assistant showing its skill and search steps.">
       </div>
     </div>
   </section>
@@ -17,8 +17,7 @@
   <div class="story">
     <section id="product" class="block" aria-labelledby="problem-title">
       <div class="container grid feature feature--flip" data-reveal>
-        <div class="feature__card">
-          <p class="feature__note"><b>Everywhere at once.</b> Spreadsheets, PDFs, exports and email threads, stitched together by hand.</p>
+        <div class="feature__card feature__card--bare">
           <div class="feature__art">
             <div class="feature__stage feature__stage--flow">
             {#- Loose hairlines, one per source, meeting in one stream. -#}
@@ -39,6 +38,7 @@
                   <path class="flow__tick" d="M440 310V356"/>
                   <circle class="flow__anchor" cx="440" cy="310" r="2.5"/>
                   <path class="flow__tick" d="M470 170V126"/>
+                  <path class="flow__tick flow__tick--extension" d="M470 126V67"/>
                   <circle class="flow__anchor" cx="470" cy="170" r="2.5"/>
                   <path class="flow__tick" d="M548 218V154"/>
                   <circle class="flow__anchor" cx="548" cy="218" r="2.5"/>
@@ -73,37 +73,37 @@
           <article id="sheets" class="tile tile--wide" data-reveal>
             <div class="tile__copy">
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/sheets-cube.svg" alt="" width="44" height="44">
-              <p class="tile__text"><b>Sheets.</b> The lists and trackers each team already keeps, linked to each other and always up to date.</p>
+              <p class="tile__text"><b><a href="{{ get_url(path='@/product/sheets.md') }}">Sheets</a>.</b> The lists and trackers each team already keeps, linked to each other and always up to date.</p>
             </div>
-            <div class="tile__shot tile__shot--sheet"><img src="{{ get_url(path='images/home/app-sheet.webp', cachebust=true) }}" width="2320" height="1300" loading="lazy" decoding="async" alt="A Stock Levels sheet: stores, markets, SKUs, units on hand and reorder points."></div>
+            <div class="tile__shot tile__shot--sheet"><img src="{{ get_url(path='images/home/app-sheet.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Nordhem’s Store Stock sheet with store references, product codes, stock counts and reorder points."></div>
           </article>
           <article id="assistant" class="tile tile--tall" data-reveal>
             <div class="tile__copy">
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/agent-cursor.svg" alt="" width="44" height="44">
-              <p class="tile__text"><b>Assistant.</b> Ask about your data in plain words. It answers from your sheets and drafts a plan you check before anything is built.</p>
+              <p class="tile__text"><b><a href="{{ get_url(path='@/product/assistant.md') }}">Assistant</a>.</b> Ask about your data in plain words. It answers from your sheets and drafts a plan you check before anything is built.</p>
             </div>
-            <div class="tile__shot tile__shot--plan"><img src="{{ get_url(path='images/home/app-plan.webp', cachebust=true) }}" width="894" height="1800" loading="lazy" decoding="async" alt="The Assistant’s plan for weekly reorder emails: add an email field to the Store Directory, then a worker that sends each store its list."></div>
+            <div class="tile__shot tile__shot--plan"><img src="{{ get_url(path='images/home/assistant-answer.webp', cachebust=true) }}" width="886" height="824" loading="lazy" decoding="async" alt="The Assistant lists the sheets, worker and board in Supply Chain and explains which linked sheets are outside it."></div>
           </article>
           <article id="workers" class="tile" data-reveal>
             <div class="tile__copy">
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/workers-cube.svg" alt="" width="44" height="44">
-              <p class="tile__text"><b>Workers.</b> Describe a task once. It becomes plain code that runs on a schedule or with every new record.</p>
+              <p class="tile__text"><b><a href="{{ get_url(path='@/product/workers.md') }}">Workers</a>.</b> Describe a task once. It becomes plain code that runs on a schedule or with every new record.</p>
             </div>
-            <div class="tile__shot tile__shot--worker"><img src="{{ get_url(path='images/home/app-worker.webp', cachebust=true) }}" width="2320" height="1200" loading="lazy" decoding="async" alt="The Store Replenishment worker: its goal, the data it reads, its approach and the sheets it may use."></div>
+            <div class="tile__shot tile__shot--worker"><img src="{{ get_url(path='images/home/workers-spec.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Store Replenishment’s goal, steps and permission to read three sheets."></div>
           </article>
           <article id="boards" class="tile" data-reveal>
             <div class="tile__copy">
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/boards-cube.svg" alt="" width="44" height="44">
-              <p class="tile__text"><b>Boards.</b> Charts and numbers from your sheets, built from one sentence.</p>
+              <p class="tile__text"><b><a href="{{ get_url(path='@/product/boards.md') }}">Boards</a>.</b> Charts and numbers from your sheets, built from one sentence.</p>
             </div>
-            <div class="tile__shot tile__shot--board"><img src="{{ get_url(path='images/home/app-board.webp', cachebust=true) }}" width="1240" height="766" loading="lazy" decoding="async" alt="A board chart the Assistant built: late home deliveries by market, Sweden first."></div>
+            <div class="tile__shot tile__shot--app-board"><img src="{{ get_url(path='images/home/app-board.webp', cachebust=true) }}" width="1860" height="1644" loading="lazy" decoding="async" alt="Retail Performance shows net sales, average basket, revenue by store and week, and products below their reorder point."></div>
           </article>
           <article id="runs" class="tile" data-reveal>
             <div class="tile__copy">
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/runs-ticket.svg" alt="" width="44" height="44">
-              <p class="tile__text"><b>Runs.</b> Every run shows what went in and what came out, step by step.</p>
+              <p class="tile__text"><b><a href="{{ get_url(path='@/product/runs.md') }}">Runs</a>.</b> Every run shows what went in and what came out, step by step.</p>
             </div>
-            <div class="tile__shot tile__shot--run"><img src="{{ get_url(path='images/home/app-run.webp', cachebust=true) }}" width="1760" height="1700" loading="lazy" decoding="async" alt="A completed run of Store Replenishment: the shortfall for each SKU and store."></div>
+            <div class="tile__shot tile__shot--run"><img src="{{ get_url(path='images/home/workers-run.webp', cachebust=true) }}" width="1760" height="1680" loading="lazy" decoding="async" alt="A completed Store Replenishment run with shortfalls, supplier lead times and suggested orders."></div>
           </article>
         </div>
       </div>
@@ -117,7 +117,7 @@
       {#- The workspace map from the app, Linear-style: a wide window whose edges fade into the page. -#}
       <div class="container lake-map" data-reveal>
         <figure class="lake-map__window">
-          <img src="{{ get_url(path='images/home/app-map.webp', cachebust=true) }}" width="2320" height="1640" loading="lazy" decoding="async" alt="Logven’s map of Hearthwood Home: each operation’s sheets, workers and boards, and the Google Sheets and Slack they connect to.">
+          <img src="{{ get_url(path='images/home/app-map.webp', cachebust=true) }}" width="2808" height="1728" loading="lazy" decoding="async" alt="Nordhem’s workspace map connects sheets to the boards and workers that use them.">
         </figure>
       </div>
     </section>
@@ -351,27 +351,14 @@
         {% include "partials/faq.html" %}
         {#- A worker as the app shows it, plain code, coming in from the right beside the answers. -#}
         <figure class="faq__shot" data-reveal>
-          <img src="{{ get_url(path='images/home/app-code.webp', cachebust=true) }}" width="2320" height="1240" loading="lazy" decoding="async" alt="The Store Replenishment worker’s code: a short run function that reads Stock Levels and returns each store’s shortfall.">
+          <img src="{{ get_url(path='images/home/workers-code.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Store Replenishment reads product, supplier and stock records and calculates suggested orders.">
         </figure>
       </div>
     </section>
 
-    <section id="pricing" class="block pricing" aria-labelledby="pricing-title">
-      <div class="container">
-        <div class="pricing__head">
-          <h2 id="pricing-title" class="block__title">Pricing</h2>
-          <fieldset class="billing-switch">
-            <legend class="visually-hidden">Billing period</legend>
-            <label><input type="radio" name="billing" value="annual" checked><span>Annual</span></label>
-            <label><input type="radio" name="billing" value="monthly"><span>Monthly</span></label>
-          </fieldset>
-        </div>
-        {% include "partials/pricing.html" %}
-      </div>
-    </section>
+    {% include "partials/plans.html" %}
   </div>
   {% include "partials/cta.html" %}
-  {% include "partials/journal.html" %}
 {% endblock content %}
 {% block scripts %}
   <script src="{{ get_url(path='js/tidy.js', cachebust=true) }}" defer></script>

@@ -1,0 +1,59 @@
+<footer id="footer" class="s-foot">
+  <div class="col s-foot__inner">
+    <div class="s-foot__top">
+      <a class="s-foot__brand" href="{{ home }}" aria-label="Logven home">{% include "partials/logo.html" %}</a>
+      <p class="s-foot__blurb">Bring your teams’ data work into one place. On your servers or in our European cloud.</p>
+      <a class="s-foot__email" href="mailto:info@logven.com">info@logven.com <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <nav class="s-foot__links" aria-label="Footer">
+      {% for group in [tools, platform, teams.pages] %}
+      <div{% if loop.last %} class="s-foot__teams"{% endif %}>
+        <h2>
+          {% if loop.first %}<a href="{{ products.permalink | safe }}">Product</a>
+          {% elif loop.last %}<a href="{{ teams.permalink | safe }}">Who it’s for</a>
+          {% else %}Platform{% endif %}
+        </h2>
+        {% for item in group %}
+        <a href="{{ item.permalink | safe }}"{% if here == item.path %} aria-current="page"{% endif %}>
+          <img src="{{ icons }}{{ item.extra.icon }}.svg" alt="" width="20" height="20">{{ item.title }}
+        </a>
+        {% endfor %}
+      </div>
+      {% endfor %}
+
+      <div>
+        <h2>Get started</h2>
+        <a href="{{ home }}#how-it-works">How it works</a>
+        <a href="{{ pricing }}"{% if here == "/pricing/" %} aria-current="page"{% endif %}>Pricing</a>
+        <a href="{{ home }}#faq">Questions</a>
+        <a href="{{ contact }}"{% if here == "/contact/" %} aria-current="page"{% endif %}>Contact</a>
+      </div>
+
+      <div class="s-foot__explore">
+        <h2>Explore Logven</h2>
+        <a href="{{ home }}#sources">Data sources</a>
+        <a href="{{ home }}#automations">Automations</a>
+        <a href="{{ home }}#soon">What’s next</a>
+      </div>
+    </nav>
+
+    <div class="s-foot__end">
+      <p class="s-foot__copy">© {{ now() | date(format="%Y") }} Logven</p>
+      <nav class="s-foot__legal" aria-label="Legal">
+        <a href="{{ legal.permalink | safe }}">Legal</a>
+        {% for item in legal.pages %}
+        <a href="{{ item.permalink | safe }}"{% if here == item.path %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+      {#- The founders' signatures, pencil-thin. -#}
+      <svg class="s-foot__sign" viewBox="0 0 240 56" role="img" aria-label="Signed, Michelangelo and Paolo">
+        <path d="M10 46C12 32 14 16 16 6C19 18 22 30 24 37C26 27 30 13 34 6C36 18 36 32 38 42C40 50 31 53 25 47"/>
+        <path d="M2 34C30 30 70 28 106 30C110 30 113 27 111 25C109 24 108 29 111 31C114 32 117 30 118 28"/>
+        <path d="M152 54C152 40 153 20 152 4"/>
+        <path d="M147 7C163 1 179 7 177 17C175 27 161 29 151 23"/>
+        <path d="M177 33C181 29 187 30 185 35C183 39 178 36 181 33C185 32 189 35 193 33C200 31 214 32 236 31"/>
+      </svg>
+    </div>
+  </div>
+</footer>

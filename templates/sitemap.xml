@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    {#- Zola's own sitemap, minus the unlisted sales deck (/deck/). -#}
+    {#- Zola's own sitemap, minus the unlisted deck and draft notices. -#}
     {%- for sitemap_entry in entries %}
-    {%- if sitemap_entry.permalink is not ending_with("/deck/") %}
+    {%- if sitemap_entry.permalink is not ending_with("/deck/") and sitemap_entry.permalink is not containing("/legal/") %}
     <url>
         <loc>{{ sitemap_entry.permalink | escape_xml | safe }}</loc>
         {%- if sitemap_entry.updated %}

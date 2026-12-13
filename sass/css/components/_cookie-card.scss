@@ -1,0 +1,49 @@
+.cookie-card {
+  --offset: clamp(0.75rem, 2vw, 1.5rem);
+  position: fixed;
+  z-index: 20;
+  right: max(var(--offset), env(safe-area-inset-right));
+  bottom: max(var(--offset), env(safe-area-inset-bottom));
+  width: min(25rem, 100% - 2 * var(--offset));
+  padding: 1.1rem 2.75rem 1.1rem 3.75rem;
+  border-radius: var(--radius-menu);
+  background: var(--paper);
+  box-shadow: var(--shadow-menu);
+  font-size: var(--t-small);
+  line-height: 1.45;
+  color: var(--muted);
+
+  &:not([open]) { display: none; }
+
+  img {
+    position: absolute;
+    left: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  p { margin: 0; }
+
+  strong {
+    display: block;
+    font-weight: var(--w-strong);
+    color: var(--ink);
+  }
+
+  summary {
+    position: absolute;
+    inset: 0 0 auto auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--feedback);
+
+    &::-webkit-details-marker { display: none; }
+    &:hover { color: var(--ink); }
+  }
+
+  @media print { display: none; }
+}

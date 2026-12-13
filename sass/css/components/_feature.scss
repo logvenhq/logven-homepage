@@ -46,6 +46,11 @@
   }
 }
 
+/* The drawing alone on the page, as on the product pages: no card, no note. */
+.feature__card--bare {
+  background: none;
+}
+
 .feature__note {
   position: relative;
   z-index: 2;
@@ -116,10 +121,6 @@
   }
 }
 
-.feature__stage--flow {
-  --stage: 46rem;
-  --anchor: 46%;
-}
 
 .feature__stage--tidy {
   --stage: 54rem;
@@ -184,4 +185,8 @@
     --stage: 43rem;
     --anchor: 40%;
   }
+}
+
+.feature__card--bare {
+  min-height: min(25rem, 68vw);
 }

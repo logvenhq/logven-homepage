@@ -1,0 +1,32 @@
+{#- Five copies of the stock list, one hairline each, against today: each copy was last updated
+    on a different day, and its age runs as a darker line up to today. -#}
+<figure class="lines" aria-hidden="true">
+  <svg preserveAspectRatio="none" class="lines__art" viewBox="0 0 900 420" focusable="false">
+    <g>
+      <path class="lines__wire" d="M0 95H900M0 160H900M0 225H900M0 290H900M0 355H900"/>
+      <path class="lines__wire lines__wire--dashed" d="M700 60V390"/>
+      <path class="lines__rule" d="M645 95H700M475 160H700M565 225H700M305 290H700M385 355H700"/>
+    </g>
+    <g>
+      <rect class="lines__node" x="635" y="90" width="10" height="10"/>
+      <rect class="lines__node" x="465" y="155" width="10" height="10"/>
+      <rect class="lines__node" x="555" y="220" width="10" height="10"/>
+      <rect class="lines__node" x="295" y="285" width="10" height="10"/>
+      <rect class="lines__node" x="375" y="350" width="10" height="10"/>
+      <circle class="lines__dot" cx="700" cy="95" r="2.5"/>
+      <circle class="lines__dot" cx="700" cy="160" r="2.5"/>
+      <circle class="lines__dot" cx="700" cy="225" r="2.5"/>
+      <circle class="lines__dot" cx="700" cy="290" r="2.5"/>
+      <circle class="lines__dot" cx="700" cy="355" r="2.5"/>
+    </g>
+  </svg>
+  <ul class="lines__marks" role="list">
+    <li class="lines__mark lines__mark--mid" style="--x: 77.8%; --y: 8.6%">Today</li>
+    <li class="lines__mark" style="--x: 24.4%; --y: 16%">Buyers’ copy</li>
+    <li class="lines__mark" style="--x: 24.4%; --y: 31.4%">Oslo’s list</li>
+    <li class="lines__mark" style="--x: 24.4%; --y: 46.9%">Liv’s export</li>
+    <li class="lines__mark" style="--x: 24.4%; --y: 62.4%">Finance file</li>
+    <li class="lines__mark" style="--x: 24.4%; --y: 77.9%">stock_v2</li>
+    <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 55.6%; --y: 71.4%">9 days old</li>
+  </ul>
+</figure>

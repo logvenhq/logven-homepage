@@ -2,7 +2,7 @@
 
 The marketing site for [logven.com](https://logven.com). Logven centralises teams' data work: each person gets simple tools for their own data work, and Logven turns that work into one central data lake, keeps it organised and shows the data you need, including the data you didn't know you had. It runs on your own servers or in the cloud with European data residency, on small, private AI models.
 
-The site is built with [Zola](https://www.getzola.org/) and Sass. It has the homepage, the contact page (`/start-a-pilot/` redirects there), the blog (`content/journal/`) and a 404 page. Inner pages reuse the homepage's pieces: a hero without the dashboard, blocks, the FAQ, the call to action and the blog strip. No Node.js dependencies are needed to build or serve it.
+The Zola and Sass site includes the homepage, product and team directories, pricing, legal drafts, contact and a 404 page. The old pilot link redirects to contact. Building and serving require no Node.js dependencies.
 
 ## Local development
 
@@ -31,15 +31,17 @@ tar -czf /tmp/logven-homepage.tar.gz -C public .
 
 ## Structure
 
-- `templates/base.html` contains the shared header, footer and page metadata. `index.html` renders the homepage, `contact.html` the contact page, `page.html` the blog posts and `404.html` the not-found page.
-- `templates/partials/` contains the inline logo, pricing, the FAQ and the shared call to action.
-- `content/` holds page copy in TOML front matter: the homepage FAQ, the contact page and the model pages. Copy follows the product description: data work, the central data lake, automations that become traceable software, and data that stays yours.
+- `templates/base.html` sets page metadata and reads the product, team and legal sections for the shared navigation and footer. Weights control link order. The product groups are `tools` and `platform`.
+- `content/product/` and `content/teams/` supply the directories and the 18 detail pages. The detail pages share `templates/feature.html`. Use Workers as the product example and Operations as the team example. Each page has five tiles. Products can include a story with captures, while teams have a Monday-to-Friday carousel with calendar icons.
+- The problem drawing comes from `templates/partials/art/`, selected by `extra.problem.art` in `templates/partials/feature-art.html`. Keep the drawing on the page beside the copy. The three directories share `templates/hub.html` and `templates/partials/directory-card.html`. Product groups links by tools and platform. Team and product summaries live in each page’s front matter.
+- `templates/partials/plans.html` and `pricing.html` supply the same billing switch and prices on the homepage and the pricing page. `templates/hub.html` renders the shared directory layout.
+- The legal notices are public review drafts with placeholders. Confirm the entity, providers, retention rules and terms before approval. Then update the draft copy and label in `templates/legal.html`, remove the legal noindex flags and update the sitemap exclusion.
 - `sass/css/style.scss` imports the stylesheet partials in cascade order. Zola compiles them to `/css/style.css`.
 - `static/js/` contains `site.js` (hero word fade, header menus, reveals and carousels) and `tidy.js`, which draws the housekeeping graphic. The problem, automations and management drawings are static SVG in `templates/index.html`; the last two share `sass/css/components/_lines.scss`.
 - Type uses the system font stack. `sass/css/base/_effects.scss` shares the window crops and edge blur across components.
-- `templates/partials/header.html` holds the Apple-style header and its Product and Resources flyouts; `static/js/site.js` runs them, the scroll reveals, the rolling prices and the carousels.
-- The dashboard in the hero, sales deck cover and social card comes from `app-hero.webp` (Nordhem). The other app images in `static/images/home/` (`app-*.webp`) are 2x captures (1440 × 900 viewport) of the real app with the Assistant (logvenhq/logven#518) and workspace map (#516) PRs merged, signed in to the local demo with the seed's Nordhem renamed to Hearthwood Home in the page just before each capture. The Assistant's answers and plans in them are real replies. `app-home.webp` and `tools-backdrop.webp` are used by the deck only.
-- `static/images/icons/` holds the app's coloured icons, copied from the app (its `LICENSE` covers the Lucide-based ones).
+- `templates/partials/header.html` contains Product, Who it’s for and Resources. Links work without JavaScript. Detail page styles live in `_feature-page.scss`. The hero and tile macros in `templates/partials/feature-parts.html` read image dimensions at build time.
+- Capture the Nordhem demo in light mode at 1440 × 900 with a 2× scale. Wait for the UI to settle, crop the real capture and save it as WebP in `static/images/home/`. The map comes from Optimization → Advanced → Model. The hero includes the Map sidebar entry from the workspace map branch. The homepage, deck cover and social preview show Nordhem’s operations alongside the Assistant. Refresh related captions, sample quantities and intrinsic dimensions when recapturing.
+- `static/images/icons/` holds app icons and the custom `team-*` and `feature-*` SVGs. Check them at 20px in the menus and footer. Keep adjacent layers touching and use tones from the app palette. The included licence covers the Lucide-based icons.
 - `/deck/` is the unlisted sales deck: `content/deck.md`, `templates/deck.html`, `sass/css/deck.scss` (its own `/css/deck.css`) and `static/js/deck.js`. Nothing links to it, it's `noindex` and `templates/sitemap.xml` leaves it out. Keys: arrows to move, O for every slide, F for full screen; printing gives a 16:9 PDF, one slide per page.
 - `static/images/` and `static/brand/` contain the images, icons and logo files used by the site. The logo files come from [`logvenhq/logven-identity`](https://github.com/logvenhq/logven-identity). `brand/logven-lockup.png` isn't referenced by the site; it's published for the email signature. Assets in `static/` are copied directly into the build.
 
@@ -47,6 +49,6 @@ The site is light-only, minimal and Apple-like: smooth, quiet motion (the hero's
 
 ## Sharing and icons
 
-Zola generates the journal cards from the 1400px covers during the build. The shared Open Graph and Twitter tags live in `templates/partials/social.html`.
+The shared Open Graph and Twitter tags live in `templates/partials/social.html`.
 
-To refresh the main 1200 × 630 card and raster icons, run `zola build`, then `node scripts/export-brand.cjs /path/to/chromium` and rebuild. This optional export uses Node with `playwright-core`, Chromium and ImageMagick. It reads the homepage title, compiled styles, dashboard, lockup and SVG favicon. Use macOS for the site's system typeface.
+To refresh the main 1200 × 630 card and raster icons, run `zola build`, then `node scripts/export-brand.cjs /path/to/chromium` and rebuild. This optional export uses Node with `playwright-core`, Chromium and ImageMagick. It reads the homepage title, compiled styles, hero capture, lockup and SVG favicon. Use macOS for the site's system typeface.

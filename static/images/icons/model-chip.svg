@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0.91 0.91 12.17 12.17" overflow="visible" id="Model-Chip--Logven" height="14" width="14">
+  <defs>
+    <clipPath id="model-chip-clip"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.4 3.2H9.6A1.2 1.2 0 0 1 10.8 4.4V9.6A1.2 1.2 0 0 1 9.6 10.8H4.4A1.2 1.2 0 0 1 3.2 9.6V4.4A1.2 1.2 0 0 1 4.4 3.2Z M5.5 5.5H8.5V8.5H5.5Z"></path><path d="M4.9 1.3H6V3.4H4.9Z M8 1.3H9.1V3.4H8Z M4.9 10.6H6V12.7H4.9Z M8 10.6H9.1V12.7H8Z M1.3 4.9H3.4V6H1.3Z M1.3 8H3.4V9.1H1.3Z M10.6 4.9H12.7V6H10.6Z M10.6 8H12.7V9.1H10.6Z"></path></clipPath>
+    <filter id="model-chip-blur" x="-6" y="-6" width="26" height="26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.5"></feGaussianBlur></filter>
+  </defs>
+  <g clip-path="url(#model-chip-clip)">
+    <rect width="14" height="14" fill="#14B886"></rect>
+    <g filter="url(#model-chip-blur)"><ellipse cx="3.04" cy="2.8" rx="3.96" ry="3.24" fill="#A6E77E"></ellipse><ellipse cx="11.56" cy="3.64" rx="3.12" ry="2.64" fill="#3AD6B4"></ellipse><ellipse cx="11.2" cy="11.56" rx="3.84" ry="3.24" fill="#078C8A"></ellipse><ellipse cx="2.8" cy="11.44" rx="3.12" ry="2.64" fill="#13A562"></ellipse><ellipse cx="7" cy="7.24" rx="2.28" ry="2.04" fill="#2CC79A"></ellipse></g>
+  </g>
+</svg>

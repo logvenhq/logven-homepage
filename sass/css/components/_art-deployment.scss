@@ -1,0 +1,21 @@
+/* Deployment's problem drawing: the three roads Nordhem's records can take. */
+.feature__stage--deployment {
+  --stage: 56rem;
+  --anchor: 45%;
+}
+
+@media (max-width: 720px) {
+  .feature__stage--deployment {
+    --stage: 38rem;
+    --anchor: 44%;
+    --edge: 8cqw;
+  }
+}
+
+@container (max-width: 36rem) {
+  .feature__stage--deployment {
+    --stage: min(34rem, 140cqw);
+    --anchor: 47%;
+    --edge: 5cqw;
+  }
+}

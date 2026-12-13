@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0.91 0.91 12.17 12.17" overflow="visible" id="Day-T--Logven" height="14" width="14">
+  <defs>
+    <clipPath id="day-t-band-clip"><path d="M3 1.2H11A1.9 1.9 0 0 1 12.9 3.1V4.7H1.1V3.1A1.9 1.9 0 0 1 3 1.2Z"></path></clipPath><clipPath id="day-t-page-clip"><path d="M1.1 4.7H12.9V10.9A1.9 1.9 0 0 1 11 12.8H3A1.9 1.9 0 0 1 1.1 10.9Z"></path></clipPath>
+    <filter id="day-t-blur" x="-6" y="-6" width="26" height="26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.4"></feGaussianBlur></filter>
+  </defs>
+  <g clip-path="url(#day-t-band-clip)">
+    <rect width="14" height="14" fill="#E9504D"></rect>
+    <g filter="url(#day-t-blur)"><ellipse cx="3.04" cy="1.6" rx="3.96" ry="2.4" fill="#FF8593"></ellipse><ellipse cx="11.56" cy="2" rx="3.12" ry="2.2" fill="#FC656D"></ellipse><ellipse cx="11.2" cy="5.2" rx="3.84" ry="1.6" fill="#C32611"></ellipse><ellipse cx="2.8" cy="5.2" rx="3.12" ry="1.4" fill="#D74033"></ellipse></g>
+  </g>
+  <g clip-path="url(#day-t-page-clip)">
+    <rect width="14" height="14" fill="#FFFFFF"></rect>
+    <g filter="url(#day-t-blur)"><ellipse cx="10.4" cy="12.4" rx="3.4" ry="2" fill="#DCDDE2"></ellipse><ellipse cx="2.6" cy="12.8" rx="2.6" ry="1.4" fill="#E8E9ED"></ellipse></g>
+  </g>
+  <path d="M3 1.2H11A1.9 1.9 0 0 1 12.9 3.1V10.9A1.9 1.9 0 0 1 11 12.8H3A1.9 1.9 0 0 1 1.1 10.9V3.1A1.9 1.9 0 0 1 3 1.2Z" stroke="#1F1F1F" stroke-opacity="0.08" stroke-width="0.3"></path>
+  <text x="7" y="11.05" fill="#1F1F1F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="6.4" font-weight="600" text-anchor="middle" letter-spacing="-0.1">T</text>
+</svg>
