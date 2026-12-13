@@ -122,9 +122,12 @@
   }
 }
 
-/* In the carousel the housekeeping drawing is shown larger, type and all. */
-.chapter .feature__stage--tidy {
+/* In the carousel the drawings are shown larger, type and all. */
+.chapter .feature__stage {
   --zoom: 1.3;
+}
+
+.chapter .feature__stage--tidy {
   --anchor: 46%;
 }
 
@@ -156,4 +159,9 @@
   .feature__card {
     min-height: 26rem;
   }
+}
+
+/* Zoomed in the carousel, the runs drawing is framed from the merge onward. */
+.chapter .feature__stage--runs {
+  --anchor: 47%;
 }
