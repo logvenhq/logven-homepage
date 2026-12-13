@@ -16,20 +16,3 @@
     grid-column: 1 / -1;
   }
 }
-
-@media (max-width: 833px) {
-  .s-hero .button,
-  .cta .button,
-  .js .gnav .button {
-    min-height: 44px;
-  }
-
-  .billing-switch span {
-    height: 40px;
-  }
-
-  .carousel-nav__btn {
-    width: 44px;
-    height: 44px;
-  }
-}
