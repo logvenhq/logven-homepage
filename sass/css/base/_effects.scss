@@ -11,16 +11,10 @@
   -webkit-mask-composite: source-in;
 }
 
-// Keep the mask but suspend the expensive blur while scrolling.
 @mixin lens($blur: 1.5px) {
   content: "";
   position: absolute;
   pointer-events: none;
   -webkit-backdrop-filter: blur($blur);
   backdrop-filter: blur($blur);
-
-  .is-scrolling & {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
 }

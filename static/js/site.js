@@ -4,18 +4,6 @@
   const root = document.documentElement;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Wheel ticks can each fire scrollend. Restore the lens only after a quiet gap.
-  let lensTimer;
-  const restoreLens = () => {
-    root.classList.remove("is-scrolling");
-    lensTimer = null;
-  };
-  document.addEventListener("scroll", () => {
-    if (!lensTimer) root.classList.add("is-scrolling");
-    clearTimeout(lensTimer);
-    lensTimer = setTimeout(restoreLens, 140);
-  }, { passive: true });
-
   // Start narrow screens on the dashboard, with both sidebars a swipe away.
   const preview = document.querySelector(".s-hero__preview");
   if (preview) preview.scrollLeft = (preview.scrollWidth - preview.clientWidth) / 2;
