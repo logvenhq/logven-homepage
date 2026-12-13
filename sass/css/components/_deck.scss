@@ -240,7 +240,7 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   width: 52cqi;
   translate: 0 -50%;
   /* The loose ends fade in from nowhere, as on the homepage where they come off the page. */
-  mask-image: linear-gradient(to right, transparent, #000 16%);
+  mask-image: linear-gradient(to right, transparent, var(--ink) 16%);
 }
 
 .d-art--lake {
@@ -257,7 +257,7 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
 
 .slide--runs .d-art--wide {
   bottom: 7.5cqi;
-  mask-image: linear-gradient(to right, transparent, #000 9%);
+  mask-image: linear-gradient(to right, transparent, var(--ink) 9%);
 }
 
 .d-art--private {
@@ -381,8 +381,8 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   object-position: 50% 100%;
   rotate: 180deg;
   mask-image:
-    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
-    linear-gradient(to top, #000 65%, transparent);
+    linear-gradient(to right, transparent, var(--ink) 14%, var(--ink) 86%, transparent),
+    linear-gradient(to top, var(--ink) 65%, transparent);
   mask-composite: intersect;
 }
 
@@ -424,28 +424,30 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
 
 /* Sources: the homepage's four windows, sized to the slide. */
 .slide .sources {
+  --tile-inset: 1.2cqi;
+  display: grid;
   position: absolute;
   left: 6cqi;
   right: 6cqi;
   bottom: 6.8cqi;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.8cqi;
-}
 
-.slide .source__tile {
-  aspect-ratio: 4 / 3;
-  font-size: 0.78cqi;
-}
+  .tile {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 24cqi;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background-color: var(--card);
+  }
 
-.slide .source__name {
-  margin-top: 1.1cqi;
-  font-size: 1.15cqi;
-}
-
-.slide .source__text {
-  max-width: none;
-  margin-top: 0.3cqi;
-  font-size: 0.95cqi;
+  .tile__copy { padding: var(--tile-inset); }
+  .tile__text { margin: 0; font-size: 1.05cqi; line-height: 1.4; }
+  .tile__shot { position: relative; flex: 1; overflow: hidden; }
+  .mock { font-size: 0.65cqi; }
+  .mock.term { width: max-content; }
 }
 
 /* Housekeeping: one hairline the nightly check runs along, a note under each tick. */
