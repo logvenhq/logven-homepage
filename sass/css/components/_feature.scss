@@ -167,27 +167,3 @@
 .chapter .feature__stage--runs {
   --anchor: 47%;
 }
-
-/* Draw each vertical callout from its anchor, then bring in its label. */
-@media (prefers-reduced-motion: no-preference) {
-  .feature__stage { --callout-ease: cubic-bezier(0.68, 0.02, 0.76, 0.4); }
-  .callout-tick {
-    transform-box: fill-box;
-    transform-origin: bottom;
-    transition: transform 760ms var(--callout-ease);
-  }
-
-  .callout-tick--down { transform-origin: top; }
-
-  .feature__stage :is(.flow__mark, .tidy__mark[data-side], .lines__mark:not(.lines__mark--mid)) {
-    transition: opacity 380ms var(--ease) 490ms;
-  }
-
-  .callouts-pending {
-    .callout-tick { transform: scaleY(0); transition: none; }
-    .feature__stage :is(.flow__mark, .tidy__mark[data-side], .lines__mark:not(.lines__mark--mid)) {
-      opacity: 0;
-      transition: none;
-    }
-  }
-}

@@ -232,21 +232,6 @@
     sections.forEach((el) => io.observe(el));
   }
 
-  // Observe the visible crop, since the drawings extend beyond their cards.
-  if (!still && "IntersectionObserver" in window) {
-    const callouts = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.intersectionRatio < 0.2) continue;
-        entry.target.classList.remove("callouts-pending");
-        callouts.unobserve(entry.target);
-      }
-    }, { threshold: 0.2 });
-    document.querySelectorAll(".feature__art, .chapter__art").forEach((art) => {
-      art.classList.add("callouts-pending");
-      callouts.observe(art);
-    });
-  }
-
   // Carousels: the beliefs strip and the roadmap page one card at a time.
   document.querySelectorAll("[data-carousel]").forEach((box) => {
     const track = box.querySelector("[data-track]");
