@@ -20,7 +20,7 @@ The site sells one idea: **centralise your teams' data work.** Each person gets 
 
 ## Graphics
 
-- The fineline drawings (problem, housekeeping, management, automations) keep one language: 1px grey hairlines (`--shade-strong`), small solid grey dots (`--faint`) and short ticks with small labels.
+- The fineline drawings (problem, housekeeping, management, automations) sit in bento cards beside their section's copy, sides alternating (`_feature.scss`): one sentence on top of the card, the drawing at a fixed size below, running off both sides with a fade and the lens blur. They keep one language: 1px grey hairlines (`--shade-strong`), small solid grey dots (`--faint`) and short ticks with small labels.
 - Every colour is a token in `sass/css/base/_tokens.scss`; no hex or rgb literals in components. Colour comes from the app: its captures, its icons, the logo's blue. Coloured dots and badges use the app's own palette (`--app-*`, its option colours: the housekeeping store circles, the source cards' status badges); the only other accent is the Soon badge. No autumn tones.
 - Icons are the app's own icons (`static/images/icons/`, from the Assistant PR), always small (20–24px) and without shadow: light grey flat silhouettes (`.icon-grey`) on the bento tiles, notes, the private trio and the header's menus (one line per item, no subtitles); in colour only on the roadmap cards.
 - Surfaces are cool grey cards (`--card`) with the app's radii (`--radius-card` 10px, `--radius-menu` 13px), no borders. Pricing keeps the original outline: one hairline frame, plans split by hairlines, with the app's tab switcher for the billing period.

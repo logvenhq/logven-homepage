@@ -12,41 +12,48 @@
 
   <div class="story">
     <section id="product" class="block" aria-labelledby="problem-title">
-      <div class="container grid intro intro--flip" data-reveal>
-        <div class="intro__copy">
+      <div class="container grid feature feature--flip" data-reveal>
+        <div class="feature__card">
+          <p class="feature__note"><b>Everywhere at once.</b> Spreadsheets, PDFs, exports and email threads, stitched together by hand.</p>
+          <div class="feature__art">
+            <div class="feature__stage feature__stage--flow">
+            {#- Loose hairlines, one per source, meeting in one stream. -#}
+            <div class="flow" aria-hidden="true">
+              <svg class="flow__art" viewBox="0 0 900 480" focusable="false">
+                <g class="flow__wires">
+                  <path class="flow__wire" d="M0 58H120C250 58 248 170 402 170H470C585 170 588 241 720 241"/>
+                  <path class="flow__wire" d="M0 116H155C270 116 275 192 410 192H500C590 192 605 241 720 241"/>
+                  <path class="flow__wire" d="M0 184H190C292 184 300 218 425 218H548C620 218 636 241 720 241"/>
+                  <path class="flow__wire" d="M0 252H210C315 252 325 242 445 242H620C665 242 682 241 720 241"/>
+                  <path class="flow__wire" d="M0 326H165C275 326 292 282 420 282H520C604 282 614 241 720 241"/>
+                  <path class="flow__wire" d="M0 402H120C248 402 255 310 405 310H485C590 310 594 241 720 241"/>
+                  <path class="flow__spine" d="M720 241H900"/>
+                </g>
+                <g class="flow__labels">
+                  <path class="flow__tick" d="M186 184V142"/>
+                  <circle class="flow__anchor" cx="186" cy="184" r="2.5"/>
+                  <path class="flow__tick" d="M440 310V356"/>
+                  <circle class="flow__anchor" cx="440" cy="310" r="2.5"/>
+                  <path class="flow__tick" d="M470 170V126"/>
+                  <circle class="flow__anchor" cx="470" cy="170" r="2.5"/>
+                  <path class="flow__tick" d="M548 218V154"/>
+                  <circle class="flow__anchor" cx="548" cy="218" r="2.5"/>
+                </g>
+              </svg>
+              <ul class="flow__marks" role="list">
+                <li class="flow__mark flow__mark--spreadsheet" data-side="above">Spreadsheet</li>
+                <li class="flow__mark flow__mark--email" data-side="below">Email thread</li>
+                <li class="flow__mark flow__mark--pdf" data-side="above">PDF report</li>
+                <li class="flow__mark flow__mark--database" data-side="above">Database export</li>
+              </ul>
+            </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature__copy">
           <h2 id="problem-title" class="block__title">Before every decision, someone spends <strong>days chasing data</strong></h2>
           <p class="block__body">It sits in inboxes, shared drives and a dozen spreadsheets. Someone has to find it, clean it up and stitch it together by hand, every time.</p>
           <p class="block__body">AI assistants find bits of it, but you can’t trust the answers. Big data platforms need a data team most companies don’t have.</p>
-        </div>
-        {#- Loose hairlines, one per source, meeting in one stream. -#}
-        <div class="flow" aria-hidden="true">
-          <svg class="flow__art" viewBox="0 0 900 480" focusable="false">
-            <g class="flow__wires">
-              <path class="flow__wire" d="M0 58H120C250 58 248 170 402 170H470C585 170 588 241 720 241"/>
-              <path class="flow__wire" d="M0 116H155C270 116 275 192 410 192H500C590 192 605 241 720 241"/>
-              <path class="flow__wire" d="M0 184H190C292 184 300 218 425 218H548C620 218 636 241 720 241"/>
-              <path class="flow__wire" d="M0 252H210C315 252 325 242 445 242H620C665 242 682 241 720 241"/>
-              <path class="flow__wire" d="M0 326H165C275 326 292 282 420 282H520C604 282 614 241 720 241"/>
-              <path class="flow__wire" d="M0 402H120C248 402 255 310 405 310H485C590 310 594 241 720 241"/>
-              <path class="flow__spine" d="M720 241H900"/>
-            </g>
-            <g class="flow__labels">
-              <path class="flow__tick" d="M186 184V142"/>
-              <circle class="flow__anchor" cx="186" cy="184" r="2.5"/>
-              <path class="flow__tick" d="M440 310V356"/>
-              <circle class="flow__anchor" cx="440" cy="310" r="2.5"/>
-              <path class="flow__tick" d="M470 170V126"/>
-              <circle class="flow__anchor" cx="470" cy="170" r="2.5"/>
-              <path class="flow__tick" d="M548 218V154"/>
-              <circle class="flow__anchor" cx="548" cy="218" r="2.5"/>
-            </g>
-          </svg>
-          <ul class="flow__marks" role="list">
-            <li class="flow__mark flow__mark--spreadsheet" data-side="above">Spreadsheet</li>
-            <li class="flow__mark flow__mark--email" data-side="below">Email thread</li>
-            <li class="flow__mark flow__mark--pdf" data-side="above">PDF report</li>
-            <li class="flow__mark flow__mark--database" data-side="above">Database export</li>
-          </ul>
         </div>
       </div>
     </section>
@@ -123,18 +130,27 @@
 
     <section id="housekeeping" class="block" aria-labelledby="housekeeping-title">
       <div class="container">
-        <div class="grid section-top" data-reveal>
-          <h2 id="housekeeping-title" class="block__title section-top__title">It <strong>stays tidy</strong> as it <strong>grows</strong></h2>
-          <p class="block__body section-top__intro">Every night Logven checks your data and suggests fixes. Nothing changes until you say yes.</p>
+        <div class="grid feature" data-reveal>
+          <div class="feature__copy">
+            <h2 id="housekeeping-title" class="block__title">It <strong>stays tidy</strong> as it <strong>grows</strong></h2>
+            <p class="block__body">Every night Logven checks your data and suggests fixes. Nothing changes until you say yes.</p>
+          </div>
+          <div class="feature__card">
+            <p class="feature__note"><b>One night’s check.</b> A sheet in the wrong place, a list kept twice and an automation nobody uses.</p>
+            <div class="feature__art">
+              <div class="feature__stage feature__stage--tidy">
+                <figure class="tidy" aria-hidden="true" data-tidy>
+                  <svg class="tidy__art" data-tidy-art focusable="false"></svg>
+                  <ul class="tidy__marks" role="list">
+                    <li class="tidy__mark" data-mark="moved">A sheet in the wrong process</li>
+                    <li class="tidy__mark" data-mark="merged">The same list, kept by two teams</li>
+                    <li class="tidy__mark" data-mark="flagged">An automation unused for nine days</li>
+                  </ul>
+                </figure>
+              </div>
+            </div>
+          </div>
         </div>
-        <figure class="tidy" data-reveal aria-hidden="true" data-tidy>
-          <svg class="tidy__art" data-tidy-art focusable="false"></svg>
-          <ul class="tidy__marks" role="list">
-            <li class="tidy__mark" data-mark="moved">A sheet in the wrong process</li>
-            <li class="tidy__mark" data-mark="merged">The same list, kept by two teams</li>
-            <li class="tidy__mark" data-mark="flagged">An automation unused for nine days</li>
-          </ul>
-        </figure>
         <div class="grid notes" data-reveal>
           <div class="note">
             <img class="note__icon icon-grey" src="{{ get_url(path='images/icons') }}/operation-container.svg" alt="" width="32" height="32">
@@ -161,100 +177,115 @@
     </section>
 
     <section id="management" class="block" aria-labelledby="management-title">
-      <div class="container lake-copy" data-reveal>
-        <h2 id="management-title" class="block__title">See the <strong>whole company</strong> from above</h2>
-        <p class="block__body">As teams work, Logven draws how the company really runs. Managers can chart anything and see where work waits, without asking for a report.</p>
-      </div>
-      <div class="container">
-        {#- The order-to-cash process seen from above: the usual path as one hairline with its counts,
-            and the detours dashed. -#}
-        <figure class="lines lines--wide" data-reveal aria-hidden="true">
-          <svg class="lines__art" viewBox="0 0 1200 330" focusable="false">
-            <g>
-              <path class="lines__wire lines__wire--dashed" d="M0 110H30C70 110 84 170 120 170"/>
-              <path class="lines__wire lines__wire--dashed" d="M0 170H120"/>
-              <path class="lines__wire lines__wire--dashed" d="M0 230H30C70 230 84 170 120 170"/>
-              <path class="lines__wire lines__wire--dashed" d="M540 170C500 90 370 90 330 170"/>
-              <path class="lines__wire lines__wire--dashed" d="M540 170C620 170 660 270 750 270C840 270 870 170 930 170"/>
-              <path class="lines__rule" d="M120 170H1200"/>
-            </g>
-            <g>
-              <rect class="lines__node" x="115" y="165" width="10" height="10"/>
-              <rect class="lines__node" x="325" y="165" width="10" height="10"/>
-              <rect class="lines__node" x="535" y="165" width="10" height="10"/>
-              <rect class="lines__node" x="745" y="165" width="10" height="10"/>
-              <rect class="lines__node" x="925" y="165" width="10" height="10"/>
-              <rect class="lines__node" x="1105" y="165" width="10" height="10"/>
-              <rect class="lines__node" x="745" y="265" width="10" height="10"/>
-            </g>
-            <g>
-              <path class="lines__rule" d="M16 110V60"/>
-              <circle class="lines__dot" cx="16" cy="110" r="2.5"/>
-              <path class="lines__rule" d="M435 110V60"/>
-              <circle class="lines__dot" cx="435" cy="110" r="2.5"/>
-              <path class="lines__rule" d="M750 275V316"/>
-            </g>
-          </svg>
-          <ul class="lines__marks" role="list">
-            <li class="lines__mark" style="--x: 1.33%; --y: 18.18%">Email, phone and web shop</li>
-            <li class="lines__mark" style="--x: 36.25%; --y: 18.18%">Quotes sent back, one in three</li>
-            <li class="lines__mark" data-side="below" style="--x: 62.5%; --y: 4.24%">Back-ordered, waits four days</li>
-            <li class="lines__mark lines__mark--mid" style="--x: 10.00%; --y: 56.36%">Enquiry</li>
-            <li class="lines__mark lines__mark--mid" style="--x: 27.50%; --y: 56.36%">Quote</li>
-            <li class="lines__mark lines__mark--mid" style="--x: 45.00%; --y: 56.36%">Order</li>
-            <li class="lines__mark lines__mark--mid" style="--x: 62.50%; --y: 56.36%">Picked</li>
-            <li class="lines__mark lines__mark--mid" style="--x: 77.50%; --y: 56.36%">Shipped</li>
-            <li class="lines__mark lines__mark--mid" style="--x: 92.50%; --y: 56.36%">Paid</li>
-            <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 18.75%; --y: 44.85%">1,240</li>
-            <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 36.25%; --y: 44.85%">610</li>
-            <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 53.75%; --y: 44.85%">480</li>
-            <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 70.00%; --y: 44.85%">480</li>
-            <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 85.00%; --y: 44.85%">596</li>
-          </ul>
-        </figure>
-        <p class="lines__caption">Counted by team, never by person.</p>
+      <div class="container grid feature feature--flip" data-reveal>
+        <div class="feature__card">
+          <p class="feature__note"><b>Order to cash, from above.</b> The usual path, its detours and where work waits. Counted by team, never by person.</p>
+          <div class="feature__art">
+            <div class="feature__stage feature__stage--lines">
+            {#- The order-to-cash process seen from above: the usual path as one hairline with its counts,
+                and the detours dashed. -#}
+            <figure class="lines lines--wide" aria-hidden="true">
+              <svg class="lines__art" viewBox="0 0 1200 330" focusable="false">
+                <g>
+                  <path class="lines__wire lines__wire--dashed" d="M0 110H30C70 110 84 170 120 170"/>
+                  <path class="lines__wire lines__wire--dashed" d="M0 170H120"/>
+                  <path class="lines__wire lines__wire--dashed" d="M0 230H30C70 230 84 170 120 170"/>
+                  <path class="lines__wire lines__wire--dashed" d="M540 170C500 90 370 90 330 170"/>
+                  <path class="lines__wire lines__wire--dashed" d="M540 170C620 170 660 270 750 270C840 270 870 170 930 170"/>
+                  <path class="lines__rule" d="M120 170H1200"/>
+                </g>
+                <g>
+                  <rect class="lines__node" x="115" y="165" width="10" height="10"/>
+                  <rect class="lines__node" x="325" y="165" width="10" height="10"/>
+                  <rect class="lines__node" x="535" y="165" width="10" height="10"/>
+                  <rect class="lines__node" x="745" y="165" width="10" height="10"/>
+                  <rect class="lines__node" x="925" y="165" width="10" height="10"/>
+                  <rect class="lines__node" x="1105" y="165" width="10" height="10"/>
+                  <rect class="lines__node" x="745" y="265" width="10" height="10"/>
+                </g>
+                <g>
+                  <path class="lines__rule" d="M16 110V60"/>
+                  <circle class="lines__dot" cx="16" cy="110" r="2.5"/>
+                  <path class="lines__rule" d="M435 110V60"/>
+                  <circle class="lines__dot" cx="435" cy="110" r="2.5"/>
+                  <path class="lines__rule" d="M750 275V316"/>
+                </g>
+              </svg>
+              <ul class="lines__marks" role="list">
+                <li class="lines__mark" style="--x: 1.33%; --y: 18.18%">Email, phone and web shop</li>
+                <li class="lines__mark" style="--x: 36.25%; --y: 18.18%">Quotes sent back, one in three</li>
+                <li class="lines__mark" data-side="below" style="--x: 62.5%; --y: 4.24%">Back-ordered, waits four days</li>
+                <li class="lines__mark lines__mark--mid" style="--x: 10.00%; --y: 56.36%">Enquiry</li>
+                <li class="lines__mark lines__mark--mid" style="--x: 27.50%; --y: 56.36%">Quote</li>
+                <li class="lines__mark lines__mark--mid" style="--x: 45.00%; --y: 56.36%">Order</li>
+                <li class="lines__mark lines__mark--mid" style="--x: 62.50%; --y: 56.36%">Picked</li>
+                <li class="lines__mark lines__mark--mid" style="--x: 77.50%; --y: 56.36%">Shipped</li>
+                <li class="lines__mark lines__mark--mid" style="--x: 92.50%; --y: 56.36%">Paid</li>
+                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 18.75%; --y: 44.85%">1,240</li>
+                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 36.25%; --y: 44.85%">610</li>
+                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 53.75%; --y: 44.85%">480</li>
+                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 70.00%; --y: 44.85%">480</li>
+                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 85.00%; --y: 44.85%">596</li>
+              </ul>
+            </figure>
+            </div>
+          </div>
+        </div>
+        <div class="feature__copy">
+          <h2 id="management-title" class="block__title">See the <strong>whole company</strong> from above</h2>
+          <p class="block__body">As teams work, Logven draws how the company really runs. Managers can chart anything and see where work waits, without asking for a report.</p>
+        </div>
       </div>
     </section>
 
     <section id="automations" class="block" aria-labelledby="automations-title">
       <div class="container">
-        <div class="grid section-top" data-reveal>
-          <h2 id="automations-title" class="block__title section-top__title">Your operations, <strong>run like a program</strong></h2>
-          <p class="block__body section-top__intro">Logven learns how your company works from the work itself, and writes it down as plain code. Nobody has to map a thing. It runs the same way every time, and you can check every step.</p>
+        <div class="grid feature" data-reveal>
+          <div class="feature__copy">
+            <h2 id="automations-title" class="block__title">Your operations, <strong>run like a program</strong></h2>
+            <p class="block__body">Logven learns how your company works from the work itself, and writes it down as plain code. Nobody has to map a thing. It runs the same way every time, and you can check every step.</p>
+          </div>
+          <div class="feature__card">
+            <p class="feature__note"><b>From hand to code.</b> Weeks done by hand, approved once, then run the same way every Monday.</p>
+            <div class="feature__art">
+              <div class="feature__stage feature__stage--lines">
+                {#- Hand-done weeks, each a little different, settle into one steady line of runs. -#}
+                <figure class="lines lines--runs" aria-hidden="true">
+                  <svg class="lines__art" viewBox="0 0 1200 300" focusable="false">
+                    <g>
+                      <path class="lines__wire" d="M0 78C110 58 170 128 262 112S388 74 470 150"/>
+                      <path class="lines__wire" d="M0 150C96 182 168 122 270 160S392 192 470 150"/>
+                      <path class="lines__wire" d="M0 226C128 244 190 178 284 206S402 232 470 150"/>
+                      <path class="lines__rule" d="M470 150H1200"/>
+                    </g>
+                    <g>
+                      <path class="lines__rule" d="M262 112V70"/>
+                      <circle class="lines__dot" cx="262" cy="112" r="2.5"/>
+                      <path class="lines__rule" d="M470 150V196"/>
+                      <circle class="lines__dot" cx="470" cy="150" r="2.5"/>
+                      <path class="lines__rule" d="M640 150V112"/>
+                      <circle class="lines__dot" cx="640" cy="150" r="2.5"/>
+                      <path class="lines__rule" d="M800 150V112"/>
+                      <path class="lines__rule" d="M800 150V196"/>
+                      <circle class="lines__dot" cx="800" cy="150" r="2.5"/>
+                      <path class="lines__rule" d="M960 150V112"/>
+                      <circle class="lines__dot" cx="960" cy="150" r="2.5"/>
+                      <circle class="lines__dot" cx="1120" cy="150" r="2.5"/>
+                    </g>
+                  </svg>
+                  <ul class="lines__marks" role="list">
+                    <li class="lines__mark" style="--x: 21.83%; --y: 23.33%">By hand, every Monday</li>
+                    <li class="lines__mark" data-side="below" style="--x: 39.17%; --y: 34.67%">Approved once</li>
+                    <li class="lines__mark" style="--x: 53.33%; --y: 37.33%">Mon 2 Dec</li>
+                    <li class="lines__mark" style="--x: 66.67%; --y: 37.33%">Mon 9 Dec</li>
+                    <li class="lines__mark" style="--x: 80%; --y: 37.33%">Mon 16 Dec</li>
+                    <li class="lines__mark" data-side="below" style="--x: 66.67%; --y: 34.67%">412 rows, each traced to its source</li>
+                  </ul>
+                </figure>
+              </div>
+            </div>
+          </div>
         </div>
-        {#- Hand-done weeks, each a little different, settle into one steady line of runs. -#}
-        <figure class="lines lines--runs" data-reveal aria-hidden="true">
-          <svg class="lines__art" viewBox="0 0 1200 300" focusable="false">
-            <g>
-              <path class="lines__wire" d="M0 78C110 58 170 128 262 112S388 74 470 150"/>
-              <path class="lines__wire" d="M0 150C96 182 168 122 270 160S392 192 470 150"/>
-              <path class="lines__wire" d="M0 226C128 244 190 178 284 206S402 232 470 150"/>
-              <path class="lines__rule" d="M470 150H1200"/>
-            </g>
-            <g>
-              <path class="lines__rule" d="M262 112V70"/>
-              <circle class="lines__dot" cx="262" cy="112" r="2.5"/>
-              <path class="lines__rule" d="M470 150V196"/>
-              <circle class="lines__dot" cx="470" cy="150" r="2.5"/>
-              <path class="lines__rule" d="M640 150V112"/>
-              <circle class="lines__dot" cx="640" cy="150" r="2.5"/>
-              <path class="lines__rule" d="M800 150V112"/>
-              <path class="lines__rule" d="M800 150V196"/>
-              <circle class="lines__dot" cx="800" cy="150" r="2.5"/>
-              <path class="lines__rule" d="M960 150V112"/>
-              <circle class="lines__dot" cx="960" cy="150" r="2.5"/>
-              <circle class="lines__dot" cx="1120" cy="150" r="2.5"/>
-            </g>
-          </svg>
-          <ul class="lines__marks" role="list">
-            <li class="lines__mark" style="--x: 21.83%; --y: 23.33%">By hand, every Monday</li>
-            <li class="lines__mark" data-side="below" style="--x: 39.17%; --y: 34.67%">Approved once</li>
-            <li class="lines__mark" style="--x: 53.33%; --y: 37.33%">Mon 2 Dec</li>
-            <li class="lines__mark" style="--x: 66.67%; --y: 37.33%">Mon 9 Dec</li>
-            <li class="lines__mark" style="--x: 80%; --y: 37.33%">Mon 16 Dec</li>
-            <li class="lines__mark" data-side="below" style="--x: 66.67%; --y: 34.67%">412 rows, each traced to its source</li>
-          </ul>
-        </figure>
         {#- The same work as the app shows it: a worker written down as plain code. -#}
         <figure class="lake-map__window code-window" data-reveal>
           <img src="{{ get_url(path='images/home/app-code.webp', cachebust=true) }}" width="2320" height="1240" loading="lazy" decoding="async" alt="The Store Replenishment worker’s code: a short run function that reads Stock Levels and returns each store’s shortfall.">
