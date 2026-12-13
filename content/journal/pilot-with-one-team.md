@@ -5,11 +5,11 @@ date = 2026-10-13
 
 [extra]
 carousel_order = 2
-cover = "laptop"
-cover_width = 1536
-cover_height = 1024
-cover_alt = "A laptop switched off on a wooden side table by an armchair, a glass of iced tea and a phone beside it"
-cover_position = "50% 50%"
+cover = "tommao"
+cover_width = 2400
+cover_height = 1600
+cover_alt = "People reading and working at long tables in a bookshop café"
+cover_position = "35% 50%"
 +++
 
 Company-wide software projects take months of meetings before anyone does real work. By the time they’re ready, the people who asked for them have moved on.
