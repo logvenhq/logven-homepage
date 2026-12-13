@@ -7,7 +7,7 @@ description = "Each night Logven checks how sheets, workers and boards are used.
 [extra]
 icon = "feature-housekeeping"
 group = "platform"
-summary = "Review unused lists and suggested moves."
+summary = "Review unused lists and suggested moves each morning."
 
 [extra.hero]
 title = "Keep <strong>your data lake</strong> in order."
@@ -17,7 +17,7 @@ alt = "Nordhem’s nightly review shows 21 of 30 items in use and nine unused it
 
 [extra.showcase]
 title = "A tidy data lake <strong>without a clean-up day</strong>"
-intro = "Shared files get messy because nobody has time to tidy them. Housekeeping does the looking at night and asks you in the morning."
+intro = "Shared files get messy because nobody has time to tidy them. Housekeeping checks everything at night and asks you in the morning."
 
 [[extra.features]]
 icon = "checklist-clipboard"
@@ -34,7 +34,7 @@ text = "Every sheet, worker and board gets a look while nobody’s working."
 [[extra.features]]
 icon = "move-tray"
 title = "Suggested moves"
-text = "A sheet in the wrong operation? It suggests where it belongs."
+text = "A sheet in the wrong process? It suggests where it belongs."
 
 [[extra.features]]
 icon = "house-idle"

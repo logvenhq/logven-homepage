@@ -7,10 +7,10 @@ description = "Before changing a sheet, follow its links to the workers and repo
 [extra]
 icon = "feature-map"
 group = "platform"
-summary = "See which reports and routines depend on a sheet."
+summary = "Find the workers and reports that depend on a sheet."
 
 [extra.hero]
-title = "See what depends on each sheet."
+title = "See what depends on <strong>each sheet</strong>."
 body = "Before changing a sheet, follow its links to the workers and reports that use it across teams."
 image = "map-hero"
 alt = "Nordhem’s Retail Operations map links Weekly Store Sales and Store Stock to the Retail Performance board."
@@ -29,7 +29,7 @@ piece = "map"
 [[extra.features]]
 icon = "map-impact"
 title = "A check before you change"
-text = "Pick a sheet and see every worker and report that would notice."
+text = "Pick a sheet and see every worker and report a change would affect."
 
 [[extra.features]]
 icon = "map-teams"

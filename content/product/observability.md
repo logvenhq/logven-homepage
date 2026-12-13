@@ -3,22 +3,22 @@ title = "Observability"
 aliases = ["/product/runs/"]
 weight = 5
 template = "feature.html"
-description = "Every time a worker starts, Logven keeps a run. Open it to see the inputs, the steps and the result."
+description = "Logven keeps a record of every worker run. Open one to see the inputs, the steps and the result."
 
 [extra]
 icon = "runs-ticket"
 group = "tools"
-summary = "Trace a result back to the steps that produced it."
+summary = "Trace a result back to the steps and figures behind it."
 
 [extra.hero]
 title = "Trace a result back to <strong>the run that produced it</strong>."
-body = "Every time a worker starts, Logven keeps a run. Open it to see the inputs, the steps and the result."
+body = "Logven keeps a record of every worker run. Open one to see the inputs, the steps and the result."
 image = "runs-hero"
 alt = "The Runs tab lists four completed Store Replenishment runs, their durations and when they started."
 
 [extra.showcase]
 title = "The story behind <strong>every number</strong>"
-intro = "Each time a worker starts, Logven keeps a run. When a number looks odd, the story behind it is already there."
+intro = "Logven keeps a record of every worker run. When a number looks odd, the story behind it is already there."
 
 [[extra.features]]
 icon = "run-page"
@@ -44,7 +44,7 @@ text = "A failed run shows the step where it stopped and the message it left."
 
 [[extra.features]]
 icon = "run-plain"
-title = "Plain words"
+title = "Steps in plain words"
 text = "Each step is written so the whole team can follow it, technical or not."
 
 [[extra.features]]
@@ -89,11 +89,11 @@ answer = "The inputs a worker read, each step it took and the result, with the t
 
 [[extra.faq]]
 question = "Do we have to set anything up?"
-answer = "No. Every worker keeps a run each time it starts."
+answer = "No. Logven records every run on its own."
 
 [[extra.faq]]
 question = "Who can read a run?"
-answer = "Anyone who works with the worker. It’s written so the whole team can follow it."
+answer = "Anyone on the team that uses the worker. It’s written so the whole team can follow it."
 
 [[extra.faq]]
 question = "What if a run fails?"
@@ -101,7 +101,7 @@ answer = "You see the step where it stopped and the message it left. Fix the cau
 
 [[extra.faq]]
 question = "Can we use runs for an audit?"
-answer = "Yes. They’re a plain record of what ran, when and with which data. Your auditor will probably prefer it to a folder of emails."
+answer = "Yes. They’re a plain record of what ran, when and with which data. Your auditor will probably prefer them to a folder of emails."
 
 [[extra.more]]
 page = "product/workers.md"

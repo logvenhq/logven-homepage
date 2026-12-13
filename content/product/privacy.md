@@ -1,23 +1,23 @@
 +++
 title = "Private by design"
 template = "feature.html"
-description = "Logven runs small private models alongside your data. Review each worker’s access and decide which outside actions need your approval."
+description = "Logven runs small, private models beside your data. Review each worker’s access and decide which outside actions need your approval."
 weight = 12
 
 [extra]
 group = "platform"
 icon = "permissions-shield"
-summary = "Decide what each worker can read, change or send."
+summary = "Choose what a worker can read, change or send."
 
 [extra.hero]
 title = "Decide <strong>what each worker can do</strong>."
-body = "Logven runs small private models alongside your data. Review each worker’s access and decide which outside actions need your approval."
+body = "Logven runs small, private models beside your data. Review each worker’s access and decide which outside actions need your approval."
 image = "privacy-hero"
-alt = "Refund Reconciliation can read Customer Returns and a Google sheet and send a Slack message. Always approve is off."
+alt = "The Refund Reconciliation worker can read Customer Returns and a Google sheet and send a Slack message. Always approve is switched off."
 
 [extra.showcase]
 title = "Clear rules for <strong>every worker</strong>"
-intro = "Logven can run inside your own network or in our cloud in Europe. Wherever it runs, you set what each worker may touch."
+intro = "Logven can run inside your own network or in our European cloud. Wherever it runs, you set what each worker may touch."
 
 [[extra.features]]
 icon = "priv-list"
@@ -29,12 +29,12 @@ piece = "privacy"
 [[extra.features]]
 icon = "server-rack"
 title = "On your servers"
-text = "Run Logven inside your own network, or in our cloud in Europe."
+text = "Run Logven inside your own network, or in our European cloud."
 
 [[extra.features]]
 icon = "model-chip"
 title = "Models beside your data"
-text = "Small private models run where your data lives. Nothing goes to an outside model."
+text = "Small, private models run where your data lives. Nothing goes to an outside model."
 
 [[extra.features]]
 icon = "wait-hand"
@@ -55,7 +55,7 @@ text = "Your sheets never end up teaching someone else’s model."
 intro = "Most software keeps your data on someone else’s servers and sends it to someone else’s models. Logven can run on yours."
 columns = [
   { name = "Cloud software", icon = "cmp-cloud" },
-  { name = "Public chat assistants", icon = "cmp-chat" },
+  { name = "Chat assistants", icon = "cmp-chat" },
 ]
 
 [[extra.compare.rows]]
@@ -88,11 +88,11 @@ cells = ["yes", "part|Usually", "part|Some"]
 
 [[extra.faq]]
 question = "Where does our data live?"
-answer = "On your own servers, or in our cloud in Europe. You choose when you start."
+answer = "On your own servers, or in our European cloud. You choose when you start."
 
 [[extra.faq]]
 question = "Is our data used to train someone else’s model?"
-answer = "No. Logven uses small private models that run beside your data, and nothing goes to an outside model."
+answer = "No. Logven uses small, private models that run beside your data, and nothing goes to an outside model."
 
 [[extra.faq]]
 question = "Can a worker send data outside the company?"

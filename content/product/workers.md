@@ -7,13 +7,13 @@ description = "Logven turns your instructions into a worker with tested code, a 
 [extra]
 icon = "workers-cube"
 group = "tools"
-summary = "Turn a routine into a job that runs on a schedule."
+summary = "Turn a repeated check into a job that runs on a schedule."
 
 [extra.hero]
-title = "Describe a job once. <strong>Run it whenever it’s due.</strong>"
+title = "Describe a job once and <strong>it runs whenever it’s due</strong>."
 body = "Logven turns your instructions into a worker with tested code, a list of permissions and a record of each run."
 image = "workers-hero"
-alt = "Store Replenishment shows five steps for calculating order quantities and permission to read Product Range, Store Stock and Suppliers."
+alt = "The Store Replenishment worker shows five steps for calculating order quantities and permission to read Product Range, Store Stock and Suppliers."
 
 [extra.showcase]
 title = "Jobs that run <strong>the way you described them</strong>"
@@ -39,7 +39,7 @@ text = "Run it every morning at seven, every Monday, or whenever someone presses
 [[extra.features]]
 icon = "permissions-shield"
 title = "A list of permissions"
-text = "Each worker shows the sheets it may read, change or send to."
+text = "Each worker lists what it may read, change or send."
 
 [[extra.features]]
 icon = "wait-hand"
@@ -96,7 +96,7 @@ answer = "Every run keeps its inputs and steps, so you can see where it went wro
 
 [[extra.faq]]
 question = "Can a worker send emails or change data on its own?"
-answer = "Only if you let it. Each worker has a list of permissions, and it can wait for your approval before anything goes outside."
+answer = "Only if you let it. Each worker has a list of permissions, and it can wait for your approval before anything leaves the company."
 
 [[extra.faq]]
 question = "When does a worker run?"

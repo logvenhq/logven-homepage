@@ -7,7 +7,7 @@ description = "Link each row to the records it belongs to. Save different filter
 [extra]
 icon = "sheets-cube"
 group = "tools"
-summary = "Link records and save a view for each team."
+summary = "Link records and save a different view for each team."
 
 [extra.hero]
 title = "Keep one list and give each team <strong>its own view</strong>."
@@ -17,7 +17,7 @@ alt = "Nordhem’s Store Stock sheet shows the quantity on hand, reorder point, 
 
 [extra.showcase]
 title = "One list that <strong>every team can use</strong>"
-intro = "Sheets feels like the spreadsheet your team already keeps. The difference is that each row knows where it belongs in the rest of the business."
+intro = "Sheets works like the spreadsheet your team already keeps. The difference is that each row links to the products, stores and suppliers it belongs to."
 
 [[extra.features]]
 icon = "views-funnel"
@@ -33,8 +33,8 @@ text = "Each row points to the product, store or supplier it belongs to."
 
 [[extra.features]]
 icon = "field-type"
-title = "Typed columns"
-text = "Dates, amounts and choices behave like dates, amounts and choices, so a stray typo can’t slip in."
+title = "Columns that check what goes in"
+text = "A date column only takes dates and an amount column only takes numbers, so a stray typo can’t slip in."
 
 [[extra.features]]
 icon = "totals-sigma"
@@ -52,7 +52,7 @@ title = "A source for reports"
 text = "Boards and workers read straight from the list, so nobody pastes it into another file."
 
 [extra.compare]
-intro = "Most teams keep their lists in a spreadsheet, and some move to a database app. Sheets keeps the feel of the first and adds the links of the second."
+intro = "Most teams keep their lists in a spreadsheet, and some move to a database app. Sheets works like the spreadsheet your team knows, and links each row to the products, stores and suppliers it belongs to."
 columns = [
   { name = "Spreadsheets", icon = "cmp-spreadsheet" },
   { name = "Database apps", icon = "cmp-database" },
@@ -68,15 +68,15 @@ cells = ["yes", "no|Copies of the file", "yes"]
 
 [[extra.compare.rows]]
 job = "Set it up without a specialist"
-cells = ["yes", "yes", "part|Often needs a builder"]
+cells = ["yes", "yes", "part|Often needs an expert"]
 
 [[extra.compare.rows]]
 job = "Feed reports and scheduled jobs from the list"
 cells = ["yes", "no|Copy and paste", "part|With add-ons"]
 
 [[extra.compare.rows]]
-job = "Sit beside every other team’s data"
-cells = ["yes", "no", "part|One app at a time"]
+job = "Link to the lists other teams keep"
+cells = ["yes", "no", "part|Only inside the same app"]
 
 [[extra.compare.rows]]
 job = "Run on your own servers"
