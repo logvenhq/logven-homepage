@@ -1,25 +1,27 @@
 /* App captures shown as windows in the page: the workspace map and the automations section's code
    window. */
 
-/* The workspace map, Linear-style: one wide window whose top corners stay crisp under a hairline
-   while its lower half fades into the page. */
+/* The workspace map, Linear-style: one wide window floating on a soft shadow, no border, whose
+   lower half fades into the page. The figure is padded so the fade's mask doesn't cut the shadow. */
 .lake-map {
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .lake-map__window {
+  --window-pad: 2.5rem;
   position: relative;
-  max-width: 68rem;
-  margin: 0 auto;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--paper);
+  max-width: calc(68rem + 2 * var(--window-pad));
+  margin: calc(-1 * var(--window-pad)) auto 0;
+  padding: var(--window-pad) var(--window-pad) 0;
   mask-image: linear-gradient(to bottom, #000 50%, transparent 96%);
 
   img {
+    display: block;
     width: 100%;
     height: auto;
+    border-radius: var(--radius-card);
+    background: var(--paper);
+    box-shadow: var(--shadow-window);
   }
 
   /* The lens: the lower half blurs softly as it fades. */
@@ -44,6 +46,6 @@
 
 /* The automations section's code window: the same fade, a little narrower. */
 .code-window {
-  max-width: 60rem;
-  margin-top: clamp(3rem, 6vw, 5rem);
+  max-width: calc(60rem + 2 * var(--window-pad));
+  margin-top: calc(clamp(3rem, 6vw, 5rem) - var(--window-pad));
 }
