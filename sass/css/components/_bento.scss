@@ -92,7 +92,7 @@
 
 /* Pieces that only fade at the bottom only blur there. */
 .tile__shot--plan::after,
-.tile__shot--page::after {
+.tile__shot--sheet::after {
   mask-image: linear-gradient(to bottom, transparent 50%, #000);
   -webkit-mask-image: linear-gradient(to bottom, transparent 50%, #000);
 }

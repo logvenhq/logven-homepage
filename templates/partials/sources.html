@@ -1,4 +1,4 @@
-{#- "Every source comes in": four bento tiles, like the tools above: the app's icon, one sentence, and
+{#- "Every source comes in": four bento tiles, like the tools above but without icons: one sentence and
     a piece of the other software a team works in, drawn with the app's own parts (table, outline
     badges, tabs) and bleeding off the tile and fading out like the bento's captures. A spreadsheet,
     a PDF page, a shop's orders and a terminal streaming sensor readings. One story throughout:
@@ -7,57 +7,47 @@
 
   <article class="tile tile--wide" data-reveal>
     <div class="tile__copy">
-      <img class="tile__icon" src="{{ get_url(path='images/icons') }}/sheets-cube.svg" alt="" width="44" height="44">
       <p class="tile__text"><b>Spreadsheets.</b> The trackers each team already keeps. Logven reads them and keeps them in sync.</p>
     </div>
     <div class="tile__shot tile__shot--sheet" aria-hidden="true">
-      <div class="mock">
-        <div class="mock__table mock__table--sheet">
-          <b>Container</b><b>Supplier</b><b>ETA</b><b class="is-num">Units</b><b>Status</b>
-          {%- for row in [
-            "HHU-48259|Anhui Board Co.|16 Dec|459|At sea|info",
-            "HHU-48266|Porto Textiles|18 Dec|596|At port|warn",
-            "HHU-48273|Saigon Rattan|20 Dec|733|At sea|info",
-            "HHU-48280|Gdańsk Metalform|22 Dec|870|Delivered|ok",
-            "HHU-48287|Izmir Cotton Mills|24 Dec|1,007|Booked|mute",
-            "HHU-48294|Baltic Timber Works|26 Dec|1,144|At sea|info",
-            "HHU-48301|Anhui Board Co.|28 Dec|1,281|Customs|bad",
-            "HHU-48308|Porto Textiles|30 Dec|518|At sea|info",
-            "HHU-48315|Saigon Rattan|1 Jan|655|Booked|mute"
-          ] %}
-          {%- set c = row | split(pat="|") %}<span class="is-key">{{ c[0] }}</span><span>{{ c[1] }}</span><span>{{ c[2] }}</span><span class="is-num">{{ c[3] }}</span><span><em class="badge badge--{{ c[5] }}">{{ c[4] }}</em></span>
-          {%- endfor %}
-        </div>
+      <div class="mock sheet">
+        <i></i><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i>
+        <i>1</i><b>Container</b><b>Supplier</b><b>Port</b><b>ETA</b><b class="is-num">Units</b><b>Status</b>
+        {%- for row in [
+          "HHU-48259|Anhui Board Co.|Ningbo|16 Dec|459|At sea|info",
+          "HHU-48266|Porto Textiles|Leixões|18 Dec|596|At port|warn",
+          "HHU-48273|Saigon Rattan|Ho Chi Minh|20 Dec|733|At sea|info",
+          "HHU-48280|Gdańsk Metalform|Gdańsk|22 Dec|870|Delivered|ok",
+          "HHU-48287|Izmir Cotton Mills|Izmir|24 Dec|1,007|Booked|mute",
+          "HHU-48294|Baltic Timber Works|Klaipėda|26 Dec|1,144|At sea|info",
+          "HHU-48301|Anhui Board Co.|Ningbo|28 Dec|1,281|Customs|bad",
+          "HHU-48308|Porto Textiles|Leixões|30 Dec|518|At sea|info"
+        ] %}
+        {%- set c = row | split(pat="|") %}<i>{{ loop.index + 1 }}</i><span class="is-key">{{ c[0] }}</span><span>{{ c[1] }}</span><span>{{ c[2] }}</span><span>{{ c[3] }}</span><span class="is-num">{{ c[4] }}</span><span><em class="badge badge--{{ c[6] }}">{{ c[5] }}</em></span>
+        {%- endfor %}
       </div>
     </div>
   </article>
 
   <article class="tile tile--tall" data-reveal>
     <div class="tile__copy">
-      <img class="tile__icon" src="{{ get_url(path='images/icons') }}/spec-note.svg" alt="" width="44" height="44">
       <p class="tile__text"><b>Documents and emails.</b> PDFs, scans and emails. Models read them, and code checks every field they return.</p>
     </div>
     <div class="tile__shot tile__shot--page" aria-hidden="true">
       <div class="mock paper">
-        <p class="paper__from"><b>Anhui Board Co.</b><span>Ningbo, China</span></p>
+        <p class="paper__from"><b>Anhui Board Co.</b><span>Ningbo, 9 December 2026</span></p>
         <p class="paper__title">Booking confirmation</p>
-        <dl class="paper__facts">
-              <div><dt>Vessel</dt><dd>CMA Lyra</dd></div>
-              <div><dt>Container</dt><dd>HHU-48301</dd></div>
-              <div><dt>Loading</dt><dd>Ningbo</dd></div>
-              <div><dt>Discharge</dt><dd>Rotterdam</dd></div>
-              <div><dt>Arrival</dt><dd>28 Dec 2026</dd></div>
-              <div><dt>Units</dt><dd>1,281</dd></div>
-        </dl>
-        <p class="paper__text">We confirm the containers above for loading at Ningbo and discharge at Rotterdam. Arrival dates can change with port congestion and customs clearance.</p>
-        <p class="paper__text">The commercial invoice, packing list and certificate of origin travel with each container.</p>
-                </div>
+        <p class="paper__text">Dear Hearthwood Home team,</p>
+        <p class="paper__text">We confirm container <b>HHU-48301</b> on the vessel CMA Lyra, loading at Ningbo on 12 December and discharging at Rotterdam on <b>28 December 2026</b>. It carries <b>1,281 units</b> of oak veneer panels, packed on 42 pallets.</p>
+        <p class="paper__text">Arrival dates can change with port congestion and customs clearance. We will write again if the vessel’s schedule moves by more than two days.</p>
+        <p class="paper__text">The commercial invoice, packing list and certificate of origin travel with the container. Copies are attached to this letter.</p>
+        <p class="paper__text">Kind regards,<br>Lin Wei, Export desk</p>
+      </div>
     </div>
   </article>
 
   <article class="tile tile--tall" data-reveal>
     <div class="tile__copy">
-      <img class="tile__icon" src="{{ get_url(path='images/icons') }}/tool-case.svg" alt="" width="44" height="44">
       <p class="tile__text"><b>The software you use.</b> Your shop, ERP, CRM and accounting tools. If a connection is missing, we build it.</p>
     </div>
     <div class="tile__shot tile__shot--orders" aria-hidden="true">
@@ -79,7 +69,6 @@
 
   <article class="tile tile--wide" data-reveal>
     <div class="tile__copy">
-      <img class="tile__icon" src="{{ get_url(path='images/icons') }}/code-window.svg" alt="" width="44" height="44">
       <p class="tile__text"><b>Everything else.</b> Sensor readings, forms and photos. If your teams use it, it comes in.</p>
     </div>
     <div class="tile__shot tile__shot--term" aria-hidden="true">
