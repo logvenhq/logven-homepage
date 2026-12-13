@@ -1,0 +1,5 @@
+/* The cool grey card surface: the app's 10px radius, no border. */
+@mixin card {
+  border-radius: var(--radius-card);
+  background: var(--card);
+}

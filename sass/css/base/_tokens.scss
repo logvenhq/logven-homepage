@@ -1,31 +1,35 @@
-/* Light palette with the app’s greys and blue primary actions. */
+/* Design tokens. Primitives first (raw palette, brand, app palette), then the semantic tokens the
+   components use. Light only. */
 :root {
   color-scheme: light;
 
-  --button-primary: #0071e3;
+  /* Greys, darkest to lightest. */
+  --grey-950: #1c1d22;
+  --grey-900: #1d2027;
+  --grey-700: #545862;
+  --grey-600: #6b6e78;
+  --grey-500: #7d818c;
+  --grey-400: #9ea3b0;
+  --grey-300: #d9dbe0;
+  --grey-250: #d9dbe1;
+  --grey-200: #e2e3e8;
+  --grey-150: #e9eaee;
+  --grey-100: #eeeff2;
+  --grey-75: #efeff2;
+  --grey-50: #f5f5f7;
+  --grey-25: #f7f7f9;
+  --grey-10: #fafafc;
+  --white: #ffffff;
 
-  /* Text, darkest to lightest. */
-  --ink: #1d2027;
-  --text: #545862;
-  --muted: #6b6e78;
-  --faint: #9ea3b0;
+  /* Brand: the app's primary blue and its hover, the logo star's gradient and the Soon badge. */
+  --blue-primary: oklch(0.563 0.193 256.2);
+  --blue-primary-hover: oklch(0.603 0.188 256.2);
+  --blue-soon: #3c5fd0;
+  --blue-soon-bg: #e8eefc;
+  --logo-top: #245be7;
+  --logo-bottom: #acc3ff;
 
-  /* Hover feedback stays neutral across links and buttons. */
-  --link-hover: var(--text);
-  --button-primary-hover: var(--ink);
-
-  /* Surfaces and lines, lightest to darkest. */
-  --paper: #ffffff;
-  --on-wall: #ffffff; /* text on the wallpaper tile */
-  --on-wall-muted: rgb(255 255 255 / 0.78);
-  --wash: #f7f7f9;
-  --mist: #eeeff2;
-  --line: #e9eaee;
-  --shade: #e2e3e8;
-  --shade-strong: #d9dbe0;
-
-  /* The app's own palette (light mode), the colours of its option dots and badges: the housekeeping
-     sheet's store dots and the source cards' status badges use these. */
+  /* The app's own palette (light mode): its option dots and badges. */
   --app-blue: oklch(0.575 0.165 259);
   --app-green: oklch(0.69 0.15 145);
   --app-purple: oklch(0.56 0.17 318);
@@ -37,32 +41,60 @@
   --app-indigo: oklch(0.52 0.18 275);
   --app-gray: #8b8b8b;
 
-  /* Apple-style surfaces: a cool grey card, its hover, and the frosted header. */
-  --card: #f5f5f7;
-  --card-hover: #efeff2;
-  --scrim: rgb(29 32 39 / 0.18);
+  /* Text, darkest to lightest. */
+  --ink: var(--grey-900);
+  --text: var(--grey-700);
+  --muted: var(--grey-600);
+  --faint: var(--grey-400);
+  --link-hover: var(--text);
 
-  /* The app's status tones, for the dots in the source cards' badges. */
+  /* Surfaces and lines, lightest to darkest. */
+  --paper: var(--white);
+  --wash: var(--grey-25);
+  --card: var(--grey-50);
+  --card-hover: var(--grey-75);
+  --mist: var(--grey-100);
+  --line: var(--grey-150);
+  --shade: var(--grey-200);
+  --shade-strong: var(--grey-300);
+  --wire-dashed: color-mix(in srgb, var(--faint) 45%, var(--shade-strong));
+  --scrim: rgb(29 32 39 / 0.18);
+  --glint: rgb(255 255 255 / 0.08);
+
+  /* Actions. */
+  --button-primary: var(--blue-primary);
+  --button-primary-hover: var(--blue-primary-hover);
+  --button-secondary: var(--shade);
+  --button-secondary-hover: var(--shade-strong);
+  --soon-ink: var(--blue-soon);
+  --soon-bg: var(--blue-soon-bg);
+
+  /* Text on the wallpaper tile. */
+  --on-wall: var(--white);
+  --on-wall-muted: rgb(255 255 255 / 0.78);
+
+  /* Status tones, for badges and dots. */
   --tone-ok: var(--app-green);
   --tone-info: var(--app-blue);
   --tone-warn: var(--app-orange);
   --tone-bad: var(--app-red);
 
+  /* The comparison's answers: yes, partly and no. */
+  --mark-yes: var(--app-green);
+  --mark-part: var(--app-orange);
+  --mark-no: var(--shade-strong);
+
   /* The terminal in the sources tiles. */
-  --term: #1c1d22;
-  --term-ink: #d9dbe1;
-  --term-dim: #7d818c;
+  --term: var(--grey-950);
+  --term-ink: var(--grey-250);
+  --term-dim: var(--grey-500);
 
-  /* The header, as on apple.com: a frosted bar, solid while a flyout is open, the blurred curtain
-     over the page, and the eases of its flyouts and of switching between them. */
-  --nav: rgb(255 255 255 / 0.8); /* apple.com globalnav */
-  --nav-solid: #fafafc;
+  /* The header: a frosted bar, solid while a flyout is open, and the blurred curtain. */
+  --nav: rgb(255 255 255 / 0.8);
+  --nav-solid: var(--grey-10);
   --curtain: rgb(232 232 237 / 0.4);
-  --ease-nav: cubic-bezier(0.4, 0, 0.6, 1);
-  --ease-swap: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* The drawn charts and map: the app blue from dark to pale for stacked bars, and the map's
-     dots and team areas. */
+  /* Drawn charts and the map: the app blue from dark to pale, the map's dots and team areas. */
   --chart-1: color-mix(in oklch, var(--app-blue), var(--ink) 28%);
   --chart-2: var(--app-blue);
   --chart-3: color-mix(in oklch, var(--app-blue), var(--paper) 45%);
@@ -71,59 +103,100 @@
   --map-team: rgb(29 32 39 / 0.03);
   --map-label: var(--mist);
 
-  /* Soon badge. */
-  --soon-ink: #3c5fd0;
-  --soon-bg: #e8eefc;
-
-
-  /* Soft shadows for captures and windows. */
-  --shadow: 0 1.5rem 3.5rem -1.5rem rgb(29 32 39 / 0.2);
-  --shadow-window: 0 0.75rem 2.5rem -0.25rem rgb(29 32 39 / 0.12);
+  /* Shadows, ring-free: a capture entering a tile, a raised card, a floating notice, a small lifted
+     part, a switch knob and a map node. */
+  --shadow-tile: 0 1.5rem 3.5rem -1.5rem rgb(29 32 39 / 0.2);
+  --shadow-soft: 0 0.75rem 2.5rem -0.25rem rgb(29 32 39 / 0.12);
   --shadow-drop: 0 0.75rem 1.75rem rgb(29 32 39 / 0.1);
+  --shadow-lift: 0 0.15rem 0.5rem rgb(29 32 39 / 0.05), 0 0.5rem 1.25rem -0.25rem rgb(29 32 39 / 0.1);
+  --shadow-knob: 0 1px 2px var(--scrim);
+  --shadow-node: drop-shadow(0 1px 3px var(--scrim));
 
-  /* Shared interaction and layout timings. */
-  --tile-inset: clamp(1.5rem, 2.4vw, 2.25rem);
-  --feedback: 150ms var(--ease);
-  --nav-resize: 560ms var(--ease);
-  --nav-swap: 200ms var(--ease-swap);
-  --ease: cubic-bezier(0.22, 0.7, 0.18, 1);
   /* Radii follow the app: cards 10px, menus 13px. */
+  --radius-hair: 1px;
+  --radius-swatch: 2px;
+  --radius-tag: 4px;
+  --radius-ctl: 0.3125rem;
+  --radius-button: 7px;
+  --radius-item: 8px;
+  --radius-sm: 0.5rem;
   --radius-card: 10px;
   --radius-menu: 13px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
 
-  --radius: 0.5rem;
-  --radius-ctl: 0.3125rem;
-  --gap: clamp(1rem, 2vw, 2rem);
+  /* Motion: one ease for the site, the header's eases, and the durations. */
+  --ease: cubic-bezier(0.22, 0.7, 0.18, 1);
+  --ease-nav: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-swap: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-stagger: 20ms;
+  --dur-delay: 80ms;
+  --dur-close-delay: 120ms;
+  --dur-fast: 150ms;
+  --dur-skip: 180ms;
+  --dur-swap: 200ms;
+  --dur-menu: 240ms;
+  --dur-slow: 320ms;
+  --dur-roll: 420ms;
+  --dur-resize: 560ms;
+  --dur-reveal: 700ms;
+  --dur-rise: 800ms;
+  --feedback: var(--dur-fast) var(--ease);
+  --nav-resize: var(--dur-resize) var(--ease);
+  --nav-swap: var(--dur-swap) var(--ease-swap);
+
+  /* Stacking. */
+  --z-curtain: -2;
+  --z-behind: -1;
+  --z-raised: 1;
+  --z-over: 2;
+  --z-top: 3;
+  --z-cookie: 20;
+  --z-header: 50;
+  --z-skip: 100;
+
+  /* Layout. */
   --header-height: 44px;
+  --gap: clamp(1rem, 2vw, 2rem);
+  --tile-inset: clamp(1.5rem, 2.4vw, 2.25rem);
   --hero-pad: clamp(20px, 3vw, 3rem);
   --hero-width: min(1440px, 100vw - 2 * var(--hero-pad));
-
-  /* One centred column. */
   --col: min(84rem, 100vw - 6rem);
 
-  /* Type, in px so the 87.5% root (layout scale) doesn't shrink it. Display is the only large
-     size; section titles are body size at --w-strong. */
+  /* Type, in px so the 87.5% root (layout scale) doesn't shrink it. Display is the only large size;
+     section titles are body size at --w-strong. The figure sizes are the drawn chart and gauge. */
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
   --t-display: clamp(36px, 5vw, 52px);
+  --t-headline: clamp(28px, 3vw, 36px);
+  --t-hero-feature: clamp(26px, 2.4vw, 36px);
+  --t-hero-home: clamp(24px, 2.2vw, 28px);
+  --t-figure-lg: 44px;
+  --t-figure: 40px;
+  --t-menu: 24px;
   --t-body: 21px;
   --t-text: 17px;
+  --t-ui: 16px;
   --t-small: 14px;
-  --t-label: 12px;
   --t-button: 13px;
+  --t-label: 12px;
+  --t-caption: 11px;
+  --t-tag: 10px;
+  /* The drawn app parts: the map's node labels, the sources sheet and the map piece. */
+  --t-drawn: 12.5px;
+  --t-drawn-sm: 11.5px;
+  --t-drawn-xs: 10.5px;
   --w-text: 400;
-  --w-strong: 550;
   --w-button: 450;
+  --w-medium: 500;
+  --w-strong: 550;
+  --w-bold: 600;
   --lh-body: 1.6;
   --lh-text: 1.55;
 
-  /* The comparison's answers: yes, partly and no. */
-  --mark-yes: var(--app-green);
-  --mark-part: var(--app-orange);
-  --mark-no: var(--shade-strong);
-
-  /* Ring-free shadows: a raised card, and a small lifted part inside one. */
-  --shadow-soft: 0 0.75rem 2.5rem -0.25rem rgb(29 32 39 / 0.12);
-  --shadow-lift: 0 0.15rem 0.5rem rgb(29 32 39 / 0.05), 0 0.5rem 1.25rem -0.25rem rgb(29 32 39 / 0.1);
+  /* Icons: the app's icons at two sizes. */
+  --icon: 20px;
+  --icon-lg: 24px;
 }
 
 @media (max-width: 720px) {

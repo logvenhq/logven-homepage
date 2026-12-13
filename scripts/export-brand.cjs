@@ -21,14 +21,14 @@ const { join } = require("node:path");
         h1 { font: 600 62px/1.04 var(--font); letter-spacing: -.045em;
              max-width: 820px; margin: 0 auto 48px; text-wrap: balance; }
         .dashboard { display: block; width: 1060px; margin: auto;
-                     border-radius: var(--radius-card); box-shadow: var(--shadow-window); }
+                     border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
       </style>
       <img class="brand" src="${asset("brand/logven-lockup.svg")}">
       <h1></h1>
-      <img class="dashboard" src="${asset("images/home/app-hero.webp")}">`);
+      <img class="dashboard" src="${asset("images/captures/app-hero.webp")}">`);
     await page.addStyleTag({ path: "public/css/style.css" });
     await page.locator("h1").evaluate((el, text) => el.textContent = text, title);
-    await page.screenshot({ path: "static/images/home/social-preview.png" });
+    await page.screenshot({ path: "static/images/social/social-preview.png" });
 
     const dir = mkdtempSync(join(tmpdir(), "logven-icons-"));
     const frames = [];

@@ -1,0 +1,36 @@
+/* Three short promises side by side, each under a grey icon. */
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.2vw, 1.25rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.trio__item {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+
+  .icon {
+    opacity: 0.62;
+    margin-bottom: 0.9rem;
+  }
+
+  h3 {
+    margin: 0 0 0.4rem;
+    @include text-name;
+  }
+
+  p {
+    max-width: 18rem;
+    @include text-note;
+  }
+}
+
+@media (max-width: 720px) {
+  .trio {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+  }
+}

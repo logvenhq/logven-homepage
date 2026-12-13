@@ -119,90 +119,6 @@
   }
 }
 
-/* Section head: title on the left, billing switch on the right of the same row. */
-.pricing__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: 1.25rem;
-  margin-bottom: clamp(2rem, 3.5vw, 3rem);
-}
-
-/* Billing switch: the app's tab switcher, a grey track with the active period on a white tab.
-   Annual prices show by default; choosing monthly swaps every [data-billing] value without
-   JavaScript. */
-.billing-switch {
-  --track-pad: 2px;
-  position: relative;
-  display: inline-grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  margin: 0;
-  padding: var(--track-pad);
-  border: 0;
-  border-radius: var(--radius-card);
-  background: var(--mist);
-}
-
-/* The white tab is one pill that slides under the chosen period, as in the app. */
-.billing-switch::before {
-  content: "";
-  position: absolute;
-  top: var(--track-pad);
-  bottom: var(--track-pad);
-  left: var(--track-pad);
-  width: calc(50% - var(--track-pad));
-  border-radius: calc(var(--radius-card) - var(--track-pad));
-  background: var(--paper);
-  transition: transform 320ms var(--ease);
-}
-
-.billing-switch:has(input[value="monthly"]:checked)::before {
-  transform: translateX(100%);
-}
-
-.billing-switch label {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.billing-switch input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.billing-switch span {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: calc(var(--radius-card) - var(--track-pad));
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 500;
-  transition: color var(--feedback), background-color var(--feedback);
-}
-
-.billing-switch label:hover span {
-  color: var(--ink);
-}
-
-.billing-switch input:checked + span {
-  color: var(--ink);
-}
-
-.billing-switch input:focus-visible + span {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
 /* Switching period, the prices roll: monthly ones up from below, annual ones down from above. Each
    animation replays whenever its value comes back from display: none. */
 .pricing [data-billing="monthly"],
@@ -212,12 +128,12 @@
 
 .pricing [data-billing="annual"] {
   display: inline-block;
-  animation: price-down 420ms var(--ease) both;
+  animation: price-down var(--dur-roll) var(--ease) both;
 }
 
 .pricing:has(input[value="monthly"]:checked) [data-billing="monthly"] {
   display: inline-block;
-  animation: price-up 420ms var(--ease) both;
+  animation: price-up var(--dur-roll) var(--ease) both;
 }
 
 /* The rolling price (site.js): digit columns, one line tall, each a strip of 0–9. */
@@ -237,7 +153,7 @@
   display: flex;
   flex-direction: column;
   transform: translateY(calc(var(--n, 0) * -1.3em));
-  transition: transform 700ms var(--ease) var(--d, 0ms);
+  transition: transform var(--dur-reveal) var(--ease) var(--d, 0ms);
 
   span {
     height: 1.3em;

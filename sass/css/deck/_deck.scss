@@ -54,7 +54,7 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
 /* The slide: small corners, no outline, one soft shadow built from layers that grow wider and
    fainter, so it melts into the page with no visible edge. */
 %sheet {
-  border-radius: 2px;
+  border-radius: var(--radius-swatch);
   background: var(--paper);
   box-shadow:
     0 0.1cqi 0.3cqi color-mix(in srgb, var(--ink) 3%, transparent),
@@ -375,7 +375,7 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   height: auto;
   margin-top: 4cqi;
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-window);
+  box-shadow: var(--shadow-soft);
 }
 
 /* The app on the homepage's photo backdrop, bleeding off the right and bottom edges. */
@@ -387,26 +387,26 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   bottom: 0;
   overflow: hidden;
   padding: 3.2cqi 0 0 3.2cqi;
-  border-radius: var(--radius) 0 0 0;
-  background: var(--ink) url("../images/home/tools-backdrop.webp") 30% 30% / cover no-repeat;
+  border-radius: var(--radius-sm) 0 0 0;
+  background: var(--ink) url("../images/backdrops/tools.webp") 30% 30% / cover no-repeat;
 
   &::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(160deg, rgb(255 255 255 / 0.08), rgb(29 32 39 / 0.18));
+    background: linear-gradient(160deg, var(--glint), var(--scrim));
     pointer-events: none;
   }
 }
 
 .d-shot__window {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-raised);
   width: 64cqi;
   overflow: hidden;
   border-radius: 0.6cqi 0 0 0;
   background: var(--paper);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-tile);
 
   img {
     width: 100%;
@@ -485,7 +485,7 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   left: 0;
   width: 0.5cqi;
   height: 0.5cqi;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--faint);
 }
 
@@ -589,7 +589,7 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
 }
 
 .d-plan {
@@ -751,7 +751,7 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   .slide {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: var(--z-raised);
     opacity: 0;
     visibility: hidden;
     transition:
@@ -760,7 +760,7 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   }
 
   .slide.is-active {
-    z-index: 2;
+    z-index: var(--z-over);
     opacity: 1;
     visibility: visible;
     transition:
@@ -771,7 +771,7 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   /* The outgoing slide (forward) or the returning one (back) sits on top while it fades. */
   .slide.is-leaving,
   .slide.is-returning {
-    z-index: 3;
+    z-index: var(--z-top);
     will-change: opacity;
     transition:
       opacity 0.65s ease,
@@ -1052,7 +1052,7 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
 @media print {
   html,
   body {
-    font-size: 16px;
+    font-size: var(--t-ui);
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }

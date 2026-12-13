@@ -1,33 +1,51 @@
+// The site's stylesheet, compiled to /css/style.css. Imports run in cascade order: tokens and
+// document defaults, primitives, page layout, components, page-specific rules, then the few global
+// overrides that must come last.
 @import "base/tokens";
-@import "base/base";
-@import "base/effects";
-@import "components/layout";
-@import "components/buttons";
-@import "components/head";
-@import "components/site";
-@import "components/sections";
+@import "base/reset";
+@import "base/a11y";
+@import "base/mixins";
+
+@import "primitives/type";
+@import "primitives/button";
+@import "primitives/link";
+@import "primitives/icon";
+@import "primitives/card";
+@import "primitives/badge";
+@import "primitives/carousel";
+@import "primitives/segmented";
+@import "primitives/logo";
+
+@import "layout/container";
+@import "layout/section";
+@import "layout/header";
+@import "layout/footer";
+
+@import "components/hero";
+@import "components/feature";
 @import "components/flow";
-@import "components/stage";
 @import "components/bento";
+@import "components/trio";
 @import "components/chart";
 @import "components/gauge";
 @import "components/map";
-@import "components/soon";
 @import "components/sources";
 @import "components/tidy";
-@import "components/feature";
-@import "components/chapters";
+@import "components/chapter";
 @import "components/lines";
-@import "components/notes";
+@import "components/soon";
 @import "components/faq";
 @import "components/pricing";
 @import "components/cta";
-@import "components/legal";
-@import "components/pages";
-@import "components/responsive";
-@import "components/motion";
-
-@import "components/catalog";
-@import "components/feature-page";
-@import "components/feature-sections";
+@import "components/directory";
+@import "components/showcase";
+@import "components/piece";
+@import "components/compare";
 @import "components/cookie-card";
+
+@import "pages/feature-page";
+@import "pages/legal";
+@import "pages/pricing";
+
+@import "layout/stack";
+@import "base/motion";

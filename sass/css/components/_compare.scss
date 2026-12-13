@@ -1,0 +1,202 @@
+/* Comparison: a grey table with Logven's column raised as a white card running from the header to
+   the foot. Columns are fixed: the job takes 38%, the answers share the rest. */
+.compare__frame {
+  position: relative;
+  margin-top: 0.75rem;
+  border-radius: var(--radius-card);
+  background: var(--card);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -0.75rem;
+    bottom: -0.75rem;
+    left: 38%;
+    width: calc(62% / var(--cols));
+    border-radius: var(--radius-menu);
+    background: var(--paper);
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+.compare__table {
+  position: relative;
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--t-small);
+  line-height: 1.4;
+
+  .compare__job-col { width: 38%; }
+
+  th,
+  td {
+    padding: 1.05rem 1.5rem;
+    color: var(--muted);
+    font-weight: var(--w-text);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  thead th {
+    padding-block: 1.6rem 1.3rem;
+    color: var(--muted);
+    font-weight: var(--w-strong);
+  }
+
+  thead .compare__us { color: var(--ink); }
+
+  tbody th {
+    padding-left: var(--tile-inset);
+    color: var(--ink);
+    font-size: var(--t-text);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  tbody .compare__us { color: var(--ink); }
+}
+
+.compare__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+
+  .icon-grey { opacity: 0.75; }
+}
+
+.compare__answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.compare__words {
+  padding-top: 0.05em;
+  text-wrap: pretty;
+}
+
+.compare__label {
+  display: none;
+}
+
+.compare__mark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.compare__cell--yes .compare__mark {
+  circle { fill: var(--mark-yes); }
+
+  path {
+    fill: none;
+    stroke: var(--paper);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.compare__cell--part .compare__mark {
+  circle { fill: none; stroke: var(--mark-part); stroke-width: 1.5; }
+  path { fill: var(--mark-part); }
+}
+
+.compare__dash {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &::before {
+    content: "";
+    width: 10px;
+    height: 2px;
+    border-radius: var(--radius-hair);
+    background: var(--mark-no);
+  }
+}
+
+.compare__foot {
+  padding-block: 1.4rem 1.6rem;
+}
+
+@media (max-width: 1000px) {
+  .compare__table {
+    th,
+    td { padding-inline: 1rem; }
+
+    tbody th { font-size: var(--t-small); }
+  }
+}
+
+/* Phones: each job stacks, Logven's answer first on its own white row, then the others. */
+@media (max-width: 720px) {
+  .compare__frame {
+    margin-top: 0;
+    padding: 0.25rem 0;
+
+    &::before { display: none; }
+  }
+
+  .compare__table {
+    &,
+    tbody,
+    tfoot,
+    tr,
+    th,
+    td {
+      display: block;
+    }
+
+    colgroup,
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      padding: 1.1rem 1rem 0.9rem;
+    }
+
+    tbody th {
+      padding: 0 0.25rem 0.7rem;
+      font-size: var(--t-text);
+    }
+
+    td {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 0.5rem 0.75rem;
+    }
+
+    tbody td.compare__us {
+      margin-bottom: 0.25rem;
+      border-radius: calc(var(--radius-card) - 2px);
+      background: var(--paper);
+      box-shadow: var(--shadow-lift);
+
+      .compare__label { color: var(--ink); font-weight: var(--w-strong); }
+    }
+
+    tfoot td:not(.compare__us) { display: none; }
+
+    tfoot td.compare__us {
+      padding: 0.5rem 1rem 1rem;
+
+      .button { width: 100%; }
+    }
+  }
+
+  .compare__label {
+    display: block;
+    flex: none;
+    color: var(--muted);
+  }
+
+  .compare__answer {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+}

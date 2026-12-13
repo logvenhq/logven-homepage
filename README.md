@@ -31,19 +31,44 @@ tar -czf /tmp/logven-homepage.tar.gz -C public .
 
 ## Structure
 
-- `templates/base.html` sets page metadata and reads the product and legal sections for the shared navigation and footer. Weights control link order. The product groups are `tools` and `platform`.
-- `content/product/` supplies the product directory and detail pages. These share `templates/feature.html`. Use Workers as an example.
-- Feature pages share a hero, showcase, comparison, FAQ and related products. `templates/product/index.html` groups the directory by tools and platform using `templates/partials/directory-card.html`.
+```
+templates/
+  base.html               the single layout: metadata, header, footer, cookie notice, scripts
+  index.html              the homepage
+  feature.html            every product page (content/product/*.md)
+  product/index.html      the product directory
+  legal.html, pricing.html, contact.html, 404.html, deck.html
+  partials/               header, footer, sections and drawings shared by the pages
+  partials/macros/ui.html         icon(), capture(), carousel_nav(), soon()
+  partials/macros/directory.html  entries(): the product and legal lists
+sass/css/
+  style.scss, deck.scss   entry points, importing in cascade order (Zola compiles /css/style.css and /css/deck.css)
+  base/                   tokens, reset, a11y helpers, mixins (window crops, fades, lens blur), motion
+  primitives/             type styles, button, link, icon, card, badge, carousel, segmented control, logo
+  layout/                 container and grid, sections and section heads, header, footer, the phone stack rule
+  components/             one file per block: hero, bento, chapter, soon, faq, pricing, cta, compare, piece, …
+  pages/                  rules for one page only: feature pages, legal, pricing
+  deck/                   the sales deck
+static/
+  js/                     site.js (cookie notice, word fade, header, prices, reveals, carousels), tidy.js, deck.js
+  images/captures/        real app captures, WebP
+  images/backdrops/       the desktop photos behind captures
+  images/icons/           the app's icons and the custom feature-* and cmp-* SVGs
+  images/social/          the 1200 × 630 share card
+  brand/                  logo files
+```
+
+- Every colour, shadow, radius, ease, duration, z-index and type size is a token in `sass/css/base/_tokens.scss`: raw greys, brand and app palette first, then the semantic tokens components use (`--ink`, `--card`, `--line`, …). Components never use literals.
+- Primitives are the only buttons, links, badges, icons, cards and type styles. `.button` is the app's `.btn` (28px, 7px corners, blue that lightens on hover) and `.button--tint` its grey secondary; components place them but never restyle them. Text styles are mixins in `primitives/_type.scss` (`text-title`, `text-body`, `text-card`, …).
+- `templates/base.html` reads the product and legal sections for the shared navigation and footer. Weights control link order. The product groups are `tools` and `platform`.
+- To add a feature page, copy `content/product/workers.md`, set its `icon`, `group`, `hero.image` (a file in `images/captures/`, without extension), `[[extra.features]]`, `[extra.compare]` and `[[extra.faq]]`. `templates/feature.html` renders it; the large showcase cell's drawing comes from `templates/partials/pieces.html`.
 - `templates/partials/plans.html` and `pricing.html` supply the same billing switch and prices on the homepage and the pricing page.
 - The legal notices are public review drafts with placeholders. Confirm the entity, providers, retention rules and terms before approval. Then update the draft copy and label in `templates/legal.html`, remove the legal noindex flags and update the sitemap exclusion.
-- `sass/css/style.scss` imports the stylesheet partials in cascade order. Zola compiles them to `/css/style.css`.
-- `static/js/` contains `site.js` (hero word fade, header menus, reveals and carousels) and `tidy.js`, which draws the housekeeping graphic. The problem, automations and management drawings are static SVG in `templates/index.html`; the last two share `sass/css/components/_lines.scss`.
-- Type uses the system font stack. `sass/css/base/_effects.scss` shares the window crops and edge blur across components.
-- `templates/partials/header.html` contains Product and Resources. Links work without JavaScript. Detail page styles live in `_feature-page.scss`. The hero image macro in `templates/partials/feature-parts.html` reads image dimensions at build time.
-- Capture the Nordhem demo in light mode at 1440 × 900 with a 3× scale. Wait for the UI to settle, crop the real capture and save it as WebP in `static/images/home/`. The map comes from Optimization → Advanced → Model. The hero includes the Map sidebar entry from the workspace map branch. The homepage, deck cover and social preview show Nordhem’s operations alongside the Assistant. Refresh related captions, sample quantities and intrinsic dimensions when recapturing.
+- `tidy.js` draws the housekeeping graphic. The problem, automations and management drawings are static SVG in `templates/index.html`; the last two share `components/_lines.scss`.
+- Capture the Nordhem demo in light mode at 1440 × 900 with a 3× scale. Wait for the UI to settle, crop the real capture and save it as WebP in `static/images/captures/`. The map comes from Optimization → Advanced → Model. The hero includes the Map sidebar entry from the workspace map branch. The homepage, deck cover and social preview show Nordhem’s operations alongside the Assistant. Refresh related captions, sample quantities and intrinsic dimensions when recapturing.
 - `static/images/icons/` holds app icons and the custom `feature-*` SVGs. Check them at 20px in the menus and footer. Keep adjacent layers touching and use tones from the app palette. The included licence covers the Lucide-based icons.
 - `/deck/` is the unlisted sales deck: `content/deck.md`, `templates/deck.html`, `sass/css/deck.scss` (its own `/css/deck.css`) and `static/js/deck.js`. Nothing links to it, it's `noindex` and `templates/sitemap.xml` leaves it out. Keys: arrows to move, O for every slide, F for full screen; printing gives a 16:9 PDF, one slide per page.
-- `static/images/` and `static/brand/` contain the images, icons and logo files used by the site. The logo files come from [`logvenhq/logven-identity`](https://github.com/logvenhq/logven-identity). `brand/logven-lockup.png` isn't referenced by the site; it's published for the email signature. Assets in `static/` are copied directly into the build.
+- The logo files come from [`logvenhq/logven-identity`](https://github.com/logvenhq/logven-identity). `brand/logven-lockup.png` isn't referenced by the site; it's published for the email signature. Assets in `static/` are copied directly into the build.
 
 The site is light-only, minimal and Apple-like: smooth, quiet motion (the hero's word fade, sections fading up, the menus, the rolling prices), hovers that only change colour, cool grey cards and the app's own icons and captures. Every colour is a token in `sass/css/base/_tokens.scss`. The fineline graphics stay grey. It supports reduced motion, and its content and navigation also work without JavaScript.
 

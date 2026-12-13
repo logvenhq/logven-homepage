@@ -1,0 +1,32 @@
+/* Accessibility helpers: the skip link and visually hidden text. */
+
+.skip-link {
+  position: fixed;
+  z-index: var(--z-skip);
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  transform: translateY(-150%);
+  border-radius: var(--radius-sm);
+  color: var(--paper);
+  background: var(--ink);
+  font-size: var(--t-label);
+  text-decoration: none;
+  transition: transform var(--dur-skip) var(--ease);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Hidden on screen, still read by screen readers (e.g. the billing switch's legend). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -5,6 +5,7 @@
     sideways, and the page behind blurs (static/js/site.js).
     On phones a two-line button opens the links full screen; a menu's links slide in as their own
     screen. Without JS the menus are plain links and the flyouts stay hidden. -#}
+{% import "partials/macros/ui.html" as ui %}
 <header class="gnav{% if here == "/" %} is-wide{% endif %}" data-head>
   <div class="gnav__curtain" data-curtain></div>
   <div class="gnav__bg" aria-hidden="true"></div>
@@ -23,7 +24,7 @@
               <p class="gnav__head">{% if loop.first %}Your teams’ tools{% else %}The whole company{% endif %}</p>
               {% for item in group %}
               <a class="gnav__card" href="{{ item.permalink | safe }}"{% if here == item.path %} aria-current="page"{% endif %}>
-                <img src="{{ icons }}{{ item.extra.icon }}.svg" alt="" width="20" height="20"><b>{{ item.title }}</b>
+                {{ ui::icon(name=item.extra.icon) }}<b>{{ item.title }}</b>
               </a>
               {% endfor %}
               {% if loop.first %}
@@ -34,7 +35,7 @@
             <div class="gnav__group gnav__aside">
               <p class="gnav__head">Coming soon</p>
               {% for name in ["Libraries", "Forecasts", "Photos and calls", "Matching", "Targets", "Smart columns"] %}
-              <a class="gnav__soon" href="{{ home }}#soon">{{ name }} <i>Soon</i></a>
+              <a class="gnav__soon" href="{{ home }}#soon">{{ name }} {{ ui::soon() }}</a>
               {% endfor %}
               <a class="gnav__more" href="{{ home }}#soon">See what’s next <span aria-hidden="true">→</span></a>
             </div>
@@ -50,7 +51,7 @@
               <p class="gnav__head">Legal</p>
               {% for item in legal.pages %}
               <a class="gnav__card" href="{{ item.permalink | safe }}"{% if here == item.path %} aria-current="page"{% endif %}>
-                <img src="{{ icons }}{{ item.extra.icon }}.svg" alt="" width="20" height="20"><b>{{ item.title }}</b>
+                {{ ui::icon(name=item.extra.icon) }}<b>{{ item.title }}</b>
               </a>
               {% endfor %}
               <a class="gnav__more" href="{{ legal.permalink | safe }}">All notices <span aria-hidden="true">→</span></a>

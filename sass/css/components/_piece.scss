@@ -1,111 +1,3 @@
-/* Feature pages: what the feature gives you, and how it compares. */
-
-/* Showcase: a bento of capabilities. One large cell holds a small piece of the app that bleeds off
-   and fades out; the others carry a custom icon at the top and one sentence at the bottom. */
-.showcase__grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-flow: dense;
-  gap: clamp(0.75rem, 1.2vw, 1.25rem);
-}
-
-.cell {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  grid-column: span 4;
-  min-height: 14.5rem;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--card);
-}
-
-.cell--large {
-  grid-column: span 7;
-  grid-row: span 2;
-  min-height: 34rem;
-}
-
-.cell--large ~ .cell:nth-child(-n + 3) {
-  grid-column: span 5;
-}
-
-.cell__copy {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: var(--tile-inset);
-}
-
-.cell--large .cell__copy {
-  flex: none;
-  justify-content: flex-start;
-  gap: 0.9rem;
-}
-
-.cell__icon {
-  width: 28px;
-  height: 28px;
-}
-
-.cell__text {
-  max-width: 26rem;
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--t-text);
-  line-height: var(--lh-text);
-  letter-spacing: -0.005em;
-  text-wrap: pretty;
-
-  b {
-    color: var(--ink);
-    font-weight: var(--w-strong);
-  }
-}
-
-/* The piece enters from the lower right at the copy's inset, its far edges fading into the cell
-   with the lens blur; its top-left corner stays whole. */
-.cell__stage {
-  position: relative;
-  flex: 1;
-  min-height: 15rem;
-  mask-image: linear-gradient(to bottom, var(--ink) 70%, transparent), linear-gradient(to right, var(--ink) 80%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-
-  &::after {
-    @include lens;
-    inset: 0;
-    z-index: 1;
-    mask-image: linear-gradient(to bottom, transparent 72%, var(--ink)), linear-gradient(to right, transparent 80%, var(--ink));
-  }
-}
-
-@media (max-width: 1100px) {
-  .cell--large {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    min-height: 30rem;
-  }
-
-  .cell--large ~ .cell:nth-child(-n + 3) {
-    grid-column: span 6;
-  }
-}
-
-@media (max-width: 720px) {
-  .cell,
-  .cell--large,
-  .cell--large ~ .cell:nth-child(-n + 3) {
-    grid-column: 1 / -1;
-    min-height: 0;
-  }
-
-  .cell--large { min-height: 27rem; }
-}
-
 /* The pieces: the app's parts at a small size, as if seen from a little away. */
 .piece {
   position: absolute;
@@ -118,7 +10,7 @@
   background: var(--paper);
   box-shadow: var(--shadow-soft);
   color: var(--text);
-  font-size: 12px;
+  font-size: var(--t-label);
   line-height: 1.35;
   white-space: nowrap;
 
@@ -132,14 +24,14 @@
   padding: 1.1em 1.4em 0.9em;
   color: var(--ink);
   font-size: 1.1em;
-  font-weight: 600;
+  font-weight: var(--w-bold);
 
   img { width: 16px; height: 16px; }
 
   small {
     color: var(--faint);
     font-size: 0.85em;
-    font-weight: 500;
+    font-weight: var(--w-medium);
   }
 }
 
@@ -155,7 +47,7 @@
     padding: 0.42em 0.85em;
     border-radius: calc(var(--radius-card) - 2px);
     color: var(--muted);
-    font-weight: 500;
+    font-weight: var(--w-medium);
   }
 
   .is-on {
@@ -183,7 +75,7 @@
     min-height: 2.4em;
     color: var(--faint);
     font-size: 0.92em;
-    font-weight: 500;
+    font-weight: var(--w-medium);
   }
 
   .is-key { color: var(--ink); }
@@ -196,7 +88,7 @@
   align-items: center;
   gap: 0.4em;
   padding: 0.22em 0.6em 0.22em 0.45em;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--card);
   color: var(--ink);
   font-style: normal;
@@ -205,7 +97,7 @@
     content: "";
     width: 0.55em;
     height: 0.55em;
-    border-radius: 50%;
+    border-radius: var(--radius-round);
     background: var(--chip-tone, var(--app-blue));
   }
 }
@@ -220,7 +112,7 @@
     content: "";
     width: 0.6em;
     height: 0.6em;
-    border-radius: 50%;
+    border-radius: var(--radius-round);
     background: var(--status-tone, var(--app-gray));
   }
 }
@@ -258,7 +150,7 @@
   margin: 1.1em 1.4em 0.5em !important;
   color: var(--faint);
   font-size: 0.92em;
-  font-weight: 500;
+  font-weight: var(--w-medium);
 }
 
 .piece__meta {
@@ -291,11 +183,11 @@
   place-items: center;
   width: 1.7em;
   height: 1.7em;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--card);
   color: var(--muted);
   font-size: 0.9em;
-  font-weight: 600;
+  font-weight: var(--w-bold);
 }
 
 .piece__step,
@@ -314,7 +206,7 @@
     left: 0.2em;
     width: 0.55em;
     height: 0.55em;
-    border-radius: 50%;
+    border-radius: var(--radius-round);
     background: var(--tone-ok);
   }
 
@@ -351,8 +243,8 @@
   }
 
   small { color: var(--muted); }
-  b { color: var(--ink); font-size: 1.5em; font-weight: 600; letter-spacing: -0.01em; }
-  em { color: var(--status-tone); font-style: normal; font-weight: 500; }
+  b { color: var(--ink); font-size: 1.5em; font-weight: var(--w-bold); letter-spacing: -0.01em; }
+  em { color: var(--status-tone); font-style: normal; font-weight: var(--w-medium); }
 }
 
 .piece__bars {
@@ -379,7 +271,7 @@
 .piece--chat {
   padding: 1.6em 1.6em 1em;
   white-space: normal;
-  font-size: 13px;
+  font-size: var(--t-button);
 
   .piece__caption { margin-inline: 0 !important; }
 }
@@ -415,7 +307,6 @@
   max-width: 30em;
 }
 
-
 .piece__table img { width: 14px; height: 14px; }
 
 /* One purchase across four teams: records on a hairline. */
@@ -448,7 +339,7 @@
     color: var(--ink);
   }
 
-  b { font-weight: 600; }
+  b { font-weight: var(--w-bold); }
   p:last-child { color: var(--muted); }
 
   & + &::before {
@@ -472,13 +363,13 @@
   svg { display: block; width: max(56rem, 100%); }
 
   .area { fill: var(--map-team); }
-  .area-label { fill: var(--faint); font-size: 12px; font-weight: 500; }
+  .area-label { fill: var(--faint); font-size: var(--t-label); font-weight: var(--w-medium); }
   .link { fill: none; stroke: var(--shade-strong); stroke-width: 1; }
   .link.is-on { stroke: var(--app-blue); }
 
-  .node rect { fill: var(--paper); filter: drop-shadow(0 1px 3px var(--scrim)); }
+  .node rect { fill: var(--paper); filter: var(--shadow-node); }
   .node.is-on text { fill: var(--app-blue); }
-  .node text { fill: var(--ink); font-size: 12.5px; }
+  .node text { fill: var(--ink); font-size: var(--t-drawn); }
   .node circle { fill: var(--app-green); }
   .node--worker circle { fill: var(--app-indigo); }
   .node--board circle { fill: var(--app-orange); }
@@ -497,7 +388,7 @@
   flex-direction: column;
   gap: 0.1em;
 
-  b { font-weight: 500; }
+  b { font-weight: var(--w-medium); }
   small { color: var(--faint); }
 }
 
@@ -511,7 +402,7 @@
     background: var(--card);
     color: var(--muted);
     font-style: normal;
-    font-weight: 500;
+    font-weight: var(--w-medium);
   }
 
   .is-on { background: var(--ink); color: var(--paper); }
@@ -534,216 +425,11 @@
     left: 0.15em;
     width: 1em;
     height: 1em;
-    border-radius: 50%;
+    border-radius: var(--radius-round);
     background: var(--paper);
-    box-shadow: 0 1px 2px var(--scrim);
+    box-shadow: var(--shadow-knob);
   }
 
   &.is-on { background: var(--app-green); }
   &.is-on::after { left: auto; right: 0.15em; }
-}
-
-/* Comparison: a grey table with Logven's column raised as a white card running from the header to
-   the foot. Columns are fixed: the job takes 38%, the answers share the rest. */
-.compare__frame {
-  position: relative;
-  margin-top: 0.75rem;
-  border-radius: var(--radius-card);
-  background: var(--card);
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: -0.75rem;
-    bottom: -0.75rem;
-    left: 38%;
-    width: calc(62% / var(--cols));
-    border-radius: var(--radius-menu);
-    background: var(--paper);
-    box-shadow: var(--shadow-soft);
-  }
-}
-
-.compare__table {
-  position: relative;
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  font-size: var(--t-small);
-  line-height: 1.4;
-
-  .compare__job-col { width: 38%; }
-
-  th,
-  td {
-    padding: 1.05rem 1.5rem;
-    color: var(--muted);
-    font-weight: var(--w-text);
-    text-align: left;
-    vertical-align: middle;
-  }
-
-  thead th {
-    padding-block: 1.6rem 1.3rem;
-    color: var(--muted);
-    font-weight: var(--w-strong);
-  }
-
-  thead .compare__us { color: var(--ink); }
-
-  tbody th {
-    padding-left: var(--tile-inset);
-    color: var(--ink);
-    font-size: var(--t-text);
-    line-height: 1.4;
-    text-wrap: pretty;
-  }
-
-  tbody .compare__us { color: var(--ink); }
-}
-
-.compare__name {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-
-  img { flex: none; }
-  .icon-grey { opacity: 0.75; }
-}
-
-.compare__answer {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-}
-
-.compare__words {
-  padding-top: 0.05em;
-  text-wrap: pretty;
-}
-
-.compare__label {
-  display: none;
-}
-
-.compare__mark {
-  flex: none;
-  width: 18px;
-  height: 18px;
-}
-
-.compare__cell--yes .compare__mark {
-  circle { fill: var(--mark-yes); }
-
-  path {
-    fill: none;
-    stroke: var(--paper);
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-}
-
-.compare__cell--part .compare__mark {
-  circle { fill: none; stroke: var(--mark-part); stroke-width: 1.5; }
-  path { fill: var(--mark-part); }
-}
-
-.compare__dash {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  &::before {
-    content: "";
-    width: 10px;
-    height: 2px;
-    border-radius: 1px;
-    background: var(--mark-no);
-  }
-}
-
-.compare__foot {
-  padding-block: 1.4rem 1.6rem;
-}
-
-@media (max-width: 1000px) {
-  .compare__table {
-    th,
-    td { padding-inline: 1rem; }
-
-    tbody th { font-size: var(--t-small); }
-  }
-}
-
-/* Phones: each job stacks, Logven's answer first on its own white row, then the others. */
-@media (max-width: 720px) {
-  .compare__frame {
-    margin-top: 0;
-    padding: 0.25rem 0;
-
-    &::before { display: none; }
-  }
-
-  .compare__table {
-    &,
-    tbody,
-    tfoot,
-    tr,
-    th,
-    td {
-      display: block;
-    }
-
-    colgroup,
-    thead {
-      display: none;
-    }
-
-    tbody tr {
-      padding: 1.1rem 1rem 0.9rem;
-    }
-
-
-    tbody th {
-      padding: 0 0.25rem 0.7rem;
-      font-size: var(--t-text);
-    }
-
-    td {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 0.5rem 0.75rem;
-    }
-
-    tbody td.compare__us {
-      margin-bottom: 0.25rem;
-      border-radius: calc(var(--radius-card) - 2px);
-      background: var(--paper);
-      box-shadow: var(--shadow-lift);
-
-      .compare__label { color: var(--ink); font-weight: var(--w-strong); }
-    }
-
-    tfoot td:not(.compare__us) { display: none; }
-
-    tfoot td.compare__us {
-      padding: 0.5rem 1rem 1rem;
-
-      .button { width: 100%; }
-    }
-  }
-
-  .compare__label {
-    display: block;
-    flex: none;
-    color: var(--muted);
-  }
-
-  .compare__answer {
-    flex-direction: row-reverse;
-    text-align: right;
-  }
 }

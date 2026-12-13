@@ -1,7 +1,7 @@
 .cookie-card {
   --offset: 1rem;
   position: fixed;
-  z-index: 20;
+  z-index: var(--z-cookie);
   right: max(var(--offset), env(safe-area-inset-right));
   bottom: max(var(--offset), env(safe-area-inset-bottom));
   width: min(19rem, 100% - 2 * var(--offset));

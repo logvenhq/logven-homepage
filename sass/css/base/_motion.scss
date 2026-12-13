@@ -6,8 +6,8 @@
   opacity: 0;
   transform: translateY(12px);
   transition:
-    opacity 700ms var(--ease),
-    transform 800ms var(--ease);
+    opacity var(--dur-reveal) var(--ease),
+    transform var(--dur-rise) var(--ease);
 }
 
 .js-reveal [data-reveal].is-in {

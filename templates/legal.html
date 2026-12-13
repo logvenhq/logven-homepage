@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% import "partials/directory-card.html" as directory_list %}
+{% import "partials/macros/directory.html" as directory %}
 
 {% block content %}
   {% if page is defined %}
@@ -32,7 +32,7 @@
       <h1 class="legal__title">{{ section.title }}</h1>
       <p class="legal__lede">{{ section.description }}</p>
     </header>
-    {{ directory_list::entries(items=section.pages) }}
+    {{ directory::entries(items=section.pages) }}
   </div>
   {% endif %}
 {% endblock content %}

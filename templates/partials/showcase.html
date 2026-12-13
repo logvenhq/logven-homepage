@@ -1,5 +1,6 @@
 {#- What the feature gives you: a bento of capabilities. The large cell holds a small piece of the
     app drawn with its own parts; the others carry a custom icon and one sentence. -#}
+{% import "partials/macros/ui.html" as ui %}
 {%- set s = page.extra.showcase %}
 <section class="block showcase" aria-labelledby="showcase-title">
   <div class="container" data-reveal>
@@ -11,7 +12,7 @@
       {%- for f in page.extra.features %}
       <article class="cell{% if f.size %} cell--{{ f.size }}{% endif %}">
         <div class="cell__copy">
-          <img class="cell__icon" src="{{ icons }}{{ f.icon }}.svg" alt="" width="28" height="28">
+          {{ ui::icon(name=f.icon, size=24) }}
           <p class="cell__text"><b>{{ f.title }}.</b> {{ f.text }}</p>
         </div>
         {%- if f.piece %}

@@ -1,0 +1,13 @@
+/* One centred column on a 12-column grid. */
+
+.container,
+.col {
+  width: var(--col);
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}

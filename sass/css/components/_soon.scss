@@ -1,116 +1,34 @@
-/* What's next: an Apple-style strip of cards that scrolls sideways from the column's left edge to the
-   window's right edge, paged by round buttons. Each card: the app's icon, a Soon badge, a name and a
-   line. */
-
-.soon-strip__top {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 2rem;
-  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
-}
-
-.soon-strip__intro {
-  margin-top: 0.75rem;
-  color: var(--muted);
-}
+/* What's next: square cards in a carousel. Each card: the app's icon at the top, then a Soon badge,
+   a name and a line at the bottom. Feature pages reuse them for related pages. */
 
 .soon-strip__track {
   grid-auto-columns: clamp(15rem, 22vw, 19rem);
 }
 
-/* Square cards: the icon at the top, the badge, name and line at the bottom. */
 .soon {
   display: grid;
   grid-template-rows: 1fr auto auto auto;
   aspect-ratio: 1;
   padding: 2rem 1.75rem;
-  border-radius: var(--radius-card);
-  background: var(--card);
+  @include card;
   scroll-snap-align: start;
-}
 
-.soon__icon {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.soon__badge {
-  justify-self: start;
-  margin: 0 0 0.75rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  color: var(--soon-ink);
-  background: var(--soon-bg);
-  font-size: var(--t-label);
-  font-weight: var(--w-strong);
+  .soon-badge {
+    margin: 0 0 0.75rem;
+  }
 }
 
 .soon__name {
   margin: 0 0 0.4rem;
-  color: var(--ink);
-  font-size: var(--t-text);
-  font-weight: var(--w-strong);
+  @include text-name;
   letter-spacing: -0.01em;
 }
 
 .soon__text {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--t-small);
-  line-height: var(--lh-text);
-  text-wrap: pretty;
-}
-
-/* Round grey paging buttons, shared by every carousel. */
-.carousel-nav {
-  display: flex;
-  flex: none;
-  gap: 0.5rem;
-}
-
-.carousel-nav__btn {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--card);
-  color: var(--ink);
-  cursor: pointer;
-  transition: background-color var(--feedback), color var(--feedback), transform var(--feedback);
-
-  &:hover:not(:disabled) {
-    background: var(--shade);
-  }
-
-  &:active:not(:disabled) {
-    transform: scale(0.94);
-  }
-
-  &:disabled {
-    color: var(--faint);
-    cursor: default;
-  }
-
-  svg {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+  @include text-note;
 }
 
 @media (max-width: 720px) {
-  .soon-strip__top .carousel-nav {
-    display: none;
-  }
-
   .soon-strip__track {
     grid-auto-columns: 78vw;
   }

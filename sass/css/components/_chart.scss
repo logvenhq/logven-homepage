@@ -13,8 +13,8 @@
 
 .chart__value {
   color: var(--ink);
-  font-size: 40px;
-  font-weight: 500;
+  font-size: var(--t-figure);
+  font-weight: var(--w-medium);
   line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -22,8 +22,8 @@
   small {
     margin-left: 0.4em;
     color: var(--muted);
-    font-size: 12px;
-    font-weight: 500;
+    font-size: var(--t-label);
+    font-weight: var(--w-medium);
     letter-spacing: 0;
     vertical-align: 0.9em;
   }
@@ -32,7 +32,7 @@
 .chart__label {
   margin-top: 10px !important;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--t-label);
 }
 
 .chart__key {
@@ -42,7 +42,7 @@
   padding: 0;
   list-style: none;
   color: var(--faint);
-  font-size: 11px;
+  font-size: var(--t-caption);
   white-space: nowrap;
 
   li {
@@ -55,7 +55,7 @@
     content: "";
     width: 6px;
     height: 6px;
-    border-radius: 2px;
+    border-radius: var(--radius-swatch);
     background: var(--swatch);
   }
 }

@@ -1,0 +1,26 @@
+{#- The site's shared markup. Import with {% import "partials/macros/ui.html" as ui %}. -#}
+
+{#- An app icon from images/icons/: 20px by default, 24px with size=24. -#}
+{% macro icon(name, size=20, class="") -%}
+<img class="icon{% if size == 24 %} icon--lg{% endif %}{% if class %} {{ class }}{% endif %}" src="{{ get_url(path='images/icons/' ~ name ~ '.svg') }}" alt="" width="{{ size }}" height="{{ size }}">
+{%- endmacro %}
+
+{#- A real capture from images/captures/, its size read from the file. -#}
+{% macro capture(src, alt) -%}
+{%- set path = "images/captures/" ~ src ~ ".webp" -%}
+{%- set meta = get_image_metadata(path=path) -%}
+<img src="{{ get_url(path=path, cachebust=true) }}" width="{{ meta.width }}" height="{{ meta.height }}" fetchpriority="high" decoding="async" alt="{{ alt }}">
+{%- endmacro %}
+
+{#- A carousel's round paging buttons (static/js/site.js). -#}
+{% macro carousel_nav() -%}
+<div class="carousel-nav">
+  <button class="carousel-nav__btn" type="button" data-prev aria-label="Previous" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+  <button class="carousel-nav__btn" type="button" data-next aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+</div>
+{%- endmacro %}
+
+{#- The Soon badge. -#}
+{% macro soon(tag="i") -%}
+<{{ tag }} class="soon-badge">Soon</{{ tag }}>
+{%- endmacro %}

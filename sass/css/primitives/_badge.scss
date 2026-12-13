@@ -1,0 +1,38 @@
+/* Status labels with a coloured dot, sized off the text around them. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.32em 0.65em;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font-size: 0.86em;
+  font-style: normal;
+  font-weight: var(--w-medium);
+  line-height: 1;
+
+  &::before {
+    content: "";
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: var(--radius-round);
+    background: var(--status-tone, var(--faint));
+  }
+}
+
+.badge--ok { --status-tone: var(--tone-ok); }
+.badge--info { --status-tone: var(--tone-info); }
+.badge--warn { --status-tone: var(--tone-warn); }
+.badge--bad { --status-tone: var(--tone-bad); }
+
+/* The Soon badge: the only accent besides the app's colours. */
+.soon-badge {
+  justify-self: start;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  color: var(--soon-ink);
+  background: var(--soon-bg);
+  font-size: var(--t-label);
+  font-style: normal;
+  font-weight: var(--w-strong);
+}

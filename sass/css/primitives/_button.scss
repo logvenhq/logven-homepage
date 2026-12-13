@@ -1,0 +1,49 @@
+/* Buttons, as in the app (.btn): 28px tall, 7px corners, 13px medium type, a slight press on click.
+   Primary is the app's blue and lightens on hover; .button--tint is the secondary, a grey that
+   darkens one step on hover. Every button on the site is one of these two. */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-button);
+  color: var(--paper);
+  background: var(--button-primary);
+  font-size: var(--t-button);
+  font-weight: var(--w-button);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--feedback),
+    color var(--feedback),
+    transform var(--feedback);
+
+  &:hover { background: var(--button-primary-hover); }
+  &:active { transform: scale(0.96); }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.button--tint {
+  color: var(--ink);
+  background: var(--button-secondary);
+
+  &:hover { background: var(--button-secondary-hover); }
+}

@@ -1,6 +1,7 @@
 {#- The comparison: one row per job. Logven's column is a raised white card over the grey table,
     the others carry their own grey glyph. A cell is "yes", "part" or "no", optionally followed by
     "|" and a few words. On phones each job stacks, Logven's answer first on white. -#}
+{% import "partials/macros/ui.html" as ui %}
 {%- set c = page.extra.compare %}
 {%- set names = c.columns | map(attribute="name") %}
 <section class="block compare" aria-labelledby="compare-title">
@@ -16,9 +17,9 @@
         <thead>
           <tr>
             <th scope="col"><span class="visually-hidden">Job</span></th>
-            <th scope="col" class="compare__us"><span class="compare__name"><img src="{{ icons }}{{ page.extra.icon }}.svg" alt="" width="24" height="24">Logven</span></th>
+            <th scope="col" class="compare__us"><span class="compare__name">{{ ui::icon(name=page.extra.icon, size=24) }}Logven</span></th>
             {%- for col in c.columns %}
-            <th scope="col"><span class="compare__name"><img class="icon-grey" src="{{ icons }}{{ col.icon }}.svg" alt="" width="20" height="20">{{ col.name }}</span></th>
+            <th scope="col"><span class="compare__name">{{ ui::icon(name=col.icon, class="icon-grey") }}{{ col.name }}</span></th>
             {%- endfor %}
           </tr>
         </thead>

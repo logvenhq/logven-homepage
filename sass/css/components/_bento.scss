@@ -14,8 +14,7 @@
   grid-column: span 4;
   min-height: 31rem;
   overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--card);
+  @include card;
   scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
@@ -30,28 +29,25 @@
 
 .tile__copy {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-raised);
   padding: var(--tile-inset);
 }
 
 .tile__icon {
-  width: 1.5rem;
-  height: 1.5rem;
   margin-bottom: 0.9rem;
 }
 
 .tile__text {
   max-width: 26rem;
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--t-text);
-  line-height: var(--lh-text);
-  letter-spacing: -0.005em;
-  text-wrap: pretty;
+  @include text-card;
 
-  b {
-    color: var(--ink);
-    font-weight: var(--w-strong);
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.18em;
+
+    &:hover { text-decoration-color: currentColor; }
   }
 }
 
@@ -78,7 +74,7 @@
 .tile__shot::after {
   @include lens;
   inset: 0;
-  z-index: 1;
+  z-index: var(--z-raised);
   --blur-bottom: linear-gradient(to bottom, transparent 65%, var(--ink));
   mask-image: var(--blur-bottom), linear-gradient(to right, transparent 70%, var(--ink));
 }
@@ -143,57 +139,4 @@
   .tile__shot--worker img {
     width: 230%;
   }
-}
-
-.trio {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.75rem, 1.2vw, 1.25rem);
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-}
-
-.trio__item {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  text-align: center;
-
-  .icon-grey {
-    opacity: 0.62;
-    width: 1.5rem;
-    height: 1.5rem;
-    margin-bottom: 0.9rem;
-  }
-
-  h3 {
-    margin: 0 0 0.4rem;
-    color: var(--ink);
-    font-size: var(--t-text);
-    font-weight: var(--w-strong);
-  }
-
-  p {
-    max-width: 18rem;
-    margin: 0;
-    color: var(--muted);
-    font-size: var(--t-small);
-    line-height: var(--lh-text);
-    text-wrap: pretty;
-  }
-}
-
-@media (max-width: 720px) {
-  .trio {
-    grid-template-columns: 1fr;
-    row-gap: 2rem;
-  }
-}
-
-.tile__text a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 0.18em;
-
-  &:hover { text-decoration-color: currentColor; }
 }

@@ -1,0 +1,16 @@
+/* The app's icons, small and without shadow: 20px in lists and menus, 24px on cards. In colour by
+   default; .icon-grey makes a flat light grey silhouette. */
+.icon {
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+}
+
+.icon--lg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}
+
+.icon-grey {
+  filter: brightness(0) invert(0.8);
+}

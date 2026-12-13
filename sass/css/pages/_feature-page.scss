@@ -19,7 +19,7 @@
     text-align: left;
 
     .s-hero__title {
-      font-size: clamp(26px, 2.4vw, 36px);
+      font-size: var(--t-hero-feature);
       line-height: 1.2;
       letter-spacing: -0.02em;
       text-wrap: balance;
@@ -40,7 +40,7 @@
 
   .feature-hero__copy {
     position: relative;
-    z-index: 1;
+    z-index: var(--z-raised);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -68,7 +68,7 @@
       height: auto;
       border-radius: var(--radius-card);
       background: var(--paper);
-      box-shadow: var(--shadow-window);
+      box-shadow: var(--shadow-soft);
     }
 
     &::after {
@@ -86,7 +86,7 @@
     mask-image: linear-gradient(to bottom, var(--ink) 76%, transparent);
 
     &::after {
-      z-index: 2;
+      z-index: var(--z-over);
       mask-image: linear-gradient(to bottom, transparent 78%, var(--ink));
     }
 
@@ -94,7 +94,7 @@
       position: absolute;
       bottom: 0;
       right: 7%;
-      z-index: 1;
+      z-index: var(--z-raised);
       width: min(64cqw, 52svh);
     }
 
@@ -149,24 +149,8 @@
     }
   }
 
-  /* The way back: the page's icon and name above the title, plain text. */
-  .feature-page__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
+  .eyebrow {
     margin-bottom: 14px;
-    color: var(--muted);
-    font-size: var(--t-small);
-    font-weight: var(--w-strong);
-    text-decoration: none;
-    transition: color var(--feedback);
-
-    img {
-      width: 20px;
-      height: 20px;
-    }
-
-    &:hover { color: var(--ink); }
   }
 
   /* Related pages: the roadmap's cards, the whole card a link. */

@@ -1,3 +1,4 @@
+{% import "partials/macros/ui.html" as ui %}
 {% set meta_title = config.title ~ " — " ~ config.extra.tagline %}
 {% set meta_description = config.description %}
 {% set url = current_url | default(value=config.base_url ~ "/") %}
@@ -50,7 +51,7 @@
           <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
       </summary>
-      <img src="{{ icons }}cookie.svg" width="24" height="24" alt="">
+      {{ ui::icon(name="cookie", size=24) }}
       <strong>Our only cookie.</strong>
       <p>We don’t track your visit.</p>
     </details>

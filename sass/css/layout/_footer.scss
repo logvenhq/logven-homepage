@@ -1,134 +1,6 @@
-.s-hero {
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-}
-
-.s-hero--page {
-  max-width: 800px;
-}
-
-.s-hero__title {
-  margin: 0;
-  color: var(--ink);
-  font-size: var(--t-display);
-  font-weight: var(--w-strong);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-.s-hero__body {
-  max-width: 32rem;
-  margin: 1.25rem auto 0;
-  color: var(--muted);
-  font-size: var(--t-text);
-  line-height: var(--lh-text);
-  letter-spacing: -0.005em;
-  text-wrap: balance;
-}
-
-.s-hero .actions {
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 2rem;
-}
-
-.s-hero--home {
-  padding-top: calc(var(--header-height) + 6px + clamp(2.5rem, 6svh, 4.5rem));
-
-  .s-hero__title {
-    font-size: clamp(24px, 2.2vw, 28px);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-
-  .s-hero__body {
-    max-width: 48ch;
-    margin-top: 10px;
-    line-height: 1.45;
-  }
-
-  .actions { margin-top: 20px; }
-}
-
-/* Let the capture extend evenly past the text column, up to its native 2x size. */
-.s-hero__preview {
-  align-self: center;
-  width: calc(var(--hero-width) + 2 * var(--hero-pad));
-  padding: 3rem var(--hero-pad) 0;
-  margin-top: calc(6px + clamp(0rem, 5svh - 3rem, 1rem));
-  mask-image: linear-gradient(to bottom, var(--ink) 70%, transparent 98%);
-}
-
-.s-hero__window {
-  position: relative;
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-window);
-
-  img {
-    width: 100%;
-    height: auto;
-    border-radius: inherit;
-  }
-
-  &::after {
-    @include lens(3px);
-    inset: 72% 0 0;
-    mask-image: linear-gradient(to bottom, transparent, var(--ink));
-  }
-}
-
-@media (max-width: 1000px) {
-  .s-hero__preview {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .s-hero__window { min-width: 960px; }
-}
-
-/* The site's small app buttons: the hero's and the header's. */
-.s-hero .button,
-.gnav .button {
-  height: 28px;
-  padding: 0 12px;
-  border-radius: 7px;
-  font-size: var(--t-button);
-  font-weight: var(--w-button);
-}
-
-/* Words fade in from a blur, one after another (set up in site.js). */
-.s-hero__title .word {
-  display: inline-block;
-}
-
-.js-words .s-hero__title .word {
-  animation: s-word-in 0.7s ease-out both;
-}
-
-@keyframes s-word-in {
-  from {
-    opacity: 0;
-    filter: blur(8px);
-  }
-
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
-}
-
-
-@media (max-width: 720px) {
-  .s-hero__window { min-width: 760px; }
-  .s-hero__preview { padding-top: 2rem; }
-}
-
 /* A brand rail and three stacks of links, aligned with the legal row below. */
 .s-foot {
   --footer-rail: 26%;
-  --footer-icon-size: 20px;
   margin-top: clamp(4rem, 7vw, 7rem);
   background: var(--wash);
   color: var(--text);
@@ -170,8 +42,6 @@
     width: auto;
     height: 32px;
   }
-
-  .logo__word { fill: currentColor; }
 }
 
 .s-foot__blurb {
@@ -208,11 +78,6 @@
     padding-block: 4px;
   }
 
-  img {
-    flex: none;
-    width: var(--footer-icon-size);
-    height: var(--footer-icon-size);
-  }
 }
 
 .s-foot__end {

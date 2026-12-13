@@ -45,7 +45,7 @@
     @include lens;
     inset-block: 0;
     width: 14%;
-    z-index: 1;
+    z-index: var(--z-raised);
     mask-image: linear-gradient(to right, var(--ink), transparent);
   }
 

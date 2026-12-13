@@ -1,0 +1,57 @@
+/* Sections: the page's vertical rhythm and the heads above their content. */
+
+.story {
+  position: relative;
+  z-index: var(--z-over);
+}
+
+.block {
+  padding-block: clamp(3rem, 5.5vw, 5rem);
+}
+
+/* A title with a control on the right of the same row: a carousel's paging or a switch. */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.25rem 2rem;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.section-head__intro {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+/* Title on the left half, short intro on the right half. */
+.section-top {
+  row-gap: 1rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.section-top__title {
+  grid-column: 1 / 7;
+}
+
+.section-top__intro {
+  grid-column: 7 / -1;
+  color: var(--muted);
+}
+
+/* A short centred statement. */
+.lake-copy {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 40rem;
+  text-align: center;
+
+  .block__body {
+    max-width: none;
+  }
+}
+
+.lake-map {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}

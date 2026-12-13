@@ -4,8 +4,10 @@
   const root = document.documentElement;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const cookieCard = document.querySelector(".cookie-card");
-  if (cookieCard) {
+  // The cookie notice stays closed for the session once dismissed.
+  function cookieNotice() {
+    const cookieCard = document.querySelector(".cookie-card");
+    if (!cookieCard) return;
     const key = "logven.cookieNoticeDismissed";
     const restoreNotice = () => {
       try {
@@ -22,8 +24,9 @@
   }
 
   // Start narrow screens on the dashboard, with both sidebars a swipe away.
-  const preview = document.querySelector(".s-hero__preview");
-  if (preview) {
+  function heroPreview() {
+    const preview = document.querySelector(".s-hero__preview");
+    if (!preview) return;
     // The left sidebar occupies one sixth of the capture. Keep the greeting in view.
     const capture = preview.querySelector(".s-hero__window");
     const dashboard = capture.offsetLeft - preview.offsetLeft + capture.clientWidth / 6;
@@ -31,8 +34,10 @@
   }
 
   // Hero: the title's words fade in one after another.
-  const title = document.querySelector("[data-words]");
-  if (title && !still) {
+  function wordFade() {
+    if (still) return;
+    const title = document.querySelector("[data-words]");
+    if (!title) return;
     title.setAttribute("aria-label", title.textContent.trim());
     let i = 0;
     const split = (text) =>
@@ -56,8 +61,9 @@
   // its height, its lines fade down in turn, and the page blurs. Moving to another menu swaps the
   // flyout and resizes; leaving the header closes it. Phones: the button opens every link full
   // screen, and a menu opens as its own screen with a back button.
-  const head = document.querySelector("[data-head]");
-  if (head) {
+  function header() {
+    const head = document.querySelector("[data-head]");
+    if (!head) return;
     // Switch columns as the top of the viewport reaches the window’s fade.
     const hero = document.querySelector(".s-hero--home");
     if (hero && "IntersectionObserver" in window) {
@@ -202,8 +208,9 @@
 
   // Prices roll like an odometer when the billing period changes: each digit is a column of 0–9
   // that slides to its new value, one after another. Without JS the CSS swaps the two values.
-  const pricing = document.querySelector(".pricing");
-  if (pricing) {
+  function rollingPrices() {
+    const pricing = document.querySelector(".pricing");
+    if (!pricing) return;
     const rolls = [...pricing.querySelectorAll(".plan__price")].flatMap((p) => {
       const annual = p.querySelector('[data-billing="annual"]');
       const monthly = p.querySelector('[data-billing="monthly"]');
@@ -233,42 +240,54 @@
     pricing.addEventListener("change", () => set(checked()));
   }
 
-  // Each section fades up as one block as it scrolls in; its title's underline draws in with it.
-  const sections = new Set();
-  document.querySelectorAll("[data-reveal], .block__title strong, .cta__title strong").forEach((el) => {
-    const s = el.closest("section, [data-reveal]");
-    if (s) sections.add(s.closest("section") || s);
-  });
-  if (sections.size && "IntersectionObserver" in window) {
-    root.classList.add("js-reveal");
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          e.target.classList.add("is-in");
-          e.target.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-in"));
-          io.unobserve(e.target);
-        }),
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 },
-    );
-    sections.forEach((el) => io.observe(el));
+  // Each section fades up as one block as it scrolls in.
+  function reveal() {
+    const sections = new Set();
+    document.querySelectorAll("[data-reveal], .block__title strong, .cta__title strong").forEach((el) => {
+      const s = el.closest("section, [data-reveal]");
+      if (s) sections.add(s.closest("section") || s);
+    });
+    if (sections.size && "IntersectionObserver" in window) {
+      root.classList.add("js-reveal");
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("is-in");
+            e.target.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-in"));
+            io.unobserve(e.target);
+          }),
+        { rootMargin: "0px 0px -10% 0px", threshold: 0.05 },
+      );
+      sections.forEach((el) => io.observe(el));
+    }
   }
 
   // Move one card at a time in each carousel.
-  document.querySelectorAll("[data-carousel]").forEach((box) => {
-    const track = box.querySelector("[data-track]");
-    const prev = box.querySelector("[data-prev]");
-    const next = box.querySelector("[data-next]");
-    const gap = () => parseFloat(getComputedStyle(track).columnGap) || 24;
-    const step = () => (track.querySelector("li")?.getBoundingClientRect().width ?? 300) + gap();
-    const sync = () => {
-      prev.disabled = track.scrollLeft < 4;
-      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
-    };
-    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: still ? "auto" : "smooth" }));
-    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: still ? "auto" : "smooth" }));
-    track.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-    sync();
-  });
+  function carousels() {
+    document.querySelectorAll("[data-carousel]").forEach((box) => {
+      const track = box.querySelector("[data-track]");
+      const prev = box.querySelector("[data-prev]");
+      const next = box.querySelector("[data-next]");
+      const gap = () => parseFloat(getComputedStyle(track).columnGap) || 24;
+      const step = () => (track.querySelector("li")?.getBoundingClientRect().width ?? 300) + gap();
+      const sync = () => {
+        prev.disabled = track.scrollLeft < 4;
+        next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+      };
+      prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: still ? "auto" : "smooth" }));
+      next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: still ? "auto" : "smooth" }));
+      track.addEventListener("scroll", sync, { passive: true });
+      window.addEventListener("resize", sync);
+      sync();
+    });
+  }
+
+  cookieNotice();
+  heroPreview();
+  wordFade();
+  header();
+  rollingPrices();
+  reveal();
+  carousels();
 })();

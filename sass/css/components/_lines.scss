@@ -36,7 +36,7 @@
 
 /* Like housekeeping's wires before the check: short dashes, a shade darker. */
 .lines__wire--dashed {
-  stroke: color-mix(in srgb, var(--faint) 45%, var(--shade-strong));
+  stroke: var(--wire-dashed);
   stroke-dasharray: 3 4;
 }
 

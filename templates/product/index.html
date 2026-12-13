@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% import "partials/directory-card.html" as catalog %}
+{% import "partials/macros/directory.html" as directory %}
 
 {% block content %}
   <div class="col directory">
@@ -11,11 +11,11 @@
       <div class="directory__groups" style="--entries: {{ [tools | length, platform | length] | sort | last }}">
         <section>
           <h2>Tools</h2>
-          {{ catalog::entries(items=tools) }}
+          {{ directory::entries(items=tools) }}
         </section>
         <section>
           <h2>Platform</h2>
-          {{ catalog::entries(items=platform) }}
+          {{ directory::entries(items=platform) }}
         </section>
       </div>
     </div>

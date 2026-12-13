@@ -1,3 +1,4 @@
+{% import "partials/macros/ui.html" as ui %}
 <footer id="footer" class="s-foot">
   <div class="col s-foot__inner">
     <div class="s-foot__top">
@@ -15,7 +16,7 @@
         </h2>
         {% for item in group %}
         <a href="{{ item.permalink | safe }}"{% if here == item.path %} aria-current="page"{% endif %}>
-          <img src="{{ icons }}{{ item.extra.icon }}.svg" alt="" width="20" height="20">{{ item.title }}
+          {{ ui::icon(name=item.extra.icon) }}{{ item.title }}
         </a>
         {% endfor %}
       </div>

@@ -1,4 +1,4 @@
-/* "Every source comes in": four bento tiles (see _bento.scss) whose pieces are drawn in HTML with
+/* "Every source comes in": four bento tiles (components/_bento.scss) whose pieces are drawn in HTML with
    the app's own parts instead of captured. They sit, bleed and fade exactly like the bento's
    captures. Everything inside is sized in em off one small size, as if seen from a little away. */
 
@@ -21,7 +21,7 @@
   overflow: hidden;
   background: var(--paper);
   color: var(--text);
-  font-size: 11px;
+  font-size: var(--t-caption);
   line-height: 1.3;
 
   p { margin: 0; }
@@ -44,7 +44,7 @@
   grid-template-columns: 1.1fr 1.4fr 1fr 0.8fr 0.7fr 1fr;
   grid-auto-rows: 2.15em;
   align-content: start;
-  font-size: 11.5px;
+  font-size: var(--t-drawn-sm);
   white-space: nowrap;
 
   > * {
@@ -60,7 +60,7 @@
 
   b {
     color: var(--faint);
-    font-weight: 400;
+    font-weight: var(--w-text);
   }
 
   b i {
@@ -89,7 +89,7 @@
       flex: none;
       width: 0.615em;
       height: 0.615em;
-      border-radius: 50%;
+      border-radius: var(--radius-round);
       background: var(--status-tone, var(--app-gray));
     }
   }
@@ -113,7 +113,7 @@
     min-height: 2.6em;
     color: var(--faint);
     font-size: 0.88em;
-    font-weight: 500;
+    font-weight: var(--w-medium);
   }
 
   .is-key { color: var(--ink); }
@@ -125,33 +125,6 @@
 }
 
 .mock__table--orders { grid-template-columns: repeat(4, max-content); }
-
-/* Status labels with a coloured dot. */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-  padding: 0.32em 0.65em;
-  border-radius: 999px;
-  color: var(--text);
-  font-size: 0.86em;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 1;
-
-  &::before {
-    content: "";
-    width: 0.45em;
-    height: 0.45em;
-    border-radius: 50%;
-    background: var(--status-tone, var(--faint));
-  }
-}
-
-.badge--ok { --status-tone: var(--tone-ok); }
-.badge--info { --status-tone: var(--tone-info); }
-.badge--warn { --status-tone: var(--tone-warn); }
-.badge--bad { --status-tone: var(--tone-bad); }
 
 /* The app's tab track. */
 .mock__tabs {
@@ -168,7 +141,7 @@
     padding: 0.42em 0.8em;
     border-radius: calc(var(--radius-card) - 2px);
     color: var(--muted);
-    font-weight: 500;
+    font-weight: var(--w-medium);
   }
 
   .is-on {
@@ -209,7 +182,7 @@
   gap: 0.25em 0.75em;
   text-wrap: balance;
 
-  b { color: var(--ink); font-weight: 600; }
+  b { color: var(--ink); font-weight: var(--w-bold); }
   span { color: var(--faint); }
 }
 
@@ -217,12 +190,12 @@
   margin: 1.2em 0 0.9em;
   color: var(--ink);
   font-size: 1.55em;
-  font-weight: 500;
+  font-weight: var(--w-medium);
   letter-spacing: -0.01em;
 }
 
 .paper .paper__text { color: var(--muted); }
-.paper .paper__text b { color: var(--ink); font-weight: 500; }
+.paper .paper__text b { color: var(--ink); font-weight: var(--w-medium); }
 .paper .paper__text + .paper__text { margin-top: 0.8em; }
 
 /* The terminal enters from the tile's top left, running off both edges with its bottom-right corner
@@ -257,7 +230,7 @@
   padding: 1.2em 1.4em;
   background: var(--term);
   color: var(--term-ink);
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 0.95em;
   line-height: 1.85;
   white-space: pre;
@@ -286,7 +259,7 @@
   /* The window runs off the right and the bottom, its table filling it, no fade. */
   .mock {
     width: calc(100% - var(--tile-inset) + 1.75rem);
-    font-size: 12px;
+    font-size: var(--t-label);
   }
 
   .mock__table--orders {

@@ -1,0 +1,4 @@
+/* The inline Logven lockup: the wordmark takes the text colour, the star its gradient. */
+.logo__word { fill: currentColor; }
+.logo__stop--top { stop-color: var(--logo-top); }
+.logo__stop--bottom { stop-color: var(--logo-bottom); }

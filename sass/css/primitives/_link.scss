@@ -1,0 +1,12 @@
+/* A plain link with an arrow: ink, grey on hover. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--ink);
+  font-size: var(--t-small);
+  text-decoration: none;
+  transition: color var(--feedback);
+
+  &:hover { color: var(--muted); }
+}

@@ -33,7 +33,7 @@
 
 /* Short dashes are fainter than solid lines, so they take a darker grey. */
 .tidy__wire--before {
-  stroke: color-mix(in srgb, var(--faint) 45%, var(--shade-strong));
+  stroke: var(--wire-dashed);
 }
 
 .tidy__ring {
@@ -68,7 +68,7 @@
 /* After the check: the cells of the sheet the lanes become. */
 .tidy__cells text {
   fill: var(--text);
-  font-size: 12px;
+  font-size: var(--t-label);
   dominant-baseline: central;
   font-variant-numeric: tabular-nums;
 }
@@ -93,7 +93,7 @@
 /* Notes in small type, each on the end of its tick. */
 .tidy__marks {
   position: absolute;
-  z-index: 1;
+  z-index: var(--z-raised);
   inset: 0;
   margin: 0;
   padding: 0;

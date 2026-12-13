@@ -1,0 +1,7 @@
+/* Phones: every grid child spans the full width. Imported after the components so it wins over
+   their column placements. */
+@media (max-width: 760px) {
+  .grid > * {
+    grid-column: 1 / -1;
+  }
+}
