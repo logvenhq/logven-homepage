@@ -12,7 +12,7 @@
 
   {#- The stage: the real app on a soft wallpaper, in a light browser window, like a shots.so mockup.
       The window tilts upright as it scrolls in (site.js). -#}
-  <section class="col stage" aria-label="Logven in use" data-tilt>
+  <section class="col stage" aria-label="Logven in use" data-reveal>
     <div class="stage__scene">
       <figure class="stage__window">
         <div class="stage__bar" aria-hidden="true"><i></i><i></i><i></i><span class="stage__url">app.logven.com</span></div>
@@ -76,7 +76,7 @@
             </div>
             <div class="tile__shot tile__shot--sheet"><img src="{{ get_url(path='images/home/app-sheet.webp', cachebust=true) }}" width="2320" height="1300" loading="lazy" decoding="async" alt="A Stock Levels sheet: stores, markets, SKUs, units on hand and reorder points."></div>
           </article>
-          <article id="assistant" class="tile tile--tall" data-reveal style="--i: 1">
+          <article id="assistant" class="tile tile--tall" data-reveal>
             <div class="tile__copy">
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/agent-cursor.svg" alt="" width="44" height="44">
               <p class="tile__text"><b>Assistant.</b> Ask about your data in plain words. It answers from your sheets and drafts a plan you check before anything is built.</p>
@@ -90,14 +90,14 @@
             </div>
             <div class="tile__shot tile__shot--worker"><img src="{{ get_url(path='images/home/app-worker.webp', cachebust=true) }}" width="2320" height="1200" loading="lazy" decoding="async" alt="The Store Replenishment worker: its goal, the data it reads, its approach and the sheets it may use."></div>
           </article>
-          <article id="boards" class="tile" data-reveal style="--i: 1">
+          <article id="boards" class="tile" data-reveal>
             <div class="tile__copy">
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/boards-cube.svg" alt="" width="44" height="44">
               <p class="tile__text"><b>Boards.</b> Charts and numbers from your sheets, built from one sentence.</p>
             </div>
             <div class="tile__shot tile__shot--board"><img src="{{ get_url(path='images/home/app-board.webp', cachebust=true) }}" width="1240" height="766" loading="lazy" decoding="async" alt="A board chart the Assistant built: late home deliveries by market, Sweden first."></div>
           </article>
-          <article id="runs" class="tile" data-reveal style="--i: 2">
+          <article id="runs" class="tile" data-reveal>
             <div class="tile__copy">
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/runs-ticket.svg" alt="" width="44" height="44">
               <p class="tile__text"><b>Runs.</b> Every run shows what went in and what came out, step by step.</p>
@@ -348,11 +348,11 @@
           <h3>On your own servers</h3>
           <p>Logven runs inside your network, next to the data it reads.</p>
         </div>
-        <div class="trio__card" data-reveal style="--i: 1">
+        <div class="trio__card" data-reveal>
           <h3>Or in our European cloud</h3>
           <p>Hosted in Europe, with European data residency.</p>
         </div>
-        <div class="trio__card" data-reveal style="--i: 2">
+        <div class="trio__card" data-reveal>
           <h3>Small, private models</h3>
           <p>Models small enough to run beside your data. Nothing goes to someone else’s AI.</p>
         </div>

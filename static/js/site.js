@@ -160,43 +160,29 @@
     window.addEventListener("resize", () => !phone.matches && hide());
   }
 
-  // Sections rise into place as they scroll in.
-  const reveals = document.querySelectorAll("[data-reveal]");
-  if (reveals.length && "IntersectionObserver" in window) {
+  // Each section fades up as one block as it scrolls in; its title's underline draws in with it.
+  const sections = new Set();
+  document.querySelectorAll("[data-reveal], .block__title strong, .cta__title strong").forEach((el) => {
+    const s = el.closest("section, [data-reveal]");
+    if (s) sections.add(s.closest("section") || s);
+  });
+  if (sections.size && "IntersectionObserver" in window) {
     root.classList.add("js-reveal");
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
           e.target.classList.add("is-in");
+          e.target.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-in"));
           io.unobserve(e.target);
         }),
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 },
     );
-    reveals.forEach((el) => io.observe(el));
+    sections.forEach((el) => io.observe(el));
   }
 
-  // The stage's window tilts upright as it scrolls into view.
-  const stages = document.querySelectorAll("[data-tilt]");
-  if (stages.length && !still) {
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const vh = window.innerHeight;
-      stages.forEach((s) => {
-        const top = s.getBoundingClientRect().top;
-        const p = Math.min(1, Math.max(0, (vh - top) / (vh * 0.75)));
-        s.style.setProperty("--p", p.toFixed(3));
-      });
-    };
-    const ask = () => {
-      if (!ticking) requestAnimationFrame(update);
-      ticking = true;
-    };
-    window.addEventListener("scroll", ask, { passive: true });
-    window.addEventListener("resize", ask);
-    update();
-  }
+
+
 
   // Carousels: the beliefs strip and the roadmap page one card at a time.
   document.querySelectorAll("[data-carousel]").forEach((box) => {

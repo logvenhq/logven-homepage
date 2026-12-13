@@ -1,14 +1,7 @@
-/* The stage: the real app in a light browser window on a soft wallpaper, like a shots.so mockup.
-   The window rises and tilts upright as it scrolls in (--p, 0 to 1, from site.js). */
+/* The stage: the real app in a light browser window on a soft wallpaper, like a shots.so mockup. */
 
 .stage {
-  --p: 1;
   margin-top: clamp(1rem, 3vw, 2.5rem);
-  perspective: 2400px;
-}
-
-.js .stage {
-  --p: 0;
 }
 
 .stage__scene {
@@ -26,9 +19,6 @@
   border-radius: var(--radius-card);
   background: var(--paper);
   box-shadow: var(--shadow-wide);
-  transform-origin: 50% 0;
-  transform: translateY(calc((1 - var(--p)) * 3rem)) rotateX(calc((1 - var(--p)) * 10deg)) scale(calc(0.94 + var(--p) * 0.06));
-  will-change: transform;
 
   img {
     width: 100%;
