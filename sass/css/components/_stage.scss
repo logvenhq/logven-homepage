@@ -130,3 +130,9 @@
     margin-left: -10%;
   }
 }
+
+/* The automations section's code window: the same fade, a little narrower. */
+.code-window {
+  max-width: 60rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}

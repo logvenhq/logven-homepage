@@ -1,29 +1,21 @@
-/* Header: one frosted bar across the window, its content in the column, like apple.com. Clear over
-   the hero's photo on wide screens, frosted with a hairline once the page scrolls or a menu opens.
-   Product and Resources open one shared panel that resizes and slides between them (site.js). */
+/* Header: one frosted bar across the window, its content in the column, like apple.com. It blurs
+   the top of the hero's photo as the old header did; a hairline appears once the page scrolls or a
+   menu opens. Product and Resources open one shared panel that resizes and slides between them
+   (site.js). */
 
 .s-head {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease);
+  background: var(--frost);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  transition: box-shadow 300ms var(--ease);
 }
 
 .is-scrolled .s-head,
 .s-head.is-open {
-  background: var(--frost);
   box-shadow: 0 1px 0 var(--line);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-}
-
-/* Narrower screens: the photo runs under the nav, so the bar is frosted from the start. */
-@media (max-width: 1200px) {
-  .s-head {
-    background: var(--frost);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-  }
 }
 
 .s-head__bar {

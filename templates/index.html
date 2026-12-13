@@ -265,6 +265,10 @@
             <li class="lines__mark" data-side="below" style="--x: 66.67%; --y: 34.67%">412 rows, each traced to its source</li>
           </ul>
         </figure>
+        {#- The same work as the app shows it: a worker written down as plain code. -#}
+        <figure class="lake-map__window code-window" data-reveal>
+          <img src="{{ get_url(path='images/home/app-code.webp', cachebust=true) }}" width="2320" height="1240" loading="lazy" decoding="async" alt="The Store Replenishment worker’s code: a short run function that reads Stock Levels and returns each store’s shortfall.">
+        </figure>
       </div>
     </section>
 
