@@ -194,6 +194,14 @@
   line-height: 1.55;
 }
 
+@media (max-width: 720px) {
+  .sources .mock.paper {
+    left: var(--tile-inset);
+    translate: none;
+    width: max(30rem, 100%);
+  }
+}
+
 .paper__from {
   display: flex;
   justify-content: space-between;

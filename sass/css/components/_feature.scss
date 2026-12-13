@@ -100,9 +100,10 @@
   /* The fade sits on the card's edges, measured from the point of the drawing at the card's
      centre (--anchor). */
   scale: var(--zoom);
-  mask-image: linear-gradient(to right, transparent calc(var(--anchor) - var(--half)), var(--ink) calc(var(--anchor) - var(--half) + 8rem), var(--ink) calc(var(--anchor) + var(--half) - 8rem), transparent calc(var(--anchor) + var(--half)));
+  mask-image: linear-gradient(to right, transparent calc(var(--anchor) - var(--half)), var(--ink) calc(var(--anchor) - var(--half) + var(--edge)), var(--ink) calc(var(--anchor) + var(--half) - var(--edge)), transparent calc(var(--anchor) + var(--half)));
   --anchor: 50%;
   --zoom: 1;
+  --edge: 8rem;
   --half: calc(50cqw / var(--zoom)); /* half the card, in the drawing's own scale */
 
   /* The drawings keep their own look; only their page spacing goes. */
@@ -166,4 +167,21 @@
 /* Zoomed in the carousel, the runs drawing is framed from the merge onward. */
 .chapter .feature__stage--runs {
   --anchor: 47%;
+}
+
+@media (max-width: 720px) {
+  .chapter .feature__stage {
+    --zoom: 1;
+    --edge: 14cqw;
+  }
+
+  .chapter .feature__stage--lines {
+    --stage: 48rem;
+    --anchor: 46%;
+  }
+
+  .chapter .feature__stage--runs {
+    --stage: 43rem;
+    --anchor: 40%;
+  }
 }

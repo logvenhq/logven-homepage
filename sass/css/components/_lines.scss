@@ -91,31 +91,3 @@
 .lines--wide {
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
-
-/* Phones: the drawing runs to both screen edges at full length, and the labels become a list
-   under it, like housekeeping's. */
-@media (max-width: 720px) {
-  .lines {
-    margin-inline: calc((var(--col) - 100vw) / 2);
-  }
-
-  .lines__marks {
-    position: static;
-    display: grid;
-    gap: 0.5rem;
-    padding: 1rem calc((100vw - var(--col)) / 2) 0;
-  }
-
-  /* Step names and counts stay in the wide drawing only. */
-  .lines__mark--mid {
-    display: none;
-  }
-
-  .lines__mark,
-  .lines__mark[data-side="below"] {
-    position: static;
-    padding: 0;
-    white-space: normal;
-    translate: none;
-  }
-}

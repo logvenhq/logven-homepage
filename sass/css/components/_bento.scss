@@ -84,9 +84,12 @@
 }
 
 .tile__shot--plan::after,
-.tile__shot--page::after,
 .sources .tile__shot--sheet::after {
   mask-image: var(--blur-bottom);
+}
+
+@media (min-width: 721px) {
+  .tile__shot--page::after { mask-image: var(--blur-bottom); }
 }
 
 .tile__shot--term::after {

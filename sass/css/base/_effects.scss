@@ -15,11 +15,17 @@
   mask-composite: intersect;
 
   &--plan,
-  &--page,
   .sources &--sheet {
     mask-image: var(--fade-bottom);
     -webkit-mask-composite: source-over;
     mask-composite: add;
+  }
+
+  @media (min-width: 721px) {
+    &--page {
+      mask-image: var(--fade-bottom);
+      mask-composite: add;
+    }
   }
 
   &--orders,
