@@ -4,11 +4,11 @@ description = "Most companies already have the data behind their next decision. 
 date = 2026-11-24
 
 [extra]
-cover = "roozbeh"
-cover_width = 1800
-cover_height = 2400
-cover_alt = "People working at tables on a tiled square, seen from above"
-cover_position = "50% 100%"
+cover = "ledger"
+cover_width = 1536
+cover_height = 1024
+cover_alt = "A laptop with a spreadsheet row selected, next to printed sheets and a phone"
+cover_position = "50% 50%"
 featured = true
 +++
 
