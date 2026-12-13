@@ -1,0 +1,123 @@
+/* Observability: one gauge of a week's runs, drawn straight on the tile like the chart beside it.
+   The readout sits on the arc's centre (180, 165 in the drawing), low in the tile; the arc sweeps
+   240°, so its two ends run off the bottom edge, dissolving into the fade and the lens as the bars
+   do. A clear column down the middle keeps the readout out of both. */
+
+.tile__shot--gauge {
+  --gauge-clear: 110px;
+  --gauge-column: linear-gradient(to right, transparent calc(50% - var(--gauge-clear) - 20px), var(--ink) calc(50% - var(--gauge-clear)), var(--ink) calc(50% + var(--gauge-clear)), transparent calc(50% + var(--gauge-clear) + 20px));
+  --gauge-sides: linear-gradient(to right, transparent, var(--ink) 16%, var(--ink) 84%, transparent);
+  --gauge-edges: linear-gradient(to right, var(--ink), transparent 18%, transparent 82%, var(--ink));
+  mask-image: var(--gauge-column), linear-gradient(to bottom, var(--ink) 74%, transparent), var(--gauge-sides);
+  -webkit-mask-composite: source-over, source-in;
+  mask-composite: add, intersect;
+
+  &::after {
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    mask-image: linear-gradient(to bottom, transparent 80%, var(--ink)), var(--gauge-column);
+    -webkit-mask-composite: source-out;
+    mask-composite: subtract;
+  }
+
+  /* The lens on the sides: the arc blurs softly as it fades into the tile's left and right. */
+  &::before {
+    @include lens(3px);
+    inset: 0;
+    z-index: 1;
+    mask-image: var(--gauge-edges);
+  }
+}
+
+.gauge {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 360px;
+  translate: -50% 0;
+  scale: 1.06;
+  transform-origin: 50% 165px;
+}
+
+.gauge__arc {
+  display: block;
+  overflow: visible;
+}
+
+.gauge__seg {
+  fill: none;
+  stroke-width: 20;
+  stroke-linecap: round;
+}
+
+.gauge__seg--ok { stroke: var(--app-green); }
+.gauge__seg--warn { stroke: var(--app-orange); }
+.gauge__seg--bad { stroke: var(--app-red); }
+
+.gauge__read {
+  position: absolute;
+  top: 165px;
+  left: 0;
+  right: 0;
+  translate: 0 -50%;
+  text-align: center;
+
+  p { margin: 0; }
+}
+
+.gauge__value {
+  color: var(--ink);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge__label {
+  margin-top: 8px !important;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.gauge__key {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--faint);
+  font-size: 11px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+}
+
+.gauge__key--warn { --tone: var(--tone-warn); }
+.gauge__key--bad { --tone: var(--tone-bad); }
+
+/* Narrow tiles (two columns under 900px, and phones): the drawing shrinks about its centre to fit. */
+@media (max-width: 900px) {
+  .tile__shot--gauge { --gauge-clear: 92px; }
+  .gauge { scale: 1; }
+}
+
+/* Phones: the drawn tiles keep the height their graphic needs. */
+@media (max-width: 720px) {
+  .tile:has(.tile__shot--gauge),
+  .tile:has(.tile__shot--chart) {
+    min-height: 28rem;
+  }
+}

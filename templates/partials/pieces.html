@@ -1,0 +1,188 @@
+{#- The large showcase cell's piece of the app, by page, drawn with its own parts. Nordhem throughout. -#}
+{%- if f.piece == "sheets" %}
+<div class="piece">
+  <p class="piece__bar"><img src="{{ icons }}sheets-cube.svg" alt="">Store Stock <small>1,284 rows</small></p>
+  <div class="piece__tabs"><span>All stock</span><span class="is-on">Oslo store</span><span>To reorder</span></div>
+  <div class="piece__table" style="--cols: 1.4fr 1.5fr 0.8fr 0.9fr">
+    <b>Product</b><b>Supplier</b><b class="is-num">On hand</b><b>Reorder</b>
+    {%- for row in [
+      "Oak side table|Baltic Timber Works|info|4|6|Yes|warn",
+      "Linen cushion|Porto Textiles|purple|38|20|No|ok",
+      "Rattan lamp|Saigon Rattan|teal|2|5|Yes|warn",
+      "Steel shelf|Gdańsk Metalform|pink|17|8|No|ok",
+      "Cotton throw|Izmir Cotton Mills|ok|9|12|Yes|warn",
+      "Oak bench|Baltic Timber Works|info|11|4|No|ok",
+      "Wool rug|Porto Textiles|purple|6|3|No|ok"
+    ] %}
+    {%- set c = row | split(pat="|") %}<span class="is-key">{{ c[0] }}</span><span><em class="piece__chip tone-{{ c[2] }}">{{ c[1] }}</em></span><span class="is-num">{{ c[3] }}</span><span><em class="piece__dot tone-{{ c[6] }}">{{ c[5] }}</em></span>
+    {%- endfor %}
+  </div>
+</div>
+{%- elif f.piece == "workers" %}
+<div class="piece">
+  <p class="piece__bar"><img src="{{ icons }}workers-cube.svg" alt="">Store Replenishment <small>Every day at 07:00</small></p>
+  <p class="piece__goal">Each morning, find the products running low in each store and draft purchase orders for the suppliers.</p>
+  <ol class="piece__steps">
+    {%- for step in [
+      "Read Store Stock and Weekly Store Sales|Done|ok",
+      "Find products under their reorder point|Done|ok",
+      "Work out how much each store needs|Done|ok",
+      "Draft one purchase order per supplier|Running|info",
+      "Wait for approval, then send|Waiting|warn"
+    ] %}
+    {%- set c = step | split(pat="|") %}
+    <li><span class="piece__num">{{ loop.index }}</span><span class="piece__step">{{ c[0] }}</span><em class="badge badge--{{ c[2] }}">{{ c[1] }}</em></li>
+    {%- endfor %}
+  </ol>
+</div>
+{%- elif f.piece == "boards" %}
+<div class="piece">
+  <p class="piece__bar"><img src="{{ icons }}boards-cube.svg" alt="">Retail Performance <small>Last 10 weeks</small></p>
+  <div class="piece__stats">
+    <p><small>Sales this week</small><b>€184,200</b><em class="tone-ok">+6.1%</em></p>
+    <p><small>Average basket</small><b>€86.40</b><em class="tone-ok">+2.4%</em></p>
+    <p><small>Orders</small><b>2,131</b><em class="tone-bad">−1.2%</em></p>
+  </div>
+  <p class="piece__caption">Revenue by store</p>
+  <div class="piece__bars">
+    {%- for row in ["Oslo|92|€48,900", "Stockholm|81|€43,100", "Copenhagen|64|€34,000", "Helsinki|51|€27,200", "Gothenburg|42|€22,300", "Bergen|17|€8,700"] %}
+    {%- set c = row | split(pat="|") %}
+    <span>{{ c[0] }}</span><i style="--w: {{ c[1] }}%"></i><span class="is-num">{{ c[2] }}</span>
+    {%- endfor %}
+  </div>
+</div>
+{%- elif f.piece == "assistant" %}
+<div class="piece piece--chat">
+  <p class="piece__ask">Which Oslo orders are late this week?</p>
+  <p class="piece__reply">Three orders are past their delivery date. Two are waiting on the Saigon Rattan container, which reached port on 18 December.</p>
+  <p class="piece__caption">Records used</p>
+  <p class="piece__chips"><em class="piece__chip tone-info">Order #10476</em><em class="piece__chip tone-info">Order #10481</em><em class="piece__chip tone-teal">HHU-48273</em><em class="piece__chip tone-purple">Saigon Rattan</em></p>
+  <p class="piece__input">Ask about Supply Chain…</p>
+</div>
+{%- elif f.piece == "runs" %}
+<div class="piece">
+  <p class="piece__bar"><img src="{{ icons }}runs-ticket.svg" alt="">Store Replenishment <small>Run 214</small><em class="badge badge--ok">Done</em></p>
+  <p class="piece__meta"><span>Started today at 07:00</span><span>Took 42 seconds</span><span>Read 3 sheets</span></p>
+  <ol class="piece__timeline">
+    {%- for step in [
+      "Read 1,284 rows from Store Stock|2.1 s",
+      "Read 10 weeks of Weekly Store Sales|1.4 s",
+      "Found 23 products under their reorder point|0.4 s",
+      "Worked out quantities for 8 stores|3.9 s",
+      "Drafted 6 purchase orders|31.8 s",
+      "Sent them for approval|2.2 s"
+    ] %}
+    {%- set c = step | split(pat="|") %}
+    <li><span>{{ c[0] }}</span><small>{{ c[1] }}</small></li>
+    {%- endfor %}
+  </ol>
+</div>
+{%- elif f.piece == "operations" %}
+<div class="piece">
+  <p class="piece__bar"><img src="{{ icons }}operation-container.svg" alt="">Retail Operations <small>Hub</small></p>
+  <div class="piece__counts">
+    <p><img src="{{ icons }}boards-cube.svg" alt=""><b>1</b><small>Board</small></p>
+    <p><img src="{{ icons }}sheets-cube.svg" alt=""><b>4</b><small>Sheets</small></p>
+    <p><img src="{{ icons }}workers-cube.svg" alt=""><b>1</b><small>Worker</small></p>
+    <p><img src="{{ icons }}runs-ticket.svg" alt=""><b>3</b><small>Runs today</small></p>
+  </div>
+  <div class="piece__table" style="--cols: 1.6fr 1fr 1fr">
+    <b>Name</b><b>Type</b><b>Updated</b>
+    {%- for row in [
+      "boards-cube|Retail Performance|Board|Today, 07:02",
+      "sheets-cube|Store Stock|Sheet|Today, 07:01",
+      "sheets-cube|Stores|Sheet|3 Dec",
+      "sheets-cube|Weekly Store Sales|Sheet|Yesterday",
+      "workers-cube|Store Replenishment|Worker|Today, 07:00",
+      "sheets-cube|Purchase Orders|Sheet|Today, 07:01"
+    ] %}
+    {%- set c = row | split(pat="|") %}<span class="is-key"><img src="{{ icons }}{{ c[0] }}.svg" alt="" width="14" height="14">{{ c[1] }}</span><span>{{ c[2] }}</span><span>{{ c[3] }}</span>
+    {%- endfor %}
+  </div>
+</div>
+{%- elif f.piece == "lake" %}
+<div class="piece piece--chain">
+  {%- for rec in [
+    "Order #10476|Sales|info|Casa Verde Hotels · 14 rattan lamps",
+    "Container HHU-48273|Logistics|teal|Ho Chi Minh to Rotterdam · at port",
+    "Invoice INV-2291|Finance|purple|€6,412.00 · due 31 Dec",
+    "Certificate FSC-0182|Quality|ok|Saigon Rattan · valid to 2027"
+  ] %}
+  {%- set c = rec | split(pat="|") %}
+  <div class="piece__record">
+    <p><b>{{ c[0] }}</b><em class="piece__chip tone-{{ c[2] }}">{{ c[1] }}</em></p>
+    <p>{{ c[3] }}</p>
+  </div>
+  {%- endfor %}
+</div>
+{%- elif f.piece == "map" %}
+<div class="piece piece--map">
+  <svg viewBox="0 0 900 360" aria-hidden="true">
+    <rect class="area" x="16" y="20" width="190" height="300" rx="12"/>
+    <rect class="area" x="236" y="20" width="160" height="300" rx="12"/>
+    <rect class="area" x="426" y="20" width="200" height="300" rx="12"/>
+    <text class="area-label" x="32" y="48">Retail</text>
+    <text class="area-label" x="252" y="48">Purchasing</text>
+    <rect class="area" x="656" y="20" width="220" height="300" rx="12"/>
+    <text class="area-label" x="442" y="48">Finance</text>
+    <text class="area-label" x="672" y="48">Customer service</text>
+    <path class="link" d="M380 228C520 228 560 140 682 140"/>
+    <path class="link" d="M842 140C870 140 870 214 842 214"/>
+    <path class="link is-on" d="M170 96C216 96 216 150 262 150"/>
+    <path class="link" d="M170 170C216 170 216 150 262 150"/>
+    <path class="link" d="M170 244C216 244 216 228 262 228"/>
+    <path class="link" d="M366 150C406 150 412 110 452 110"/>
+    <path class="link" d="M380 228C416 228 416 200 452 200"/>
+    <path class="link is-on" d="M170 96C300 96 300 270 452 270"/>
+    {%- for n in [
+      "32|80|138|Store Stock|sheet|on",
+      "32|154|138|Stores|sheet|",
+      "32|228|138|Weekly Sales|sheet|",
+      "262|134|104|Replenish|worker|",
+      "262|212|118|Purchase Orders|sheet|",
+      "452|94|150|Stock Value|board|",
+      "452|184|150|Supplier Spend|board|",
+      "452|254|150|Monthly Close|board|",
+      "682|124|160|Home Deliveries|sheet|",
+      "682|198|160|Customer Experience|board|"
+    ] %}
+    {%- set c = n | split(pat="|") %}
+    <g class="node node--{{ c[4] }}{% if c[5] %} is-on{% endif %}" transform="translate({{ c[0] }} {{ c[1] }})"><rect width="{{ c[2] }}" height="32" rx="8"/><circle cx="16" cy="16" r="4"/><text x="28" y="20.5">{{ c[3] }}</text></g>
+    {%- endfor %}
+  </svg>
+</div>
+{%- elif f.piece == "housekeeping" %}
+<div class="piece">
+  <p class="piece__bar"><img src="{{ icons }}feature-housekeeping.svg" alt="">Nightly review <small>13 December</small></p>
+  <p class="piece__meta"><span>184 items in use</span><span>6 to review</span></p>
+  <ul class="piece__review">
+    {%- for row in [
+      "sheets-cube|Store Stock (copy)|Not opened since August|Archive",
+      "sheets-cube|Supplier Contacts|Belongs in Purchasing|Move",
+      "boards-cube|Summer Sale 2025|Not opened in 4 months|Archive",
+      "workers-cube|Old Price Check|Replaced by Price Watch|Archive",
+      "sheets-cube|Returns Notes|Used by 1 worker|Keep"
+    ] %}
+    {%- set c = row | split(pat="|") %}
+    <li><img src="{{ icons }}{{ c[0] }}.svg" alt="" width="14" height="14"><span class="piece__item"><b>{{ c[1] }}</b><small>{{ c[2] }}</small></span><span class="piece__btns">{% if c[3] != "Keep" %}<i>Keep</i>{% endif %}<i class="is-on">{{ c[3] }}</i></span></li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- elif f.piece == "privacy" %}
+<div class="piece">
+  <p class="piece__bar"><img src="{{ icons }}workers-cube.svg" alt="">Refund Reconciliation <small>Permissions</small></p>
+  <ul class="piece__perms">
+    {%- for row in [
+      "sheets-cube|Read Customer Returns|Allowed|on",
+      "sheets-cube|Read Refunds|Allowed|on",
+      "sheets-cube|Change Refund Status|Ask first|off",
+      "file-page|Read a Google sheet|Allowed|on",
+      "spec-note|Send a Slack message|Ask first|off",
+      "spec-note|Email a customer|Ask first|off"
+    ] %}
+    {%- set c = row | split(pat="|") %}
+    <li><img src="{{ icons }}{{ c[0] }}.svg" alt="" width="14" height="14"><span class="piece__item"><b>{{ c[1] }}</b></span><small>{{ c[2] }}</small><span class="piece__switch{% if c[3] == 'on' %} is-on{% endif %}"></span></li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endif %}

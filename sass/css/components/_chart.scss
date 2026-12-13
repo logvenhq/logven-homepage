@@ -1,0 +1,83 @@
+/* Boards: weekly net sales stacked by channel in the app's blues, drawn straight on the tile like
+   the gauge beside it: one number, one grey line, a key of small swatches, and the bars, with no
+   lines across them. It enters at the copy's inset and runs off the right and bottom under the lens. */
+
+.chart {
+  position: absolute;
+  top: 0.25rem;
+  left: var(--tile-inset);
+  width: 400px;
+
+  p { margin: 0; }
+}
+
+.chart__value {
+  color: var(--ink);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+
+  small {
+    margin-left: 0.4em;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    vertical-align: 0.9em;
+  }
+}
+
+.chart__label {
+  margin-top: 10px !important;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.chart__key {
+  display: flex;
+  gap: 14px;
+  margin: 14px 0 22px;
+  padding: 0;
+  list-style: none;
+  color: var(--faint);
+  font-size: 11px;
+  white-space: nowrap;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--swatch);
+  }
+}
+
+.chart__s1 { --swatch: var(--chart-1); fill: var(--chart-1); }
+.chart__s2 { --swatch: var(--chart-2); fill: var(--chart-2); }
+.chart__s3 { --swatch: var(--chart-3); fill: var(--chart-3); }
+.chart__s4 { --swatch: var(--chart-4); fill: var(--chart-4); }
+
+.chart__plot {
+  display: block;
+  overflow: visible;
+}
+
+/* Lighter fades than the captures: the drawing only softens where it leaves the tile. */
+.tile__shot--chart {
+  --fade-bottom: linear-gradient(to bottom, var(--ink) 78%, transparent);
+  mask-image: var(--fade-bottom), linear-gradient(to right, var(--ink) 82%, transparent);
+
+  &::after {
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    mask-image: linear-gradient(to bottom, transparent 82%, var(--ink)), linear-gradient(to right, transparent 86%, var(--ink));
+  }
+}

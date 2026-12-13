@@ -1,0 +1,139 @@
+/* The workspace map, drawn like the app's: a dotted canvas with each team's sheets, workers and
+   boards as pill cards in a soft team area, joined by hairlines with dot ends. The drawing keeps
+   one size; the canvas crops it and fades into the page on every side, the lens blurring the edge. */
+
+.map {
+  position: relative;
+  height: 660px;
+  margin: 0;
+  overflow: hidden;
+  background-image: radial-gradient(var(--map-dot) 1px, transparent 1.5px);
+  background-size: 16px 16px;
+  background-position: center;
+  mask-image: linear-gradient(to right, transparent, var(--ink) 9%, var(--ink) 91%, transparent),
+    linear-gradient(to bottom, transparent, var(--ink) 9%, var(--ink) 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+
+  &::after {
+    @include lens;
+    inset: 0;
+    z-index: 2;
+    mask-image: linear-gradient(to right, var(--ink), transparent 8%, transparent 92%, var(--ink)),
+      linear-gradient(to bottom, var(--ink), transparent 8%, transparent 80%, var(--ink));
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+}
+
+.map__stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--w);
+  height: var(--h);
+  translate: -50% 0;
+}
+
+.map__team,
+.map__node {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+}
+
+.map__team {
+  width: 236px;
+  height: var(--h);
+  border-radius: var(--radius-menu);
+  background: var(--map-team);
+
+  span {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 6px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--map-label);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
+
+.map__edges {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.map__edge {
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 1;
+}
+
+.map__edge--link {
+  stroke: var(--shade-strong);
+  stroke-dasharray: 4 3;
+}
+
+.map__ends { fill: var(--faint); }
+
+.map__node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 212px;
+  height: 46px;
+  padding: 0 16px 0 14px;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: var(--shadow-window);
+  white-space: nowrap;
+
+  img {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  span {
+    display: grid;
+    min-width: 0;
+  }
+
+  b,
+  small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  b {
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: var(--w-strong);
+    line-height: 1.35;
+  }
+
+  small {
+    color: var(--faint);
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+}
+
+/* Phones: a little smaller, still wider than the screen. */
+@media (max-width: 720px) {
+  .map {
+    height: 520px;
+    margin-inline: -20px;
+  }
+
+  .map__stage {
+    scale: 0.8;
+    transform-origin: 50% 0;
+  }
+}

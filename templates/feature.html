@@ -18,12 +18,28 @@
         <a class="button" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
       </div>
     </div>
-    <figure class="feature-hero__shot{% if e.hero.image == "assistant-hero" %} feature-hero__shot--chat{% endif %}">
+    <figure class="feature-hero__shot{% if e.hero.overlay %} feature-hero__shot--chat{% endif %}">
       {{ parts::image(src=e.hero.image, alt=e.hero.alt, lead=true) }}
+      {% if e.hero.overlay %}
+        <div class="feature-hero__overlay">{{ parts::image(src=e.hero.overlay, alt=e.hero.overlay_alt, lead=true) }}</div>
+      {% endif %}
     </figure>
   </section>
 
   <div class="story">
+    {% if e.features %}{% include "partials/showcase.html" %}{% endif %}
+
+    {% if e.compare %}{% include "partials/compare.html" %}{% endif %}
+
+    {% if e.faq %}
+    <section class="block feature-faq" aria-labelledby="faq-title">
+      <div class="container grid" data-reveal>
+        <h2 id="faq-title" class="block__title faq__label">Questions</h2>
+        {% include "partials/faq.html" %}
+      </div>
+    </section>
+    {% endif %}
+
     {% if e.more %}
     <section class="block soon-strip" aria-labelledby="more-title" data-carousel>
       <div class="container">

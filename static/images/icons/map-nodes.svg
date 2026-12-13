@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0.91 0.91 12.17 12.17" overflow="visible" height="14" width="14">
+  <defs>
+    <filter id="map-nodes-blur" x="-6" y="-6" width="26" height="26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <mask id="map-nodes-m0" maskUnits="userSpaceOnUse" x="-1" y="-1" width="16" height="16"><path d="M3 3.4Q7 3.6 11 7Q7 10.4 3 10.6" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3" cy="3.4" r="2" fill="#fff"/><circle cx="3" cy="10.6" r="2" fill="#fff"/><circle cx="11" cy="7" r="2.3" fill="#fff"/></mask>
+  </defs>
+  <g mask="url(#map-nodes-m0)"><rect x="-1" y="-1" width="16" height="16" fill="#14B886"/><g filter="url(#map-nodes-blur)"><ellipse cx="3.04" cy="2.8" rx="3.96" ry="3.24" fill="#A6E77E"/><ellipse cx="11.56" cy="3.64" rx="3.12" ry="2.64" fill="#3AD6B4"/><ellipse cx="11.2" cy="11.56" rx="3.84" ry="3.24" fill="#078C8A"/><ellipse cx="2.8" cy="11.44" rx="3.12" ry="2.64" fill="#13A562"/><ellipse cx="7" cy="7.24" rx="2.28" ry="2.04" fill="#2CC79A"/></g></g>
+</svg>

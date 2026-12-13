@@ -9,6 +9,9 @@
 @import "components/flow";
 @import "components/stage";
 @import "components/bento";
+@import "components/chart";
+@import "components/gauge";
+@import "components/map";
 @import "components/soon";
 @import "components/sources";
 @import "components/tidy";
@@ -26,9 +29,8 @@
 
 @import "components/catalog";
 @import "components/feature-page";
-@import "components/art-management";
+@import "components/feature-sections";
 @import "components/art-operations";
-@import "components/art-deployment";
 @import "components/art-sheets";
 @import "components/art-privacy";
 @import "components/cookie-card";

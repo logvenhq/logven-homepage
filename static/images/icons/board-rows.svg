@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0.91 0.91 12.17 12.17" overflow="visible" height="14" width="14">
+  <defs>
+    <filter id="board-rows-blur" x="-6" y="-6" width="26" height="26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <mask id="board-rows-m0" maskUnits="userSpaceOnUse" x="-1" y="-1" width="16" height="16"><rect x="1.2" y="1.6" width="9" height="2" rx="1" fill="#fff"/><rect x="1.2" y="5.4" width="6.4" height="2" rx="1" fill="#fff"/><rect x="1.2" y="9.2" width="4.6" height="2" rx="1" fill="#fff"/><circle cx="9.5" cy="8.7" r="3.7" fill="#000"/><circle cx="9.5" cy="8.7" r="2.15" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.1 10.3 12.5 11.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></mask>
+  </defs>
+  <g mask="url(#board-rows-m0)"><rect x="-1" y="-1" width="16" height="16" fill="#F16D4C"/><g filter="url(#board-rows-blur)"><ellipse cx="3.04" cy="2.8" rx="3.96" ry="3.24" fill="#FFC77A"/><ellipse cx="11.56" cy="3.64" rx="3.12" ry="2.64" fill="#FF7F5C"/><ellipse cx="11.2" cy="11.56" rx="3.84" ry="3.24" fill="#C93A5C"/><ellipse cx="2.8" cy="11.44" rx="3.12" ry="2.64" fill="#EE6A3E"/><ellipse cx="7" cy="7.24" rx="2.28" ry="2.04" fill="#FF9655"/></g></g>
+</svg>

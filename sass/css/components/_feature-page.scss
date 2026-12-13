@@ -78,6 +78,24 @@
     }
   }
 
+  .feature-hero__shot--chat {
+    > img {
+      width: 82%;
+      height: 68%;
+      object-fit: cover;
+      object-position: right top;
+    }
+
+    .feature-hero__overlay {
+      position: absolute;
+      top: 60%;
+      left: 32%;
+      width: max(68%, 62svh);
+
+      img { width: 100%; }
+    }
+  }
+
   /* Narrow screens: the copy, then the capture running off the right. */
   @media (max-width: 1000px) {
     .feature-hero {
@@ -97,13 +115,10 @@
       margin-left: calc(-1 * var(--pad));
 
       img { width: max(110%, 46rem); }
-    }
-  }
 
-  /* The questions, alone, centred in the column. */
-  @media (min-width: 1101px) {
-    .faq__label { grid-column: 3 / 5; }
-    .faq { grid-column: 5 / 11; }
+      &--chat > img { width: 88%; }
+      .feature-hero__overlay { width: 85%; }
+    }
   }
 
   /* The way back: the page's icon and name above the title, plain text. */
@@ -150,17 +165,5 @@
 
       &::after { outline: 2px solid var(--app-blue); outline-offset: 2px; }
     }
-  }
-}
-
-.feature-page .feature-hero__shot--chat {
-  max-width: 39rem;
-
-  img { width: 100%; }
-
-  @media (max-width: 1000px) {
-    max-width: 32rem;
-    height: min(30rem, 96vw);
-    img { width: 106%; }
   }
 }

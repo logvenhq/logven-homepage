@@ -1,5 +1,11 @@
+{#- Questions from the page's front matter on a feature page, or from the homepage section's. -#}
+{%- if page is defined and page.extra.faq -%}
+  {%- set questions = page.extra.faq -%}
+{%- else -%}
+  {%- set questions = section.extra.faq -%}
+{%- endif %}
 <dl class="faq">
-  {%- for item in section.extra.faq %}
+  {%- for item in questions %}
   <div class="faq__item">
     <dt class="faq__question">{{ item.question }}</dt>
     <dd class="faq__answer">{{ item.answer }}</dd>

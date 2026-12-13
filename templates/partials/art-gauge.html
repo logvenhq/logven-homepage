@@ -1,0 +1,16 @@
+{#- Observability: one gauge of a week's runs, completed in green, retried in amber, failed in red. -#}
+<div class="gauge" role="img" aria-label="96% of runs completed: 1,204 of 1,254. 32 were retried and 18 failed.">
+  <svg class="gauge__arc" width="360" height="250" viewBox="0 0 360 250" aria-hidden="true" focusable="false">
+  <path class="gauge__seg gauge__seg--ok" d="M50.1 240.0A150 150 0 0 1 280.4 53.5"/>
+  <path class="gauge__seg gauge__seg--warn" d="M301.4 76.8A150 150 0 0 1 326.7 133.8"/>
+  <path class="gauge__seg gauge__seg--bad" d="M330.0 165.0A150 150 0 0 1 309.9 240.0"/>
+  </svg>
+  <div class="gauge__read" aria-hidden="true">
+    <p class="gauge__value">96%</p>
+    <p class="gauge__label">1,204 of 1,254 runs completed</p>
+    <ul class="gauge__key">
+      <li class="gauge__key--warn">32 retried</li>
+      <li class="gauge__key--bad">18 failed</li>
+    </ul>
+  </div>
+</div>

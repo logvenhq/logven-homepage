@@ -1,0 +1,63 @@
+{#- The comparison: one row per job. Logven's column is a raised white card over the grey table,
+    the others carry their own grey glyph. A cell is "yes", "part" or "no", optionally followed by
+    "|" and a few words. On phones each job stacks, Logven's answer first on white. -#}
+{%- set c = page.extra.compare %}
+{%- set names = c.columns | map(attribute="name") %}
+<section class="block compare" aria-labelledby="compare-title">
+  <div class="container" data-reveal>
+    <div class="grid section-top">
+      <h2 id="compare-title" class="block__title section-top__title">{% if c.title %}{{ c.title | safe }}{% else %}How it compares to <strong>what you use now</strong>{% endif %}</h2>
+      <p class="block__body section-top__intro">{{ c.intro }}</p>
+    </div>
+    <div class="compare__frame" style="--cols: {{ c.columns | length + 1 }}">
+      <table class="compare__table">
+        <colgroup><col class="compare__job-col">{% for i in range(end=c.columns | length + 1) %}<col>{% endfor %}</colgroup>
+        <caption class="visually-hidden">{{ page.title }} beside {{ names | join(sep=" and ") }}</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Job</span></th>
+            <th scope="col" class="compare__us"><span class="compare__name"><img src="{{ icons }}{{ page.extra.icon }}.svg" alt="" width="24" height="24">Logven</span></th>
+            {%- for col in c.columns %}
+            <th scope="col"><span class="compare__name"><img class="icon-grey" src="{{ icons }}{{ col.icon }}.svg" alt="" width="20" height="20">{{ col.name }}</span></th>
+            {%- endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for row in c.rows %}
+          <tr>
+            <th scope="row">{{ row.job }}</th>
+            {%- for cell in row.cells %}
+            {%- if loop.first %}{% set label = "Logven" %}{% else %}{% set label = names | nth(n=loop.index0 - 1) %}{% endif %}
+            {%- set parts = cell | split(pat="|") %}
+            {%- set mark = parts | first %}
+            <td class="compare__cell compare__cell--{{ mark }}{% if loop.first %} compare__us{% endif %}">
+              <span class="compare__label">{{ label }}</span>
+              <span class="compare__answer">
+                {%- if mark == "yes" -%}
+                <svg class="compare__mark" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9"/><path d="M5.4 9.3 7.8 11.6 12.6 6.6"/></svg>
+                {%- elif mark == "part" -%}
+                <svg class="compare__mark" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.25"/><path d="M9 .75a8.25 8.25 0 0 1 0 16.5Z"/></svg>
+                {%- else -%}
+                <span class="compare__mark compare__dash" aria-hidden="true"></span>
+                {%- endif -%}
+                {%- if parts | length > 1 %}<span class="compare__words">{{ parts | last }}</span>
+                {%- elif mark == "yes" %}<span class="visually-hidden">Yes</span>
+                {%- elif mark == "part" %}<span class="visually-hidden">Partly</span>
+                {%- else %}<span class="visually-hidden">No</span>{% endif -%}
+              </span>
+            </td>
+            {%- endfor %}
+          </tr>
+          {%- endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            <td class="compare__us compare__foot"><a class="button" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a></td>
+            {%- for col in c.columns %}<td></td>{% endfor %}
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>

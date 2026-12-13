@@ -9,7 +9,7 @@
     </div>
     <div class="s-hero__preview">
       <div class="s-hero__window">
-        <img src="{{ get_url(path='images/home/app-hero.webp', cachebust=true) }}" width="2880" height="1800" fetchpriority="high" alt="Nordhem’s dashboard shows 30 days of activity by team. The Assistant checks a delayed order for 300 units in Supply Chain.">
+        <img src="{{ get_url(path='images/home/app-hero.webp', cachebust=true) }}" width="4320" height="2700" fetchpriority="high" alt="Nordhem’s dashboard shows activity by team. The Assistant checks three sheets to forecast STRAND stock-outs in Aarhus and Copenhagen.">
       </div>
     </div>
   </section>
@@ -82,7 +82,7 @@
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/agent-cursor.svg" alt="" width="44" height="44">
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/assistant.md') }}">Assistant</a>.</b> Ask about your data in plain words. It answers from your sheets and drafts a plan you check before anything is built.</p>
             </div>
-            <div class="tile__shot tile__shot--plan"><img src="{{ get_url(path='images/home/assistant-answer.webp', cachebust=true) }}" width="886" height="780" loading="lazy" decoding="async" alt="The Assistant lists the sheets, worker and board in Supply Chain and explains which linked sheets are outside it."></div>
+            <div class="tile__shot tile__shot--plan"><img src="{{ get_url(path='images/home/assistant-answer.webp', cachebust=true) }}" width="1300" height="998" loading="lazy" decoding="async" alt="The Assistant checks Store Stock, Weekly Store Sales and Purchase Orders. Aarhus Tilst runs out on 14 December and Copenhagen Valby on 15 December."></div>
           </article>
           <article id="workers" class="tile" data-reveal>
             <div class="tile__copy">
@@ -96,14 +96,14 @@
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/boards-cube.svg" alt="" width="44" height="44">
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/boards.md') }}">Boards</a>.</b> Charts and numbers from your sheets, built from one sentence.</p>
             </div>
-            <div class="tile__shot tile__shot--app-board"><img src="{{ get_url(path='images/home/app-board.webp', cachebust=true) }}" width="1860" height="1644" loading="lazy" decoding="async" alt="Retail Performance shows net sales, average basket, revenue by store and week, and products below their reorder point."></div>
+            <div class="tile__shot tile__shot--chart">{% include "partials/art-chart.html" %}</div>
           </article>
           <article id="observability" class="tile" data-reveal>
             <div class="tile__copy">
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/runs-ticket.svg" alt="" width="44" height="44">
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/observability.md') }}">Observability</a>.</b> Every run shows what went in and what came out, step by step.</p>
             </div>
-            <div class="tile__shot tile__shot--run"><img src="{{ get_url(path='images/home/workers-run.webp', cachebust=true) }}" width="1760" height="1680" loading="lazy" decoding="async" alt="A completed Store Replenishment run with shortfalls, supplier lead times and suggested orders."></div>
+            <div class="tile__shot tile__shot--gauge">{% include "partials/art-gauge.html" %}</div>
           </article>
         </div>
       </div>
@@ -114,11 +114,9 @@
         <h2 id="lake-title" class="block__title">One place for <strong>all your data</strong></h2>
         <p class="block__body">Spreadsheets, databases and the software you already use, plus reports, emails, PDFs and photos. Logven brings it together, clean and connected, without anyone loading it by hand.</p>
       </div>
-      {#- The workspace map from the app, Linear-style: a wide window whose edges fade into the page. -#}
+      {#- The workspace map, drawn like the app's: a wide dotted canvas whose edges fade into the page. -#}
       <div class="container lake-map" data-reveal>
-        <figure class="lake-map__window">
-          <img src="{{ get_url(path='images/home/app-map.webp', cachebust=true) }}" width="2808" height="1728" loading="lazy" decoding="async" alt="Nordhem’s workspace map connects sheets to the boards and workers that use them.">
-        </figure>
+        {% include "partials/map.html" %}
       </div>
     </section>
 
@@ -349,10 +347,6 @@
       <div class="container grid">
         <h2 id="faq-title" class="block__title faq__label">Questions</h2>
         {% include "partials/faq.html" %}
-        {#- A worker as the app shows it, plain code, coming in from the right beside the answers. -#}
-        <figure class="faq__shot" data-reveal>
-          <img src="{{ get_url(path='images/home/workers-code.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Store Replenishment reads product, supplier and stock records and calculates suggested orders.">
-        </figure>
       </div>
     </section>
 
