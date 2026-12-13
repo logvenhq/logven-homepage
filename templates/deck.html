@@ -9,11 +9,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     <meta name="robots" content="noindex,nofollow">
-    <link rel="icon" href="{{ get_url(path='favicon.ico') }}" sizes="32x32">
-    <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="{{ get_url(path='apple-touch-icon.png') }}">
+    {% set meta_title = config.title ~ " — " ~ page.title %}
+    {% set meta_description = config.description %}
+    {% set url = current_url %}
+    {% include "partials/social.html" %}
     <link rel="stylesheet" href="{{ get_url(path='css/deck.css', cachebust=true) }}">
-    <title>Logven — Sales deck</title>
+    <title>{{ meta_title }}</title>
   </head>
   <body class="deck-page">
     <div class="deck" data-deck>
@@ -23,9 +24,9 @@
 
           {#- 1. Cover: the hero, as on the homepage. -#}
           <li class="slide slide--cover" aria-label="Cover">
-            <img class="cover__img" src="{{ get_url(path='images/hero-typing.webp') }}" width="1448" height="1086" alt="Two hands typing on a white keyboard." fetchpriority="high">
             <h1 class="s-hero__title slide__display" data-words>Bring your teams’ data work into <strong>one place</strong>.</h1>
             <p class="slide__lede" data-in style="--d: 0.75s">Logven gathers what your teams already work with into one tidy data lake, then runs the work they repeat.</p>
+            <img class="cover__img" src="{{ get_url(path='images/home/app-hero.webp') }}" width="2880" height="1800" alt="Logven dashboard showing team activity and the Assistant preparing reorder emails." fetchpriority="high">
           </li>
 
           {#- 2. The problem, with the homepage's loose hairlines meeting in one stream. -#}

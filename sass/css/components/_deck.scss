@@ -360,30 +360,22 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
    Slides with their own layout
    --------------------------------------------------------------------------------------------- */
 
-/* Cover: the hero's upside-down keyboard, the title and the line under it. */
+/* Cover uses the homepage dashboard, cropped at the bottom of the slide. */
 .slide--cover {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0 0 8.5cqi;
-
-  .slide__display {
-    max-width: 52cqi;
-  }
+  padding-top: 5cqi;
+  overflow: hidden;
 }
 
 .cover__img {
-  flex: 1 1 0;
-  width: 46cqi;
-  min-height: 0;
-  margin-bottom: 2.2cqi;
-  object-fit: cover;
-  object-position: 50% 100%;
-  rotate: 180deg;
-  mask-image:
-    linear-gradient(to right, transparent, var(--ink) 14%, var(--ink) 86%, transparent),
-    linear-gradient(to top, var(--ink) 65%, transparent);
-  mask-composite: intersect;
+  flex: none;
+  width: 82cqi;
+  height: auto;
+  margin-top: 4cqi;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-window);
 }
 
 /* The app on the homepage's photo backdrop, bleeding off the right and bottom edges. */
