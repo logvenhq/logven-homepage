@@ -77,11 +77,11 @@
   text-anchor: end;
 }
 
-/* The store column's enum circles, in the source windows' autumn tints. */
-.tidy__dot--orange { fill: var(--tint-orange); }
-.tidy__dot--red { fill: var(--tint-red); }
+/* The store column's enum circles, in the source windows' cool tints. */
+.tidy__dot--blue { fill: var(--tint-blue); }
+.tidy__dot--violet { fill: var(--tint-violet); }
 .tidy__dot--green { fill: var(--tint-green); }
-.tidy__dot--gold { fill: var(--tint-gold); }
+.tidy__dot--sky { fill: var(--tint-sky); }
 
 /* Notes in small type, each on the end of its tick. */
 .tidy__marks {

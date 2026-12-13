@@ -1,0 +1,173 @@
+/* Bento: one cool grey tile per tool. Each carries the app's own icon, a Linear-style sentence (the
+   name in ink, the rest in grey) and a real capture that bleeds off the tile and fades out. */
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.2vw, 1.25rem);
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  grid-column: span 4;
+  min-height: 26rem;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.tile--wide {
+  grid-column: span 7;
+  min-height: 34rem;
+}
+
+.tile--tall {
+  grid-column: span 5;
+}
+
+.tile__copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+
+.tile__icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0.4rem 0.6rem var(--scrim));
+}
+
+.tile__text {
+  max-width: 26rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-text);
+  line-height: var(--lh-text);
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+
+  b {
+    color: var(--ink);
+    font-weight: var(--w-strong);
+  }
+}
+
+/* The capture: a window that enters from the lower right, its far edges fading into the tile. */
+.tile__shot {
+  position: relative;
+  flex: 1;
+  min-height: 12rem;
+
+  img {
+    position: absolute;
+    top: 0;
+    left: clamp(1.5rem, 2.4vw, 2.25rem);
+    width: 150%;
+    max-width: none;
+    height: auto;
+    border-radius: 0.6rem 0 0 0;
+    box-shadow: 0 0 0 1px var(--ring), var(--shadow);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 92%), linear-gradient(to right, #000 55%, transparent 95%);
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in;
+  }
+}
+
+.tile__shot--sheet img {
+  width: 125%;
+}
+
+.tile__shot--plan img {
+  left: 50%;
+  width: min(82%, 24rem);
+  border-radius: 0.6rem 0.6rem 0 0;
+  translate: -50% 0;
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 95%);
+}
+
+.tile__shot--worker img,
+.tile__shot--board img {
+  width: 190%;
+}
+
+.tile__shot--run img {
+  width: 150%;
+}
+
+@media (max-width: 1100px) {
+  .tile,
+  .tile--wide,
+  .tile--tall {
+    grid-column: span 6;
+  }
+
+  .tile--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .tile,
+  .tile--wide,
+  .tile--tall {
+    grid-column: 1 / -1;
+    min-height: 24rem;
+  }
+}
+
+/* Notes and the private trio carry the app's icons too. */
+.note__icon {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.9rem;
+}
+
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.2vw, 1.25rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.trio__card {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: clamp(2rem, 3.5vw, 3rem) 1.5rem;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  text-align: center;
+
+  img {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 1.25rem;
+    filter: drop-shadow(0 0.5rem 0.75rem var(--scrim));
+  }
+
+  h3 {
+    margin: 0 0 0.4rem;
+    color: var(--ink);
+    font-size: var(--t-text);
+    font-weight: var(--w-strong);
+  }
+
+  p {
+    max-width: 18rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--t-small);
+    line-height: var(--lh-text);
+    text-wrap: pretty;
+  }
+}
+
+@media (max-width: 720px) {
+  .trio {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,376 @@
+/* Header: one frosted bar across the window, its content in the column. Clear over the hero's
+   photo, frosted with a hairline once the page scrolls or a menu opens. Product and Resources open
+   one shared panel that resizes and slides between them (site.js). */
+
+.s-head {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+
+.is-scrolled .s-head,
+.s-head.is-open {
+  background: var(--frost);
+  box-shadow: 0 1px 0 var(--line);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.s-head__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: var(--col);
+  height: var(--header-height);
+  margin-inline: auto;
+}
+
+.s-head__brand {
+  display: inline-flex;
+  margin-right: 1.25rem;
+  color: var(--ink);
+
+  .logo {
+    width: auto;
+    height: 20px;
+  }
+
+  .logo__word {
+    fill: var(--ink);
+  }
+}
+
+.s-head__nav {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.s-head__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 2rem;
+  padding: 0 0.7rem;
+  border-radius: 0.5rem;
+  color: var(--text);
+  font-size: var(--t-small);
+  font-weight: var(--w-button);
+  line-height: 1;
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.s-head__link:hover,
+.s-head__link[aria-expanded="true"],
+.s-head__link[aria-current] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--mist) 80%, transparent);
+}
+
+.s-head__caret {
+  width: 0.7rem;
+  height: 0.7rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 250ms var(--ease);
+}
+
+[aria-expanded="true"] > .s-head__caret {
+  rotate: 180deg;
+}
+
+.s-head__end {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.s-head .s-head__cta {
+  height: 2rem;
+  padding: 0 0.85rem;
+  border-radius: 0.5rem;
+  font-size: var(--t-small);
+}
+
+/* The shared panel. Hidden until JS opens it; its size and left edge follow the open pane. */
+.s-menu {
+  display: none;
+}
+
+.js .s-menu {
+  position: absolute;
+  top: calc(100% - 0.25rem);
+  left: 0;
+  display: block;
+  overflow: hidden;
+  width: var(--menu-w, 40rem);
+  height: var(--menu-h, 20rem);
+  border-radius: 1rem;
+  background: var(--paper);
+  box-shadow: var(--shadow-menu);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(var(--menu-x, 0), -0.4rem) scale(0.98);
+  transform-origin: 20% 0;
+  transition:
+    opacity 200ms var(--ease),
+    transform 380ms var(--ease),
+    width 380ms var(--ease),
+    height 380ms var(--ease);
+
+  /* While closed, it jumps to the next menu's size and place without animating. */
+  &.is-snap {
+    transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+  }
+
+  &.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(var(--menu-x, 0), 0) scale(1);
+  }
+}
+
+.s-menu__panes {
+  position: relative;
+}
+
+.s-menu__pane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: 0.5rem;
+  width: max-content;
+  padding: 0.75rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(var(--from, 1) * 1.5rem));
+  transition:
+    opacity 260ms var(--ease),
+    transform 380ms var(--ease),
+    visibility 0s linear 380ms;
+
+  &.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 300ms var(--ease) 60ms,
+      transform 380ms var(--ease),
+      visibility 0s;
+  }
+}
+
+.s-menu__col {
+  display: grid;
+  align-content: start;
+  width: 16.5rem;
+  padding: 0.5rem 0.25rem;
+}
+
+.s-menu__col--wide {
+  width: 21rem;
+}
+
+.s-menu__aside {
+  display: grid;
+  align-content: start;
+  width: 14.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.6rem;
+  background: var(--card);
+}
+
+.s-menu__head {
+  margin: 0.25rem 0.5rem 0.5rem;
+  color: var(--faint);
+  font-size: var(--t-label);
+  font-weight: var(--w-button);
+}
+
+.s-menu__aside .s-menu__head {
+  margin-inline: 0;
+}
+
+.s-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 150ms ease;
+
+  img {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  span {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  b {
+    font-size: var(--t-small);
+    font-weight: var(--w-button);
+  }
+
+  small {
+    color: var(--muted);
+    font-size: var(--t-label);
+  }
+
+  &:hover {
+    background: var(--card);
+  }
+}
+
+.s-menu__item--plain {
+  padding-block: 0.55rem;
+
+  b {
+    font-weight: var(--w-text);
+  }
+}
+
+.s-menu__soon,
+.s-menu__more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  color: var(--text);
+  font-size: var(--t-small);
+  text-decoration: none;
+  transition: color 150ms ease;
+
+  &:hover {
+    color: var(--ink);
+  }
+
+  i {
+    padding: 0.15rem 0.4rem;
+    border-radius: 999px;
+    color: var(--soon-ink);
+    background: var(--soon-bg);
+    font-size: 10px;
+    font-style: normal;
+    font-weight: var(--w-strong);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+}
+
+.s-menu__more {
+  justify-content: flex-start;
+  margin-top: 0.5rem;
+  color: var(--ink);
+  font-weight: var(--w-button);
+}
+
+/* Phones: a burger and a full-width sheet. */
+.s-head__burger {
+  display: none;
+}
+
+.s-sheet {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .s-head__nav,
+  .s-head__contact,
+  .js .s-menu {
+    display: none;
+  }
+
+  .s-head__burger {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    cursor: pointer;
+
+    span {
+      position: absolute;
+      width: 1rem;
+      height: 1.5px;
+      border-radius: 1px;
+      background: var(--ink);
+      transition: transform 300ms var(--ease);
+    }
+
+    span:first-child { transform: translateY(-3px); }
+    span:last-child { transform: translateY(3px); }
+
+    &[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
+    &[aria-expanded="true"] span:last-child { transform: rotate(-45deg); }
+  }
+
+  .s-sheet:not([hidden]) {
+    display: block;
+    height: calc(100svh - var(--header-height));
+    overflow-y: auto;
+    background: var(--paper);
+    animation: s-sheet-in 300ms var(--ease) both;
+  }
+
+  .s-sheet__inner {
+    display: grid;
+    width: var(--col);
+    margin-inline: auto;
+    padding: 0.5rem 0 2rem;
+
+    a:not(.button) {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: var(--t-text);
+      text-decoration: none;
+    }
+
+    img {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    .s-menu__head {
+      margin: 1.5rem 0 0.25rem;
+    }
+
+    .button {
+      margin-top: 1.5rem;
+    }
+  }
+}
+
+@media (max-width: 420px) {
+  .s-head .s-head__cta {
+    display: none;
+  }
+}
+
+@keyframes s-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}

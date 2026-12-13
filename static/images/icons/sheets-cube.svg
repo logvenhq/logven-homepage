@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0.91 0.91 12.17 12.17" overflow="visible" id="Sheets--Logven" height="14" width="14">
+  <defs>
+    <clipPath id="sheets-clip"><path d="M2.95 1.05H4.60C5.46 1.05 6.50 2.10 6.50 2.95V4.60C6.50 5.46 5.46 6.50 4.60 6.50H2.95C2.10 6.50 1.05 5.46 1.05 4.60V2.95C1.05 2.10 2.10 1.05 2.95 1.05Z"></path><path d="M9.40 1.05H11.05C11.90 1.05 12.95 2.10 12.95 2.95V4.60C12.95 5.46 11.90 6.50 11.05 6.50H9.40C8.54 6.50 7.50 5.46 7.50 4.60V2.95C7.50 2.10 8.54 1.05 9.40 1.05Z"></path><path d="M2.95 7.50H4.60C5.46 7.50 6.50 8.54 6.50 9.40V11.05C6.50 11.90 5.46 12.95 4.60 12.95H2.95C2.10 12.95 1.05 11.90 1.05 11.05V9.40C1.05 8.54 2.10 7.50 2.95 7.50Z"></path><path d="M9.40 7.50H11.05C11.90 7.50 12.95 8.54 12.95 9.40V11.05C12.95 11.90 11.90 12.95 11.05 12.95H9.40C8.54 12.95 7.50 11.90 7.50 11.05V9.40C7.50 8.54 8.54 7.50 9.40 7.50Z"></path></clipPath>
+    <filter id="sheets-blur" x="-6" y="-6" width="26" height="26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.6"></feGaussianBlur></filter>
+    <filter id="sheets-soft" x="-6" y="-6" width="26" height="26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="0.6"></feGaussianBlur></filter>
+  </defs>
+  <g clip-path="url(#sheets-clip)">
+    <rect width="14" height="14" fill="#2DB866"></rect>
+    <g filter="url(#sheets-blur)">
+      <ellipse cx="2.6" cy="2.6" rx="3.8" ry="3.2" fill="#8EDB7A"></ellipse><ellipse cx="11.8" cy="3" rx="3" ry="2.6" fill="#55C870"></ellipse><ellipse cx="11.6" cy="11.8" rx="3.6" ry="3" fill="#0E9654"></ellipse><ellipse cx="3" cy="11.8" rx="3" ry="2.6" fill="#1FA75D"></ellipse>
+    </g>
+    <path fill="#0E5A34" fill-opacity="0.14" d="M1.05 4.35H6.50V6.50H1.05Z"></path><path fill="#0E5A34" fill-opacity="0.14" d="M7.50 4.35H12.95V6.50H7.50Z"></path><path fill="#0E5A34" fill-opacity="0.14" d="M1.05 10.80H6.50V12.95H1.05Z"></path><path fill="#0E5A34" fill-opacity="0.14" d="M7.50 10.80H12.95V12.95H7.50Z"></path>
+    <g filter="url(#sheets-soft)"><ellipse cx="2.95" cy="2.40" rx="1.5" ry="0.6" fill="#FFFFFF" fill-opacity="0.45" transform="rotate(-25 2.95 2.40)"></ellipse><ellipse cx="9.40" cy="2.40" rx="1.5" ry="0.6" fill="#FFFFFF" fill-opacity="0.45" transform="rotate(-25 9.40 2.40)"></ellipse><ellipse cx="2.95" cy="8.85" rx="1.5" ry="0.6" fill="#FFFFFF" fill-opacity="0.45" transform="rotate(-25 2.95 8.85)"></ellipse><ellipse cx="9.40" cy="8.85" rx="1.5" ry="0.6" fill="#FFFFFF" fill-opacity="0.45" transform="rotate(-25 9.40 8.85)"></ellipse></g>
+  </g>
+</svg>

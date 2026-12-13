@@ -1,5 +1,6 @@
 /* One palette, light only. Neutrals follow the Logven app's grey scale. No accent colour: hovers
-   and focus stay grey and ink; the only blue is the logo's own. */
+   and focus stay grey and ink. Colour comes from the app itself: its captures, its icons, the logo's
+   blue and the wallpaper behind the stage. */
 :root {
   color-scheme: light;
 
@@ -18,15 +19,38 @@
   --shade: #e2e3e8;
   --shade-strong: #d9dbe0;
 
-  /* Soft autumn tints, for the small square in each source window only. */
-  --tint-orange: #eccfb4;
-  --tint-red: #e7c4bc;
-  --tint-green: #cfd8c0;
-  --tint-gold: #e8daa9;
+  /* Soft cool tints, taken from the app's icons: the small square in each source window and the
+     store circles in the housekeeping sheet. */
+  --tint-blue: #c9d8f4;
+  --tint-violet: #d9d1f3;
+  --tint-green: #c5e4cf;
+  --tint-sky: #c4e2ee;
+
+  /* Apple-style surfaces: a cool grey card, its hover, and the frosted header. */
+  --card: #f5f5f7;
+  --card-hover: #efeff2;
+  --frost: rgb(255 255 255 / 0.78);
+  --ring: rgb(29 32 39 / 0.07);
+  --scrim: rgb(29 32 39 / 0.18);
+
+  /* Window chrome: the three macOS lights, kept soft. */
+  --light-close: #ff6159;
+  --light-min: #ffbd2e;
+  --light-max: #28c941;
+
+  /* Soon badge. */
+  --soon-ink: #3c5fd0;
+  --soon-bg: #e8eefc;
 
 
-  /* One soft shadow, for app captures and windows. */
+  /* One soft shadow, for app captures and windows; a wider one for the stage's window and menus. */
   --shadow: 0 1.5rem 3.5rem -1.5rem rgb(29 32 39 / 0.2);
+  --shadow-wide: 0 0 0 1px rgb(29 32 39 / 0.06), 0 2.5rem 5rem -1.5rem rgb(13 30 80 / 0.35);
+  --shadow-menu: 0 0 0 1px rgb(29 32 39 / 0.06), 0 1rem 2.5rem -0.75rem rgb(29 32 39 / 0.18);
+
+  /* Motion: one ease for everything that moves. */
+  --ease: cubic-bezier(0.22, 0.7, 0.18, 1);
+  --radius-card: 1.25rem;
 
   --radius: 0.5rem;
   --radius-ctl: 0.3125rem;

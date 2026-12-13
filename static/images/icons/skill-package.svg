@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0.91 0.91 12.17 12.17" overflow="visible" id="Skill-package--Logven" height="14" width="14">
+  <defs>
+    <clipPath id="skill-package-clip"><path d="M8.32 1.26Q10.22 1.96 11.85 3.15Q13.35 3.95 13.35 5.65Q13.63 7 13.35 8.35Q13.35 10.05 11.85 10.85Q10.22 12.04 8.32 12.74Q7 13.45 5.68 12.74Q3.78 12.04 2.15 10.85Q0.65 10.05 0.65 8.35Q0.37 7 0.65 5.65Q0.65 3.95 2.15 3.15Q3.78 1.96 5.68 1.26Q7 0.55 8.32 1.26Z"></path></clipPath>
+    <filter id="skill-package-blur" x="-6" y="-6" width="26" height="26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.6"></feGaussianBlur></filter>
+    <filter id="skill-package-soft" x="-6" y="-6" width="26" height="26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter>
+  </defs>
+  <g clip-path="url(#skill-package-clip)">
+    <rect width="14" height="14" fill="#F5873A"></rect>
+    <g filter="url(#skill-package-blur)">
+      <ellipse cx="11" cy="2.5" rx="5" ry="3.5" fill="#EE5F26"></ellipse><ellipse cx="3" cy="11.2" rx="4.5" ry="3.5" fill="#FBA94A"></ellipse><ellipse cx="12" cy="11.5" rx="3" ry="3" fill="#E9662D"></ellipse><ellipse cx="2.5" cy="4" rx="2.8" ry="2.5" fill="#FFC067"></ellipse>
+    </g>
+    <path fill="#FFFFFF" fill-opacity="0.3" d="M-1 3.35L7 7.25L7 15L-1 15Z"></path>
+    <path fill="#A8401A" fill-opacity="0.3" d="M15 3.35L7 7.25L7 15L15 15Z"></path>
+    <path fill="#FFF3E0" fill-opacity="0.82" d="M4.58 1.86L10.93 5.21L9.42 5.99L3.07 2.64Z"></path>
+    <path fill="#FFE0BC" fill-opacity="0.55" d="M10.93 5.21L10.93 15L9.42 15L9.42 5.99Z"></path>
+    <g filter="url(#skill-package-soft)"><ellipse cx="4.6" cy="3.6" rx="2.2" ry="0.9" fill="#FFFFFF" fill-opacity="0.35" transform="rotate(-28 4.6 3.6)"></ellipse></g>
+  </g>
+</svg>

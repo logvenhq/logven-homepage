@@ -1,5 +1,23 @@
-/* Motion: the hero's word fade is the only animation. Everything else changes colour on hover,
-   and reduced motion stops even that from easing. */
+/* Motion: the hero's word fade, sections that rise into place as they scroll in, the stage's tilt and
+   the header's menus. One ease for all of it. Reduced motion shows everything at once. */
+
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition:
+    opacity 900ms var(--ease),
+    transform 1100ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.js-reveal [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.s-menu.is-snap .s-menu__pane {
+  transform: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -10,6 +28,16 @@
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     animation: none !important;
+  }
+
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .stage {
+    --p: 1;
   }
 }
