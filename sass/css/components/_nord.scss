@@ -1,5 +1,4 @@
 /* Worked examples shared by the Nordhem team pages. */
-.nord-chair__drawing,
 .nord-share {
   dl { margin: 0.9rem 0 0; }
   dl div { display: flex; justify-content: space-between; padding-block: 0.4rem; }
@@ -7,28 +6,6 @@
   dd { margin: 0; }
   strong { display: block; font-size: var(--t-body); font-weight: var(--w-strong); }
 }
-
-.nord-chair__drawing {
-  display: flex;
-  gap: clamp(0.75rem, 5cqw, 3rem);
-  align-items: center;
-  margin: 0;
-  width: min(100%, 32rem);
-
-  svg { width: 40%; stroke: var(--muted); fill: var(--paper); stroke-linejoin: round; }
-  figcaption { flex: 1; }
-  dl { font-weight: var(--w-text); }
-  dl div + div { border-top: 1px solid var(--shade-strong); }
-  small { margin: 0 0 0.4rem; }
-  @container (max-width: 22rem) {
-    svg { width: 34%; }
-    strong { font-size: var(--t-text); }
-    dl { font-size: var(--t-label); }
-  }
-}
-
-.nord-chair__guides { fill: none; stroke-dasharray: 3 4; stroke: var(--shade-strong); }
-.nord-chair__accent { fill: var(--mist); }
 
 .nord-slip__paper {
   width: min(100%, 19rem);

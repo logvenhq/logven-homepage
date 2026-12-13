@@ -27,7 +27,10 @@ intro = "Each store updates its own stock in Logven. A worker checks all eight s
 [[extra.how.tiles]]
 icon = "sheets-cube"
 text = "<b>Compare the same chair across stores.</b> Using the product code keeps LYCKA chairs separate from the children’s tables sold under the same name."
-diagram = "nord-chair"
+diagram = "retail-register"
+heading = "LYCKA range"
+fields = ["Product code", "Item"]
+rows = [["NH-1019", "Children’s table"], ["NH-1020", "Stackable chair"]]
 
 [[extra.how.tiles]]
 icon = "views-funnel"

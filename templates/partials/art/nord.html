@@ -1,26 +1,6 @@
 {# Nordhem's purchasing, service and finance examples. No screenshot clipping on small cards. #}
 <div class="orders retail {{ tile.diagram }}">
-  {% if tile.diagram == "nord-chair" %}
-    <figure class="nord-chair__drawing">
-      <svg viewBox="0 0 165 205" aria-hidden="true">
-        <path class="nord-chair__guides" d="M5 148L98 108L164 133M5 173L67 196L164 153M32 36V179M132 20V176M86 10V200"/>
-        <path d="M84 67L77 145Q77 149 81 149L86 148L92 68M118 82L128 162Q130 165 135 162L127 80M35 92L24 173Q23 177 30 176L44 96M83 112L89 190Q93 194 97 190L93 109"/>
-        <path d="M35 91L22 38L29 37L43 90M83 111L74 57L81 55L92 107"/>
-        <path d="M35 92Q31 88 38 84L78 68Q87 64 96 67L130 79Q136 82 133 89L90 112Q84 115 77 112Z"/>
-        <path class="nord-chair__accent" d="M34 88L79 105Q85 107 92 103L134 83M32 91L83 111L133 87L133 91L84 115L33 95Z"/>
-        <path d="M21 21Q19 17 24 16L74 29Q81 31 82 38L87 64Q88 71 82 68L29 53Q25 52 24 46Z"/>
-        <path class="nord-chair__accent" d="M22 18L75 32Q78 33 79 39L84 68L27 52Z"/>
-      </svg>
-      <figcaption>
-        <small>Product NH-1020</small>
-        <strong>LYCKA stackable chair</strong>
-        <dl>
-          <div><dt>Göteborg</dt><dd>0 left</dd></div>
-          <div><dt>Bergen</dt><dd>25 left</dd></div>
-        </dl>
-      </figcaption>
-    </figure>
-  {% elif tile.diagram == "nord-slip" %}
+  {% if tile.diagram == "nord-slip" %}
     <figure class="retail__paper retail-ticket nord-slip__paper">
       <figcaption>{{ tile.issuer }}<small>{{ tile.caption }}</small></figcaption>
       <dl>
