@@ -2,7 +2,7 @@
    wallpaper with one card on it, built from the app's parts (card, table, outline badges, tabs)
    but showing the other software a team works in. The card enters from the tile's bottom-right, so
    its top-left corner stays whole, and the tile's edges blur like a lens. Everything inside is
-   sized in em off the tile's font size, one em being the app's 13px. */
+   sized in em off the tile's font size, small, as if seen from a little further away. */
 
 .sources {
   display: grid;
@@ -21,7 +21,7 @@
   border-radius: var(--radius-card);
   background: var(--ink) url("../images/home/backdrop.webp") 0 30% / 280% auto no-repeat;
   color: var(--ink);
-  font-size: clamp(8px, 0.78vw, 12px);
+  font-size: clamp(6.5px, 0.6vw, 9.5px);
   line-height: 1.3;
   isolation: isolate;
 
@@ -211,52 +211,40 @@
 
 .paper .paper__text + .paper__text { margin-top: 0.7em; }
 
-/* Live sensors: name and site, a sparkline, the latest reading. */
-.readings {
-  padding: 0.2em 1.15em 0;
+/* The terminal: dark and monospaced, a stream of readings. */
+.mock.term {
+  display: block;
+  padding: 1.2em 1.4em;
+  background: var(--term);
+  color: var(--term-ink);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.95em;
+  line-height: 1.85;
+  white-space: pre;
 }
 
-.reading {
+.term__line {
   display: grid;
-  grid-template-columns: 6.4em 6em auto;
-  align-items: center;
-  gap: 1em;
-  min-height: 3.1em;
-  border-bottom: 1px solid var(--line);
-  white-space: nowrap;
-
-  svg {
-    width: 100%;
-    height: 1.3em;
-    overflow: visible;
-    fill: none;
-    stroke: var(--tone-info);
-    stroke-width: 1.2;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
-  }
-
-  polyline { vector-effect: non-scaling-stroke; }
+  grid-template-columns: 7em 7.5em 5.5em auto;
 }
 
-.reading__name {
-  display: grid;
+.term__dim { color: var(--term-dim); }
+.term__ok { color: var(--term-ok); }
 
-  b { color: var(--ink); font-weight: 500; }
-  small { color: var(--faint); font-size: 0.86em; }
-}
-
-.reading__value {
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
+.term__caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  background: var(--term-ink);
+  vertical-align: -0.2em;
 }
 
 @media (max-width: 1100px) {
   .sources { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
-  .source__tile { font-size: clamp(9px, 1.7vw, 14px); }
+  .source__tile { font-size: clamp(7px, 1.3vw, 10.5px); }
 }
 
 @media (max-width: 720px) {
   .sources { grid-template-columns: 1fr; }
-  .source__tile { font-size: clamp(10px, 3.4vw, 15px); }
+  .source__tile { font-size: clamp(8px, 2.6vw, 11.5px); }
 }

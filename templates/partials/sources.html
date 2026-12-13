@@ -1,6 +1,6 @@
 {#- "Every source comes in": four kinds of source, one tile each. Each tile is the wallpaper with one
     card on it, drawn with the app's own parts (card, table, outline badges, tabs) but showing the
-    other software a team works in: a spreadsheet, a PDF page, a shop's orders and live sensors. The card
+    other software a team works in: a spreadsheet, a PDF page, a shop's orders and a terminal streaming sensor readings. The card
     enters from the bottom-right, so its top-left corner stays whole, and the tile's edges blur like
     a lens. One story throughout: Hearthwood Home's inbound containers and the customers they
     supply. Decorative. -#}
@@ -80,20 +80,27 @@
 
   <figure class="source">
     <div class="source__tile" aria-hidden="true">
-      <div class="mock">
-        <div class="readings">
-          {%- for r in [
-            "Bay 4|Rotterdam|18.2 °C|0,9 10,7 20,8 30,5 40,6 50,4 60,5 70,3 80,4",
-            "Bay 1|Lyon|17.9 °C|0,5 10,6 20,4 30,6 40,7 50,5 60,6 70,7 80,6",
-            "Scale 3|Rotterdam|412.6 kg|0,10 10,9 20,9 30,7 40,7 50,6 60,4 70,3 80,2",
-            "Bay 6|Lyon|18.4 °C|0,6 10,5 20,7 30,6 40,5 50,6 60,4 70,5 80,4",
-            "Dock 2|Rotterdam|Door open|0,8 10,8 20,8 30,2 40,2 50,8 60,8 70,2 80,2",
-            "Bay 2|Lyon|18.0 °C|0,4 10,5 20,5 30,6 40,5 50,6 60,6 70,5 80,6",
-            "Bay 5|Rotterdam|18.6 °C|0,7 10,6 20,6 30,5 40,6 50,4 60,4 70,3 80,3"
-          ] %}{% set c = r | split(pat="|") %}
-          <p class="reading"><span class="reading__name"><b>{{ c[0] }}</b><small>{{ c[1] }}</small></span><svg viewBox="0 0 80 12" preserveAspectRatio="none"><polyline points="{{ c[3] }}"/></svg><span class="reading__value">{{ c[2] }}</span></p>
-          {%- endfor %}
-        </div>
+      <div class="mock term">
+        <p><span class="term__ok">$</span> sensors stream --site all</p>
+        {%- for line in [
+          "09:41:07|Rotterdam|Bay 4|18.2 °C  54 %",
+          "09:41:02|Rotterdam|Dock 2|door open",
+          "09:40:55|Lyon|Bay 1|17.9 °C  51 %",
+          "09:40:48|Rotterdam|Scale 3|412.6 kg",
+          "09:40:41|Lyon|Bay 6|18.4 °C  49 %",
+          "09:40:36|Rotterdam|Dock 2|door closed",
+          "09:40:29|Rotterdam|Bay 4|18.3 °C  55 %",
+          "09:40:22|Lyon|Scale 1|96.0 kg",
+          "09:40:15|Lyon|Bay 2|18.0 °C  50 %",
+          "09:40:08|Rotterdam|Bay 5|18.6 °C  53 %",
+          "09:40:01|Rotterdam|Dock 1|door open",
+          "09:39:54|Lyon|Bay 3|17.8 °C  52 %",
+          "09:39:47|Rotterdam|Scale 2|228.4 kg",
+          "09:39:40|Lyon|Dock 1|door closed"
+        ] %}{% set c = line | split(pat="|") %}
+        <p class="term__line"><span class="term__dim">{{ c[0] }}</span><span>{{ c[1] }}</span><span>{{ c[2] }}</span><span class="term__ok">{{ c[3] }}</span></p>
+        {%- endfor %}
+        <p><span class="term__ok">$</span> <i class="term__caret"></i></p>
       </div>
     </div>
     <figcaption>

@@ -44,6 +44,12 @@
   --tone-warn: oklch(0.73 0.165 52);
   --tone-bad: oklch(0.57 0.175 27);
 
+  /* The terminal in the sources tiles. */
+  --term: #1c1d22;
+  --term-ink: #d9dbe1;
+  --term-dim: #7d818c;
+  --term-ok: #8fd19e;
+
   /* The header, as on apple.com: a frosted bar, solid while a flyout is open, its link and heading
      greys, and the blurred curtain over the page. */
   --nav: rgb(250 250 252 / 0.8);
