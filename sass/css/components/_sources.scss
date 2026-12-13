@@ -1,7 +1,7 @@
-/* "Every source comes in": four square tiles, one per kind of source. Each tile is the stage's
-   wallpaper with one card on it, built from the app's parts (card, table, outline badges, tabs)
-   but showing the other software a team works in. The card enters from the tile's bottom-right, so
-   its top-left corner stays whole, and the tile's edges blur like a lens. Everything inside is
+/* "Every source comes in": four square tiles, one per kind of source, on the bento's grey card.
+   Each holds one piece of the other software a team works in, built from the app's parts (table,
+   outline badges, tabs), placed differently in each tile like the bento's captures: running off one
+   or two edges, always with at least one corner whole. The tile's rim blurs like a lens. Everything inside is
    sized in em off the tile's font size, small, as if seen from a little further away. */
 
 .sources {
@@ -19,7 +19,7 @@
   overflow: hidden;
   aspect-ratio: 1;
   border-radius: var(--radius-card);
-  background: var(--ink) url("../images/home/backdrop.webp") 0 30% / 280% auto no-repeat;
+  background: var(--card);
   color: var(--ink);
   font-size: clamp(6.5px, 0.6vw, 9.5px);
   line-height: 1.3;
@@ -28,9 +28,6 @@
   p { margin: 0; }
 }
 
-.source:nth-child(2) .source__tile { background-position: 33% 45%; }
-.source:nth-child(3) .source__tile { background-position: 66% 35%; }
-.source:nth-child(4) .source__tile { background-position: 100% 55%; }
 
 /* The lens: the tile's rim blurs, its middle stays sharp. */
 .source__tile::after {
@@ -65,7 +62,7 @@
   text-wrap: pretty;
 }
 
-/* The card: the app's card on the wallpaper, one hairline and a wide soft shadow. */
+/* The card: white, one hairline and a soft shadow, like the bento's captures. */
 .mock {
   position: absolute;
   top: 14%;
@@ -77,9 +74,32 @@
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--paper);
-  box-shadow: var(--shadow-wide);
+  box-shadow: 0 0 0 1px var(--ring), var(--shadow);
   color: var(--text);
   font-size: 1em;
+}
+
+/* Each tile places its piece differently. The sheet runs off the right and bottom; the page sits
+   centred and runs off the bottom; the orders run off the left and bottom; the terminal sits low
+   and runs off the right. */
+.source:nth-child(2) .mock {
+  top: 16%;
+  left: 14%;
+  width: 72%;
+}
+
+.source:nth-child(3) .mock {
+  top: 11%;
+  left: auto;
+  right: 12%;
+  width: max-content;
+  padding-right: 0.2em;
+}
+
+.source:nth-child(4) .mock {
+  top: 30%;
+  left: 9%;
+  width: 115%;
 }
 
 /* The app's data table: faint medium headers, hairline rows, ink keys. */

@@ -1,5 +1,5 @@
 /* The header, like apple.com's globalnav. A 44px frosted bar in the site's column: the star and the
-   12px links on the left, the pilot button on the right. Product, Coming soon and Resources each drop a full-width flyout: the backdrop
+   links (the site's small size and weight) on the left, the pilot button on the right. Product, Coming soon and Resources each drop a full-width flyout: the backdrop
    (.gnav__sheet) grows to the flyout's height (--fly-n, from site.js) and turns solid, the flyout's
    links fade down one after another, and a blurred curtain covers the page. Phones get a
    two-line button that opens every link full screen. */
@@ -136,13 +136,13 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
   align-items: center;
   height: var(--header-height);
   padding: 0 8px;
-  color: var(--nav-ink);
-  font-size: 12px;
-  letter-spacing: -0.01em;
+  color: var(--text);
+  font-size: var(--t-small);
+  font-weight: var(--w-button);
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 320ms var(--ease-nav);
+  transition: color 150ms ease;
 
   &:hover,
   &[aria-expanded="true"],
@@ -222,9 +222,8 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
 .gnav__head {
   margin: 0 0 6px;
   padding: 0 8px;
-  color: var(--nav-faint);
-  font-size: 12px;
-  letter-spacing: -0.01em;
+  color: var(--muted);
+  font-size: var(--t-label);
 }
 
 /* A menu item: the app's icon, a name and one line about it. */
@@ -250,13 +249,13 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
   }
 
   b {
-    font-size: 14px;
+    font-size: var(--t-small);
     font-weight: var(--w-button);
   }
 
   small {
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--t-label);
   }
 
   &:hover {
@@ -295,7 +294,7 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
   gap: 8px;
   padding: 5px 0;
   color: var(--text);
-  font-size: 14px;
+  font-size: var(--t-small);
   text-decoration: none;
   transition: color 150ms ease;
 
@@ -429,11 +428,11 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
   .js .gnav__link {
     height: auto;
     padding: 8px 0;
-    color: var(--nav-strong);
-    font-size: 28px;
-    font-weight: 600;
-    line-height: 1.14;
-    letter-spacing: 0.007em;
+    color: var(--ink);
+    font-size: 24px;
+    font-weight: var(--w-strong);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
   }
 
   .js .gnav__pilot {
@@ -462,7 +461,7 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
     padding: 0;
     border: 0;
     background: none;
-    color: var(--nav-ink);
+    color: var(--ink);
     cursor: pointer;
 
     span {
@@ -521,7 +520,7 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
     padding: 0;
     border: 0;
     background: none;
-    color: var(--nav-faint);
+    color: var(--muted);
     cursor: pointer;
 
     svg {

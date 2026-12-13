@@ -1,6 +1,6 @@
 /* One palette, light only. Neutrals follow the Logven app's grey scale. No accent colour: hovers
    and focus stay grey and ink. Colour comes from the app itself: its captures, its icons, the logo's
-   blue, its palette (--app-*) and the wallpaper behind the stage. */
+   blue and its palette (--app-*). */
 :root {
   color-scheme: light;
 
@@ -52,13 +52,10 @@
   --term-dim: #7d818c;
   --term-ok: #8fd19e;
 
-  /* The header, as on apple.com: a frosted bar, solid while a flyout is open, its link and heading
-     greys, and the blurred curtain over the page. */
+  /* The header, as on apple.com: a frosted bar, solid while a flyout is open, the blurred curtain
+     over the page, and the eases of its flyouts and of switching between them. */
   --nav: rgb(250 250 252 / 0.8);
   --nav-solid: #fafafc;
-  --nav-ink: rgb(0 0 0 / 0.8);
-  --nav-strong: #333336;
-  --nav-faint: #6e6e73;
   --curtain: rgb(232 232 237 / 0.4);
   --ease-nav: cubic-bezier(0.4, 0, 0.6, 1);
   --ease-swap: cubic-bezier(0.65, 0, 0.35, 1);
@@ -68,7 +65,7 @@
   --soon-bg: #e8eefc;
 
 
-  /* One soft shadow, for app captures and windows; a wider one for the stage's window and menus. */
+  /* One soft shadow, for app captures and windows; a wider one for menus. */
   --shadow: 0 1.5rem 3.5rem -1.5rem rgb(29 32 39 / 0.2);
   --shadow-wide: 0 0 0 1px rgb(29 32 39 / 0.06), 0 2.5rem 5rem -1.5rem rgb(13 30 80 / 0.35);
   --shadow-menu: 0 0 0 1px rgb(29 32 39 / 0.06), 0 1rem 2.5rem -0.75rem rgb(29 32 39 / 0.18);
