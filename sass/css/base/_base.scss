@@ -88,8 +88,3 @@ button {
 .icon-grey {
   filter: brightness(0) invert(0.8);
 }
-
-/* Selecting text uses the same light blue as the titles' keywords. */
-::selection {
-  background: var(--select);
-}

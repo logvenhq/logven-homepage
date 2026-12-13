@@ -1,5 +1,5 @@
 /* Motion, kept few and quiet, on one ease: the hero's word fade, each section fading up as one block
-   as it scrolls in with its title's keywords selected, the header's flyouts, the billing switch's
+   as it scrolls in, the header's flyouts, the billing switch's
    pill and the prices rolling. Reduced motion shows everything at once. */
 
 .js-reveal [data-reveal] {
@@ -16,28 +16,6 @@
 }
 
 /* The title's selection sweeps in from the left once its section is in view. */
-/* One slow, even sweep; a second keyword in the same title follows once the first is done. */
-.js-reveal :is(.block__title, .cta__title) strong {
-  --sweep: 300ms;
-  background-size: 0% 100%;
-  transition: background-size 900ms cubic-bezier(0.65, 0, 0.35, 1) var(--sweep);
-}
-
-.js-reveal :is(.block__title, .cta__title) strong:nth-of-type(2) {
-  --sweep: 1100ms;
-}
-
-.js-reveal section.is-in :is(.block__title, .cta__title) strong,
-.js-reveal .is-in > :is(.block__title, .cta__title) strong {
-  background-size: 100% 100%;
-}
-
-@keyframes select-in {
-  from {
-    background-size: 0% 100%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
 
   html {

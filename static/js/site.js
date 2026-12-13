@@ -19,7 +19,7 @@
         .split(/(\s+)/)
         .map((w) => (w.trim() ? `<span class="word" style="animation-delay:${(i++ * 0.06).toFixed(2)}s">${w}</span>` : w))
         .join("");
-    // A <strong> keeps its words together; its selection appears with its last word.
+    // A <strong> keeps its words together.
     title.innerHTML = [...title.childNodes]
       .map((node) => {
         if (node.nodeType === Node.TEXT_NODE) return split(node.textContent);
