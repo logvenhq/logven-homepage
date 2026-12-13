@@ -59,7 +59,7 @@ static/
 ```
 
 - Every colour, shadow, radius, ease, duration, z-index and type size is a token in `sass/css/base/_tokens.scss`: raw greys, brand and app palette first, then the semantic tokens components use (`--ink`, `--card`, `--line`, …). Components never use literals.
-- Primitives are the only buttons, links, badges, icons, cards and type styles. `.button` is the app's `.btn` (28px, 7px corners, blue that lightens on hover) and `.button--tint` its grey secondary; components place them but never restyle them. Text styles are mixins in `primitives/_type.scss` (`text-title`, `text-body`, `text-card`, …).
+- Primitives are the only buttons, links, badges, icons, cards and type styles. `.button` is the app's `.btn` (28px, 7px corners, blue that turns ink on hover) and `.button--tint` its grey secondary; components place them but never restyle them. Text styles are mixins in `primitives/_type.scss` (`text-title`, `text-body`, `text-card`, …).
 - `templates/base.html` reads the product and legal sections for the shared navigation and footer. Weights control link order. The product groups are `tools` and `platform`.
 - To add a feature page, copy `content/product/workers.md`, set its `icon`, `group`, `hero.image` (a file in `images/captures/`, without extension), `[[extra.features]]`, `[extra.compare]` and `[[extra.faq]]`. `templates/feature.html` renders it; the large showcase cell's drawing comes from `templates/partials/pieces.html`.
 - `templates/partials/plans.html` and `pricing.html` supply the same billing switch and prices on the homepage and the pricing page.

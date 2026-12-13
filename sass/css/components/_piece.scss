@@ -125,7 +125,7 @@
 .tone-teal { --chip-tone: var(--app-teal); }
 .tone-pink { --chip-tone: var(--app-pink); }
 
-.piece__bar .badge { margin-left: 0.4em; font-size: 0.82em; }
+.piece__bar .badge { margin-left: 0.4em; }
 
 /* Lists keep their right-hand statuses inside the visible part of the piece. */
 .piece__steps,
@@ -193,7 +193,6 @@
 .piece__step,
 .piece__item { flex: 1; color: var(--ink); }
 
-.piece .badge { font-size: 0.86em; }
 
 /* A run's steps on a hairline with a dot each. */
 .piece__timeline li {

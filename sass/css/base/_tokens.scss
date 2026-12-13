@@ -21,9 +21,8 @@
   --grey-10: #fafafc;
   --white: #ffffff;
 
-  /* Brand: the app's primary blue and its hover, the logo star's gradient and the Soon badge. */
-  --blue-primary: oklch(0.563 0.193 256.2);
-  --blue-primary-hover: oklch(0.603 0.188 256.2);
+  /* Brand: the buttons' blue, the logo star's gradient and the Soon badge. */
+  --blue-primary: #0171e3;
   --blue-soon: #3c5fd0;
   --blue-soon-bg: #e8eefc;
   --logo-top: #245be7;
@@ -63,7 +62,7 @@
 
   /* Actions. */
   --button-primary: var(--blue-primary);
-  --button-primary-hover: var(--blue-primary-hover);
+  --button-primary-hover: var(--ink);
   --button-secondary: var(--shade);
   --button-secondary-hover: var(--shade-strong);
   --soon-ink: var(--blue-soon);
@@ -181,7 +180,6 @@
   --t-button: 13px;
   --t-label: 12px;
   --t-caption: 11px;
-  --t-tag: 10px;
   /* The drawn app parts: the map's node labels, the sources sheet and the map piece. */
   --t-drawn: 12.5px;
   --t-drawn-sm: 11.5px;
