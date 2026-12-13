@@ -1,5 +1,5 @@
 /* The header, like apple.com's globalnav. A 44px frosted bar in the site's column: the star and the
-   links (the site's small size and weight) on the left, the pilot button on the right. Product, Who it’s for and Resources each drop a full-width flyout: the backdrop
+   links (the site's small size and weight) on the left, the pilot button on the right. Product, Coming soon and Resources each drop a full-width flyout: the backdrop
    (.gnav__sheet) grows to the flyout's height (--fly-n, from site.js) and turns solid, the flyout's
    links fade down one after another, and a blurred curtain covers the page. Phones get a
    two-line button that opens every link full screen. */
@@ -145,9 +145,6 @@
   margin-block: auto;
 }
 
-/* No chevron on the plain links served without JavaScript. */
-html:not(.js) .gnav__caret { display: none; }
-
 /* The menus' chevron turns over while its flyout is open. */
 .gnav__caret {
   width: 10px;
@@ -185,7 +182,7 @@ html:not(.js) .gnav__caret { display: none; }
 
 .gnav__fly.is-active {
   visibility: visible;
-  transition: none;
+  transition: visibility 0s;
 }
 
 .gnav__inner {
@@ -198,9 +195,13 @@ html:not(.js) .gnav__caret { display: none; }
 
 .gnav__group {
   display: flex;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   flex-direction: column;
   width: 18.5rem;
+}
+
+.gnav__group--wide {
+  width: 24rem;
 }
 
 .gnav__head {
@@ -210,7 +211,7 @@ html:not(.js) .gnav__caret { display: none; }
   font-size: var(--t-label);
 }
 
-/* A menu item pairs the app icon with its name. */
+/* A menu item: the app's icon, a name and one line about it. */
 .gnav__card {
   display: flex;
   align-items: center;
@@ -230,9 +231,16 @@ html:not(.js) .gnav__caret { display: none; }
     font-weight: var(--w-button);
   }
 
-  &:hover,
-  &[aria-current] {
+  &:hover {
     background: var(--card-hover);
+  }
+}
+
+.gnav__card--plain {
+  padding-block: 9px;
+
+  b {
+    font-weight: var(--w-text);
   }
 }
 
@@ -241,8 +249,6 @@ html:not(.js) .gnav__caret { display: none; }
   width: auto;
   flex: 1;
   margin-left: auto;
-  align-self: flex-start;
-  min-width: 184px;
   max-width: 16rem;
   padding: 10px 14px 12px;
   border-radius: var(--radius-card);
@@ -289,12 +295,6 @@ html:not(.js) .gnav__caret { display: none; }
   font-weight: var(--w-button);
 }
 
-.gnav__group:not(.gnav__aside) .gnav__more {
-  padding-inline: 8px;
-
-  &:hover { color: var(--button-primary-hover); }
-}
-
 /* Opening, each line fades down after the one before (--i, from site.js); closing, they fade at
    once. */
 .gnav__head,
@@ -331,24 +331,9 @@ html:not(.js) .gnav__caret { display: none; }
   transition: background-color var(--feedback), color var(--feedback);
 }
 
-/* Park each menu on its side of the active menu. Transitions reverse from the current
+/* Park the two menus on opposite sides. Transitions reverse from the current
    frame when the pointer changes direction during a swap. */
 @media (min-width: 834px) {
-  .gnav__fly {
-    max-height: calc(100dvh - var(--header-height));
-    overflow: hidden auto;
-    overscroll-behavior: contain;
-  }
-
-  .gnav__group--teams { width: calc(37rem + 8px); }
-
-  .gnav__teams {
-    columns: 2;
-    column-gap: 8px;
-
-    a { break-inside: avoid; }
-  }
-
   .gnav__fly:not(.is-active) { pointer-events: none; }
 
   .gnav__fly:not(.is-active, .is-closing) .gnav__inner {
@@ -357,7 +342,7 @@ html:not(.js) .gnav__caret { display: none; }
     transform: translateX(var(--offset, 200px));
   }
 
-  .gnav__item:has(~ .gnav__item .gnav__fly.is-active) { --offset: -200px; }
+  .gnav__fly[data-fly="product"] { --offset: -200px; }
 
   .gnav.is-swapping {
     .gnav__inner {
@@ -374,7 +359,6 @@ html:not(.js) .gnav__caret { display: none; }
   }
 }
 
-.gnav__fallback,
 .gnav__back,
 .gnav__burger {
   display: none;
@@ -445,8 +429,6 @@ html:not(.js) .gnav__caret { display: none; }
     gap: 4px;
   }
 
-  .gnav__fallback { display: inline-flex; }
-
   .js .gnav__burger {
     display: grid;
     margin-left: auto;
@@ -500,10 +482,9 @@ html:not(.js) .gnav__caret { display: none; }
   }
 
   .gnav__group,
+  .gnav__group--wide,
   .gnav__aside {
     width: auto;
-    align-self: stretch;
-    flex: none;
     max-width: none;
     margin-left: 0;
   }

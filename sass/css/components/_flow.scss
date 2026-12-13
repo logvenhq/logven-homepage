@@ -106,39 +106,3 @@
     overflow-x: clip;
   }
 }
-
-/* Keep all four ticks inside the fade as the column narrows. */
-.feature__stage--flow {
-  --stage: min(46rem, 123cqw);
-  --anchor: 50%;
-  --edge: 7cqw;
-}
-
-.flow__tick--extension { display: none; }
-
-@container (max-width: 32rem) {
-  .feature__stage--flow {
-    --stage: 124cqw;
-    --anchor: 49%;
-    --edge: 5cqw;
-  }
-
-  .feature__card--bare .feature__art {
-    min-height: 12rem;
-
-    &::before, &::after { width: 5%; }
-  }
-
-  .flow__mark--pdf { top: 14%; }
-  .flow__mark--database { top: 32%; }
-  .flow__tick--extension { display: block; }
-}
-
-@container (max-width: 24rem) {
-  .feature__stage--flow {
-    --stage: 112cqw;
-    --anchor: 53%;
-  }
-
-  .flow__mark { padding-left: 0.3rem; }
-}

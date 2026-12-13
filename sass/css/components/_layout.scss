@@ -12,6 +12,18 @@
   column-gap: var(--gap);
 }
 
+.photo {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Cards scroll to the viewport edges and snap to the content column. */
 .carousel-track {
   --gutter: calc((100% - var(--col)) / 2);

@@ -1,15 +1,9 @@
 {% set meta_title = config.title ~ " — " ~ config.extra.tagline %}
 {% set meta_description = config.description %}
 {% set url = current_url | default(value=config.base_url ~ "/") %}
-{% set noindex = false %}
 {% if page is defined %}
-  {% set noindex = page.extra.noindex | default(value=false) %}
   {% set meta_title = page.title ~ " — " ~ config.title %}
   {% set meta_description = page.description | default(value=config.description) %}
-{% elif section is defined and section.path != "/" %}
-  {% set noindex = section.extra.noindex | default(value=false) %}
-  {% set meta_title = section.title ~ " — " ~ config.title %}
-  {% set meta_description = section.description | default(value=config.description) %}
 {% endif %}
 <!doctype html>
 <html lang="{{ lang }}">
@@ -18,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     <meta name="description" content="{{ meta_description }}">
-    <meta name="robots" content="{% if current_url is defined and not noindex %}index,follow{% else %}noindex{% endif %}">
+    <meta name="robots" content="{% if current_url is defined %}index,follow{% else %}noindex{% endif %}">
     {% include "partials/social.html" %}
     <link rel="stylesheet" href="{{ get_url(path='css/style.css', cachebust=true) }}">
     <title>{{ meta_title }}</title>
@@ -26,15 +20,6 @@
   </head>
   <body>
     {% set home = get_url(path="@/_index.md") %}
-    {% set pricing = get_url(path="@/pricing.md") %}
-    {% set icons = get_url(path="images/icons") ~ "/" %}
-    {% set products = get_section(path="product/_index.md") %}
-    {% set teams = get_section(path="teams/_index.md") %}
-    {% set legal = get_section(path="legal/_index.md") %}
-    {% set contact = get_url(path="@/contact.md") %}
-    {% set here = current_path | default(value="") %}
-    {% set tools = products.pages | filter(attribute="extra.group", value="tools") %}
-    {% set platform = products.pages | filter(attribute="extra.group", value="platform") %}
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     {% include "partials/header.html" %}
@@ -43,18 +28,37 @@
       {% block content %}{% endblock content %}
     </main>
 
-    {% include "partials/footer.html" %}
-
-    <details class="cookie-card" open>
-      <summary aria-label="Dismiss cookie notice">
-        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-      </summary>
-      <img src="{{ icons }}cookie.svg" width="24" height="24" alt="">
-      <strong>Our only cookie.</strong>
-      <p>We don’t track your visit.</p>
-    </details>
+    <footer class="col s-foot">
+      <div class="s-foot__inner">
+        <div class="s-foot__top">
+          <a class="s-foot__brand" href="{{ home }}" aria-label="Logven home">{% include "partials/logo.html" %}</a>
+          <p class="s-foot__blurb">Logven brings your teams’ data work into one place. On your servers or in our European cloud.</p>
+        </div>
+        <div class="s-foot__links">
+          <nav aria-label="Footer">
+            <a href="{{ home }}#how-it-works">How it works</a>
+            <a href="{{ home }}#pricing">Pricing</a>
+            <a href="{{ home }}#soon">What’s next</a>
+            <a href="{{ home }}#beliefs">What we believe</a>
+          </nav>
+          <div class="s-foot__contact">
+            <a href="mailto:info@logven.com">info@logven.com</a>
+            <a href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
+          </div>
+        </div>
+        <div class="s-foot__end">
+          <p class="s-foot__copy">© {{ now() | date(format="%Y") }} Logven</p>
+          {#- The founders' signatures, pencil-thin. -#}
+          <svg class="s-foot__sign" viewBox="0 0 240 56" role="img" aria-label="Signed, Michelangelo and Paolo">
+            <path d="M10 46C12 32 14 16 16 6C19 18 22 30 24 37C26 27 30 13 34 6C36 18 36 32 38 42C40 50 31 53 25 47"/>
+            <path d="M2 34C30 30 70 28 106 30C110 30 113 27 111 25C109 24 108 29 111 31C114 32 117 30 118 28"/>
+            <path d="M152 54C152 40 153 20 152 4"/>
+            <path d="M147 7C163 1 179 7 177 17C175 27 161 29 151 23"/>
+            <path d="M177 33C181 29 187 30 185 35C183 39 178 36 181 33C185 32 189 35 193 33C200 31 214 32 236 31"/>
+          </svg>
+        </div>
+      </div>
+    </footer>
 
     <script src="{{ get_url(path='js/site.js', cachebust=true) }}" defer></script>
     {% block scripts %}{% endblock scripts %}
