@@ -7,8 +7,8 @@ date = 2026-10-13
 cover = "team"
 cover_width = 1536
 cover_height = 1024
-cover_alt = "Four colleagues around one laptop at a bright white table"
-cover_position = "50% 40%"
+cover_alt = "Four people’s hands around one white laptop, seen from above"
+cover_position = "50% 50%"
 +++
 
 Company-wide software projects take months of meetings before anyone does real work. By the time they’re ready, the people who asked for them have moved on.

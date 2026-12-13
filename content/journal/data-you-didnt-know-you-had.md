@@ -7,7 +7,7 @@ date = 2026-11-24
 cover = "ledger"
 cover_width = 1536
 cover_height = 1024
-cover_alt = "A laptop with a spreadsheet row selected, next to printed sheets and a phone"
+cover_alt = "The words the data you already have, selected in blue with two round handles"
 cover_position = "50% 50%"
 featured = true
 +++

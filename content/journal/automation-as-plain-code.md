@@ -7,7 +7,7 @@ date = 2026-11-10
 cover = "code"
 cover_width = 1536
 cover_height = 1024
-cover_alt = "A laptop showing short, readable code on a light wooden table by a window"
+cover_alt = "A laptop showing a few lines of readable code on a small wooden side table"
 cover_position = "50% 50%"
 +++
 
