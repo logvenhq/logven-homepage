@@ -41,8 +41,7 @@ alt = "Customer Returns lists the return reference, reason, status, refund amoun
 [[extra.how.tiles]]
 icon = "workers-cube"
 text = "<b>Sort open cases.</b> The worker flags quality issues and refunds of €150 or more. It skips closed cases."
-image = "demo-triage"
-alt = "Returns Triage reads Customer Returns and sorts the open cases."
+diagram = "priority"
 
 [[extra.how.tiles]]
 icon = "price-tag"

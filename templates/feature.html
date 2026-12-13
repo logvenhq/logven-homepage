@@ -62,8 +62,10 @@
             </div>
             {% if tile.diagram | default(value="") == "board-sources" %}
               {% include "partials/art/board-sources.html" %}
-            {% elif tile.diagram %}
+            {% elif tile.diagram and tile.diagram is starting_with("order-") %}
               {% include "partials/art/orders.html" %}
+            {% elif tile.diagram %}
+              {% include "partials/art/examples.html" %}
             {% else %}
               {% if loop.index <= 2 %}{% set kind = "sheet" %}{% else %}{% set kind = "worker" %}{% endif %}
               {{ parts::shot(src=tile.image, alt=tile.alt, kind=kind) }}

@@ -41,8 +41,7 @@ board = "Customer Experience"
 [[extra.how.tiles]]
 icon = "operation-container"
 text = "<b>Focus on one job.</b> The hub shows a smaller map. Here Customer Returns feeds two workers and a board."
-image = "demo-customers"
-alt = "Customer Experience connects returns and deliveries to two workers and a board."
+diagram = "returns-links"
 
 [[extra.how.tiles]]
 icon = "record-link"
@@ -53,8 +52,7 @@ alt = "Customer Returns lists the return reference, reason, status, refund amoun
 [[extra.how.tiles]]
 icon = "workers-cube"
 text = "<b>Follow a line to a worker.</b> Read its steps to find out which fields it checks and how they affect the result."
-image = "demo-triage"
-alt = "Returns Triage reads Customer Returns and sorts the open cases."
+diagram = "priority"
 
 [[extra.how.tiles]]
 icon = "boards-cube"

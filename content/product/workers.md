@@ -48,14 +48,12 @@ alt = "Store Replenishment’s code: it reads Product Range, Suppliers and Store
 [[extra.how.tiles]]
 icon = "runs-ticket"
 text = "<b>Check a result.</b> Open a run to see what the worker returned for each store and product."
-image = "workers-run"
-alt = "A completed run of Store Replenishment: for each store and product, the stock on hand, the shortfall, the supplier, its lead time and a suggested order."
+diagram = "stock"
 
 [[extra.how.tiles]]
 icon = "revisions-stack"
 text = "<b>Keep earlier versions.</b> A change makes a new revision. You can see which version is in use."
-image = "workers-revisions"
-alt = "Store Replenishment’s revisions: the first revision, ready and in use."
+diagram = "versions"
 
 [extra.story]
 title = "How Nordhem <strong>prepares Monday’s reorder emails</strong>"

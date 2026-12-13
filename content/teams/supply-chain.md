@@ -47,8 +47,7 @@ alt = "The Late inbound shipments view: four delayed shipments with their suppli
 [[extra.how.tiles]]
 icon = "workers-cube"
 text = "<b>Prepare the call list.</b> The worker skips cancelled and received orders. It ranks the rest by days overdue, then value."
-image = "demo-followup"
-alt = "Purchase Order Follow-up reads the orders and checks which suppliers need a reminder."
+diagram = "late"
 
 [[extra.how.tiles]]
 icon = "boards-cube"

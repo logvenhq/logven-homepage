@@ -47,9 +47,8 @@ alt = "Purchase Orders lists order references, quantities and costs."
 
 [[extra.how.tiles]]
 icon = "workers-cube"
-text = "<b>Repeat the check.</b> Ask for a worker to apply the rule each morning. Review its steps and permissions."
-image = "demo-followup"
-alt = "Purchase Order Follow-up reads the orders and checks which suppliers need a reminder."
+text = "<b>Repeat the check.</b> Ask a worker to rank late orders each morning. For orders equally overdue, put the higher value first."
+diagram = "late"
 
 [[extra.how.tiles]]
 icon = "boards-cube"

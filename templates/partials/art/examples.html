@@ -1,0 +1,47 @@
+<div class="orders example example--{{ tile.diagram }}">
+  {% if tile.diagram == "returns-links" %}
+    <div class="orders__node">
+      <img src="{{ icons }}sheets-cube.svg" alt="" width="22" height="22">
+      Customer Returns
+    </div>
+    <ul class="example__branches" role="list">
+      {% for name in ["Returns Triage", "Refund Reconciliation", "Customer Experience"] %}
+      <li class="orders__node">
+        <img src="{{ icons }}{% if loop.last %}boards{% else %}workers{% endif %}-cube.svg" alt="" width="22" height="22">
+        {{ name }}
+      </li>
+      {% endfor %}
+    </ul>
+  {% elif tile.diagram == "priority" %}
+    <div class="orders__node">
+      <img src="{{ icons }}sheets-cube.svg" width="22" height="22" alt="">
+      <span>Wrong item<small>Open return · €296.65</small></span>
+    </div>
+    <span class="example__rule">Refund ≥ €150</span>
+    <div class="orders__node">
+      <img src="{{ icons }}workers-cube.svg" width="22" height="22" alt="">
+      <span>Returns Triage<small class="example__status">High priority</small></span>
+    </div>
+  {% elif tile.diagram == "versions" %}
+    <ol class="example__timeline" role="list">
+      <li>Revision 1<small>Check stock levels</small></li>
+      <li>Revision 2<small>Calculate order quantities</small></li>
+      <li>Revision 3 <em>In use</em><small>Show largest shortfalls first</small></li>
+    </ol>
+  {% elif tile.diagram == "stock" %}
+    <div class="example__plot">
+      <strong>LYCKA chairs · Göteborg</strong>
+      <div class="example__scale"><span>On hand</span>0</div>
+      <div class="example__scale" style="--fill:50%"><span>Reorder point</span>54</div>
+      <div class="example__scale" style="--fill:100%"><span>Target stock</span>108</div>
+      <strong>Order 108 chairs</strong>
+    </div>
+  {% elif tile.diagram == "late" %}
+    <div class="example__plot">
+      <strong>Overdue purchase orders</strong>
+      <div class="example__scale" style="--fill:100%"><span>04139 · €1,200</span>5 days</div>
+      <div class="example__scale" style="--fill:60%"><span>04148 · €840</span>3 days</div>
+      <div class="example__scale" style="--fill:60%"><span>04152 · €620</span>3 days</div>
+    </div>
+  {% endif %}
+</div>

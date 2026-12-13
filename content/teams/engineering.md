@@ -41,14 +41,12 @@ alt = "Store Replenishment’s code: it reads Product Range, Suppliers and Store
 [[extra.how.tiles]]
 icon = "revisions-stack"
 text = "<b>Track revisions.</b> A rule change creates a new revision. The history shows which version is in use."
-image = "workers-revisions"
-alt = "Store Replenishment’s revisions: the first revision, ready and in use."
+diagram = "versions"
 
 [[extra.how.tiles]]
 icon = "runs-ticket"
 text = "<b>Verify a result.</b> Compare the stock count and suggested order in a run with your own calculation."
-image = "workers-run"
-alt = "A completed run of Store Replenishment: for each store and product, the stock on hand, the shortfall, the supplier, its lead time and a suggested order."
+diagram = "stock"
 
 [[extra.how.tiles]]
 icon = "trigger-clock"

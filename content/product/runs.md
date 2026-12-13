@@ -36,8 +36,7 @@ alt = "Three completed runs of Store Replenishment with their duration and statu
 [[extra.how.tiles]]
 icon = "runs-ticket"
 text = "<b>Read the output.</b> A single run can return a whole list. Find the store and product behind the question."
-image = "workers-run"
-alt = "A completed run of Store Replenishment: for each store and product, the stock on hand, the shortfall, the supplier, its lead time and a suggested order."
+diagram = "stock"
 
 [[extra.how.tiles]]
 icon = "sheets-cube"
@@ -54,8 +53,7 @@ alt = "The Store Replenishment worker’s spec: its goal, the sheets it reads, i
 [[extra.how.tiles]]
 icon = "revisions-stack"
 text = "<b>Check for a later change.</b> The revisions tab shows the worker’s versions and which one is in use now."
-image = "workers-revisions"
-alt = "Store Replenishment’s revisions: the first revision, ready and in use."
+diagram = "versions"
 
 [extra.story]
 title = "Why a shortage of 54 leads to <strong>an order for 108</strong>"
