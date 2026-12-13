@@ -6,7 +6,7 @@
 {%- set journal = get_section(path="journal/_index.md") -%}
 <header class="s-head" data-head>
   <div class="s-head__bar">
-    <a class="s-head__brand" href="{{ home }}" aria-label="Logven home">{% include "partials/logo.html" %}</a>
+    <a class="s-head__brand" href="{{ home }}" aria-label="Logven home">{% set logo_id = "head-logo-star" %}{% include "partials/logo.html" %}</a>
 
     <nav class="s-head__nav" aria-label="Main">
       <a class="s-head__link" href="{{ home }}#how-it-works" data-menu="product">Product<svg class="s-head__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4 5 6.5 7.5 4"/></svg></a>
@@ -27,7 +27,7 @@
             <p class="s-menu__head">Your teams’ tools</p>
             <a class="s-menu__item" href="{{ home }}#sheets"><img src="{{ icons }}sheets-cube.svg" alt="" width="28" height="28"><span><b>Sheets</b><small>The lists each team already keeps</small></span></a>
             <a class="s-menu__item" href="{{ home }}#workers"><img src="{{ icons }}workers-cube.svg" alt="" width="28" height="28"><span><b>Workers</b><small>Repeated work that runs on its own</small></span></a>
-            <a class="s-menu__item" href="{{ home }}#boards"><img src="{{ icons }}boards-cube.svg" alt="" width="28" height="28"><span><b>Boards</b><small>Charts from your sheets, in a sentence</small></span></a>
+            <a class="s-menu__item" href="{{ home }}#boards"><img src="{{ icons }}boards-cube.svg" alt="" width="28" height="28"><span><b>Boards</b><small>Charts from your sheets</small></span></a>
             <a class="s-menu__item" href="{{ home }}#assistant"><img src="{{ icons }}agent-cursor.svg" alt="" width="28" height="28"><span><b>Assistant</b><small>Ask, plan and build in plain words</small></span></a>
           </div>
           <div class="s-menu__col">

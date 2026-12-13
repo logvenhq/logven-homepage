@@ -1,21 +1,39 @@
-/* Header: one frosted bar across the window, its content in the column, like apple.com. It blurs
-   the top of the hero's photo as the old header did; a hairline appears once the page scrolls or a
-   menu opens. Product and Resources open one shared panel that resizes and slides between them
-   (site.js). */
+/* Header: at the top of the page it keeps the old header's look over the hero's photo: a soft blur
+   band that fades to nothing, and washed chips behind the links. Once the page scrolls or a menu
+   opens it becomes one frosted bar with a hairline, like apple.com. Product and Resources open one
+   shared panel that resizes and slides between them (site.js). */
 
 .s-head {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  background: var(--frost);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  transition: box-shadow 300ms var(--ease);
+  transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+
+.s-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 5rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  pointer-events: none;
+  transition: opacity 300ms var(--ease);
 }
 
 .is-scrolled .s-head,
 .s-head.is-open {
+  background: var(--frost);
   box-shadow: 0 1px 0 var(--line);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+
+  &::before {
+    opacity: 0;
+  }
 }
 
 .s-head__bar {
@@ -63,9 +81,17 @@
   transition: color 150ms ease, background-color 150ms ease;
 }
 
+/* At the top, the old header's washed chips keep the links readable over the photo. */
+html:not(.is-scrolled) .s-head:not(.is-open) .s-head__link {
+  background: color-mix(in srgb, var(--wash) 70%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
 .s-head__link:hover,
 .s-head__link[aria-expanded="true"],
-.s-head__link[aria-current] {
+.s-head__link[aria-current],
+html:not(.is-scrolled) .s-head:not(.is-open) .s-head__link:hover {
   color: var(--ink);
   background: color-mix(in srgb, var(--mist) 80%, transparent);
 }
@@ -290,12 +316,13 @@
 
 @media (max-width: 860px) {
   .s-head__nav,
-  .s-head__contact,
+  .js .s-head__contact,
   .js .s-menu {
     display: none;
   }
 
-  .s-head__burger {
+  /* Without JS there's no burger: Contact and Start a pilot stay in the bar. */
+  .js .s-head__burger {
     position: relative;
     display: inline-grid;
     place-items: center;
@@ -364,7 +391,7 @@
 }
 
 @media (max-width: 420px) {
-  .s-head .s-head__cta {
+  .js .s-head .s-head__cta {
     display: none;
   }
 }

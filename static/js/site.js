@@ -129,6 +129,11 @@
       root.style.overflow = on ? "hidden" : "";
     };
     burger?.addEventListener("click", () => setSheet(sheet.hidden));
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || sheet.hidden) return;
+      setSheet(false);
+      burger.focus();
+    });
     sheet?.addEventListener("click", (e) => e.target.closest("a") && setSheet(false));
   }
 

@@ -17,8 +17,8 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: 1;
-  border-radius: var(--radius);
-  background: var(--mist);
+  border-radius: var(--radius-card);
+  background: var(--card);
   color: var(--ink);
   font-size: clamp(9px, 0.82vw, 12.5px);
   line-height: 1.3;
