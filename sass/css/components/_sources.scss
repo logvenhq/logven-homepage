@@ -1,105 +1,46 @@
-/* "Every source comes in": four square tiles, one per kind of source, on the bento's grey card.
-   Each holds one piece of the other software a team works in, built from the app's parts (table,
-   outline badges, tabs), placed differently in each tile like the bento's captures: running off one
-   or two edges, always with at least one corner whole. The tile's rim blurs like a lens. Everything inside is
-   sized in em off the tile's font size, small, as if seen from a little further away. */
+/* "Every source comes in": four bento tiles (see _bento.scss) whose pieces are drawn in HTML with
+   the app's own parts instead of captured. They sit, bleed and fade exactly like the bento's
+   captures. Everything inside is sized in em off one small size, as if seen from a little away. */
 
 .sources {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1rem, 1.8vw, 1.75rem);
+  margin-top: 0;
 }
 
-.source {
-  margin: 0;
+.sources .tile {
+  min-height: 31rem;
 }
 
-.source__tile {
-  position: relative;
+/* The piece: white, one hairline and a soft shadow, entering from the lower right at the copy's
+   inset and fading into the tile, like the bento's captures. */
+.mock {
+  position: absolute;
+  top: 0;
+  left: clamp(1.5rem, 2.4vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  width: 130%;
+  height: 30rem;
   overflow: hidden;
-  aspect-ratio: 1;
-  border-radius: var(--radius-card);
-  background: var(--card);
-  color: var(--ink);
-  font-size: clamp(6.5px, 0.6vw, 9.5px);
+  border-radius: var(--radius-card) 0 0 0;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--ring), var(--shadow);
+  color: var(--text);
+  font-size: 11px;
   line-height: 1.3;
-  isolation: isolate;
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 92%), linear-gradient(to right, #000 55%, transparent 95%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
 
   p { margin: 0; }
 }
 
-
-/* The lens: the tile's rim blurs, its middle stays sharp. */
-.source__tile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  mask-image: radial-gradient(farthest-corner at 40% 40%, transparent 58%, #000 96%);
-  -webkit-mask-image: radial-gradient(farthest-corner at 40% 40%, transparent 58%, #000 96%);
-  pointer-events: none;
-}
-
-/* Name and description: the same type as the blog strip's cards. */
-.source__name {
-  margin: 16px 0 0;
-  color: var(--ink);
-  font-size: var(--t-text);
-  font-weight: var(--w-strong);
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.source__text {
-  max-width: 19rem;
-  margin: 4px 0 0;
-  color: var(--text);
-  font-size: var(--t-small);
-  line-height: var(--lh-text);
-  text-wrap: pretty;
-}
-
-/* The card: white, one hairline and a soft shadow, like the bento's captures. */
-.mock {
-  position: absolute;
-  top: 14%;
-  left: 13%;
-  display: flex;
-  flex-direction: column;
-  width: 125%;
-  height: 120%;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--paper);
-  box-shadow: 0 0 0 1px var(--ring), var(--shadow);
-  color: var(--text);
-  font-size: 1em;
-}
-
-/* Each tile places its piece differently. The sheet runs off the right and bottom; the page sits
-   centred and runs off the bottom; the orders run off the left and bottom; the terminal sits low
-   and runs off the right. */
-.source:nth-child(2) .mock {
-  top: 16%;
-  left: 14%;
-  width: 72%;
-}
-
-.source:nth-child(3) .mock {
-  top: 11%;
-  left: auto;
-  right: 12%;
-  width: max-content;
-  padding-right: 0.2em;
-}
-
-.source:nth-child(4) .mock {
-  top: 30%;
-  left: 9%;
-  width: 115%;
+/* The page sits centred and only fades at the bottom, like the Assistant's plan. */
+.tile__shot--page .mock {
+  left: 50%;
+  width: min(82%, 24rem);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  translate: -50% 0;
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 95%);
 }
 
 /* The app's data table: faint medium headers, hairline rows, ink keys. */
@@ -195,7 +136,6 @@
 /* The PDF: just the page, white on the wallpaper. */
 .mock.paper {
   display: block;
-  width: 105%;
   padding: 2.1em 2.3em;
   font-size: 0.95em;
   line-height: 1.55;
@@ -257,14 +197,4 @@
   height: 1.1em;
   background: var(--term-ink);
   vertical-align: -0.2em;
-}
-
-@media (max-width: 1100px) {
-  .sources { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
-  .source__tile { font-size: clamp(7px, 1.3vw, 10.5px); }
-}
-
-@media (max-width: 720px) {
-  .sources { grid-template-columns: 1fr; }
-  .source__tile { font-size: clamp(8px, 2.6vw, 11.5px); }
 }

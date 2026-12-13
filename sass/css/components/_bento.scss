@@ -77,6 +77,31 @@
   }
 }
 
+/* The lens: a soft blur that grows toward the edges the capture fades into, as an elegant touch. */
+.tile__shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  mask-image: linear-gradient(to right, transparent 55%, #000), linear-gradient(to bottom, transparent 50%, #000);
+  -webkit-mask-image: linear-gradient(to right, transparent 55%, #000), linear-gradient(to bottom, transparent 50%, #000);
+  pointer-events: none;
+}
+
+/* Pieces that only fade at the bottom only blur there. */
+.tile__shot--plan::after,
+.tile__shot--page::after {
+  mask-image: linear-gradient(to bottom, transparent 50%, #000);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 50%, #000);
+}
+
+.tile__shot--board::after {
+  mask-image: linear-gradient(to right, transparent 60%, #000);
+  -webkit-mask-image: linear-gradient(to right, transparent 60%, #000);
+}
+
 .tile__shot--sheet img {
   width: 125%;
 }

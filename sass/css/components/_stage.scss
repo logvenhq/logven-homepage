@@ -8,6 +8,7 @@
 }
 
 .lake-map__window {
+  position: relative;
   max-width: 68rem;
   margin: 0 auto;
   overflow: hidden;
@@ -19,6 +20,18 @@
   img {
     width: 100%;
     height: auto;
+  }
+
+  /* The lens: the lower half blurs softly as it fades. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    mask-image: linear-gradient(to bottom, transparent 45%, #000);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 45%, #000);
+    pointer-events: none;
   }
 }
 

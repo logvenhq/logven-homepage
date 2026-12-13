@@ -1,13 +1,16 @@
-{#- "Every source comes in": four kinds of source, one tile each. Each tile is the wallpaper with one
-    card on it, drawn with the app's own parts (card, table, outline badges, tabs) but showing the
-    other software a team works in: a spreadsheet, a PDF page, a shop's orders and a terminal streaming sensor readings. The card
-    enters from the bottom-right, so its top-left corner stays whole, and the tile's edges blur like
-    a lens. One story throughout: Hearthwood Home's inbound containers and the customers they
-    supply. Decorative. -#}
-<div class="sources" data-reveal>
+{#- "Every source comes in": four bento tiles, like the tools above: the app's icon, one sentence, and
+    a piece of the other software a team works in, drawn with the app's own parts (table, outline
+    badges, tabs) and bleeding off the tile and fading out like the bento's captures. A spreadsheet,
+    a PDF page, a shop's orders and a terminal streaming sensor readings. One story throughout:
+    Hearthwood Home's inbound containers and the customers they supply. -#}
+<div class="bento sources">
 
-  <figure class="source">
-    <div class="source__tile" aria-hidden="true">
+  <article class="tile tile--wide" data-reveal>
+    <div class="tile__copy">
+      <img class="tile__icon" src="{{ get_url(path='images/icons') }}/sheets-cube.svg" alt="" width="44" height="44">
+      <p class="tile__text"><b>Spreadsheets.</b> The trackers each team already keeps. Logven reads them and keeps them in sync.</p>
+    </div>
+    <div class="tile__shot tile__shot--sheet" aria-hidden="true">
       <div class="mock">
         <div class="mock__table mock__table--sheet">
           <b>Container</b><b>Supplier</b><b>ETA</b><b class="is-num">Units</b><b>Status</b>
@@ -27,14 +30,14 @@
         </div>
       </div>
     </div>
-    <figcaption>
-      <h3 class="source__name">Spreadsheets</h3>
-      <p class="source__text">The trackers each team already keeps. Logven reads them and keeps them in sync.</p>
-    </figcaption>
-  </figure>
+  </article>
 
-  <figure class="source">
-    <div class="source__tile" aria-hidden="true">
+  <article class="tile tile--tall" data-reveal>
+    <div class="tile__copy">
+      <img class="tile__icon" src="{{ get_url(path='images/icons') }}/spec-note.svg" alt="" width="44" height="44">
+      <p class="tile__text"><b>Documents and emails.</b> PDFs, scans and emails. Models read them, and code checks every field they return.</p>
+    </div>
+    <div class="tile__shot tile__shot--page" aria-hidden="true">
       <div class="mock paper">
         <p class="paper__from"><b>Anhui Board Co.</b><span>Ningbo, China</span></p>
         <p class="paper__title">Booking confirmation</p>
@@ -50,14 +53,14 @@
         <p class="paper__text">The commercial invoice, packing list and certificate of origin travel with each container.</p>
                 </div>
     </div>
-    <figcaption>
-      <h3 class="source__name">Documents and emails</h3>
-      <p class="source__text">PDFs, scans and emails. Models read them, and code checks every field they return.</p>
-    </figcaption>
-  </figure>
+  </article>
 
-  <figure class="source">
-    <div class="source__tile" aria-hidden="true">
+  <article class="tile tile--tall" data-reveal>
+    <div class="tile__copy">
+      <img class="tile__icon" src="{{ get_url(path='images/icons') }}/tool-case.svg" alt="" width="44" height="44">
+      <p class="tile__text"><b>The software you use.</b> Your shop, ERP, CRM and accounting tools. If a connection is missing, we build it.</p>
+    </div>
+    <div class="tile__shot tile__shot--orders" aria-hidden="true">
       <div class="mock">
         <div class="mock__tabs"><span class="is-on">All <small>128</small></span><span>Paid</span><span>Pending</span><span>Refunded</span></div>
         <div class="mock__table mock__table--orders">
@@ -72,14 +75,14 @@
         </div>
       </div>
     </div>
-    <figcaption>
-      <h3 class="source__name">The software you use</h3>
-      <p class="source__text">Your shop, ERP, CRM and accounting tools. If a connection is missing, we build it.</p>
-    </figcaption>
-  </figure>
+  </article>
 
-  <figure class="source">
-    <div class="source__tile" aria-hidden="true">
+  <article class="tile tile--wide" data-reveal>
+    <div class="tile__copy">
+      <img class="tile__icon" src="{{ get_url(path='images/icons') }}/code-window.svg" alt="" width="44" height="44">
+      <p class="tile__text"><b>Everything else.</b> Sensor readings, forms and photos. If your teams use it, it comes in.</p>
+    </div>
+    <div class="tile__shot tile__shot--term" aria-hidden="true">
       <div class="mock term">
         <p><span class="term__ok">$</span> sensors stream --site all</p>
         {%- for line in [
@@ -103,10 +106,6 @@
         <p><span class="term__ok">$</span> <i class="term__caret"></i></p>
       </div>
     </div>
-    <figcaption>
-      <h3 class="source__name">Everything else</h3>
-      <p class="source__text">Sensor readings, forms and photos. If your teams use it, it comes in.</p>
-    </figcaption>
-  </figure>
+  </article>
 
 </div>
