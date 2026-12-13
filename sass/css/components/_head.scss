@@ -276,13 +276,21 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
   }
 }
 
+/* On wide screens the card takes the columns' height, never more. */
+@media (min-width: 834px) {
+  .gnav__aside {
+    contain: size;
+    overflow: hidden;
+  }
+}
+
 .gnav__soon,
 .gnav__more {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 5px 0;
+  padding: 4px 0;
   color: var(--text);
   font-size: var(--t-small);
   text-decoration: none;

@@ -83,7 +83,8 @@ button {
   border: 0;
 }
 
-/* The app's icons in plain grey across the page: flat, light, no shadow. The header keeps them in colour. */
+/* The app's icons as flat grey silhouettes across the page, no shadow. The header keeps them in
+   colour. */
 .icon-grey {
-  filter: grayscale(1) brightness(1.18) contrast(0.82);
+  filter: brightness(0) invert(0.72);
 }
