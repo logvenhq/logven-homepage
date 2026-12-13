@@ -78,10 +78,17 @@
 }
 
 /* The store column's enum circles, in the app's own option colours. */
-.tidy__dot--blue { fill: var(--app-blue); }
-.tidy__dot--purple { fill: var(--app-purple); }
+/* The app's enum option colours, in its order. */
 .tidy__dot--green { fill: var(--app-green); }
+.tidy__dot--orange { fill: var(--app-orange); }
+.tidy__dot--red { fill: var(--app-red); }
+.tidy__dot--blue { fill: var(--app-blue); }
+.tidy__dot--yellow { fill: var(--app-yellow); }
+.tidy__dot--purple { fill: var(--app-purple); }
 .tidy__dot--teal { fill: var(--app-teal); }
+.tidy__dot--pink { fill: var(--app-pink); }
+.tidy__dot--indigo { fill: var(--app-indigo); }
+.tidy__dot--gray { fill: var(--app-gray); }
 
 /* Notes in small type, each on the end of its tick. */
 .tidy__marks {
