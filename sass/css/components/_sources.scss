@@ -273,6 +273,7 @@
 
   /* The window stays whole, no fade: only the lens blur toward its far edges. */
   .mock {
+    box-shadow: var(--shadow);
     mask-image: none;
     -webkit-mask-image: none;
   }
