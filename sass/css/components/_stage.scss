@@ -7,6 +7,37 @@
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
+/* The workspace map as an open canvas: the app's dotted board running the page's full width, the
+   company graph seen only in its middle, coming in from the left and leaving to the right. */
+.lake-map__canvas {
+  position: relative;
+  width: min(100vw, 92rem);
+  margin: 0 0 0 50%;
+  translate: -50% 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 70%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* The lens: the sides and the bottom blur softly as they fade. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+    mask-image: linear-gradient(to right, #000, transparent 20%, transparent 80%, #000), linear-gradient(to bottom, transparent 70%, #000);
+    -webkit-mask-image: linear-gradient(to right, #000, transparent 20%, transparent 80%, #000), linear-gradient(to bottom, transparent 70%, #000);
+    pointer-events: none;
+  }
+}
+
 .lake-map__window {
   --window-pad: 2.5rem;
   position: relative;
@@ -38,9 +69,11 @@
 }
 
 @media (max-width: 720px) {
-  .lake-map__window {
-    width: 180%;
-    margin-left: -10%;
+  .lake-map__canvas img {
+    width: 200vw;
+    max-width: none;
+    margin-left: 50%;
+    translate: -50% 0;
   }
 }
 
