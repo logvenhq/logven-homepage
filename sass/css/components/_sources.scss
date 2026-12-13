@@ -271,6 +271,12 @@
 .tile--wall {
   background: var(--card) var(--wall) center / cover no-repeat;
 
+  /* The window stays whole, no fade: only the lens blur toward its far edges. */
+  .mock {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
   .tile__text {
     color: var(--on-wall-muted);
 
