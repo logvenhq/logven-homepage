@@ -17,57 +17,62 @@ alt = "The Store Replenishment worker in Logven: its goal, the sheets it reads, 
 
 [extra.problem]
 art = "workers"
-title = "Make the <strong>rules and exceptions</strong> explicit"
+title = "The hard part is <strong>remembering every exception</strong>"
 body = [
-  "A routine often depends on small decisions. Which records qualify? What happens when a field is empty? Should a result be saved or sent?",
-  "Describe the rule and its exceptions in plain words. Logven writes the steps and the code so you can check both before scheduling the job.",
+  "Checking stock sounds easy until you have to do it for every store. Which products count as low? How many should you order? What if a supplier is missing?",
+  "Those decisions often live in the head of the person who prepares the list.",
 ]
 
 [extra.how]
 title = "How a routine becomes <strong>a worker</strong>"
-intro = "A worker is a repeatable job. Describe what it should read, how it should handle the records and what it should return. Logven turns those instructions into tested code."
+intro = "Describe what should come in, what should come out and the rules in between. Logven writes the instructions and the code."
 
 [[extra.how.tiles]]
 icon = "spec-note"
 text = "<b>Read the spec.</b> It lists the goal, the sheets the worker needs, the steps it follows and what to do in unusual cases."
-diagram = "retail-steps"
-steps = [
-  { label = "Read the stock sheet", note = "Check each product at each store" },
-  { label = "Flag counts below 20", note = "Leave 20 or more off the list" },
-  { label = "Handle missing counts", note = "Ask for a recount instead of assuming zero" },
-]
+image = "workers-spec"
+alt = "The Store Replenishment worker’s spec: its goal, the sheets it reads, its five steps and its rules, with the three sheets it may read."
 
 [[extra.how.tiles]]
 icon = "trigger-clock"
-text = "<b>Choose a trigger.</b> Start a worker by hand, set a recurring schedule or run it when a new record arrives."
-diagram = "retail-week"
-heading = "February 2027"
-note = "Every Monday at 08:00"
+text = "<b>Choose when it starts.</b> Run it by hand, set a schedule or have it start when a new record arrives."
+image = "workers-trigger"
+alt = "Setting up a trigger for Store Replenishment: on a schedule, every day at 08:00."
 
 [[extra.how.tiles]]
 icon = "workers-cube"
-text = "<b>Test the rule.</b> Check an ordinary case, a value right on the limit and an exception. Compare the worker’s output with what you expect."
-diagram = "retail-register"
-heading = "Rule · flag values below 20"
-fields = ["Input", "Expected", "Result"]
-rows = [
-  ["19", "Flag", "Flag"],
-  ["20", "Skip", "Skip"],
-  ["21", "Skip", "Skip"],
-]
+text = "<b>Inspect the calculation.</b> Logven writes and tests the code. Each run uses the same rules until you change them."
+image = "workers-code"
+alt = "Store Replenishment’s code: it reads Product Range, Suppliers and Store Stock, then works out each store’s shortfall and suggested order."
 
 [[extra.how.tiles]]
 icon = "runs-ticket"
-text = "<b>Inspect a run.</b> Each run records the inputs, the steps and the result. If it stops, you can check where it got to."
-diagram = "retail-ticket"
-heading = "Completed run"
-note = "Check for low values"
-rows = [["Rows checked", "120"], ["Skipped", "109"], ["Flagged", "11"]]
+text = "<b>Check a result.</b> Open a run to see what the worker returned for each store and product."
+diagram = "stock"
 
 [[extra.how.tiles]]
 icon = "revisions-stack"
 text = "<b>Keep earlier versions.</b> A change makes a new revision. You can see which version is in use."
 diagram = "versions"
+
+[extra.story]
+title = "How Nordhem <strong>prepares Monday’s reorder emails</strong>"
+intro = "Liv wants each store to receive only its own shortages. That takes a stock check, a way to group the results and an address for each store."
+
+[[extra.story.steps]]
+text = "<b>Find the missing detail.</b> Liv asks for emails every Monday at eight. The Assistant asks where to find each store’s email address."
+image = "app-question"
+alt = "Liv asks the Assistant to email each store its list of products below the reorder point every Monday at 8:00, and it asks for the stores’ email addresses."
+
+[[extra.story.steps]]
+text = "<b>Review the plan.</b> It proposes an email field in the store directory and a scheduled worker. Liv can change the plan before she selects Build."
+image = "app-plan"
+alt = "The Assistant’s plan for weekly reorder emails: add an email field to the Store Directory, then a worker that sends each store its list."
+
+[[extra.story.steps]]
+text = "<b>Check the rule.</b> The code compares each stock count with its reorder point and keeps positive shortfalls, largest first."
+image = "app-code"
+alt = "The Store Replenishment worker’s code: a short run function that reads Stock Levels and returns each store’s shortfall."
 
 [extra.trio]
 title = "What <strong>needs your approval</strong>"

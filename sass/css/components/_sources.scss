@@ -41,7 +41,7 @@
   /* The app's sheet grid at compact density: 28px rows at 13px (here scaled down), header in faint
      ink with each field's type glyph. */
   display: grid;
-  grid-template-columns: 1fr 1.35fr 1.25fr 0.8fr 0.7fr 1.1fr;
+  grid-template-columns: 1.1fr 1.4fr 1fr 0.8fr 0.7fr 1fr;
   grid-auto-rows: 2.15em;
   align-content: start;
   font-size: 11.5px;
@@ -195,11 +195,11 @@
 }
 
 @media (max-width: 720px) {
-  .sources .tile__shot--page { mask-image: var(--fade-bottom); }
-  .sources .mock.paper { padding: 1.25rem; font-size: var(--t-label); }
-  .sources .paper__title { font-size: var(--t-text); }
-  .sources .tile__shot--term .mock.term { font-size: 11px; padding: 1rem; }
-  .sources .term__line { grid-template-columns: 6em 6em 5.5em auto; }
+  .sources .mock.paper {
+    left: var(--tile-inset);
+    translate: none;
+    width: max(30rem, 100%);
+  }
 }
 
 .paper__from {
@@ -300,33 +300,4 @@
       color: var(--on-wall);
     }
   }
-}
-
-/* Narrow source cards keep entire columns, including each status and reading. */
-@media (max-width: 590px) {
-  .mock.sheet {
-    grid-template-columns: 1fr 1.7fr 1fr 1.3fr;
-    > :nth-child(6n+3), > :nth-child(6n+5) { display: none; }
-    > :nth-child(6n+1) { padding-left: 1rem; }
-    > * { padding-inline: 0.35em; }
-    b i, b svg { display: none; }
-  }
-
-  .tile--wall .mock {
-    font-size: 11px;
-    width: calc(100% - var(--tile-inset));
-  }
-
-  .tile--wall .mock__table--orders {
-    grid-template-columns: max-content 1fr max-content;
-    > :nth-child(4n) { display: none; }
-    > :nth-child(4n+3) { padding-right: 0; }
-  }
-
-  .tile--wall .mock__tabs span { padding-inline: 0.5em; }
-}
-
-@media (max-width: 399px) {
-  .sources .term__line { grid-template-columns: 6em 5em auto; }
-  .sources .term__dim { display: none; }
 }

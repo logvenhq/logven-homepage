@@ -1,16 +1,18 @@
 +++
 title = "Customer service"
-weight = 4
+weight = 3
 template = "feature.html"
-description = "Nordhem approved a €296.65 return. Logven helps the service team check the payment with finance before calling the customer back."
+description = "Logven ranks open returns using your service rules. A separate check compares refunds with the payouts finance recorded."
 
 [extra]
 icon = "team-customer-service"
-summary = "Prioritise returns and check that the customer’s refund went through."
+summary = "Prioritise open returns and check refunds against payouts."
 
 [extra.hero]
-title = "Did the customer <strong>get their refund?</strong>"
-body = "Nordhem approved a €296.65 return. Logven helps the service team check the payment with finance before calling the customer back."
+title = "Put <strong>urgent returns</strong> first."
+body = "Logven ranks open returns using your service rules. A separate check compares refunds with the payouts finance recorded."
+image = "teams-customer-service-hero"
+alt = "The Customer Experience hub connects customers, returns and deliveries with two workers and a board."
 
 [extra.problem]
 art = "teams-customer-service"
@@ -21,74 +23,64 @@ body = [
 ]
 
 [extra.how]
-title = "Follow one return <strong>from request to refund</strong>"
-intro = "The returns desk works in Logven. Finance records payments in Google Sheets. Two workers use the same return number to decide which cases need attention."
+title = "How to follow <strong>one case through two teams</strong>"
+intro = "Use the return reference to keep the service decision and the payment check connected. Each worker handles a different part of the job."
+
+[[extra.how.tiles]]
+icon = "delivery-box"
+text = "<b>Start with the delivery.</b> A saved list shows delayed orders with the customer, store and original promise date."
+image = "management-deliveries"
+alt = "The Delayed home deliveries view: four deliveries marked delayed, with customer, store and promised date."
 
 [[extra.how.tiles]]
 icon = "sheets-cube"
-text = "<b>Keep the case together.</b> A customer ordered a LYNG wardrobe and received the wrong item. The team records the reason and the amount owed under one return number."
-diagram = "nord-slip"
-caption = "RT-2026-2209"
-issuer = "Nordhem · Returns"
-rows = [["Reason", "Wrong item"], ["Status", "Approved"]]
-amount = ["Refund due", "€296.65"]
+text = "<b>Record the return.</b> Keep the reason, status and refund amount on the same row, from the first request to the final outcome."
+image = "demo-returns"
+alt = "Customer Returns lists the return reference, reason, status, refund amount and dates."
 
 [[extra.how.tiles]]
 icon = "workers-cube"
-text = "<b>Choose who gets a call first.</b> Nordhem flags open returns worth €150 or more. A quality issue gets priority at any price."
+text = "<b>Sort open cases.</b> The worker flags quality issues and refunds of €150 or more. It skips closed cases."
 diagram = "priority"
 
 [[extra.how.tiles]]
-icon = "views-funnel"
-text = "<b>Hand the case to finance.</b> Once service marks the return refunded, it leaves the open list and the second worker checks for a payment."
-diagram = "retail-steps"
-steps = [
-  {label = "Requested", note = "Customer reports wrong item"},
-  {label = "Approved", note = "Service agrees the amount"},
-  {label = "Refunded", note = "Ready for a payment check"}
-]
+icon = "price-tag"
+text = "<b>Check payouts.</b> A worker matches refunds to Google Sheets by reference and compares the amounts."
+image = "demo-refund"
+alt = "Refund Reconciliation compares Customer Returns with a payout register in Google Sheets."
 
 [[extra.how.tiles]]
-icon = "record-link"
-text = "<b>Match the amounts.</b> The worker looks for the same return number in the payout sheet. A missing row or a different amount needs review."
-diagram = "retail-flow"
-steps = [
-  {icon = "sheets-cube", label = "Return 2209", note = "Nordhem · €296.65"},
-  {icon = "approve-check", label = "Payout for 2209", note = "Google Sheets · €296.65", link = "Amounts match"}
-]
-
-[[extra.how.tiles]]
-icon = "team-engineering"
-text = "<b>Pass on quality issues.</b> If the bolts won’t fit a LYCKA chair, include the batch from the box so engineering can check other seats."
-diagram = "quality-hold"
-alt = "Batch B24 of the LYCKA stackable chair is on hold."
+icon = "boards-cube"
+text = "<b>Plan the shift.</b> The board separates open returns, late deliveries and urgent contacts."
+image = "demo-experience"
+alt = "Customer Experience shows open returns, delayed deliveries and urgent contacts."
 
 [extra.week]
 title = "A week <strong>on Nordhem’s returns desk</strong>"
-intro = "Ines’s team has twelve open returns. One customer has called twice about a refund for the wrong item."
+intro = "Sam’s team has twelve open returns. One customer received the wrong item and is waiting for €296.65."
 
 [[extra.week.days]]
 day = "Monday"
-text = "<b>Find the case.</b> Return 2209 is high on Ines’s list because the refund is over €150."
+text = "<b>Set priority.</b> The €296.65 refund meets the team’s €150 priority threshold."
 
 [[extra.week.days]]
 day = "Tuesday"
-text = "<b>Confirm the decision.</b> Ines can see that the refund was approved. She checks whether finance has paid it."
+text = "<b>Trace the item.</b> Sam follows the delivery reference to the original shipment."
 
 [[extra.week.days]]
 day = "Wednesday"
-text = "<b>Update the case.</b> Finance issues the €296.65 payment. Ines marks the return refunded."
+text = "<b>Check the status.</b> The refund is approved. Has the payment gone through?"
 
 [[extra.week.days]]
 day = "Thursday"
-text = "<b>Check the register.</b> The worker finds the matching payout. Ines can now give the customer a definite answer."
+text = "<b>Match the payout.</b> Once marked refunded, the case enters the payment check."
 
 [[extra.week.days]]
 day = "Friday"
-text = "<b>Review the exceptions.</b> Finance checks any missing payments while service works through the remaining calls."
+text = "<b>Report differences.</b> Finance gets a count of missing or mismatched payments."
 
 [extra.trio]
-title = "How <strong>service and finance share the work</strong>"
+title = "What <strong>the two checks have in common</strong>"
 
 [[extra.trio.items]]
 icon = "record-link"
@@ -114,6 +106,26 @@ question = "Can the team use a different priority rule?"
 answer = "Yes. Describe which reasons, amounts or waiting times matter, then try the revised rule on familiar cases."
 
 [[extra.faq.items]]
-question = "What does finance see in the Slack notification?"
+question = "Does customer information go into Slack?"
 answer = "Nordhem’s refund worker only prepares the number of discrepancies. It sends nothing if all the payments match."
+
+[[extra.more]]
+page = "teams/operations.md"
+text = "Turn store counts into suggested orders for buyers."
+
+[[extra.more]]
+page = "teams/supply-chain.md"
+text = "Rank late orders and track shipments to each warehouse."
+
+[[extra.more]]
+page = "teams/finance.md"
+text = "Check overdue bills against orders and separate out VAT."
+
+[[extra.more]]
+page = "teams/engineering.md"
+text = "Test a worker’s rules against results you can verify."
+
+[[extra.more]]
+page = "teams/management.md"
+text = "Find out which team needs help and which cases are waiting."
 +++

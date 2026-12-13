@@ -28,23 +28,20 @@
     { from: 0.8, lane: 5 },
   ];
   const STALE = { from: 0.9, end: 0.33 };
-  // One count per store and article, shared with the stock examples.
-  const STOCK = [
-    ["NH-1020", "LYCKA chair", "Göteborg", 0, 35],
-    ["NH-1024", "STRAND basket", "Aarhus", 2, 29],
-    ["NH-1026", "VIDE shelf", "Bergen", 7, 45],
-    ["NH-1018", "FJÄLL chair", "Aarhus", 20, 45],
-    ["NH-1006", "VIKEN bench", "Bergen", 27, 89],
-  ];
-  const STORES = ["Göteborg", "Aarhus", "Bergen"];
-  const TINTS = ["green", "orange", "red"];
+  // Plain sheet data: columns cycle through these kinds, and each cell picks a value from its
+  // row and column, so nothing repeats in view.
+  const ITEMS = ["Oak shelf", "Linen sofa", "Desk lamp", "Wool rug", "Bed frame", "Side table", "Wall mirror", "Dining chair", "Bookcase", "Floor lamp", "Armchair"];
+  const STORES = ["Oslo", "Lyon", "Leeds", "Ghent", "Turin", "Porto", "Malmö", "Graz", "Cork", "Bonn"];
+  // Stores read like an enum column: each one keeps its own small coloured circle, in the order the
+  // app gives an enum's options their colours (Sheets::Fields::Plain::ENUM_COLORS).
+  const TINTS = ["green", "orange", "red", "blue", "yellow", "purple", "teal", "pink", "indigo", "gray"];
   const KINDS = [
-    { width: 86, cell: (n) => STOCK[n][0] },
-    { width: 116, cell: (n) => STOCK[n][1] },
-    { width: 90, dot: true, cell: (n) => STOCK[n][2] },
-    { width: 56, num: true, cell: (n) => String(STOCK[n][3]) },
-    { width: 70, num: true, cell: (n) => `€${STOCK[n][4]}` },
-    { width: 76, num: true, cell: () => "11 Dec" },
+    { width: 92, cell: (n) => `HW-${20400 + ((n * 97) % 600)}` },
+    { width: 104, cell: (n) => ITEMS[(n * 7) % ITEMS.length] },
+    { width: 86, dot: true, cell: (n) => STORES[(n * 3) % STORES.length] },
+    { width: 56, num: true, cell: (n) => String(4 + ((n * 37) % 140)) },
+    { width: 96, num: true, cell: (n) => `€${(19 + ((n * 131) % 1300)).toLocaleString("en")}.${n % 2 ? "90" : "00"}` },
+    { width: 76, num: true, cell: (n) => `${1 + ((n * 11) % 28)} Nov` },
   ];
 
   const el = (name, attributes = {}, parent = svg) => {
@@ -122,7 +119,8 @@
       if (col > 0) el("path", { d: `M${r(x)} ${top}L${r(x)} ${bottom}`, class: "tidy__wire" }, wires);
       LANES.slice(1).forEach((laneShare, index) => {
         const y = (Y(LANES[index]) + Y(laneShare)) / 2;
-        const value = kind.cell(index);
+        const n = index * 13 + col * 5 + 1;
+        const value = kind.cell(n);
         let tx = kind.num ? x + width - 8 : x + 8;
         if (kind.dot) {
           const tint = TINTS[STORES.indexOf(value) % TINTS.length];

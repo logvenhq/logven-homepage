@@ -17,65 +17,45 @@ alt = "The Refund Reconciliation worker in Logven: its spec, and its permissions
 
 [extra.problem]
 art = "privacy"
-title = "Give each worker <strong>only the access it needs</strong>"
+title = "A refund check needs <strong>very little access</strong>"
 body = [
-  "Reading a sheet, changing a record and sending a message are different actions. A job that checks two lists may need permission to read both and change neither.",
-  "For an outside action, you can also decide whether someone must review each request before it goes ahead.",
+  "To spot missing refunds, a worker needs the returns list and the payout register. Payroll and supplier contracts have nothing to do with the job.",
+  "There’s a second decision too. If the check finds a difference, what should leave the workspace?",
 ]
 
 [extra.how]
 title = "How to <strong>limit a worker’s access</strong>"
-intro = "Each worker has its own permission list. Check which sheets it uses, the actions it can take and what information it can send outside Logven."
+intro = "At Nordhem, one worker compares refunds with payouts. Another sorts the service queue. Their permission lists are different."
 
 [[extra.how.tiles]]
 icon = "permissions-shield"
-text = "<b>Read the permission list.</b> A worker can read a sheet in Logven and one in Google Sheets. Sending a message requires separate permission."
-diagram = "retail-register"
-heading = "Refund check"
-fields = ["Source", "Permission"]
-rows = [
-  ["Returns in Logven", "Read records"],
-  ["Payouts in Google Sheets", "Read rows"],
-  ["Finance channel in Slack", "Send a message"],
-]
+text = "<b>Read the permission list.</b> The refund check can read returns and a Google sheet. Sending to Slack is a separate permission."
+image = "privacy-permissions"
+alt = "Refund Reconciliation’s permissions: read Customer Returns, read a sheet with your Google Sheets account and send a Slack message, with Always approve off, above its spec."
 
 [[extra.how.tiles]]
 icon = "workers-cube"
-text = "<b>Limit what gets sent.</b> A worker can compare records inside Logven and send only a count of discrepancies to a connected service."
-diagram = "retail-flow"
-steps = [
-  { label = "Inside Logven", note = "References and amounts", icon = "sheets-cube" },
-  { label = "Slack notification", note = "2 entries need review", icon = "gateway-tower", link = "Only the count" },
-]
+text = "<b>Check the message.</b> The code compares each payout by reference and amount. It sends only a count of differences to Slack."
+image = "privacy-code"
+alt = "Refund Reconciliation’s code: it reads the Payouts tab of a Google sheet, compares it with refunded returns and posts the number of discrepancies to Slack."
 
 [[extra.how.tiles]]
 icon = "spec-note"
-text = "<b>Keep a job internal.</b> A worker with read access can prepare a list for review without changing the source or contacting an outside service."
-diagram = "retail-flow"
-steps = [
-  { label = "Source sheet", note = "Read only", icon = "sheets-cube" },
-  { label = "Worker result", note = "Saved in Logven", icon = "workers-cube" },
-]
+text = "<b>Keep a job internal.</b> Returns Triage reads one sheet and ranks open cases. It has no outside actions."
+image = "privacy-spec"
+alt = "Returns Triage’s spec: it reads Customer Returns and has no external actions."
 
 [[extra.how.tiles]]
 icon = "runs-ticket"
-text = "<b>Inspect a run.</b> Check which actions the worker requested and whether it is waiting for someone to approve one."
-diagram = "retail-ticket"
-heading = "Run history"
-note = "Requested actions"
-rows = [["Read records", "Completed"], ["Compare values", "Completed"], ["Send message", "Needs approval"]]
+text = "<b>Inspect the result.</b> The saved run shows which cases the worker flagged, with the reason, refund amount and priority."
+image = "privacy-run"
+alt = "A Returns Triage run: open returns with their reason, product, customer, delivery, refund, priority and return reference."
 
 [[extra.how.tiles]]
-icon = "gateway-tower"
-text = "<b>Set approval by action.</b> Allow a routine request to go through automatically while keeping other requests subject to review."
-diagram = "retail-register"
-heading = "Connected actions"
-fields = ["Action", "Approval"]
-rows = [
-  ["Read spreadsheet", "Automatic"],
-  ["Send message", "Ask each time"],
-  ["Send email", "Ask each time"],
-]
+icon = "member-badge"
+text = "<b>Review membership.</b> Check who belongs to the workspace and who has an owner, administrator or member role."
+image = "privacy-members"
+alt = "Nordhem’s members in Logven: Liv Andersson as owner, Elin Lund and Mikkel Holm as admins, and Aino Niemi as a member."
 
 [extra.trio]
 title = "What happens <strong>before a message goes out</strong>"
@@ -107,8 +87,8 @@ question = "Does reading a Google sheet let the worker change it?"
 answer = "Reading and writing are separate actions. The refund check shown here reads the payout register."
 
 [[extra.faq.items]]
-question = "Does approval apply to every tool at once?"
-answer = "No. You can allow one outside action to proceed automatically and keep another waiting for review each time."
+question = "What happens when the two lists agree?"
+answer = "Nordhem’s worker sends nothing. Its rule calls for a Slack message only when it finds a missing or different payment."
 
 [[extra.faq.items]]
 question = "Where can I check an outside action afterwards?"

@@ -1,10 +1,10 @@
 +++
 title = "Who it’s for"
-description = "Nordhem is a fictional furniture retailer with eight stores. See how five teams and their managers share records in Logven when a delivery runs late, a store runs out of chairs or a customer needs a refund."
+description = "See how six teams at Nordhem, a fictional furniture company, share records and automate daily checks."
 template = "teams.html"
 page_template = "feature.html"
 sort_by = "weight"
 
 [extra]
-headline = "Inside a furniture company"
+headline = "How teams use Logven"
 +++

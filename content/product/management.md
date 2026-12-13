@@ -2,7 +2,7 @@
 title = "Management"
 weight = 10
 template = "feature.html"
-description = "Count open work by team, then check the records behind each total. Give managers a company-wide view without ranking individual employees."
+description = "See delays by team, then open the orders, deliveries or returns behind each count. Nobody has to compile a weekly update."
 
 [extra]
 icon = "feature-management"
@@ -11,72 +11,57 @@ summary = "See which orders and cases make up a backlog."
 
 [extra.hero]
 title = "See where <strong>work is waiting</strong> across the company."
-body = "Count open work by team, then check the records behind each total. Give managers a company-wide view without ranking individual employees."
+body = "See delays by team, then open the orders, deliveries or returns behind each count. Nobody has to compile a weekly update."
 image = "management-hero"
-alt = "A service board with totals for open returns, delayed deliveries and urgent contacts."
+alt = "Nordhem’s Customer Experience board in Logven: 12 open returns, 4 delayed deliveries, 5 urgent contacts and a chart of returns by reason."
 
 [extra.problem]
 art = "management"
-title = "What does <strong>each total</strong> count?"
+title = "By the time you hear about a delay, <strong>a week has passed</strong>"
 body = [
-  "A late shipment to a warehouse and a late delivery to a customer can both appear under “delays”. Adding those totals says little about who needs help.",
-  "Use a separate view for each measure. Its filters show exactly what qualifies and its rows identify the work waiting for attention.",
+  "At Monday’s meeting, buying reports four late shipments. Service reports four late deliveries.",
+  "Are they talking about the same four? A total on a slide leaves out the records you need to decide who can help.",
 ]
 
 [extra.how]
 title = "Go from <strong>a count to a decision</strong>"
-intro = "A board can combine figures from several teams. Each panel keeps its own source and filters so you can check how the team arrived at a number."
+intro = "Each board panel uses a saved view. Its filters tell you what the number counts, and its rows tell you what needs attention."
 
 [[extra.how.tiles]]
 icon = "boards-cube"
-text = "<b>Choose what to monitor.</b> Use a number panel to count work that needs attention, such as open cases or overdue shipments."
+text = "<b>Read the headline.</b> The supply board shows 30 products below their reorder point and four late inbound shipments."
 image = "management-supply"
-alt = "A supply board with separate totals for low stock and late shipments."
+alt = "Nordhem’s Supply & Inventory board: 30 distribution centre products below their reorder point, 4 late inbound shipments and a chart of stock by distribution centre."
 
 [[extra.how.tiles]]
 icon = "views-funnel"
-text = "<b>Define the count.</b> Save the conditions that put a record in the backlog. A due date in the past matters only while the work is still open."
-diagram = "retail-register"
-heading = "Overdue work"
-fields = ["Status", "Due date", "Count it?"]
-rows = [
-  ["Open", "Yesterday", "Yes"],
-  ["Closed", "Yesterday", "No"],
-  ["Open", "Tomorrow", "No"],
-]
+text = "<b>Check what counts.</b> Open orders include confirmed orders, goods in production, goods in transit and delays. Only some are late."
+image = "management-orders"
+alt = "The Open purchase orders view, filtered to confirmed, in production, in transit and delayed orders and sorted by expected date, with the four delayed ones first."
 
 [[extra.how.tiles]]
 icon = "late-flag"
-text = "<b>See the records behind a figure.</b> Put the same view in a table to show the references, due dates and teams that can take action."
-diagram = "retail-register"
-heading = "Unresolved cases"
-fields = ["Case", "Team", "Days open"]
-rows = [
-  ["118", "Service", "6"],
-  ["126", "Billing", "4"],
-  ["130", "Sales", "2"],
-]
+text = "<b>See the customer impact.</b> The service list identifies the customer, the store and the delivery date each store promised."
+image = "management-deliveries"
+alt = "The Delayed home deliveries view: four deliveries marked delayed, with customer, store and promised date."
 
 [[extra.how.tiles]]
 icon = "operation-container"
-text = "<b>Group by team.</b> Compare open work across teams. The chart counts cases, with no individual performance scores."
-diagram = "retail-bars"
-heading = "Open cases"
-bars = [
-  { name = "Service", value = 17 },
-  { name = "Billing", value = 8 },
-  { name = "Sales", value = 11 },
-  { name = "Support", value = 5 },
-]
+text = "<b>See the supply problem.</b> The warehouse list names the supplier, destination and days late for each incoming shipment."
+image = "management-shipments"
+alt = "The Late inbound shipments view: four delayed shipments with their supplier, destination, expected date and days late."
 
 [[extra.how.tiles]]
-icon = "feature-map"
-text = "<b>Trace a total back to its source.</b> Use the map to find the sheet behind a report. If two counts disagree, compare the filters on their views."
-diagram = "retail-flow"
-steps = [
-  { label = "Cases", note = "All teams", icon = "sheets-cube" },
-  { label = "Service backlog", note = "17 open cases", icon = "boards-cube", link = "Service team · Open only" },
-]
+icon = "health-pulse"
+text = "<b>Check the routine.</b> The hub shows three runs and a 100% success rate. All three checks finished."
+image = "management-hub"
+alt = "The Supply Chain hub: 1 board, 4 sheets, 1 worker, 3 runs and a 100% success rate, above a model of how its sheets connect."
+
+[extra.lake]
+title = "Which figures <strong>come from the same records</strong>?"
+body = "Nordhem’s service hub shows how Customer Returns feeds the priority list, the refund check and the board. If a count looks wrong, the team knows which sheet to check first."
+image = "management-model"
+alt = "The Customer Experience hub: 4 sheets, 2 workers and 1 board, with Customer Returns feeding Returns Triage, Refund Reconciliation and the Customer Experience board."
 
 [extra.trio]
 title = "What to agree on <strong>before the next review</strong>"
@@ -100,8 +85,8 @@ text = "Put the filtered rows beside the count. The team can work through the ca
 [extra.faq]
 
 [[extra.faq.items]]
-question = "Can two teams count the same case?"
-answer = "Yes. A record can match more than one view. Compare the references before adding two totals together."
+question = "How can two teams both report four delays?"
+answer = "Buying counts inbound shipments to warehouses. Service counts deliveries to customers. Compare references before assuming one caused the other."
 
 [[extra.faq.items]]
 question = "Can we use our own definition of overdue?"

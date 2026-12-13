@@ -1,110 +1,130 @@
 +++
 title = "Engineering"
-weight = 2
+weight = 5
 template = "feature.html"
-description = "See how Nordhem’s product engineers use Logven to trace assembly problems to a production batch and check parts against the drawing."
+description = "Logven turns a team’s instructions into code and tests. Compare the written rule with the calculation and a real result."
 
 [extra]
 icon = "team-engineering"
-summary = "Trace assembly problems to a production batch."
+summary = "Test a worker’s rules against results you can verify."
 
 [extra.hero]
-title = "Why won’t the chair bolts <strong>line up?</strong>"
-body = "Customers can’t fit the seat on a LYCKA chair. Nordhem’s product engineers use Logven to match returns to inspection records."
+title = "Check the code <strong>behind a routine</strong>."
+body = "Logven turns a team’s instructions into code and tests. Compare the written rule with the calculation and a real result."
+image = "teams-engineering-hero"
+alt = "The code for Store Replenishment reads product, supplier and stock records and works out a suggested order."
 
 [extra.problem]
 art = "teams-engineering"
-title = "Two returns point to <strong>the same batch</strong>"
+title = "The rule changed <strong>between two versions</strong>"
 body = [
-  "One customer can’t get the second bolt in. Another says the seat won’t sit straight. Both boxes carry the same batch number, B24.",
-  "An engineer measures the mounting holes on a returned seat. They’re 33.2 mm apart. The drawing allows 31.5 to 32.5 mm. How many more seats have the same problem?",
+  "A store asks for enough stock to cover two weeks. Later someone says to order twice the minimum. Those instructions can produce different quantities.",
+  "When a store questions an order, you need to know which rule the worker used.",
 ]
 
 [extra.how]
-title = "How to <strong>check a production batch</strong>"
-intro = "Find the batch on the Assembly Reports sheet. A Logven worker compares each reading in Seat Inspections with the limits on the drawing."
-
-[[extra.how.tiles]]
-icon = "record-link"
-text = "<b>Group reports by batch.</b> Keep the customer’s own words and add the code from the box. Engineers can spot patterns across stores."
-diagram = "quality-reports"
-alt = "A customer in Göteborg can’t fit the second bolt. In Aarhus, the seat sits crooked. Both chairs came from batch B24."
+title = "How to review <strong>a generated worker</strong>"
+intro = "Start with a case the team can calculate by hand. Check the written rule, the code that implements it and the result they get."
 
 [[extra.how.tiles]]
 icon = "spec-note"
-text = "<b>Set the limits.</b> The LYCKA drawing allows half a millimetre either side of 32 mm, measured from centre to centre."
-diagram = "quality-limits"
-alt = "The acceptable range is 31.5 to 32.5 mm."
+text = "<b>Read the spec together.</b> Confirm the inputs, the steps and what should happen when a record is missing."
+image = "workers-spec"
+alt = "The Store Replenishment worker’s spec: its goal, the sheets it reads, its five steps and its rules, with the three sheets it may read."
 
 [[extra.how.tiles]]
-icon = "sheets-cube"
-text = "<b>Record each reading.</b> Give every seat in the sample a number so the team can find it for a second check."
-diagram = "quality-sample"
-alt = "Seats B24-01 to B24-04 measure 32.0, 31.9, 33.2 and 32.1 mm respectively."
+icon = "tool-case"
+text = "<b>Inspect the code.</b> The JavaScript shows which sheets the worker reads, how it matches products and how it calculates each order."
+image = "workers-code"
+alt = "Store Replenishment’s code: it reads Product Range, Suppliers and Store Stock, then works out each store’s shortfall and suggested order."
 
 [[extra.how.tiles]]
-icon = "workers-cube"
-text = "<b>Flag exceptions.</b> The worker checks all 40 readings. Eight seats fall outside the limits."
-diagram = "quality-results"
-alt = "32 seats within limits and 8 outside."
+icon = "revisions-stack"
+text = "<b>Track revisions.</b> A rule change creates a new revision. The history shows which version is in use."
+diagram = "versions"
 
 [[extra.how.tiles]]
-icon = "delivery-box"
-text = "<b>Share the decision.</b> Engineering marks B24 on hold. Buyers can see which batch to set aside while checks continue."
-diagram = "quality-hold"
-alt = "Batch B24 of the LYCKA stackable chair is on hold."
+icon = "runs-ticket"
+text = "<b>Verify a result.</b> Compare the stock count and suggested order in a run with your own calculation."
+diagram = "stock"
+
+[[extra.how.tiles]]
+icon = "trigger-clock"
+text = "<b>Choose the trigger.</b> Set a schedule or start the job when a record arrives. Check the timing against the source updates."
+image = "workers-trigger"
+alt = "Setting up a trigger for Store Replenishment: on a schedule, every day at 08:00."
 
 [extra.week]
-title = "A week <strong>investigating a poor fit</strong>"
-intro = "Erik, a product engineer at Nordhem, needs evidence the supplier can use to reproduce the fault."
+title = "A week <strong>testing Nordhem’s reorder rule</strong>"
+intro = "Ivo wants to know whether the worker subtracts stock already on the shelf. An empty store alone won’t tell him."
 
 [[extra.week.days]]
 day = "Monday"
-text = "<b>Compare returns.</b> Erik finds two assembly complaints from different stores. Both mention the seat."
+text = "<b>Set the rule.</b> Order enough to reach twice the reorder point after counting stock."
 
 [[extra.week.days]]
 day = "Tuesday"
-text = "<b>Check the drawing.</b> One returned seat measures 0.7 mm over the upper limit. Erik asks the warehouse for a sample from B24."
+text = "<b>Try zero stock.</b> Göteborg has no chairs. Its reorder point is 54, so it needs 108."
 
 [[extra.week.days]]
 day = "Wednesday"
-text = "<b>Measure 40 seats.</b> The inspection team records each reading in millimetres. Erik finds eight exceptions and puts B24 on hold."
+text = "<b>Try two in stock.</b> Aarhus has two baskets. The same target gives an order of 106."
 
 [[extra.week.days]]
 day = "Thursday"
-text = "<b>Ask the supplier.</b> Erik sends the batch code, the drawing and the eight readings, then asks for a check of the drilling jig."
+text = "<b>Check the run.</b> It shows 52 short and 106 to order. Both baskets count towards the target."
 
 [[extra.week.days]]
 day = "Friday"
-text = "<b>Keep the hold in place.</b> Buyers check the batch code on incoming boxes while Erik waits for a new sample."
+text = "<b>Set the timing.</b> Ivo schedules the check after the stores update their counts."
 
 [extra.trio]
-title = "What to keep <strong>for the next inspection</strong>"
+title = "What to check <strong>after a change</strong>"
 
 [[extra.trio.items]]
-icon = "revisions-stack"
-title = "Drawing revision"
-text = "Record which drawing applied when the supplier made the part. A later change may have different limits."
+icon = "pause-circle"
+title = "Sheet changes"
+text = "When a change requests a review, run fresh checks against the updated sheet before clearing the review."
 
 [[extra.trio.items]]
-icon = "checklist-clipboard"
-title = "Inspection method"
-text = "Note where to measure, which gauge to use and the units. The supplier can repeat the check on its own parts."
+icon = "permissions-shield"
+title = "Permissions"
+text = "Compare the actions in the spec with the permission list. A calculation that only reads stock needs no right to change it."
 
 [[extra.trio.items]]
-icon = "approve-check"
-title = "Release decision"
-text = "Keep the reviewer’s decision with the batch and link the measurements that support it."
+icon = "history-log"
+title = "Past results"
+text = "Keep a known example from an earlier run. Use the same input values to check how a revised rule behaves."
 
 [[extra.faq.items]]
-question = "Can inspectors keep their spreadsheet?"
-answer = "Yes. Import the readings or connect a Google Sheet. Give each row a product, batch, sample number and measurement so engineers can trace an exception back to the part."
+question = "Can we inspect what Logven generates?"
+answer = "Yes. The Code tab shows the JavaScript, and the spec describes the same job in terms the team can review."
 
 [[extra.faq.items]]
-question = "What if the batch number is missing?"
-answer = "Set the worker to flag incomplete records for review. Customer service can ask for a photo of the label before engineering includes that return in a batch check."
+question = "What happens if the worker calls another tool?"
+answer = "The worker needs permission for that action. Calls that need approval wait in the Gateway, and the run records the request."
 
 [[extra.faq.items]]
-question = "Does a passing sample release the batch?"
-answer = "The worker in this example only compares measurements. An engineer reviews the results and decides whether to release the batch."
+question = "How do we distinguish a changed rule from changed data?"
+answer = "Check the worker’s revisions and compare the figures saved in the runs. A new stock count can change the result even when the code is identical."
+
+[[extra.more]]
+page = "teams/operations.md"
+text = "Turn store counts into suggested orders for buyers."
+
+[[extra.more]]
+page = "teams/supply-chain.md"
+text = "Rank late orders and track shipments to each warehouse."
+
+[[extra.more]]
+page = "teams/customer-service.md"
+text = "Prioritise open returns and check refunds against payouts."
+
+[[extra.more]]
+page = "teams/finance.md"
+text = "Check overdue bills against orders and separate out VAT."
+
+[[extra.more]]
+page = "teams/management.md"
+text = "Find out which team needs help and which cases are waiting."
 +++

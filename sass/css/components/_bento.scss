@@ -1,5 +1,5 @@
 /* Bento: one cool grey tile per tool. Each carries the app's own icon, a Linear-style sentence (the
-   name in ink, the rest in grey) and a product capture or a worked example. */
+   name in ink, the rest in grey) and a real capture that bleeds off the tile and fades out. */
 
 .bento {
   display: grid;
@@ -63,7 +63,7 @@
 
   @include tile-fade;
 
-  > img {
+  img {
     @include tile-window;
     width: 150%;
     max-width: none;
@@ -88,7 +88,9 @@
   mask-image: var(--blur-bottom);
 }
 
-.tile__shot--page::after { mask-image: var(--blur-bottom); }
+@media (min-width: 721px) {
+  .tile__shot--page::after { mask-image: var(--blur-bottom); }
+}
 
 .tile__shot--term::after {
   mask-image: linear-gradient(to left, transparent 86%, var(--term)), linear-gradient(to top, transparent 75%, var(--term));
@@ -99,8 +101,6 @@
 }
 
 .tile__shot--plan img {
-  min-height: 0;
-  object-fit: contain;
   left: 50%;
   width: min(82%, 24rem);
   border-radius: var(--radius-card) var(--radius-card) 0 0;
@@ -112,14 +112,14 @@
 }
 
 /* Keep both charts in view and soften the stock rows at the bottom. */
-.tile__shot.tile__shot--app-board {
+.tile__shot--app-board {
   --fade-bottom: linear-gradient(to bottom, var(--ink) 70%, transparent);
   mask-image: var(--fade-bottom);
   mask-composite: add;
 
   &::after { mask-image: var(--blur-bottom); }
 
-  > img {
+  img {
     position: relative;
     display: block;
     left: auto;
@@ -163,7 +163,7 @@
   /* Phones: the captures stay large enough to read, and run off the tile's right edge. */
   .tile__shot--sheet img,
   .tile__shot--worker img {
-    width: 155%;
+    width: 230%;
   }
 
   .tile__shot--run img {
@@ -222,51 +222,4 @@
   text-underline-offset: 0.18em;
 
   &:hover { text-decoration-color: currentColor; }
-}
-
-/* Let diagrams grow with their labels. Only the paper runs past the right edge. */
-.tile__shot--art {
-  display: flex;
-  padding-left: var(--tile-inset);
-  --fade-bottom: linear-gradient(to bottom, var(--ink) 68%, transparent);
-  mask-image: var(--fade-bottom), linear-gradient(to right, var(--ink) calc(100% - 3rem), transparent);
-
-  &::after {
-    mask-image: linear-gradient(to bottom, transparent 65%, var(--ink)),
-                linear-gradient(to right, transparent calc(100% - 2.5rem), var(--ink));
-  }
-
-  > :is(.orders, .quality, .board-sources) {
-    margin: 0;
-    padding: 1.35rem max(var(--tile-inset), 2.5rem) 3rem 1.35rem;
-    min-width: 0;
-    background: var(--paper);
-    border-radius: var(--radius-card) 0 0;
-    box-shadow: var(--shadow);
-  }
-
-  > .orders:has(> :only-child)::before { content: none; }
-  > .orders > :is(.retail__paper, .example__plot, .example__timeline):only-child {
-    width: 100%;
-    padding: 0;
-    border-radius: 0;
-    mask: none;
-  }
-
-  :is(.orders__node, .board-sources__node, .quality__slip, .quality__batch) {
-    box-shadow: var(--shadow);
-  }
-}
-
-/* Share the copy row so neighbouring windows start at the same height. */
-@supports (grid-template-rows: subgrid) {
-  @media (min-width: 721px) {
-    .feature-page .bento > .tile {
-      display: grid;
-      grid-row: span 2;
-      grid-template-rows: subgrid;
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 0;
-    }
-  }
 }

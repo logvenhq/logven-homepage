@@ -13,70 +13,68 @@ summary = "Group the sheets, workers and boards behind a job."
 title = "Give each part of the business <strong>a home in Logven</strong>."
 body = "An operation groups the sheets, workers and boards behind a job. Open its hub to see how they fit together."
 image = "operations-hero"
-alt = "An operation’s hub lists its sheets, boards, workers and runs, with a map of how they connect."
+alt = "The Hub of Nordhem’s Retail Operations: one board, four sheets, one worker and three runs, with a map of how Store Stock, Stores and Weekly Store Sales feed Store Replenishment and the Retail Performance board."
 
 [extra.problem]
 art = "operations"
-title = "Keep related work <strong>together</strong>"
+title = "Covering a shift starts with <strong>a hunt for files</strong>"
 body = [
-  "A shared folder may hold the latest report without telling you which list supplies the figures or which job updates them.",
-  "An operation groups the records, reports and routines for one part of your business. Open its hub to see the connections.",
+  "The stock count is on a shared drive. The reorder list arrives by email. A colleague keeps the sales report on a laptop.",
+  "If that colleague is away, the next person has to work out which list feeds which report.",
 ]
 
 [extra.how]
 title = "What belongs <strong>in an operation</strong>"
-intro = "An operation can cover a whole department or a job shared by several teams. Its hub shows the tools involved, how they connect and what ran recently."
+intro = "The hub is the starting page for an operation. It shows the team’s records, reports and routines, with a map of how they connect."
 
 [[extra.how.tiles]]
 icon = "sheets-cube"
-text = "<b>Browse the sheets.</b> See what each sheet contains, how many records it holds and which other sheets it links to."
-diagram = "retail-register"
-heading = "Purchasing"
-fields = ["Sheet", "Records", "Linked to"]
-rows = [
-  ["Suppliers", "16", "Orders"],
-  ["Orders", "54", "Suppliers, invoices"],
-  ["Invoices", "38", "Orders"],
-]
+text = "<b>The records.</b> Browse the sheets behind the job, what each holds and how many records it contains."
+image = "operations-sheets"
+alt = "The four sheets of Retail Operations: Store Projects, Store Stock, Stores and Weekly Store Sales, each with a description and its number of records and links."
 
 [[extra.how.tiles]]
 icon = "boards-cube"
-text = "<b>Follow the map.</b> See which records a worker reads and which reports depend on them. Links can cross from one operation to another."
-diagram = "retail-flow"
-steps = [
-  { label = "Orders", note = "Purchasing operation", icon = "sheets-cube" },
-  { label = "Open commitments", note = "Finance operation", icon = "boards-cube", link = "Report uses order totals" },
-]
+text = "<b>The reports.</b> Open the board that brings figures from those sheets together for the team."
+image = "operations-board"
+alt = "The Retail Performance board: net sales over ten weeks, the average basket and a chart of revenue by store."
 
 [[extra.how.tiles]]
 icon = "workers-cube"
-text = "<b>Check a worker.</b> Open its description and recent runs to see what the job does and whether the latest check finished."
-diagram = "retail-steps"
-steps = [
-  { label = "Worker", note = "Check pending approvals" },
-  { label = "Latest run", note = "Completed at 08:15" },
-  { label = "Result", note = "6 requests awaiting review" },
-]
+text = "<b>The routines.</b> See which workers use the records and what each one does, such as calculating a suggested order."
+image = "operations-worker"
+alt = "The Store Replenishment worker in Retail Operations: it finds store articles below their reorder point, in the Inventory category, last run a day ago."
 
 [[extra.how.tiles]]
 icon = "views-funnel"
-text = "<b>Open a saved view.</b> A view keeps its filters and sorting. Different teams can use the same sheet for different parts of a job."
-diagram = "retail-register"
-heading = "Shared order sheet"
-fields = ["Saved view", "Filter"]
-rows = [
-  ["Awaiting review", "Pending"],
-  ["Ready to send", "Approved"],
-  ["Order history", "Completed"],
-]
+text = "<b>The working lists.</b> Open a saved view to pick up a task, such as checking products below their reorder point."
+image = "operations-views"
+alt = "The five saved views of Retail Operations, from store stock below reorder point to net sales, with the sheet each one reads."
 
 [[extra.how.tiles]]
-icon = "boards-cube"
-text = "<b>Read the board.</b> Bring the figures that matter for this operation together, even when they come from different sheets."
-diagram = "retail-ticket"
-heading = "Purchasing overview"
-note = "Current month"
-rows = [["Orders", "54"], ["Invoices", "38"], ["Awaiting review", "6 requests"]]
+icon = "operation-container"
+text = "<b>The scope.</b> Give the operation a name and a description so a colleague knows what belongs there."
+image = "operations-settings"
+alt = "The settings of Retail Operations: its name and the description “Runs the eight Nordhem stores, their stock positions and local projects.”"
+
+[extra.story]
+title = "How Nordhem <strong>hands over the stock check</strong>"
+intro = "A colleague covering for Liv needs to know which products are low and whether the usual check has already run."
+
+[[extra.story.steps]]
+text = "<b>Open the saved list.</b> The low-stock view gives the colleague each store’s count beside its reorder point."
+image = "operations-reorder"
+alt = "The Store Stock view “Store stock below reorder point”: products at Aarhus Tilst and Bergen Åsane with their stock on hand and reorder points."
+
+[[extra.story.steps]]
+text = "<b>Check the hub.</b> Recent runs show when Store Replenishment last finished. There’s no need to start another check just to see the result."
+image = "operations-usage"
+alt = "The Hub’s usage charts: Store Replenishment ran three times and used Product Range, Suppliers and Store Stock, above a list of its three completed runs."
+
+[[extra.story.steps]]
+text = "<b>Open the result.</b> The run adds a supplier, lead time and suggested quantity to each shortfall. The buyer can take it from there."
+image = "operations-run"
+alt = "The output of Store Replenishment’s 12 December run: LYCKA stackable chairs for Göteborg Bäckebol from Baltic Form AS, 42 days’ lead time, 108 to order."
 
 [extra.trio]
 title = "How operations <strong>change over time</strong>"

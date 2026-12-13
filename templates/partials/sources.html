@@ -1,30 +1,30 @@
-{#- Nordhem’s data sources: four bento tiles, like the tools above but without icons: one sentence and
+{#- "Every source comes in": four bento tiles, like the tools above but without icons: one sentence and
     a piece of the other software a team works in, drawn with the app's own parts (table, outline
     badges, tabs) and bleeding off the tile and fading out like the bento's captures. A spreadsheet,
     a PDF page, a shop's orders and a terminal streaming sensor readings. One story throughout:
-    Nordhem's purchase orders and the customers they supply. -#}
+    Nordhem's inbound containers and the customers they supply. -#}
 <div class="bento sources">
 
   <article class="tile tile--wide" data-reveal>
     <div class="tile__copy">
-      <p class="tile__text"><b>Spreadsheets.</b> Connect the buyers’ order list so receiving can see what’s due at each warehouse.</p>
+      <p class="tile__text"><b>Spreadsheets.</b> The trackers each team already keeps. Logven reads them and keeps them in sync.</p>
     </div>
     <div class="tile__shot tile__shot--sheet" aria-hidden="true">
       <div class="mock sheet">
-        <b><i>T</i>order</b><b><i>T</i>supplier</b><b><i>T</i>warehouse</b><b><svg viewBox="0 0 12 12"><rect x="1.5" y="2.5" width="9" height="8" rx="1.5"/><path d="M1.5 5h9M4 1.5v2M8 1.5v2"/></svg>due</b><b class="is-num"><i>#</i>units</b><b><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5"/><path d="m4.2 5.3 1.8 1.8 1.8-1.8"/></svg>status</b>
+        <b><i>T</i>container</b><b><i>T</i>supplier</b><b><i>T</i>port</b><b><svg viewBox="0 0 12 12"><rect x="1.5" y="2.5" width="9" height="8" rx="1.5"/><path d="M1.5 5h9M4 1.5v2M8 1.5v2"/></svg>eta</b><b class="is-num"><i>#</i>units</b><b><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5"/><path d="m4.2 5.3 1.8 1.8 1.8-1.8"/></svg>status</b>
         {%- for row in [
-          "04139|Vilkas Textiles|Tampere|6 Dec|300|Delayed|bad",
-          "04128|Nordved Trä|Oslo|7 Dec|360|Delayed|bad",
-          "04117|Skov & Søn|Jönköping|8 Dec|500|Delayed|bad",
-          "04106|Nordved Trä|Copenhagen|9 Dec|640|Delayed|bad",
-          "04120|Baltic Form|Oslo|13 Dec|260|In transit|info",
-          "04103|Baltic Form|Tampere|14 Dec|280|In transit|info",
-          "04131|Nordved Trä|Tampere|15 Dec|120|In transit|info",
-          "04114|Vilkas Textiles|Copenhagen|16 Dec|240|In transit|info",
-          "04125|Terra Cotta|Jönköping|18 Dec|200|In transit|info",
-          "04136|Salo Home|Oslo|20 Dec|640|In transit|info",
-          "04109|Baltic Form|Jönköping|20 Dec|300|In transit|info",
-          "04137|Papyrus Nordic|Jönköping|21 Dec|140|Confirmed|ok"
+          "HHU-48259|Anhui Board Co.|Ningbo|16 Dec|459|At sea|info",
+          "HHU-48266|Porto Textiles|Leixões|18 Dec|596|At port|warn",
+          "HHU-48273|Saigon Rattan|Ho Chi Minh|20 Dec|733|At sea|info",
+          "HHU-48280|Gdańsk Metalform|Gdańsk|22 Dec|870|Delivered|ok",
+          "HHU-48287|Izmir Cotton Mills|Izmir|24 Dec|1,007|Booked|mute",
+          "HHU-48294|Baltic Timber Works|Klaipėda|26 Dec|1,144|At sea|info",
+          "HHU-48301|Anhui Board Co.|Ningbo|28 Dec|1,281|Customs|bad",
+          "HHU-48308|Porto Textiles|Leixões|30 Dec|518|At sea|info",
+          "HHU-48315|Saigon Rattan|Ho Chi Minh|1 Jan|655|Booked|mute",
+          "HHU-48322|Gdańsk Metalform|Gdańsk|3 Jan|792|At sea|info",
+          "HHU-48329|Izmir Cotton Mills|Izmir|5 Jan|929|At port|warn",
+          "HHU-48336|Baltic Timber Works|Klaipėda|7 Jan|1,066|Booked|mute"
         ] %}
         {%- set c = row | split(pat="|") %}<span class="is-key">{{ c[0] }}</span><span>{{ c[1] }}</span><span>{{ c[2] }}</span><span>{{ c[3] }}</span><span class="is-num">{{ c[4] }}</span><span class="sheet__enum badge--{{ c[6] }}">{{ c[5] }}</span>
         {%- endfor %}
@@ -34,35 +34,34 @@
 
   <article class="tile tile--tall" data-reveal>
     <div class="tile__copy">
-      <p class="tile__text"><b>Documents and emails.</b> A worker can read a supplier’s note and match a shipment to the order it belongs to.</p>
+      <p class="tile__text"><b>Documents and emails.</b> PDFs, scans and emails. Models read them, and code checks every field they return.</p>
     </div>
     <div class="tile__shot tile__shot--page" aria-hidden="true">
       <div class="mock paper">
-        <p class="paper__from"><b>Vilkas Textiles UAB</b><span>Kaunas, 8 December 2026</span></p>
-        <p class="paper__title">Order PO-2026-04139</p>
-        <p class="paper__text">Dear Mira,</p>
-        <p class="paper__text">Baltic Line collected all <b>300 MOLN cushion covers</b> for your Tampere warehouse. Please quote shipment <b>7118</b> when calling the carrier.</p>
-        <p class="paper__text">We know the covers were due on 6 December. We’re waiting for the carrier to confirm a new delivery slot and will let you know as soon as we have one.</p>
-        <p class="paper__text">I’ve attached the packing list for your receiving team.</p>
-        <p class="paper__text">Kind regards,<br>Vilkas dispatch team</p>
+        <p class="paper__from"><b>Anhui Board Co.</b><span>Ningbo, 9 December 2026</span></p>
+        <p class="paper__title">Booking confirmation</p>
+        <p class="paper__text">Dear Nordhem team,</p>
+        <p class="paper__text">We confirm container <b>HHU-48301</b> on the vessel CMA Lyra, loading at Ningbo on 12 December and discharging at Rotterdam on <b>28 December 2026</b>. It carries <b>1,281 units</b> of oak veneer panels, packed on 42 pallets.</p>
+        <p class="paper__text">Arrival dates can change with port congestion and customs clearance. We will write again if the vessel’s schedule moves by more than two days.</p>
+        <p class="paper__text">The commercial invoice, packing list and certificate of origin travel with the container. Copies are attached to this letter.</p>
+        <p class="paper__text">Kind regards,<br>Lin Wei, Export desk</p>
       </div>
     </div>
   </article>
 
   <article class="tile tile--tall tile--wall" style="--wall: url('{{ get_url(path='images/home/backdrop.webp') }}')" data-reveal>
     <div class="tile__copy">
-      <p class="tile__text"><b>Your online store.</b> Bring delivery updates into the same place as customer calls and returns.</p>
+      <p class="tile__text"><b>The software you use.</b> Your shop, ERP, CRM and accounting tools. If a connection is missing, we build it.</p>
     </div>
     <div class="tile__shot tile__shot--orders" aria-hidden="true">
       <div class="mock">
-        <div class="mock__tabs"><span class="is-on">All <small>36</small></span><span>In transit</span><span>Delayed</span><span>Delivered</span></div>
+        <div class="mock__tabs"><span class="is-on">All <small>128</small></span><span>Paid</span><span>Pending</span><span>Refunded</span></div>
         <div class="mock__table mock__table--orders">
-          <b>Delivery</b><b>Customer</b><b>Status</b><b class="is-num">Total</b>
+          <b>Order</b><b>Customer</b><b>Status</b><b class="is-num">Total</b>
           {%- for row in [
-            "#6234|Lars Mikkelsen|Delayed|bad|€401", "#6233|Sofia Koskinen|Scheduled|mute|€364",
-            "#6232|Henrik Sørensen|Delivered|ok|€327", "#6231|Maja Ek|In transit|info|€290",
-            "#6230|Oskar Lindqvist|Delivered|ok|€253", "#6229|Ingrid Haugen|Delivered|ok|€216",
-            "#6228|Elias Virtanen|Delivered|ok|€179", "#6227|Freja Larsen|Delivered|ok|€142"
+            "#10482|Northgate Interiors|Paid|ok|€4,180", "#10481|Marlow & Finch|Pending|warn|€1,260", "#10480|Casa Verde Hotels|Paid|ok|€9,745",
+            "#10479|Northgate Interiors|Paid|ok|€2,310", "#10478|Oakridge Lofts|Refunded|mute|€860", "#10477|Harbour Studio|Paid|ok|€3,420",
+            "#10476|Casa Verde Hotels|Pending|warn|€5,105", "#10475|Linden & Rowe|Paid|ok|€1,940"
           ] %}
           {%- set c = row | split(pat="|") %}<span class="is-key">{{ c[0] }}</span><span>{{ c[1] }}</span><span><em class="badge badge--{{ c[3] }}">{{ c[2] }}</em></span><span class="is-num">{{ c[4] }}</span>
           {%- endfor %}
@@ -73,26 +72,26 @@
 
   <article class="tile tile--wide tile--flip" data-reveal>
     <div class="tile__copy">
-      <p class="tile__text"><b>Warehouse sensors.</b> Bring in loading bay readings so teams can check conditions when a shipment arrives.</p>
+      <p class="tile__text"><b>Everything else.</b> Sensor readings, forms and photos. If your teams use it, it comes in.</p>
     </div>
     <div class="tile__shot tile__shot--term" aria-hidden="true">
       <div class="mock term">
         <p><span class="term__ok">$</span> sensors stream --site all</p>
         {%- for line in [
-          "09:41:07|Tampere|Bay 4|18.2 °C  54 %",
-          "09:41:02|Tampere|Dock 2|door open",
-          "09:40:55|Oslo|Bay 1|17.9 °C  51 %",
-          "09:40:48|Tampere|Scale 3|412.6 kg",
-          "09:40:41|Oslo|Bay 6|18.4 °C  49 %",
-          "09:40:36|Tampere|Dock 2|door closed",
-          "09:40:29|Tampere|Bay 4|18.3 °C  55 %",
-          "09:40:22|Oslo|Scale 1|96.0 kg",
-          "09:40:15|Oslo|Bay 2|18.0 °C  50 %",
-          "09:40:08|Tampere|Bay 5|18.6 °C  53 %",
-          "09:40:01|Tampere|Dock 1|door open",
-          "09:39:54|Oslo|Bay 3|17.8 °C  52 %",
-          "09:39:47|Tampere|Scale 2|228.4 kg",
-          "09:39:40|Oslo|Dock 1|door closed"
+          "09:41:07|Rotterdam|Bay 4|18.2 °C  54 %",
+          "09:41:02|Rotterdam|Dock 2|door open",
+          "09:40:55|Lyon|Bay 1|17.9 °C  51 %",
+          "09:40:48|Rotterdam|Scale 3|412.6 kg",
+          "09:40:41|Lyon|Bay 6|18.4 °C  49 %",
+          "09:40:36|Rotterdam|Dock 2|door closed",
+          "09:40:29|Rotterdam|Bay 4|18.3 °C  55 %",
+          "09:40:22|Lyon|Scale 1|96.0 kg",
+          "09:40:15|Lyon|Bay 2|18.0 °C  50 %",
+          "09:40:08|Rotterdam|Bay 5|18.6 °C  53 %",
+          "09:40:01|Rotterdam|Dock 1|door open",
+          "09:39:54|Lyon|Bay 3|17.8 °C  52 %",
+          "09:39:47|Rotterdam|Scale 2|228.4 kg",
+          "09:39:40|Lyon|Dock 1|door closed"
         ] %}{% set c = line | split(pat="|") %}
         <p class="term__line"><span class="term__dim">{{ c[0] }}</span><span>{{ c[1] }}</span><span>{{ c[2] }}</span><span class="term__ok">{{ c[3] }}</span></p>
         {%- endfor %}

@@ -12,73 +12,50 @@ summary = "Run Logven on your servers or in our European cloud."
 [extra.hero]
 title = "Run Logven <strong>where your data lives</strong>."
 body = "Use your own servers or our European cloud. Your records and the private models that read them run together."
-image = "boards-hero"
-alt = "An example of a sales board available with either hosting option."
+image = "deployment-hero"
+alt = "Nordhem’s Retail Performance board in Logven: net sales over ten weeks, average basket, revenue by store and weekly revenue."
 
 [extra.problem]
 art = "deployment"
-title = "What stays <strong>inside your environment</strong>?"
+title = "Where does <strong>the data go</strong>?"
 body = [
-  "Hosting determines where Logven stores your records and runs its private models. You can use servers you manage or our cloud in Europe.",
-  "Connections are a separate choice. A worker reading a file brings data in. A worker sending an email passes the message to your mail service.",
+  "A stock report can start in a store spreadsheet, pass through a calculation and end up in a buyer’s inbox.",
+  "When you decide where to run Logven, it helps to separate what stays in the workspace from what a worker sends to another tool.",
 ]
 
 [extra.how]
 title = "What runs <strong>in the location you choose</strong>"
-intro = "Your records, workers and private models run together. Choose a hosting option, then check which outside services each worker needs to reach."
+intro = "Take a store’s weekly stock check. The records, the worker and its results live together in your Logven setup."
 
 [[extra.how.tiles]]
 icon = "sheets-cube"
-text = "<b>Choose what to bring in.</b> Start with a file or an approved connection. You can add sources one at a time as the scope of the work grows."
-diagram = "retail-register"
-heading = "Sources for a stock check"
-fields = ["Source", "Method", "Records"]
-rows = [
-  ["Warehouse", "CSV import", "Stock counts"],
-  ["Purchasing", "Google Sheets", "Open orders"],
-  ["Suppliers", "Excel import", "Lead times"],
-]
+text = "<b>The source records.</b> Bring in stock counts and reorder points from an approved file or connection."
+image = "deployment-stock"
+alt = "The Store Stock sheet in Logven: stock on hand, reorder point, whether it needs reordering, weeks of cover, store and product for each line."
 
 [[extra.how.tiles]]
-icon = "model-chip"
-text = "<b>Process data locally.</b> The private models run wherever you host Logven. A worker can read a document and save the result in that same environment."
-diagram = "retail-flow"
-steps = [
-  { label = "Original file", note = "Attached to a record", icon = "file-page" },
-  { label = "Private model", note = "Reads the document", icon = "model-chip" },
-  { label = "Extracted fields", note = "Saved to a sheet", icon = "sheets-cube" },
-]
+icon = "operation-container"
+text = "<b>The workspace.</b> The hub shows which sheets supply the stock check and the board. Use it to see what the pilot depends on."
+image = "deployment-hub"
+alt = "The Retail Operations hub: 1 board, 4 sheets, 1 worker, 3 runs and a 100% success rate, above a model of how Store Stock and Weekly Store Sales feed Store Replenishment and the Retail Performance board."
 
 [[extra.how.tiles]]
-icon = "server-rack"
-text = "<b>Use your own servers.</b> Run Logven inside your network. Your team looks after the environment, including access, backups and updates."
-diagram = "retail-register"
-heading = "Self-hosted setup"
-fields = ["Component", "Runs on"]
-rows = [
-  ["Workspace", "Your servers"],
-  ["Workers", "Your servers"],
-  ["Private models", "Your servers"],
-]
+icon = "views-funnel"
+text = "<b>The working list.</b> Buyers open a filtered view in Logven instead of emailing the whole sheet."
+image = "deployment-reorder"
+alt = "The Store stock below reorder point view: each store’s products that need reordering, with stock on hand and reorder point."
 
 [[extra.how.tiles]]
-icon = "feature-deployment"
-text = "<b>Use our European cloud.</b> We host Logven in Europe, with European data residency. Your team can start without setting up servers."
-diagram = "retail-flow"
-steps = [
-  { label = "European cloud", note = "Hosted by Logven", icon = "feature-deployment" },
-  { label = "Your workspace", note = "Records, workers and models", icon = "workspace" },
-]
+icon = "runs-ticket"
+text = "<b>The calculation.</b> The worker saves suggested orders in Logven. Sending them is a separate action."
+image = "deployment-run"
+alt = "The output of a Store Replenishment run: for each product, the store, stock on hand, supplier, shortfall, reorder point, lead time and suggested order."
 
 [[extra.how.tiles]]
-icon = "gateway-tower"
-text = "<b>Review outgoing data.</b> For a connected service, decide which actions need approval. The Gateway lets you check a request before it leaves."
-diagram = "retail-steps"
-steps = [
-  { label = "Worker", note = "Prepares a message" },
-  { label = "Gateway", note = "Waits for your approval" },
-  { label = "Mail service", note = "Receives the approved message" },
-]
+icon = "weeks-calendar"
+text = "<b>The history.</b> The board compares weeks of sales in the same workspace without a new export."
+image = "deployment-sales"
+alt = "The Weekly Store Sales sheet: revenue, units sold, transactions, returns, footfall and conversion for each store and week."
 
 [extra.trio]
 title = "How to choose <strong>a pilot setup</strong>"
@@ -87,7 +64,7 @@ body = "If you want us to host Logven, a team can start this week. For your own 
 [[extra.trio.items]]
 icon = "pilot-target"
 title = "Choose a job"
-text = "Choose one recurring task and a result you can check against your existing process."
+text = "Pick a result you can verify, such as a reorder list your buyers already prepare by hand."
 
 [[extra.trio.items]]
 icon = "data-tray"

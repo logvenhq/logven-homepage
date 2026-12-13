@@ -1,16 +1,18 @@
 +++
 title = "Operations"
-description = "Göteborg has sold its last LYCKA chair. Nordhem uses Logven to work out how many to send and check what’s already on the way."
+description = "Each store updates its stock. Logven finds products running low and works out a suggested quantity for buyers to check."
 weight = 1
 template = "feature.html"
 
 [extra]
 icon = "team-operations"
-summary = "Work out how many chairs a store needs and check what’s on the way."
+summary = "Turn store counts into suggested orders for buyers."
 
 [extra.hero]
-title = "How many chairs <strong>should we order?</strong>"
-body = "Göteborg has sold its last LYCKA chair. Nordhem uses Logven to work out how many to send and check what’s already on the way."
+title = "Turn store counts into <strong>a reorder list</strong>."
+body = "Each store updates its stock. Logven finds products running low and works out a suggested quantity for buyers to check."
+image = "teams-operations-hero"
+alt = "The Retail Operations hub at Nordhem: four sheets, one worker and one board, linked in its model, with three completed runs."
 
 [extra.problem]
 art = "teams-operations"
@@ -21,70 +23,62 @@ body = [
 ]
 
 [extra.how]
-title = "From a shelf count to <strong>a buying decision</strong>"
-intro = "Each store updates its own stock in Logven. A worker checks all eight stores against their reorder points and prepares a list for the buyer."
+title = "How <strong>a count becomes a suggestion</strong>"
+intro = "A saved view shows which products need attention. A worker applies your ordering rule to each one."
 
 [[extra.how.tiles]]
 icon = "sheets-cube"
-text = "<b>Compare the same chair across stores.</b> Using the product code keeps LYCKA chairs separate from the children’s tables sold under the same name."
-diagram = "retail-register"
-heading = "LYCKA range"
-fields = ["Product code", "Item"]
-rows = [["NH-1019", "Children’s table"], ["NH-1020", "Stackable chair"]]
+text = "<b>A row for each store and product.</b> The same product can have a different stock count and reorder point in each store."
+image = "teams-operations-stock"
+alt = "Store Stock at Nordhem: each row has a stock reference, a SKU, the units on hand, the reorder point, whether it needs a reorder and the weeks of cover."
 
 [[extra.how.tiles]]
 icon = "views-funnel"
-text = "<b>Find the shortages.</b> A saved view shows only stock below the reorder point. Bergen still has 25 chairs, but it’s 29 short of its minimum."
-diagram = "retail-register"
-heading = "Below the reorder point"
-fields = ["Store", "Count", "Minimum", "Gap"]
-rows = [["Göteborg", "0", "54", "54"], ["Bergen", "25", "54", "29"]]
+text = "<b>Show only shortages.</b> The buyer’s view keeps rows marked for reorder and shows the store and product beside each count."
+image = "teams-operations-view"
+alt = "The saved view Store stock below reorder point: rows where needs_reorder is Yes, with the store, the product, the units on hand and the reorder point."
 
 [[extra.how.tiles]]
 icon = "workers-cube"
-text = "<b>Set a target.</b> Nordhem tops up to twice the reorder point. At Göteborg, that means ordering enough to reach 108 chairs."
-diagram = "stock"
+text = "<b>Apply the buying rule.</b> The worker reads stock, product and supplier records to calculate each order."
+image = "teams-operations-worker"
+alt = "The Store Replenishment worker: its goal, the three sheets it reads, its five steps and its read-only permissions."
 
 [[extra.how.tiles]]
-icon = "record-link"
-text = "<b>Check incoming stock.</b> A new order takes 42 days. The buyer finds a shipment of 260 chairs already on its way from Baltic Form."
-diagram = "retail-flow"
-steps = [
-  {icon = "delivery-box", label = "Baltic Form AS", note = "Order 04120 · 260 chairs"},
-  {icon = "weeks-calendar", label = "13 December", note = "Expected arrival", link = "In transit"}
-]
+icon = "runs-ticket"
+text = "<b>Review the quantity.</b> Each result gives the shortfall, suggested order, supplier and lead time for one store."
+image = "teams-operations-run"
+alt = "A completed run of Store Replenishment on 12 December: LYCKA stackable chairs at Göteborg Bäckebol, none on hand, with a suggested order of 108."
 
 [[extra.how.tiles]]
-icon = "move-tray"
-text = "<b>Reserve a share.</b> If the warehouse can spare 108 of those chairs for Göteborg, the buyer can skip a new order."
-diagram = "nord-split"
-caption = "Proposed allocation"
-total = "260 chairs"
-segments = [["Göteborg", "108"], ["Other stores", "152"]]
+icon = "boards-cube"
+text = "<b>Check sales too.</b> The board compares store revenue and weekly sales so leads can put a shortage in context."
+image = "teams-operations-board"
+alt = "The Retail Performance board: net sales over ten weeks, the average basket and revenue by store."
 
 [extra.week]
-title = "A week <strong>restocking Göteborg</strong>"
-intro = "Henrik runs Nordhem’s stores. A truckload of chairs is due at the warehouse on Sunday, and he needs to decide where to send them."
+title = "A week <strong>restocking Nordhem’s stores</strong>"
+intro = "Liv runs eight stores. She wants buyers to see why a product made the list and how the worker arrived at the quantity."
 
 [[extra.week.days]]
 day = "Monday"
-text = "<b>Check the floor.</b> The last chair has sold. The store confirms there are none in the stockroom."
+text = "<b>Update the counts.</b> Stores enter stock once. Liv opens the shared low-stock view."
 
 [[extra.week.days]]
 day = "Tuesday"
-text = "<b>Run the stock check.</b> The worker suggests 108 chairs for Göteborg. Henrik opens the figures behind it."
+text = "<b>Find the gap.</b> Göteborg has no LYCKA chairs left. The reorder point is 54."
 
 [[extra.week.days]]
 day = "Wednesday"
-text = "<b>Check the order book.</b> Baltic Form has already shipped 260 chairs. Henrik asks whether any are reserved."
+text = "<b>Check the target.</b> The store aims for twice the reorder point. It needs 108 chairs."
 
 [[extra.week.days]]
 day = "Thursday"
-text = "<b>Check the batch.</b> Engineering has flagged a fitting problem with batch B24. Henrik asks receiving to check the labels."
+text = "<b>Check the timing.</b> With a 42-day lead time, Liv asks what’s already on the way."
 
 [[extra.week.days]]
 day = "Friday"
-text = "<b>Send the allocation.</b> Henrik asks the warehouse to set aside 108 chairs from a cleared batch when the truck arrives."
+text = "<b>Review the list.</b> After deliveries, Liv checks which products still need an order."
 
 [extra.trio]
 title = "What <strong>the buyer needs to know</strong>"
@@ -122,4 +116,20 @@ answer = "Yes. Specify how your team calculates the target and test the rule aga
 [[extra.faq.items]]
 question = "Does this place an order with the supplier?"
 answer = "No. This worker reads the sheets and returns suggested quantities. Sending an order would require a separate action and permission."
+
+[[extra.more]]
+page = "teams/supply-chain.md"
+text = "Rank late orders and track shipments to each warehouse."
+
+[[extra.more]]
+page = "teams/customer-service.md"
+text = "Prioritise open returns and check refunds against payouts."
+
+[[extra.more]]
+page = "teams/finance.md"
+text = "Check overdue bills against orders and separate out VAT."
+
+[[extra.more]]
+page = "teams/management.md"
+text = "Find out which team needs help and which cases are waiting."
 +++

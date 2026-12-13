@@ -12,59 +12,67 @@ summary = "Trace a result back to the steps that produced it."
 [extra.hero]
 title = "Trace a result back to <strong>the run that produced it</strong>."
 body = "Every time a worker starts, Logven keeps a run. Open it to see the inputs, the steps and the result."
-diagram = "chair-order"
+image = "runs-hero"
+alt = "Three completed Store Replenishment runs with their status and duration."
 
 [extra.problem]
 art = "runs"
-title = "Keep the result <strong>even when the data changes</strong>"
+title = "The sheet changed <strong>after the calculation</strong>"
 body = [
-  "A sheet can change between the time a worker finishes and the time you check its answer. Running it again uses the latest records.",
-  "Open the earlier run to see what the worker read, the actions it took and the result it returned that time.",
+  "A store asks why an earlier list suggested 108 chairs. Since then a delivery has arrived and the stock count has changed.",
+  "Running the check again answers today’s question. You need to see what the worker returned at the time.",
 ]
 
 [extra.how]
-title = "How to <strong>inspect a run</strong>"
-intro = "Open Runs in an operation to see jobs in progress, waiting for approval, failed or complete. Select a run to follow it from start to finish."
+title = "How to <strong>check a past result</strong>"
+intro = "Start with the worker and the time it ran. The run tells you what happened on that occasion. The worker explains the rule."
 
 [[extra.how.tiles]]
 icon = "history-log"
-text = "<b>Find the right run.</b> Look for the worker and the time it started. Each attempt has its own record, even when the same worker runs several times a day."
-diagram = "retail-register"
-heading = "Daily checks"
-fields = ["Worker", "Start", "Status"]
-rows = [["Stock check", "08:56", "Completed"], ["Order review", "08:51", "Failed"], ["Stock check", "07:00", "Completed"]]
+text = "<b>Find the job.</b> The history shows when each run started, how long it took and whether it finished."
+image = "demo-history"
+alt = "Three completed runs of Store Replenishment with their duration and status."
 
 [[extra.how.tiles]]
 icon = "runs-ticket"
-text = "<b>Follow the steps.</b> Check the records a worker read and the tools it called. A failed step helps you see where the job stopped."
-diagram = "retail-steps"
-steps = [
-  {label = "Read orders", note = "40 records"},
-  {label = "Check deadlines", note = "4 overdue"},
-  {label = "Send summary", note = "Failed · missing address"}
-]
+text = "<b>Read the output.</b> A single run can return a whole list. Find the store and product behind the question."
+diagram = "stock"
 
 [[extra.how.tiles]]
-icon = "data-tray"
-text = "<b>Check the inputs.</b> See the values supplied when the worker started. A different date or location can explain a different result."
-diagram = "retail-ticket"
-heading = "Run inputs"
-note = "Stock check"
-rows = [["Date", "11 Dec"], ["Location", "All stores"]]
+icon = "sheets-cube"
+text = "<b>Check the figures together.</b> This result includes stock on hand, the reorder point, the shortfall and a suggested quantity."
+image = "operations-run"
+alt = "The output of Store Replenishment’s 12 December run: LYCKA stackable chairs for Göteborg Bäckebol from Baltic Form AS, 42 days’ lead time, 108 to order."
 
 [[extra.how.tiles]]
-icon = "permissions-shield"
-text = "<b>Review pending actions.</b> If a tool needs approval, the run waits while you check the request in the Gateway."
-diagram = "retail-flow"
-steps = [
-  { label = "Send summary", note = "Email tool", icon = "tool-case" },
-  { label = "Gateway", note = "Needs approval", icon = "permissions-shield" },
-]
+icon = "spec-note"
+text = "<b>Look up the rule.</b> The worker’s spec explains which sheets supply those figures and how it calculates the order."
+image = "workers-spec"
+alt = "The Store Replenishment worker’s spec: its goal, the sheets it reads, its five steps and its rules, with the three sheets it may read."
 
 [[extra.how.tiles]]
 icon = "revisions-stack"
-text = "<b>Compare versions.</b> Open the worker’s revisions to check whether the instructions changed between two runs."
+text = "<b>Check for a later change.</b> The revisions tab shows the worker’s versions and which one is in use now."
 diagram = "versions"
+
+[extra.story]
+title = "Why a shortage of 54 leads to <strong>an order for 108</strong>"
+intro = "At Nordhem’s Göteborg store, the reorder point tells Liv when to buy. The target tells her how much to buy."
+
+[[extra.story.steps]]
+text = "<b>Read the saved figures.</b> The store had no LYCKA chairs left. Its reorder point was 54, so the shortfall was 54."
+image = "demo-comparison"
+alt = "The replenishment result lists a store, product, shortfall and suggested order."
+
+[[extra.story.steps]]
+text = "<b>Check the target.</b> The worker aims for twice the reorder point. It subtracts any chairs the store already has."
+image = "workers-code"
+alt = "Store Replenishment’s code: it reads Product Range, Suppliers and Store Stock, then works out each store’s shortfall and suggested order."
+
+[[extra.story.steps]]
+text = "<b>Explain the suggestion.</b> Twice 54 is 108. With none on hand, the run suggests all 108 and shows the supplier’s 42-day lead time."
+image = "operations-run"
+alt = "The output of Store Replenishment’s 12 December run: LYCKA stackable chairs for Göteborg Bäckebol from Baltic Form AS, 42 days’ lead time, 108 to order."
 
 [extra.trio]
 title = "What’s inside <strong>a run</strong>"

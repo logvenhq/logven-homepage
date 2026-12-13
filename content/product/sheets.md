@@ -13,28 +13,25 @@ summary = "Link records and save a view for each team."
 title = "Keep one list and give each team <strong>its own view</strong>."
 body = "Link each row to the records it belongs to. Save different filters, groups and totals without copying the sheet."
 image = "sheets-hero"
-alt = "A sheet showing product codes, quantities, reorder points and links to store and product records."
+alt = "Nordhem’s Store Stock sheet in Logven: for each product in each store, the stock on hand, the reorder point, a Yes or No reorder flag and the weeks of cover."
 
 [extra.problem]
 art = "sheets"
-title = "Give every team <strong>the latest records</strong>"
+title = "One stock list becomes <strong>five different files</strong>"
 body = [
-  "When each team keeps a separate export, a change to the original record leaves every copy out of date.",
-  "A saved view remembers the columns, filters and sorting a team needs. Everyone works from the same underlying records.",
+  "A buyer filters the stock list to show what needs ordering. A store saves just its own rows. Finance adds totals to another copy.",
+  "When a delivery arrives, the store updates its file. The buyer’s copy still says to order more.",
 ]
 
 [extra.how]
 title = "How <strong>one sheet</strong> serves several teams"
-intro = "Each row is a record. Give its columns a type, connect it to related records and save a view for each way your team works with the data."
+intro = "A sheet holds the records. A view remembers which records to show and how to arrange them."
 
 [[extra.how.tiles]]
 icon = "record-link"
-text = "<b>Link related records.</b> Use a link column to connect a row to a record in another sheet. Open the link to check the original details."
-diagram = "retail-flow"
-steps = [
-  { label = "Order 1048", note = "Customer account 216", icon = "sheets-cube" },
-  { label = "Account 216", note = "Billing address and payment terms", icon = "member-badge", link = "Customer link" },
-]
+text = "<b>Link each row.</b> A stock count points to a store and a product. Open either record for the details behind the count."
+image = "sheets-record"
+alt = "A Store Stock record linked to the Aarhus Tilst store and the STRAND laundry basket, with 2 on hand against a reorder point of 54."
 
 [[extra.how.tiles]]
 icon = "pause-circle"
@@ -44,34 +41,40 @@ alt = "Creating a column on Store Stock: Logven warns that the change will reque
 
 [[extra.how.tiles]]
 icon = "views-funnel"
-text = "<b>Save a view.</b> Choose which columns to show, filter the rows and set a sort order. The view remembers all three."
-diagram = "retail-steps"
-steps = [
-  { label = "Columns", note = "Reference, date and status" },
-  { label = "Filter", note = "Open items only" },
-  { label = "Sort", note = "Oldest first" },
-]
+text = "<b>Save a view.</b> Choose columns, filters and a sort order. Open it again to see the rows that match today."
+image = "sheets-views"
+alt = "The five saved views in Retail Operations, such as Store stock below reorder point and Revenue by store."
 
 [[extra.how.tiles]]
 icon = "totals-sigma"
-text = "<b>Group and total.</b> Group rows by a field, then count records or add up a number column for each group."
-diagram = "retail-bars"
-heading = "Requests by status"
-bars = [
-  { name = "New", value = 12 },
-  { name = "Review", value = 8 },
-  { name = "Ready", value = 4 },
-  { name = "Closed", value = 19 },
-]
+text = "<b>Group and total.</b> Count products by store or add up the units on hand for each location."
+image = "sheets-group"
+alt = "Store Stock grouped by store, with a count of stock rows and sums of the stock on hand and the reorder points."
 
 [[extra.how.tiles]]
 icon = "boards-cube"
-text = "<b>Use a view on a board.</b> A table or chart can read the filtered rows directly. Edit a record once to update the source for every panel."
-diagram = "retail-flow"
-steps = [
-  { label = "Requests", note = "All records", icon = "sheets-cube" },
-  { label = "Open work", note = "Only unresolved requests", icon = "boards-cube", link = "Saved view" },
-]
+text = "<b>Use a view on a board.</b> The buyer’s low-stock list can sit beside the sales chart without another export."
+image = "sheets-board"
+alt = "A panel on the Retail Performance board that lists the Store stock below reorder point view."
+
+[extra.story]
+title = "How Nordhem <strong>counts shortages by store</strong>"
+intro = "Liv wants to know how many products need reordering at each of eight stores. A total across all stores would hide the gaps."
+
+[[extra.story.steps]]
+text = "<b>Start with the stores.</b> Each location has one record with its code, city and market. Stock rows link back to it."
+image = "sheets-stores"
+alt = "The Stores sheet: eight Nordhem stores from Stockholm Arninge to Aarhus Tilst, with store code, city, country, market and format."
+
+[[extra.story.steps]]
+text = "<b>Filter the stock.</b> The buyers’ view keeps rows marked for reorder and shows the count beside the reorder point."
+image = "sheets-low"
+alt = "The Store stock below reorder point view: only rows that need a reorder, with the store, the product, the stock on hand and the reorder point."
+
+[[extra.story.steps]]
+text = "<b>Count the rows in each group.</b> Ten products need reordering in Aarhus and six in Bergen. Open either group for the quantities."
+image = "sheets-totals"
+alt = "The low-stock view grouped by store: ten products below the reorder point in Aarhus Tilst, six in Bergen Åsane and ten in Copenhagen Valby."
 
 [extra.trio]
 title = "What <strong>a record keeps</strong>"

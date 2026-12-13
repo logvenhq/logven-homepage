@@ -10,10 +10,10 @@ group = "platform"
 summary = "See which reports and routines depend on a sheet."
 
 [extra.hero]
-title = "What uses <strong>this sheet?</strong>"
-body = "See which boards and workers use a sheet. Follow their links across operations before you change a column or retire a list."
-diagram = "retail-map"
-sources = [["Weekly Store Sales", "Net sales"], ["Store Stock", "Units on hand"], ["Product Range", "Product codes"], ["Suppliers", "Lead times"]]
+title = "See what depends on each sheet."
+body = "Before changing a sheet, follow its links to the workers and reports that use it across teams."
+image = "map-hero"
+alt = "Nordhem’s map connects Home Deliveries and Customer Contacts to the Customer Experience board."
 
 [extra.problem]
 art = "map"
@@ -25,11 +25,11 @@ body = [
 
 [extra.how]
 title = "How to <strong>read the map</strong>"
-intro = "Start with a report to find its sources, or start with a sheet to see which reports and automations could change with it."
+intro = "Each box is a sheet, worker or board. A line tells you how two are connected. Follow it to find the rule or report worth checking."
 
 [[extra.how.tiles]]
 icon = "feature-map"
-text = "<b>Trace a board back to its sources.</b> Follow the incoming lines to see which sheets supply the figures on a board."
+text = "<b>Trace a board back to its sources.</b> One board brings together late deliveries, urgent contacts and open returns."
 diagram = "board-sources"
 sources = [
   { name = "Home Deliveries", records = 36 },
@@ -40,35 +40,44 @@ board = "Customer Experience"
 
 [[extra.how.tiles]]
 icon = "operation-container"
-text = "<b>Focus on one job.</b> Open an operation’s hub for a smaller map of the sheets, workers and boards it uses."
+text = "<b>Focus on one job.</b> The hub shows a smaller map. Here Customer Returns feeds two workers and a board."
 diagram = "returns-links"
 
 [[extra.how.tiles]]
 icon = "record-link"
-text = "<b>Start at the sheet.</b> A link between sheets means records in one can point to related records in the other."
-diagram = "retail-ticket"
-heading = "Linked records"
-note = "Returns → Deliveries"
-rows = [["From", "Returns"], ["Field", "Delivery"], ["To", "Deliveries"]]
+text = "<b>Start at the sheet.</b> Look at the fields in use, such as the reason for a return, its status and the refund amount."
+image = "demo-returns"
+alt = "Customer Returns lists the return reference, reason, status, refund amount and dates."
 
 [[extra.how.tiles]]
 icon = "workers-cube"
-text = "<b>Check a worker’s access.</b> The map key distinguishes workers that read a sheet from those that can change its records."
-diagram = "retail-flow"
-steps = [
-  {icon = "sheets-cube", label = "Returns", note = "Source sheet"},
-  {icon = "workers-cube", label = "Returns Triage", note = "Read access", link = "Reads"}
-]
+text = "<b>Follow a line to a worker.</b> Read its steps to find out which fields it checks and how they affect the result."
+diagram = "priority"
 
 [[extra.how.tiles]]
 icon = "boards-cube"
-text = "<b>Check the report.</b> Open the connected board and check its saved view. A filter may leave some records out of a total."
-diagram = "retail-total"
-heading = "Open returns"
-total = "12 of 20"
-count = 20
-highlight = 12
-note = "8 cases closed"
+text = "<b>Follow a line to a board.</b> Check which totals or charts group the rows you’re about to change."
+image = "demo-experience"
+alt = "Customer Experience shows open returns, delayed deliveries and urgent contacts."
+
+[extra.story]
+title = "What happens if Nordhem <strong>renames a return reason</strong>?"
+intro = "Sam wants to merge two categories. The map tells him which parts of customer service to check before he edits the sheet."
+
+[[extra.story.steps]]
+text = "<b>Find the readers.</b> Customer Returns connects to Returns Triage, Refund Reconciliation and the service board. Each uses the list differently."
+image = "demo-customers"
+alt = "Customer Experience connects returns and deliveries to two workers and a board."
+
+[[extra.story.steps]]
+text = "<b>Check the priority rule.</b> Returns Triage flags quality issues. Renaming that category could change which cases the team sees first."
+image = "privacy-spec"
+alt = "Returns Triage’s spec: it reads Customer Returns and has no external actions."
+
+[[extra.story.steps]]
+text = "<b>Check the chart.</b> The board groups returns by reason. Sam needs to decide how to count older cases after the change."
+image = "demo-experience"
+alt = "Customer Experience shows open returns, delayed deliveries and urgent contacts."
 
 [extra.trio]
 title = "What <strong>the lines mean</strong>"
@@ -90,7 +99,7 @@ text = "A panel takes its figures from a view of the sheet. Open the view to che
 
 [[extra.faq.items]]
 question = "Where do I find the company map?"
-answer = "Choose Map in the workspace sidebar. For a closer look at one operation, open its hub."
+answer = "Open Optimization, choose Advanced and expand Model. For a single operation, open its hub."
 
 [[extra.faq.items]]
 question = "Does the map tell me which formula to change?"

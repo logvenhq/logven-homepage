@@ -8,9 +8,11 @@
   {% set icons = get_url(path="images/icons") ~ "/" %}
 
   <article class="feature-page">
-  {% set team = directory.path == "/teams/" %}
-  <section class="s-hero {% if team %}team-hero col{% else %}feature-hero{% endif %}" aria-labelledby="hero-title">
-    <div{% if not team %} class="feature-hero__copy"{% endif %}>
+  {#- The homepage's hero, split across the full height: the words on the left, in line with the
+      header's logo, and a large capture coming up from the bottom-right corner, running off the page.
+      Not .s-hero--home: that class widens the header at the top of the homepage only. -#}
+  <section class="s-hero feature-hero" aria-labelledby="hero-title">
+    <div class="feature-hero__copy">
       <a class="feature-page__eyebrow" href="{{ directory.permalink | safe }}"><img src="{{ icons }}{{ e.icon }}.svg" alt="" width="20" height="20">{{ page.title }}</a>
       <h1 id="hero-title" class="s-hero__title" data-words>{{ e.hero.title | safe }}</h1>
       <p class="s-hero__body">{{ e.hero.body }}</p>
@@ -19,22 +21,9 @@
         {% if e.how %}<a class="button button--tint" href="#how">How it works</a>{% endif %}
       </div>
     </div>
-    {% if e.hero.diagram | default(value="") == "retail-map" %}
-      {% include "partials/art/retail-map.html" %}
-    {% elif e.hero.diagram | default(value="") == "chair-order" %}
-      {% include "partials/art/chair-order.html" %}
-    {% elif e.hero.image | default(value="") == "assistant-hero" %}
-      <figure class="feature-hero__shot feature-hero__shot--chat">
-        {{ parts::image(src=e.hero.image, alt=e.hero.alt, lead=true) }}
-      </figure>
-      <figure class="feature-hero__shot feature-hero__shot--chat feature-hero__shot--settings">
-        {{ parts::image(src="assistant-settings", alt="Assistant settings show the main agent, its tools, skills and subagents.", lead=true) }}
-      </figure>
-    {% elif not team %}
-    <figure class="feature-hero__shot">
+    <figure class="feature-hero__shot{% if e.hero.image == "assistant-hero" %} feature-hero__shot--chat{% endif %}">
       {{ parts::image(src=e.hero.image, alt=e.hero.alt, lead=true) }}
     </figure>
-    {% endif %}
   </section>
 
   <div class="story">
@@ -71,22 +60,12 @@
               <img class="tile__icon" src="{{ icons }}{{ tile.icon }}.svg" alt="" width="44" height="44">
               <p class="tile__text">{{ tile.text | safe }}</p>
             </div>
-            {% if tile.diagram %}
-              <div class="tile__shot tile__shot--art">
-                {% if tile.diagram == "board-sources" %}
-                  {% include "partials/art/board-sources.html" %}
-                {% elif tile.diagram is starting_with("order-") %}
-                  {% include "partials/art/orders.html" %}
-                {% elif tile.diagram is starting_with("quality-") %}
-                  {% include "partials/art/quality.html" %}
-                {% elif tile.diagram is starting_with("nord-") %}
-                  {% include "partials/art/nord.html" %}
-                {% elif tile.diagram is starting_with("retail-") %}
-                  {% include "partials/art/retail.html" %}
-                {% else %}
-                  {% include "partials/art/examples.html" %}
-                {% endif %}
-              </div>
+            {% if tile.diagram | default(value="") == "board-sources" %}
+              {% include "partials/art/board-sources.html" %}
+            {% elif tile.diagram and tile.diagram is starting_with("order-") %}
+              {% include "partials/art/orders.html" %}
+            {% elif tile.diagram %}
+              {% include "partials/art/examples.html" %}
             {% else %}
               {% if loop.index <= 2 %}{% set kind = "sheet" %}{% else %}{% set kind = "worker" %}{% endif %}
               {{ parts::shot(src=tile.image, alt=tile.alt, kind=kind) }}
@@ -95,6 +74,28 @@
           {% endfor %}
         </div>
       </div>
+    </section>
+    {% endif %}
+
+    {% if e.story %}
+    <section id="story" class="block chapter-strip" aria-labelledby="story-title" data-carousel>
+      <div class="container">
+        <div class="soon-strip__top" data-reveal>
+          <div>
+            <h2 id="story-title" class="block__title">{{ e.story.title | safe }}</h2>
+            {% if e.story.intro %}<p class="block__body soon-strip__intro">{{ e.story.intro }}</p>{% endif %}
+          </div>
+          {{ parts::nav() }}
+        </div>
+      </div>
+      <ol class="carousel-track chapter-strip__track" data-track role="list" data-reveal>
+        {% for step in e.story.steps %}
+        <li class="chapter">
+          <p class="chapter__text">{{ step.text | safe }}</p>
+          {{ parts::shot(src=step.image, alt=step.alt) }}
+        </li>
+        {% endfor %}
+      </ol>
     </section>
     {% endif %}
 
@@ -119,6 +120,20 @@
         </li>
         {% endfor %}
       </ol>
+    </section>
+    {% endif %}
+
+    {% if e.lake %}
+    <section id="story" class="block" aria-labelledby="lake-title">
+      <div class="container lake-copy" data-reveal>
+        <h2 id="lake-title" class="block__title">{{ e.lake.title | safe }}</h2>
+        <p class="block__body">{{ e.lake.body }}</p>
+      </div>
+      <div class="container lake-map" data-reveal>
+        <figure class="lake-map__window">
+          {{ parts::image(src=e.lake.image, alt=e.lake.alt) }}
+        </figure>
+      </div>
     </section>
     {% endif %}
 
@@ -156,29 +171,21 @@
     </section>
     {% endif %}
 
-    {% if team or e.more %}
-    {% if team %}{% set related = directory.pages %}{% else %}{% set related = e.more %}{% endif %}
+    {% if e.more %}
     <section class="block soon-strip" aria-labelledby="more-title" data-carousel>
       <div class="container">
         <div class="soon-strip__top" data-reveal>
-          <h2 id="more-title" class="block__title">{% if team %}Other teams at <strong>Nordhem</strong>{% else %}Where to <strong>go next</strong>{% endif %}</h2>
+          <h2 id="more-title" class="block__title">Where to <strong>go next</strong></h2>
           {{ parts::nav() }}
         </div>
       </div>
       <ul class="carousel-track soon-strip__track" data-track role="list" data-reveal>
-        {% for item in related %}
-        {% if team %}
-          {% if item.path == page.path %}{% continue %}{% endif %}
-          {% set next = item %}
-          {% set summary = item.extra.summary %}
-        {% else %}
-          {% set next = get_page(path=item.page) %}
-          {% set summary = item.text %}
-        {% endif %}
+        {% for item in e.more %}
+        {% set next = get_page(path=item.page) %}
         <li class="soon">
           <img class="soon__icon" src="{{ icons }}{{ next.extra.icon }}.svg" alt="" width="56" height="56">
           <h3 class="soon__name"><a class="feature-page__card-link" href="{{ next.permalink | safe }}">{{ next.title }}</a></h3>
-          <p class="soon__text">{{ summary }}</p>
+          <p class="soon__text">{{ item.text }}</p>
         </li>
         {% endfor %}
       </ul>

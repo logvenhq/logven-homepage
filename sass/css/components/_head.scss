@@ -340,12 +340,6 @@ html:not(.js) .gnav__caret { display: none; }
     overscroll-behavior: contain;
   }
 
-  #nav-product .gnav__aside {
-    align-self: stretch;
-    justify-content: space-between;
-    padding: 14px 16px;
-  }
-
   .gnav__group--teams { width: calc(37rem + 8px); }
 
   .gnav__teams {

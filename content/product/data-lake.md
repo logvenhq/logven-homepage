@@ -2,7 +2,7 @@
 title = "Data lake"
 weight = 7
 template = "feature.html"
-description = "Bring your teams’ records and files together. Links between sheets let you use information from across the business without maintaining separate copies."
+description = "Each team keeps its own sheets and files. Logven links their records so you can follow one purchase from order to invoice."
 
 [extra]
 icon = "feature-data-lake"
@@ -11,64 +11,69 @@ summary = "Connect records and files across teams."
 
 [extra.hero]
 title = "Build <strong>one data lake</strong> from everyday work."
-body = "Bring your teams’ records and files together. Links between sheets let you use information from across the business without maintaining separate copies."
+body = "Each team keeps its own sheets and files. Logven links their records so you can follow one purchase from order to invoice."
 image = "lake-hero"
-alt = "The Documents sheet links agreements and certificates to the records they describe."
+alt = "Nordhem’s Documents sheet links agreements and certificates to the suppliers and products they cover."
 
 [extra.problem]
 art = "data-lake"
-title = "How do <strong>separate records</strong> fit together?"
+title = "One purchase leaves <strong>three separate records</strong>"
 body = [
-  "A supplier name can appear on dozens of orders, deliveries and invoices. Matching by name alone leaves every team to work out which ones belong together.",
-  "Link each record to its order once. Anyone checking the invoice can follow the link back to the original purchase.",
+  "Buying knows what you ordered. The warehouse knows what arrived. Finance knows what the supplier charged.",
+  "If the lists only share a supplier name, someone has to work out which of a dozen orders the bill belongs to.",
 ]
 
 [extra.how]
 title = "What makes it <strong>one data lake</strong>"
-intro = "Each team looks after its own sheets. Together, the records, files and links form a shared data lake that other teams can use in reports and automations."
+intro = "The data lake is the collection of records and files your teams build together. Links between records let one team use another’s work."
 
 [[extra.how.tiles]]
 icon = "sheets-cube"
-text = "<b>Give each entry a record.</b> Keep dates, quantities and references in separate fields so they can be sorted, filtered and compared."
-diagram = "retail-register"
-heading = "Purchase orders"
-fields = ["Reference", "Order date", "Quantity"]
-rows = [
-  ["PO-1028", "4 Apr", "12"],
-  ["PO-1034", "5 Apr", "30"],
-  ["PO-1041", "7 Apr", "8"],
-]
+text = "<b>Start with the order.</b> Buying records the order number, units and price once. The order number gives other teams a way to refer to it."
+image = "demo-orders"
+alt = "Purchase Orders lists order references, quantities and costs."
 
 [[extra.how.tiles]]
 icon = "record-link"
-text = "<b>Link related records.</b> A link points to a specific row in another sheet. Several deliveries can refer to the same order."
-diagram = "retail-flow"
-steps = [
-  { label = "Purchase order", note = "PO-1034 · 30 units", icon = "sheets-cube" },
-  { label = "Delivery records", note = "18 units and 12 units", icon = "delivery-box", link = "Two linked rows" },
-]
+text = "<b>Connect the shipment.</b> The warehouse can track the carrier and arrival date separately and link the shipment to its order."
+image = "demo-shipments"
+alt = "Inbound Shipments shows the carrier, departure date, expected arrival and status for each shipment."
 
 [[extra.how.tiles]]
 icon = "file-page"
-text = "<b>Attach original files.</b> Keep an agreement with its supplier record. A worker can read the PDF and extract the terms you need."
-diagram = "retail-flow"
-steps = [
-  { label = "Supplier record", note = "Agreement attached", icon = "record-link" },
-  { label = "Payment terms", note = "30 days from invoice date", icon = "file-page" },
-]
+text = "<b>Include the paperwork.</b> Attach files to suppliers or products. A worker can read a PDF and pull details into a sheet."
+image = "demo-documents"
+alt = "Nordhem’s Documents sheet links files to suppliers and products."
 
 [[extra.how.tiles]]
 icon = "price-tag"
-text = "<b>Use the same reference.</b> Finance can keep invoice amounts in its own sheet and link each bill to the order it covers."
-diagram = "retail-ticket"
-heading = "Invoice 407"
-note = "Linked to PO-1034"
-rows = [["Quantity", "30"], ["Unit cost", "€16.00"], ["Net amount", "€480.00"]]
+text = "<b>Link the invoice.</b> Finance keeps its own due dates and amounts while referring to the order the buyer entered."
+image = "demo-invoices"
+alt = "Nordhem’s invoices with their references, due dates, amounts and payment status."
 
 [[extra.how.tiles]]
 icon = "feature-map"
-text = "<b>Reuse the records.</b> A board and a worker can read the same sheet. A change to a row is available to both."
+text = "<b>Trace the connections.</b> Purchase Orders feeds both the inventory board and the worker that finds late orders."
 diagram = "order-links"
+
+[extra.story]
+title = "How Nordhem <strong>checks a supplier invoice</strong>"
+intro = "A supplier has several orders with Nordhem. Nora in finance needs to find the one covered by a particular bill."
+
+[[extra.story.steps]]
+text = "<b>Start with the reference.</b> The invoice for €9,433.46 names Vilkas Textiles and links to purchase order PO-2026-04124."
+image = "demo-record"
+alt = "An invoice with its supplier, order reference, department, amount and due date."
+
+[[extra.story.steps]]
+text = "<b>Check the order.</b> The order number tells Nora which products and quantities to check, even with several orders from Vilkas."
+image = "management-orders"
+alt = "The Open purchase orders view, filtered to confirmed, in production, in transit and delayed orders and sorted by expected date, with the four delayed ones first."
+
+[[extra.story.steps]]
+text = "<b>Check the shipment.</b> A booking confirms the carrier has a job. Nora checks the shipment status to see if the goods arrived."
+image = "demo-shipments"
+alt = "Inbound Shipments shows the carrier, departure date, expected arrival and status for each shipment."
 
 [extra.trio]
 title = "How to connect <strong>the first two lists</strong>"
@@ -81,7 +86,7 @@ text = "Start with a check that takes two teams, such as whether an invoice cove
 [[extra.trio.items]]
 icon = "record-link"
 title = "Find the link"
-text = "Choose a reference that identifies a single record. An order number distinguishes purchases from the same supplier."
+text = "Use the detail that identifies one record. An order number can narrow down a supplier with hundreds of purchases."
 
 [[extra.trio.items]]
 icon = "operation-container"

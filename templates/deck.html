@@ -25,7 +25,7 @@
           {#- 1. Cover: the hero, as on the homepage. -#}
           <li class="slide slide--cover" aria-label="Cover">
             <h1 class="s-hero__title slide__display" data-words>Bring your teams’ data work into <strong>one place</strong>.</h1>
-            <p class="slide__lede" data-in style="--d: 0.75s">Logven connects your teams’ files and spreadsheets in one data lake and automates the work they repeat.</p>
+            <p class="slide__lede" data-in style="--d: 0.75s">Logven gathers what your teams already work with into one tidy data lake, then runs the work they repeat.</p>
             <img class="cover__img" src="{{ get_url(path='images/home/app-hero.webp', cachebust=true) }}" width="2880" height="1800" alt="Nordhem’s dashboard shows 30 days of activity by team. The Assistant checks a delayed order for 300 units in Supply Chain." fetchpriority="high">
           </li>
 
@@ -33,9 +33,9 @@
           <li class="slide slide--split" aria-label="The problem">
             <p class="slide__kicker" data-in>The problem</p>
             <div class="slide__copy">
-              <h2 class="block__title slide__title" data-words>One stock question, <strong>four places to look</strong></h2>
-              <p class="slide__body" data-in style="--d: 0.7s">A store sells its last chair. How many more should the buyer order? The store has the count, finance has the latest price and the supplier emailed a delivery date.</p>
-              <p class="slide__body" data-in style="--d: 0.85s">By the time someone puts the figures together, a shipment may already be on the way.</p>
+              <h2 class="block__title slide__title" data-words>Before every decision, someone spends <strong>days chasing data</strong></h2>
+              <p class="slide__body" data-in style="--d: 0.7s">It sits in inboxes, shared drives and a dozen spreadsheets. Someone has to find it, clean it up and stitch it together by hand, every time.</p>
+              <p class="slide__body" data-in style="--d: 0.85s">AI assistants find bits of it, but you can’t trust the answers. Big data platforms need a data team most companies don’t have.</p>
             </div>
             <figure class="d-art d-art--flow" aria-hidden="true">
               <svg viewBox="0 0 900 480" focusable="false">
@@ -69,12 +69,12 @@
             <p class="slide__kicker" data-in>How it works</p>
             <div class="slide__copy">
               <h2 class="block__title slide__title" data-words>Give each team <strong>simple tools</strong> for <strong>its own data work</strong></h2>
-              <p class="slide__body" data-in style="--d: 0.8s">Meet Nordhem, a fictional furniture retailer with eight stores. Its teams use Logven to keep shelves stocked and track late orders.</p>
+              <p class="slide__body" data-in style="--d: 0.8s">Teams keep working the way they do now, minus the copying, pasting and chasing. The repetitive steps run on their own.</p>
               <p class="slide__body" data-in style="--d: 0.95s">No data project and no month-long setup. A team can start this week.</p>
             </div>
             <div class="d-shot" aria-hidden="true">
               <div class="d-shot__window">
-                <img src="{{ get_url(path='images/home/app-home.webp', cachebust=true) }}" width="1986" height="1800" alt="" decoding="async">
+                <img src="{{ get_url(path='images/home/app-home.webp', cachebust=true) }}" width="2880" height="1800" alt="" decoding="async">
               </div>
             </div>
           </li>
@@ -141,10 +141,10 @@
               <div class="d-notes__rail" aria-hidden="true"></div>
               <p class="d-notes__night" data-in style="--d: 1s">Every night</p>
               {%- set notes = [
-                "Suggest a move|Logven suggests where a sheet belongs based on the work that uses it.",
-                "Trace the connections|Check which boards and workers read a sheet before moving it.",
-                "Review unused items|Check for recent activity or connections to a report.",
-                "Keep the final say|Accept a move or lock a sheet in its current home."
+                "Everything in its place|Logven spots sheets that sit apart from their process and suggests where they belong.",
+                "One copy of everything|Two teams keeping the same list? Logven finds both and offers to merge them.",
+                "Nothing forgotten|Automations that stopped running and sheets nobody opens get flagged.",
+                "Repeated work, spotted|Steps your team repeats every week come back as a suggested automation. Approve it and it runs."
               ] %}
               {%- for note in notes %}{% set n = note | split(pat="|") %}
               <div class="d-note" style="--d: {{ 1.1 + loop.index0 * 0.35 }}s">
@@ -161,7 +161,7 @@
             <p class="slide__kicker" data-in>For managers</p>
             <div class="slide__copy">
               <h2 class="block__title slide__title" data-words>See the <strong>whole company</strong> from above</h2>
-              <p class="slide__body" data-in style="--d: 0.6s">Follow orders from booking to delivery. Managers can see where work stalls, with counts by team and no individual rankings.</p>
+              <p class="slide__body" data-in style="--d: 0.6s">As teams work, Logven draws how the company really runs. Managers can chart anything and see where work waits, without asking for a report.</p>
             </div>
             <figure class="d-art d-art--wide" aria-hidden="true">
               <svg viewBox="0 0 1200 330" focusable="false">
@@ -186,14 +186,14 @@
                 </g>
               </svg>
               <ul class="d-marks" role="list">
-                <li class="d-mark" style="--x: 1.33%; --y: 18.18%; --d: 2.5s">In store and online</li>
-                <li class="d-mark" style="--x: 36.25%; --y: 18.18%; --d: 2.6s">3 bookings cancelled</li>
-                <li class="d-mark" data-side="below" style="--x: 62.5%; --y: 4.24%; --d: 2.7s">4 deliveries running late</li>
-                {%- for s in ["Order|10", "Booked|27.5", "Picked|45", "Packed|62.5", "Shipped|77.5", "Delivered|92.5"] %}
+                <li class="d-mark" style="--x: 1.33%; --y: 18.18%; --d: 2.5s">Email, phone and web shop</li>
+                <li class="d-mark" style="--x: 36.25%; --y: 18.18%; --d: 2.6s">Quotes sent back, one in three</li>
+                <li class="d-mark" data-side="below" style="--x: 62.5%; --y: 4.24%; --d: 2.7s">Back-ordered, waits four days</li>
+                {%- for s in ["Enquiry|10", "Quote|27.5", "Order|45", "Picked|62.5", "Shipped|77.5", "Paid|92.5"] %}
                 {%- set p = s | split(pat="|") %}
                 <li class="d-mark d-mark--mid" style="--x: {{ p[1] }}%; --y: 56.36%; --d: {{ 1 + loop.index0 * 0.27 }}s">{{ p[0] }}</li>
                 {%- endfor %}
-                {%- for c in ["36|18.75", "33|36.25", "29|53.75", "25|70", "21|85"] %}
+                {%- for c in ["1240|18.75", "610|36.25", "480|53.75", "480|70", "596|85"] %}
                 {%- set p = c | split(pat="|") %}
                 <li class="d-mark d-mark--mid d-mark--count" style="--x: {{ p[1] }}%; --y: 44.85%; --d: {{ 1.2 + loop.index0 * 0.27 }}s" data-count="{{ p[0] }}">{{ p[0] | int | num_format }}</li>
                 {%- endfor %}
@@ -207,7 +207,7 @@
             <p class="slide__kicker" data-in>Automations</p>
             <div class="slide__top">
               <h2 class="block__title slide__title" data-words>Your operations, <strong>run like a program</strong></h2>
-              <p class="slide__body" data-in style="--d: 0.7s">Tell Logven how to compare stock with the reorder point. It writes and tests the code, runs the check on schedule and saves each result for review.</p>
+              <p class="slide__body" data-in style="--d: 0.7s">Logven learns how your company works from the work itself, and writes it down as plain code. Nobody has to map a thing. It runs the same way every time, and you can check every step.</p>
             </div>
             <figure class="d-art d-art--wide" aria-hidden="true">
               <svg viewBox="0 0 1200 300" focusable="false">
@@ -232,12 +232,12 @@
                 {%- endfor %}
               </svg>
               <ul class="d-marks" role="list">
-                <li class="d-mark" style="--x: 21.83%; --y: 23.33%; --d: 1.5s">Daily stock check</li>
+                <li class="d-mark" style="--x: 21.83%; --y: 23.33%; --d: 1.5s">By hand, every Monday</li>
                 <li class="d-mark" data-side="below" style="--x: 39.17%; --y: 34.67%; --d: 2.1s">Approved once</li>
-                <li class="d-mark" style="--x: 53.33%; --y: 37.33%; --d: 2.4s">Wed 9 Dec</li>
-                <li class="d-mark" style="--x: 66.67%; --y: 37.33%; --d: 2.7s">Thu 10 Dec</li>
-                <li class="d-mark" style="--x: 80%; --y: 37.33%; --d: 3s">Fri 11 Dec</li>
-                <li class="d-mark" data-side="below" style="--x: 66.67%; --y: 34.67%; --d: 2.8s"><span data-count="208">208</span> stock counts across 8 stores</li>
+                <li class="d-mark" style="--x: 53.33%; --y: 37.33%; --d: 2.4s">Mon 2 Dec</li>
+                <li class="d-mark" style="--x: 66.67%; --y: 37.33%; --d: 2.7s">Mon 9 Dec</li>
+                <li class="d-mark" style="--x: 80%; --y: 37.33%; --d: 3s">Mon 16 Dec</li>
+                <li class="d-mark" data-side="below" style="--x: 66.67%; --y: 34.67%; --d: 2.8s"><span data-count="412">412</span> rows, each traced to its source</li>
               </ul>
             </figure>
           </li>
