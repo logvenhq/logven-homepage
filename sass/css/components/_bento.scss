@@ -83,23 +83,24 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  mask-image: linear-gradient(to right, transparent 55%, #000), linear-gradient(to bottom, transparent 50%, #000);
-  -webkit-mask-image: linear-gradient(to right, transparent 55%, #000), linear-gradient(to bottom, transparent 50%, #000);
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+  mask-image: linear-gradient(to right, transparent 70%, #000), linear-gradient(to bottom, transparent 65%, #000);
+  -webkit-mask-image: linear-gradient(to right, transparent 70%, #000), linear-gradient(to bottom, transparent 65%, #000);
   pointer-events: none;
 }
 
 /* Pieces that only fade at the bottom only blur there. */
 .tile__shot--plan::after,
-.tile__shot--sheet::after {
-  mask-image: linear-gradient(to bottom, transparent 50%, #000);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 50%, #000);
+.tile__shot--sheet::after,
+.tile__shot--term::after {
+  mask-image: linear-gradient(to bottom, transparent 65%, #000);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 65%, #000);
 }
 
 .tile__shot--board::after {
-  mask-image: linear-gradient(to right, transparent 60%, #000);
-  -webkit-mask-image: linear-gradient(to right, transparent 60%, #000);
+  mask-image: linear-gradient(to right, transparent 75%, #000);
+  -webkit-mask-image: linear-gradient(to right, transparent 75%, #000);
 }
 
 .tile__shot--sheet img {
