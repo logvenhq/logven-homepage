@@ -1,5 +1,6 @@
-/* Pricing: three cool grey cards, like the bento tiles; a note above, right-aligned. Each card:
-   the name with who it's for, the price, label and value rows, then the action. */
+/* Pricing: the site's original outline look. One hairline frame with the app's 10px radius, plans
+   split by hairlines, no fills; a note above, right-aligned. Each column: the name with who it's
+   for, the price, label and value rows, then the action. */
 
 .plans__bar {
   display: flex;
@@ -16,18 +17,21 @@
 .plans__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.75rem, 1.2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
 }
 
 .plan {
   display: flex;
   flex-direction: column;
-  min-height: 21rem;
-  padding: clamp(1.5rem, 2.4vw, 2.25rem);
-  border-radius: var(--radius-card);
-  background: var(--card);
+  min-height: 19rem;
+  padding: 1.25rem 1.25rem 1rem;
   font-size: var(--t-text);
   line-height: var(--lh-text);
+}
+
+.plan + .plan {
+  border-left: 1px solid var(--line);
 }
 
 .plan__head {
@@ -55,15 +59,15 @@
   display: flex;
   align-items: baseline;
   gap: 0.3rem;
-  margin: 1.75rem 0 0;
+  margin: 1.25rem 0 0;
   color: var(--muted);
   font-size: var(--t-text);
 }
 
 .plan__price strong {
   color: var(--ink);
-  font-size: calc(var(--t-display) * 0.7);
-  font-weight: var(--w-strong);
+  font-size: var(--t-body);
+  font-weight: var(--w-text);
   line-height: 1.3;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
@@ -78,8 +82,8 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.55rem 0;
-  border-top: 1px solid var(--shade);
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line);
 }
 
 .plan__facts dt {
@@ -108,6 +112,11 @@
   .plan {
     min-height: 0;
   }
+
+  .plan + .plan {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }
 
 /* Section head: title on the left, billing switch on the right of the same row. */
@@ -120,16 +129,18 @@
   margin-bottom: clamp(2rem, 3.5vw, 3rem);
 }
 
-/* Billing switch: a two-option segmented control. Annual prices show by default;
-   choosing monthly swaps every [data-billing] value without JavaScript. */
+/* Billing switch: the app's tab switcher, a grey track with the active period on a white tab.
+   Annual prices show by default; choosing monthly swaps every [data-billing] value without
+   JavaScript. */
 .billing-switch {
+  --track-pad: 2px;
   display: inline-flex;
-  gap: 0.125rem;
+  gap: 2px;
   margin: 0;
-  padding: 0.2rem;
+  padding: var(--track-pad);
   border: 0;
-  border-radius: 999px;
-  background: var(--card);
+  border-radius: var(--radius-card);
+  background: var(--mist);
 }
 
 .billing-switch label {
@@ -147,13 +158,16 @@
   white-space: nowrap;
 }
 
-/* A segmented control: the active period sits on a white pill. */
 .billing-switch span {
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: var(--t-small);
-  transition: color 150ms ease, background-color 200ms var(--ease), box-shadow 200ms var(--ease);
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: calc(var(--radius-card) - var(--track-pad));
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 150ms ease, background-color 150ms ease;
 }
 
 .billing-switch label:hover span {
@@ -163,12 +177,11 @@
 .billing-switch input:checked + span {
   color: var(--ink);
   background: var(--paper);
-  box-shadow: 0 0 0 1px var(--ring), 0 1px 3px var(--ring);
 }
 
 .billing-switch input:focus-visible + span {
-  outline: 0.125rem solid var(--ink);
-  outline-offset: 0.125rem;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .pricing [data-billing="monthly"],

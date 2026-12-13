@@ -11,10 +11,6 @@
 }
 
 @media (max-width: 760px) {
-  :root {
-    --header-height: 3.25rem;
-  }
-
   /* Every grid child spans the full width on phones. */
   .grid > * {
     grid-column: 1 / -1;

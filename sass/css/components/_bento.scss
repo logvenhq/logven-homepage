@@ -69,7 +69,7 @@
     width: 150%;
     max-width: none;
     height: auto;
-    border-radius: 0.6rem 0 0 0;
+    border-radius: var(--radius-card) 0 0 0;
     box-shadow: 0 0 0 1px var(--ring), var(--shadow);
     mask-image: linear-gradient(to bottom, #000 45%, transparent 92%), linear-gradient(to right, #000 55%, transparent 95%);
     mask-composite: intersect;
@@ -84,7 +84,7 @@
 .tile__shot--plan img {
   left: 50%;
   width: min(82%, 24rem);
-  border-radius: 0.6rem 0.6rem 0 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
   translate: -50% 0;
   mask-image: linear-gradient(to bottom, #000 50%, transparent 95%);
 }
@@ -96,7 +96,7 @@
 .tile__shot--board img {
   top: 0.5rem;
   width: 112%;
-  border-radius: 0.6rem 0 0 0.6rem;
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
   mask-image: linear-gradient(to right, #000 65%, transparent 98%);
 }
 
@@ -139,7 +139,7 @@
   }
 }
 
-/* Notes and the private trio carry the app's icons too. */
+/* Notes carry the app's icons; the private trio has small fineline drawings instead. */
 .note__icon {
   width: 2rem;
   height: 2rem;
@@ -162,15 +162,8 @@
   background: var(--card);
   text-align: center;
 
-  img {
-    width: 3.5rem;
-    height: 3.5rem;
-    margin-bottom: 1.25rem;
-    filter: drop-shadow(0 0.5rem 0.75rem var(--scrim));
-  }
-
   h3 {
-    margin: 0 0 0.4rem;
+    margin: 1.5rem 0 0.4rem;
     color: var(--ink);
     font-size: var(--t-text);
     font-weight: var(--w-strong);
@@ -185,6 +178,30 @@
     text-wrap: pretty;
   }
 }
+
+/* The drawings: the site's fineline language, hairlines, grey dots and small labels; Logven is
+   the one dark dot, and the line out to someone else's AI stops at your edge. */
+.trio__art {
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--shade-strong);
+  stroke-width: 1;
+
+  text {
+    fill: var(--muted);
+    stroke: none;
+    font-size: 9px;
+  }
+}
+
+.trio__edge { stroke-dasharray: 3 3; }
+.trio__dot { fill: var(--faint); stroke: none; }
+.trio__hub { fill: var(--ink); stroke: none; }
+.trio__out { fill: var(--paper); stroke: var(--faint); }
+.trio__cut { stroke: var(--faint); }
 
 @media (max-width: 720px) {
   .trio {

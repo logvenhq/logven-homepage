@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // The header frosts once the page scrolls.
+  // At the top of the page the header is clear; once the page scrolls it frosts.
   const mark = () => root.classList.toggle("is-scrolled", window.scrollY > 4);
   window.addEventListener("scroll", mark, { passive: true });
   mark();
@@ -31,110 +31,133 @@
     root.classList.add("js-words");
   }
 
-  // Header menus: one panel that resizes and slides to the open pane, like attio.com.
+  // Header, like apple.com's: hovering a menu drops its flyout under the bar; the backdrop grows to
+  // its height, its lines fade down in turn, and the page blurs. Moving to another menu swaps the
+  // flyout and resizes; leaving the header closes it. Phones: the button opens every link full
+  // screen, and a menu opens as its own screen with a back button.
   const head = document.querySelector("[data-head]");
-  const panel = head?.querySelector("[data-menu-panel]");
-  if (head && panel) {
-    const bar = head.querySelector(".s-head__bar");
-    const panes = [...panel.querySelectorAll("[data-pane]")];
+  if (head) {
     const triggers = [...head.querySelectorAll("[data-menu]")];
-    const hover = window.matchMedia("(hover: hover)").matches;
+    const flies = [...head.querySelectorAll("[data-fly]")];
+    const burger = head.querySelector("[data-burger]");
+    const phone = window.matchMedia("(max-width: 833px)");
+    const hover = window.matchMedia("(hover: hover)");
     let current = null;
     let timer;
+    let settle;
 
+    flies.forEach((fly) => fly.querySelectorAll(".gnav__head, .gnav__card, .gnav__soon, .gnav__more").forEach((el, i) => el.style.setProperty("--i", i)));
+    head.querySelectorAll(".gnav__link").forEach((el, i) => el.style.setProperty("--i", i));
     triggers.forEach((t) => {
       t.setAttribute("role", "button");
       t.setAttribute("aria-haspopup", "true");
       t.setAttribute("aria-expanded", "false");
     });
 
-    const open = (trigger) => {
+    const show = (trigger) => {
       clearTimeout(timer);
-      const pane = panel.querySelector(`[data-pane="${trigger.dataset.menu}"]`);
-      if (pane === current) return;
-      const index = panes.indexOf(pane);
-      panes.forEach((p, i) => {
-        p.style.setProperty("--from", i < index ? -1 : 1);
-        p.classList.toggle("is-active", p === pane);
-      });
-      const box = bar.getBoundingClientRect();
-      const at = trigger.getBoundingClientRect();
-      const x = Math.max(0, Math.min(at.left - box.left - 12, box.width - pane.offsetWidth));
-      panel.classList.toggle("is-snap", !current);
-      panel.style.setProperty("--menu-w", `${pane.offsetWidth}px`);
-      panel.style.setProperty("--menu-h", `${pane.offsetHeight}px`);
-      panel.style.setProperty("--menu-x", `${x}px`);
-      panel.classList.add("is-open");
-      head.classList.add("is-open");
+      const fly = flies.find((f) => f.dataset.fly === trigger.dataset.menu);
+      if (fly === current) return;
+      const swap = current && !phone.matches && !still;
+      if (swap) {
+        // Every menu waits on its side of the new one; the old one slides out to its side.
+        const index = flies.indexOf(fly);
+        flies.forEach((f, i) => f.style.setProperty("--pos", i < index ? -1 : 1));
+        head.classList.add("is-swapping", "is-prep");
+        void fly.offsetWidth;
+        head.classList.remove("is-prep");
+      }
+      flies.forEach((f) => f.classList.toggle("is-active", f === fly));
       triggers.forEach((t) => t.setAttribute("aria-expanded", String(t === trigger)));
-      current = pane;
+      head.style.setProperty("--fly-h", phone.matches ? "0px" : `${fly.offsetHeight}px`);
+      head.classList.add("is-open");
+      current = fly;
+      clearTimeout(settle);
+      settle = setTimeout(() => head.classList.remove("is-swapping"), 480);
     };
 
-    const close = () => {
+    const hide = () => {
       clearTimeout(timer);
-      panel.classList.remove("is-open");
-      head.classList.remove("is-open");
+      flies.forEach((f) => f.classList.remove("is-active"));
       triggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
-      panes.forEach((p) => p.classList.remove("is-active"));
+      head.style.setProperty("--fly-h", "0px");
+      head.classList.remove("is-open");
       current = null;
     };
 
-    const later = () => {
-      clearTimeout(timer);
-      timer = setTimeout(close, 160);
+    const setMenu = (on) => {
+      hide();
+      burger.setAttribute("aria-expanded", String(on));
+      head.classList.toggle("is-menu", on);
+      root.style.overflow = on ? "hidden" : "";
     };
 
     triggers.forEach((t) => {
-      if (hover) t.addEventListener("pointerenter", () => open(t));
+      t.addEventListener("pointerenter", () => {
+        if (!hover.matches || phone.matches) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => show(t), current ? 0 : 120);
+      });
       t.addEventListener("click", (e) => {
         e.preventDefault();
-        if (t.getAttribute("aria-expanded") === "true" && !hover) close();
-        else open(t);
+        if (t.getAttribute("aria-expanded") === "true" && !phone.matches && !hover.matches) hide();
+        else show(t);
+        if (phone.matches) current?.querySelector("[data-back]")?.focus();
       });
       t.addEventListener("keydown", (e) => {
-        if (e.key === " " || e.key === "ArrowDown") {
-          e.preventDefault();
-          open(t);
-          panel.querySelector(".is-active a")?.focus();
-        }
+        if (e.key !== " " && e.key !== "ArrowDown") return;
+        e.preventDefault();
+        show(t);
+        current?.querySelector(".gnav__card, .gnav__soon")?.focus();
       });
     });
 
-    // Links in the bar that aren't menus close it as the pointer arrives.
-    head.querySelectorAll(".s-head__nav > a:not([data-menu]), .s-head__end > a").forEach((a) => {
-      if (hover) a.addEventListener("pointerenter", later);
+    // Plain links in the bar close an open flyout as the pointer arrives.
+    head.querySelectorAll(".gnav__link:not([data-menu]), .gnav__logo, .gnav__pilot").forEach((a) =>
+      a.addEventListener("pointerenter", () => hover.matches && !phone.matches && hide()),
+    );
+    head.addEventListener("pointerleave", () => {
+      if (!hover.matches || phone.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(hide, 120);
     });
-    if (hover) {
-      bar.addEventListener("pointerleave", later);
-      panel.addEventListener("pointerenter", () => clearTimeout(timer));
-    }
-    panel.addEventListener("click", (e) => e.target.closest("a") && close());
+    head.addEventListener("pointerenter", () => current && clearTimeout(timer));
+    // The curtain is part of the header, so reaching it counts as leaving.
+    const curtain = head.querySelector("[data-curtain]");
+    curtain.addEventListener("pointerdown", hide);
+    curtain.addEventListener("pointerenter", () => {
+      if (!hover.matches || phone.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(hide, 120);
+    });
+    head.querySelectorAll(".gnav__bar, .gnav__fly").forEach((el) => el.addEventListener("pointerenter", () => current && !el.contains(document.activeElement) && clearTimeout(timer)));
+    head.querySelectorAll("[data-back]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const t = triggers.find((t) => t.getAttribute("aria-expanded") === "true");
+        hide();
+        t?.focus();
+      }),
+    );
+    burger?.addEventListener("click", () => setMenu(!head.classList.contains("is-menu")));
+    head.addEventListener("click", (e) => {
+      if (!e.target.closest(".gnav__fly a, .gnav__link:not([data-menu]), .gnav__pilot")) return;
+      if (head.classList.contains("is-menu")) setMenu(false);
+      else hide();
+    });
     document.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape" || !current) return;
-      const t = triggers.find((t) => t.getAttribute("aria-expanded") === "true");
-      close();
-      t?.focus();
+      if (e.key !== "Escape") return;
+      if (current) {
+        const t = triggers.find((t) => t.getAttribute("aria-expanded") === "true");
+        hide();
+        t?.focus();
+      } else if (head.classList.contains("is-menu")) {
+        setMenu(false);
+        burger.focus();
+      }
     });
-    document.addEventListener("pointerdown", (e) => current && !bar.contains(e.target) && close());
-    head.addEventListener("focusout", (e) => current && !bar.contains(e.relatedTarget) && close());
-    window.addEventListener("resize", close);
-
-    // Phones: the burger opens a sheet with every link.
-    const burger = head.querySelector("[data-burger]");
-    const sheet = head.querySelector("[data-sheet]");
-    const setSheet = (on) => {
-      burger.setAttribute("aria-expanded", String(on));
-      sheet.hidden = !on;
-      head.classList.toggle("is-open", on);
-      root.style.overflow = on ? "hidden" : "";
-    };
-    burger?.addEventListener("click", () => setSheet(sheet.hidden));
-    document.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape" || sheet.hidden) return;
-      setSheet(false);
-      burger.focus();
-    });
-    sheet?.addEventListener("click", (e) => e.target.closest("a") && setSheet(false));
+    head.addEventListener("focusout", (e) => !phone.matches && current && !head.contains(e.relatedTarget) && hide());
+    phone.addEventListener("change", () => setMenu(false));
+    window.addEventListener("resize", () => !phone.matches && hide());
   }
 
   // Sections rise into place as they scroll in.

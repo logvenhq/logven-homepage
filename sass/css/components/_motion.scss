@@ -15,10 +15,6 @@
   transform: none;
 }
 
-.s-menu.is-snap .s-menu__pane {
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

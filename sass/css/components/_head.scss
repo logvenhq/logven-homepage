@@ -1,16 +1,36 @@
-/* Header: at the top of the page it keeps the old header's look over the hero's photo: a soft blur
-   band that fades to nothing, and washed chips behind the links. Once the page scrolls or a menu
-   opens it becomes one frosted bar with a hairline, like apple.com. Product and Resources open one
-   shared panel that resizes and slides between them (site.js). */
+/* The header, like apple.com's globalnav. A 44px frosted bar; its links, 12px, spread evenly across
+   a 1024px row. Product, Coming soon and Resources each drop a full-width flyout: the backdrop
+   (.gnav__bg) grows to the flyout's height (--fly-h, from site.js) and turns solid, the flyout's
+   links fade down one after another, and a blurred curtain covers the page. Phones get a
+   two-line button that opens every link full screen. */
 
-.s-head {
+.gnav {
+  --fly-h: 0px;
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease);
+  height: var(--header-height);
 }
 
-.s-head::before {
+/* The backdrop behind the bar and the open flyout. */
+.gnav__bg {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: calc(var(--header-height) + var(--fly-h));
+  background: var(--nav);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  transition: height 320ms var(--ease-nav), background-color 320ms var(--ease-nav);
+}
+
+.gnav.is-open .gnav__bg {
+  background: var(--nav-solid);
+}
+
+/* At the top of the page, with nothing open, the bar is clear: only the original header's soft
+   blur band, fading to nothing over the hero's photo. */
+.gnav::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
@@ -20,40 +40,74 @@
   -webkit-backdrop-filter: blur(14px);
   mask-image: linear-gradient(to bottom, #000, transparent);
   -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  opacity: 0;
   pointer-events: none;
-  transition: opacity 300ms var(--ease);
+  transition: opacity 320ms var(--ease-nav);
 }
 
-.is-scrolled .s-head,
-.s-head.is-open {
-  background: var(--frost);
-  box-shadow: 0 1px 0 var(--line);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-
+html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
   &::before {
-    opacity: 0;
+    opacity: 1;
+  }
+
+  .gnav__bg {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 
-.s-head__bar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  width: var(--col);
-  height: var(--header-height);
-  margin-inline: auto;
+/* The page behind an open flyout blurs under a pale veil. */
+.gnav__curtain {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  visibility: hidden;
+  background: var(--curtain);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  opacity: 0;
+  transition: opacity 320ms var(--ease-nav) 80ms, visibility 320ms steps(1) 80ms;
 }
 
-.s-head__brand {
+.gnav.is-open .gnav__curtain {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.gnav__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1024px, 100%);
+  height: var(--header-height);
+  margin-inline: auto;
+  padding: 0 22px;
+}
+
+/* The list's items sit in the bar's row with the logo, spread like Apple's. */
+.gnav__list {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gnav__item {
+  display: flex;
+}
+
+.gnav__logo {
   display: inline-flex;
-  margin-right: 1.25rem;
+  align-items: center;
+  height: var(--header-height);
+  padding: 0 8px;
   color: var(--ink);
 
   .logo {
     width: auto;
-    height: 20px;
+    height: 17px;
   }
 
   .logo__word {
@@ -61,223 +115,151 @@
   }
 }
 
-.s-head__nav {
-  display: flex;
-  gap: 0.125rem;
-}
-
-.s-head__link {
+.gnav__link {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  height: 2rem;
-  padding: 0 0.7rem;
-  border-radius: 0.5rem;
-  color: var(--text);
-  font-size: var(--t-small);
-  font-weight: var(--w-button);
+  height: var(--header-height);
+  padding: 0 8px;
+  color: var(--nav-ink);
+  font-size: 12px;
+  letter-spacing: -0.01em;
   line-height: 1;
   text-decoration: none;
-  transition: color 150ms ease, background-color 150ms ease;
+  white-space: nowrap;
+  transition: color 320ms var(--ease-nav);
+
+  &:hover,
+  &[aria-expanded="true"],
+  &[aria-current] {
+    color: var(--ink);
+  }
 }
 
-/* At the top, the old header's washed chips keep the links readable over the photo. */
-html:not(.is-scrolled) .s-head:not(.is-open) .s-head__link {
-  background: color-mix(in srgb, var(--wash) 70%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+/* The call to action keeps the site's button. */
+.gnav__pilot {
+  margin-block: auto;
 }
 
-.s-head__link:hover,
-.s-head__link[aria-expanded="true"],
-.s-head__link[aria-current],
-html:not(.is-scrolled) .s-head:not(.is-open) .s-head__link:hover {
-  color: var(--ink);
-  background: color-mix(in srgb, var(--mist) 80%, transparent);
-}
-
-.s-head__caret {
-  width: 0.7rem;
-  height: 0.7rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: rotate 250ms var(--ease);
-}
-
-[aria-expanded="true"] > .s-head__caret {
-  rotate: 180deg;
-}
-
-.s-head__end {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-left: auto;
-}
-
-.s-head .s-head__cta {
-  height: 2rem;
-  padding: 0 0.85rem;
-  border-radius: 0.5rem;
-  font-size: var(--t-small);
-}
-
-/* The shared panel. Hidden until JS opens it; its size and left edge follow the open pane. */
-.s-menu {
+/* A flyout: full width under the bar, its groups starting at the logo's left edge. */
+.gnav__fly {
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
   display: none;
-}
-
-.js .s-menu {
-  position: absolute;
-  top: calc(100% - 0.25rem);
-  left: 0;
-  display: block;
-  overflow: hidden;
-  width: var(--menu-w, 40rem);
-  height: var(--menu-h, 20rem);
-  border-radius: 1rem;
-  background: var(--paper);
-  box-shadow: var(--shadow-menu);
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(var(--menu-x, 0), -0.4rem) scale(0.98);
-  transform-origin: 20% 0;
-  transition:
-    opacity 200ms var(--ease),
-    transform 380ms var(--ease),
-    width 380ms var(--ease),
-    height 380ms var(--ease);
-
-  /* While closed, it jumps to the next menu's size and place without animating. */
-  &.is-snap {
-    transition: opacity 200ms var(--ease), transform 200ms var(--ease);
-  }
-
-  &.is-open {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translate(var(--menu-x, 0), 0) scale(1);
-  }
-}
-
-.s-menu__panes {
-  position: relative;
-}
-
-.s-menu__pane {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  gap: 0.5rem;
-  width: max-content;
-  padding: 0.75rem;
-  opacity: 0;
   visibility: hidden;
-  transform: translateX(calc(var(--from, 1) * 1.5rem));
-  transition:
-    opacity 260ms var(--ease),
-    transform 380ms var(--ease),
-    visibility 0s linear 380ms;
-
-  &.is-active {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition:
-      opacity 300ms var(--ease) 60ms,
-      transform 380ms var(--ease),
-      visibility 0s;
-  }
 }
 
-.s-menu__col {
-  display: grid;
-  align-content: start;
+.js .gnav__fly {
+  display: block;
+}
+
+.gnav__fly {
+  transition: visibility 0s linear 380ms;
+}
+
+.gnav__fly.is-active {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+.gnav__inner {
+  display: flex;
+  gap: 8px;
+  width: min(1024px, 100%);
+  margin-inline: auto;
+  padding: 28px 22px 44px;
+}
+
+.gnav__group {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
   width: 18.5rem;
-  padding: 0.5rem 0.25rem;
 }
 
-.s-menu__col--wide {
-  width: 21rem;
+.gnav__group--wide {
+  width: 24rem;
 }
 
-.s-menu__aside {
-  display: grid;
-  align-content: start;
-  width: 15.5rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.6rem;
-  background: var(--card);
+.gnav__head {
+  margin: 0 0 6px;
+  padding: 0 8px;
+  color: var(--nav-faint);
+  font-size: 12px;
+  letter-spacing: -0.01em;
 }
 
-.s-menu__head {
-  margin: 0.25rem 0.5rem 0.5rem;
-  color: var(--faint);
-  font-size: var(--t-label);
-  font-weight: var(--w-button);
-}
-
-.s-menu__aside .s-menu__head {
-  margin-inline: 0;
-}
-
-.s-menu__item {
+/* A menu item: the app's icon, a name and one line about it. */
+.gnav__card {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem;
-  border-radius: 0.5rem;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 8px;
   color: var(--ink);
   text-decoration: none;
   transition: background-color 150ms ease;
 
   img {
     flex: none;
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 28px;
+    height: 28px;
+    filter: drop-shadow(0 2px 3px var(--ring));
   }
 
   span {
     display: grid;
-    gap: 0.1rem;
+    gap: 1px;
   }
 
   b {
-    font-size: var(--t-small);
+    font-size: 14px;
     font-weight: var(--w-button);
   }
 
   small {
     color: var(--muted);
-    font-size: var(--t-label);
+    font-size: 12px;
   }
 
   &:hover {
-    background: var(--card);
+    background: var(--card-hover);
   }
 }
 
-.s-menu__item--plain {
-  padding-block: 0.55rem;
+.gnav__card--plain {
+  padding-block: 9px;
 
   b {
     font-weight: var(--w-text);
   }
 }
 
-.s-menu__soon,
-.s-menu__more {
+/* Coming soon and Company: a grey card on the right with plain rows. */
+.gnav__aside {
+  width: auto;
+  flex: 1;
+  margin-left: auto;
+  max-width: 16rem;
+  padding: 10px 14px 12px;
+  border-radius: var(--radius-card);
+  background: var(--card);
+
+  .gnav__head {
+    padding: 0;
+  }
+}
+
+.gnav__soon,
+.gnav__more {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.35rem 0;
+  gap: 8px;
+  padding: 5px 0;
   color: var(--text);
-  font-size: var(--t-small);
+  font-size: 14px;
   text-decoration: none;
   transition: color 150ms ease;
 
@@ -286,10 +268,10 @@ html:not(.is-scrolled) .s-head:not(.is-open) .s-head__link:hover {
   }
 
   i {
-    padding: 0.15rem 0.4rem;
+    padding: 2px 6px;
     border-radius: 999px;
-    color: var(--soon-ink);
     background: var(--soon-bg);
+    color: var(--soon-ink);
     font-size: 10px;
     font-style: normal;
     font-weight: var(--w-strong);
@@ -298,107 +280,203 @@ html:not(.is-scrolled) .s-head:not(.is-open) .s-head__link:hover {
   }
 }
 
-.s-menu__more {
+.gnav__more {
   justify-content: flex-start;
-  margin-top: 0.5rem;
+  margin-top: 6px;
   color: var(--ink);
   font-weight: var(--w-button);
 }
 
-/* Phones: a burger and a full-width sheet. */
-.s-head__burger {
+/* Opening, each line fades down after the one before (--i, from site.js); closing, they fade at
+   once. */
+.gnav__head,
+.gnav__card,
+.gnav__soon,
+.gnav__more {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 160ms var(--ease-nav), transform 160ms var(--ease-nav), background-color 150ms ease, color 150ms ease;
+}
+
+.gnav__fly.is-active :is(.gnav__head, .gnav__card, .gnav__soon, .gnav__more) {
+  opacity: 1;
+  transform: none;
+  transition-duration: 320ms, 320ms, 150ms, 150ms;
+  transition-delay: calc(80ms + var(--i, 0) * 20ms), calc(80ms + var(--i, 0) * 20ms), 0s, 0s;
+}
+
+/* Moving from one menu to another, as in the old dropdown: the new content slides in from its side
+   (--pos, -1 or 1) while the old slides out the other way and they cross-fade, as the backdrop
+   resizes. .is-prep places the new one without animating. */
+.gnav.is-swapping {
+  :is(.gnav__head, .gnav__card, .gnav__soon, .gnav__more) {
+    opacity: 1;
+    transform: none;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .gnav__inner {
+    opacity: 0;
+    transform: translateX(calc(var(--pos, 1) * 1.5rem));
+    transition: opacity 260ms var(--ease), transform 380ms var(--ease);
+  }
+
+  .gnav__fly.is-active .gnav__inner {
+    opacity: 1;
+    transform: none;
+    transition: opacity 300ms var(--ease) 60ms, transform 380ms var(--ease);
+  }
+}
+
+.gnav.is-prep .gnav__inner {
+  transition: none !important;
+}
+
+.gnav__back,
+.gnav__burger {
   display: none;
 }
 
-.s-sheet {
-  display: none;
-}
+/* Phones: logo and the two-line button; the list opens full screen. */
+@media (max-width: 833px) {
+  .gnav__bar {
+    padding: 0 8px 0 14px;
+  }
 
-@media (max-width: 860px) {
-  .s-head__nav,
-  .js .s-head__contact,
-  .js .s-menu {
+  .js .gnav__list {
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    display: none;
+    flex-direction: column;
+    padding: 12px 48px 48px;
+    overflow-y: auto;
+    background: var(--nav-solid);
+  }
+
+  .js .gnav.is-menu .gnav__list {
+    display: flex;
+  }
+
+  .js .gnav.is-menu .gnav__bg {
+    background: var(--nav-solid);
+  }
+
+  /* The links fade down one after another (on the links, not their items, so a menu's fixed
+     screen isn't caught by the animation's transform). */
+  .js .gnav.is-menu .gnav__link {
+    animation: gnav-in 320ms var(--ease-nav) both;
+    animation-delay: calc(var(--i, 0) * 20ms);
+  }
+
+  .js .gnav__link {
+    height: auto;
+    padding: 8px 0;
+    color: var(--nav-strong);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.14;
+    letter-spacing: 0.007em;
+  }
+
+  .js .gnav__pilot {
+    margin-top: 16px;
+  }
+
+  /* Without JS the bar keeps Contact and Start a pilot. */
+  html:not(.js) .gnav__item:not(.gnav__item--keep) {
     display: none;
   }
 
-  /* Without JS there's no burger: Contact and Start a pilot stay in the bar. */
-  .js .s-head__burger {
-    position: relative;
-    display: inline-grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
+  html:not(.js) .gnav__list {
+    display: flex;
+    margin-left: auto;
+    gap: 4px;
+  }
+
+  .js .gnav__burger {
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    width: 44px;
+    height: var(--header-height);
     padding: 0;
     border: 0;
-    border-radius: 0.5rem;
     background: none;
+    color: var(--nav-ink);
     cursor: pointer;
 
     span {
-      position: absolute;
-      width: 1rem;
-      height: 1.5px;
+      display: block;
+      width: 17px;
+      height: 1.2px;
       border-radius: 1px;
-      background: var(--ink);
-      transition: transform 300ms var(--ease);
+      background: currentColor;
+      transition: transform 320ms var(--ease-nav);
     }
-
-    span:first-child { transform: translateY(-3px); }
-    span:last-child { transform: translateY(3px); }
-
-    &[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
-    &[aria-expanded="true"] span:last-child { transform: rotate(-45deg); }
   }
 
-  .s-sheet:not([hidden]) {
-    display: block;
-    height: calc(100svh - var(--header-height));
+  .gnav.is-menu .gnav__burger span:first-child { transform: translateY(3.6px) rotate(45deg); }
+  .gnav.is-menu .gnav__burger span:last-child { transform: translateY(-3.6px) rotate(-45deg); }
+
+  /* A menu's own screen slides in over the list, with a back chevron. */
+  .js .gnav__fly {
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    z-index: 2;
     overflow-y: auto;
-    background: var(--paper);
-    animation: s-sheet-in 300ms var(--ease) both;
+    background: var(--nav-solid);
+    transform: translateX(100%);
+    transition: transform 320ms var(--ease-nav), visibility 320ms steps(1);
   }
 
-  .s-sheet__inner {
+  .js .gnav__fly.is-active {
+    transform: none;
+    transition: transform 320ms var(--ease-nav);
+  }
+
+  .gnav__inner {
+    flex-direction: column;
+    gap: 24px;
+    padding: 8px 40px 48px;
+  }
+
+  .gnav__group,
+  .gnav__group--wide,
+  .gnav__aside {
+    width: auto;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .gnav__card b { font-size: 17px; }
+
+  .js .gnav__back {
     display: grid;
-    width: var(--col);
-    margin-inline: auto;
-    padding: 0.5rem 0 2rem;
+    place-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 4px 0 0 34px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--nav-faint);
+    cursor: pointer;
 
-    a:not(.button) {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid var(--line);
-      color: var(--ink);
-      font-size: var(--t-text);
-      text-decoration: none;
-    }
-
-    img {
-      width: 1.5rem;
-      height: 1.5rem;
-    }
-
-    .s-menu__head {
-      margin: 1.5rem 0 0.25rem;
-    }
-
-    .button {
-      margin-top: 1.5rem;
+    svg {
+      width: 10px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
   }
 }
 
-@media (max-width: 420px) {
-  .js .s-head .s-head__cta {
-    display: none;
-  }
-}
-
-@keyframes s-sheet-in {
+@keyframes gnav-in {
   from {
     opacity: 0;
-    transform: translateY(-0.5rem);
+    transform: translateY(-8px);
   }
 }

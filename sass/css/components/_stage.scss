@@ -23,7 +23,7 @@
 .stage__window {
   margin: 0;
   overflow: hidden;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-card);
   background: var(--paper);
   box-shadow: var(--shadow-wide);
   transform-origin: 50% 0;
@@ -103,7 +103,8 @@
   }
 }
 
-/* The workspace map, Linear-style: one wide window with its edges fading into the page. */
+/* The workspace map, Linear-style: one wide window whose top corners stay crisp under a hairline
+   while its lower half fades into the page. */
 .lake-map {
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
@@ -112,11 +113,10 @@
   max-width: 68rem;
   margin: 0 auto;
   overflow: hidden;
-  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
   background: var(--paper);
-  mask-image: linear-gradient(to bottom, #000 55%, transparent), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 96%);
 
   img {
     width: 100%;

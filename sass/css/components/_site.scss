@@ -82,8 +82,9 @@
   margin-top: 2rem;
 }
 
-/* The site's small app buttons. */
-.s-hero .button {
+/* The site's small app buttons: the hero's and the header's. */
+.s-hero .button,
+.gnav .button {
   height: 28px;
   padding: 0 12px;
   border-radius: 7px;

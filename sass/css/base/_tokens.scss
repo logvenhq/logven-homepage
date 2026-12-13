@@ -38,6 +38,28 @@
   --light-min: #ffbd2e;
   --light-max: #28c941;
 
+  /* Other software, drawn as macOS windows over the wallpaper in the sources tiles: the title bar,
+     the system's selection blue, and a dark terminal. */
+  --chrome: #ececee;
+  --chrome-line: #d8d8dc;
+  --select: #3478f6;
+  --select-wash: rgb(52 120 246 / 0.1);
+  --term: #1e1f24;
+  --term-ink: #d9dbe1;
+  --term-dim: #80848f;
+  --term-ok: #8fd19e;
+  --term-bar: #2b2c32;
+
+  /* The header, as on apple.com: a frosted bar, solid while a flyout is open, its link and heading
+     greys, and the blurred curtain over the page. */
+  --nav: rgb(250 250 252 / 0.8);
+  --nav-solid: #fafafc;
+  --nav-ink: rgb(0 0 0 / 0.8);
+  --nav-strong: #333336;
+  --nav-faint: #6e6e73;
+  --curtain: rgb(232 232 237 / 0.4);
+  --ease-nav: cubic-bezier(0.4, 0, 0.6, 1);
+
   /* Soon badge. */
   --soon-ink: #3c5fd0;
   --soon-bg: #e8eefc;
@@ -50,13 +72,15 @@
 
   /* Motion: one ease for everything that moves. */
   --ease: cubic-bezier(0.22, 0.7, 0.18, 1);
-  --radius-card: 1.25rem;
+  /* Radii follow the app: cards 10px, menus 13px. */
+  --radius-card: 10px;
+  --radius-menu: 13px;
 
   --radius: 0.5rem;
   --radius-ctl: 0.3125rem;
   --inset: clamp(1.25rem, 4.4vw, 5rem);
   --gap: clamp(1rem, 2vw, 2rem);
-  --header-height: 3.5rem;
+  --header-height: 44px;
 
   /* One centred column. */
   --col: min(84rem, 100vw - 6rem);
