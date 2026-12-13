@@ -71,11 +71,6 @@
   }
 }
 
-/* The code window follows the carousel. */
-.chapter-strip .code-window {
-  margin-top: calc(clamp(3rem, 6vw, 5rem) - var(--window-pad));
-}
-
 @media (max-width: 720px) {
   .chapter-strip .carousel-nav {
     display: none;

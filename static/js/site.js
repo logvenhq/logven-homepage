@@ -19,7 +19,7 @@
         .split(/(\s+)/)
         .map((w) => (w.trim() ? `<span class="word" style="animation-delay:${(i++ * 0.06).toFixed(2)}s">${w}</span>` : w))
         .join("");
-    // A <strong> keeps its words together; its underline appears with its last word.
+    // A <strong> keeps its words together; its selection appears with its last word.
     title.innerHTML = [...title.childNodes]
       .map((node) => {
         if (node.nodeType === Node.TEXT_NODE) return split(node.textContent);
@@ -163,26 +163,6 @@
     head.addEventListener("focusout", (e) => !phone.matches && current && !head.contains(e.relatedTarget) && hide());
     phone.addEventListener("change", () => setMenu(false));
     window.addEventListener("resize", () => !phone.matches && hide());
-  }
-
-  // Title underlines: the same three pencil strokes as the CSS, drawn inline so the stroke can draw
-  // itself along its path when its section comes in.
-  const strokes = {
-    a: "M3 7.5C40 5.2 82 4.6 120 5.4S176 7 197 5.6",
-    b: "M2 6.2C35 8 70 7.6 108 6.4S168 4.4 198 6.9",
-    c: "M4 5.8C50 4.4 96 7.6 140 6.6S184 5 194 6.2C199 6.9 198.5 8.6 193 8.9C181 9.3 166 8.8 152 8.9",
-  };
-  if (!still) {
-    document.querySelectorAll(".block__title strong, .cta__title strong").forEach((el) => {
-      const kind = el.matches(".block__title:nth-of-type(odd) strong:first-of-type, .cta__title strong:first-of-type")
-        ? "c"
-        : el.matches("strong:nth-of-type(2)") ? "b" : "a";
-      el.insertAdjacentHTML(
-        "beforeend",
-        `<svg class="scribble" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="${strokes[kind]}" pathLength="1"/></svg>`,
-      );
-      el.classList.add("has-scribble");
-    });
   }
 
   // Prices roll like an odometer when the billing period changes: each digit is a column of 0–9

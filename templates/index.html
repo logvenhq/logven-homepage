@@ -250,12 +250,6 @@
           </div>
         </li>
       </ul>
-      <div class="container">
-        {#- The same work as the app shows it: a worker written down as plain code. -#}
-        <figure class="lake-map__window code-window" data-reveal>
-          <img src="{{ get_url(path='images/home/app-code.webp', cachebust=true) }}" width="2320" height="1240" loading="lazy" decoding="async" alt="The Store Replenishment worker’s code: a short run function that reads Stock Levels and returns each store’s shortfall.">
-        </figure>
-      </div>
     </section>
 
     <section id="soon" class="block soon-strip" aria-labelledby="soon-title" data-carousel>
@@ -351,6 +345,10 @@
       <div class="container grid">
         <h2 id="faq-title" class="block__title faq__label">Questions</h2>
         {% include "partials/faq.html" %}
+        {#- A worker as the app shows it, plain code, coming in from the right beside the answers. -#}
+        <figure class="faq__shot" data-reveal>
+          <img src="{{ get_url(path='images/home/app-code.webp', cachebust=true) }}" width="2320" height="1240" loading="lazy" decoding="async" alt="The Store Replenishment worker’s code: a short run function that reads Stock Levels and returns each store’s shortfall.">
+        </figure>
       </div>
     </section>
 

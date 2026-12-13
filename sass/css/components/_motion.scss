@@ -1,5 +1,5 @@
 /* Motion, kept few and quiet, on one ease: the hero's word fade, each section fading up as one block
-   as it scrolls in with its title's underline drawing in, the header's flyouts, the billing switch's
+   as it scrolls in with its title's keywords selected, the header's flyouts, the billing switch's
    pill and the prices rolling. Reduced motion shows everything at once. */
 
 .js-reveal [data-reveal] {
@@ -15,37 +15,31 @@
   transform: none;
 }
 
-/* The underline draws itself like a pen stroke once its section is in view (the inline .scribble
-   from site.js replaces the CSS one). */
-.has-scribble::after {
-  display: none;
+/* The title's selection sweeps in from the left once its section is in view. */
+.js-reveal :is(.block__title, .cta__title) strong {
+  background-size: 0% 100%;
+  transition: background-size 550ms var(--ease) 250ms;
 }
 
-.scribble {
-  position: absolute;
-  left: -0.05em;
-  right: -0.1em;
-  bottom: -0.2em;
-  width: calc(100% + 0.15em);
-  height: 0.32em;
-  overflow: visible;
-  pointer-events: none;
+.js-reveal :is(.block__title, .cta__title) strong::before,
+.js-reveal :is(.block__title, .cta__title) strong::after {
+  opacity: 0;
+}
 
-  path {
-    fill: none;
-    stroke: var(--faint);
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 1100ms cubic-bezier(0.45, 0, 0.25, 1) 300ms;
+.js-reveal section.is-in :is(.block__title, .cta__title) strong,
+.js-reveal .is-in > :is(.block__title, .cta__title) strong {
+  background-size: 100% 100%;
+
+  &::before,
+  &::after {
+    opacity: 1;
   }
 }
 
-section.is-in .scribble path,
-html:not(.js-reveal) .scribble path {
-  stroke-dashoffset: 0;
+@keyframes select-in {
+  from {
+    background-size: 0% 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

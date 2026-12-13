@@ -1,5 +1,4 @@
-/* App captures shown as windows in the page: the workspace map and the automations section's code
-   window. */
+/* The workspace map, shown as an open canvas in the page. */
 
 /* The workspace map, Linear-style: one wide window floating on a soft shadow, no border, whose
    lower half fades into the page. The figure is padded so the fade's mask doesn't cut the shadow. */
@@ -40,42 +39,4 @@
     -webkit-mask-image: linear-gradient(to right, #000, transparent 20%, transparent 80%, #000), linear-gradient(to bottom, transparent 70%, #000);
     pointer-events: none;
   }
-}
-
-.lake-map__window {
-  --window-pad: 2.5rem;
-  position: relative;
-  max-width: calc(68rem + 2 * var(--window-pad));
-  margin: calc(-1 * var(--window-pad)) auto 0;
-  padding: var(--window-pad) var(--window-pad) 0;
-  mask-image: linear-gradient(to bottom, #000 50%, transparent 96%);
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-card);
-    background: var(--paper);
-    box-shadow: var(--shadow-window);
-  }
-
-  /* The lens: the lower half blurs softly as it fades. */
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    backdrop-filter: blur(1.5px);
-    -webkit-backdrop-filter: blur(1.5px);
-    mask-image: linear-gradient(to bottom, transparent 65%, #000);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 65%, #000);
-    pointer-events: none;
-  }
-}
-
-
-
-/* The automations section's code window: the same fade, a little narrower. */
-.code-window {
-  max-width: calc(60rem + 2 * var(--window-pad));
-  margin-top: calc(clamp(3rem, 6vw, 5rem) - var(--window-pad));
 }
