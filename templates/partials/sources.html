@@ -1,31 +1,28 @@
-{#- "Every source comes in": four kinds of source, one tile each. Each tile is the wallpaper with
-    one macOS window on it, entering from the bottom-right corner: a spreadsheet, a PDF in a
-    viewer, a web shop's admin in a browser, and a terminal streaming sensor readings. One story
-    throughout: Hearthwood Home's inbound containers and the customers they supply. Decorative. -#}
-{%- set csv_rows = [
-  "HHU-48259|Anhui Board Co.|16 Dec|459|At sea",
-  "HHU-48266|Porto Textiles|18 Dec|596|At port",
-  "HHU-48273|Saigon Rattan|20 Dec|733|At sea",
-  "HHU-48280|Gdańsk Metalform|22 Dec|870|Delivered",
-  "HHU-48287|Izmir Cotton Mills|24 Dec|1,007|Booked",
-  "HHU-48294|Baltic Timber Works|26 Dec|1,144|At sea",
-  "HHU-48301|Anhui Board Co.|28 Dec|1,281|Customs",
-  "HHU-48308|Porto Textiles|30 Dec|518|At sea",
-  "HHU-48315|Saigon Rattan|1 Jan|655|At sea",
-  "HHU-48322|Gdańsk Metalform|3 Jan|792|At port"
-] %}
+{#- "Every source comes in": four kinds of source, one tile each. Each tile is the wallpaper with one
+    card on it, drawn with the app's own parts (card, table, outline badges, tabs) but showing the
+    other software a team works in: a spreadsheet, a PDF page, a shop's orders and live sensors. The card
+    enters from the bottom-right, so its top-left corner stays whole, and the tile's edges blur like
+    a lens. One story throughout: Hearthwood Home's inbound containers and the customers they
+    supply. Decorative. -#}
 <div class="sources" data-reveal>
 
   <figure class="source">
     <div class="source__tile" aria-hidden="true">
-      <div class="mac">
-        <header class="mac__bar"><i></i><i></i><i></i><span>inbound_containers.csv</span></header>
-        <div class="cells">
-          <span class="cells__corner"></span>
-          {%- for l in ["A","B","C","D","E"] %}<span class="cells__col{% if l == 'B' %} is-on{% endif %}">{{ l }}</span>{% endfor %}
-          <span class="cells__row">1</span><b>Container</b><b>Supplier</b><b>ETA</b><b class="is-num">Units</b><b>Status</b>
-          {%- for row in csv_rows %}{% set c = row | split(pat="|") %}
-          <span class="cells__row{% if loop.index == 3 %} is-on{% endif %}">{{ loop.index + 1 }}</span><span>{{ c[0] }}</span><span{% if loop.index == 3 %} class="is-sel"{% endif %}>{{ c[1] }}</span><span>{{ c[2] }}</span><span class="is-num">{{ c[3] }}</span><span>{{ c[4] }}</span>
+      <div class="mock">
+        <div class="mock__table mock__table--sheet">
+          <b>Container</b><b>Supplier</b><b>ETA</b><b class="is-num">Units</b><b>Status</b>
+          {%- for row in [
+            "HHU-48259|Anhui Board Co.|16 Dec|459|At sea|info",
+            "HHU-48266|Porto Textiles|18 Dec|596|At port|warn",
+            "HHU-48273|Saigon Rattan|20 Dec|733|At sea|info",
+            "HHU-48280|Gdańsk Metalform|22 Dec|870|Delivered|ok",
+            "HHU-48287|Izmir Cotton Mills|24 Dec|1,007|Booked|mute",
+            "HHU-48294|Baltic Timber Works|26 Dec|1,144|At sea|info",
+            "HHU-48301|Anhui Board Co.|28 Dec|1,281|Customs|bad",
+            "HHU-48308|Porto Textiles|30 Dec|518|At sea|info",
+            "HHU-48315|Saigon Rattan|1 Jan|655|Booked|mute"
+          ] %}
+          {%- set c = row | split(pat="|") %}<span class="is-key">{{ c[0] }}</span><span>{{ c[1] }}</span><span>{{ c[2] }}</span><span class="is-num">{{ c[3] }}</span><span><em class="badge badge--{{ c[5] }}">{{ c[4] }}</em></span>
           {%- endfor %}
         </div>
       </div>
@@ -38,24 +35,20 @@
 
   <figure class="source">
     <div class="source__tile" aria-hidden="true">
-      <div class="mac">
-        <header class="mac__bar"><i></i><i></i><i></i><span>Booking BC-27114.pdf<small>Page 1 of 2</small></span></header>
-        <div class="viewer">
-          <div class="page">
-            <p class="page__from"><i></i>Anhui Board Co.</p>
-            <p class="page__title">Booking confirmation</p>
-            <dl class="page__facts">
+      <div class="mock paper">
+        <p class="paper__from"><b>Anhui Board Co.</b><span>Ningbo, China</span></p>
+        <p class="paper__title">Booking confirmation</p>
+        <dl class="paper__facts">
               <div><dt>Vessel</dt><dd>CMA Lyra</dd></div>
+              <div><dt>Container</dt><dd>HHU-48301</dd></div>
               <div><dt>Loading</dt><dd>Ningbo</dd></div>
               <div><dt>Discharge</dt><dd>Rotterdam</dd></div>
-              <div><dt>Container</dt><dd>HHU-48301</dd></div>
               <div><dt>Arrival</dt><dd>28 Dec 2026</dd></div>
-            </dl>
-            <p>We confirm the containers above for loading at Ningbo and discharge at Rotterdam. Arrival dates can change with port congestion and customs clearance.</p>
-            <p>The commercial invoice, packing list and certificate of origin travel with each container.</p>
-          </div>
-        </div>
-      </div>
+              <div><dt>Units</dt><dd>1,281</dd></div>
+        </dl>
+        <p class="paper__text">We confirm the containers above for loading at Ningbo and discharge at Rotterdam. Arrival dates can change with port congestion and customs clearance.</p>
+        <p class="paper__text">The commercial invoice, packing list and certificate of origin travel with each container.</p>
+                </div>
     </div>
     <figcaption>
       <h3 class="source__name">Documents and emails</h3>
@@ -65,20 +58,17 @@
 
   <figure class="source">
     <div class="source__tile" aria-hidden="true">
-      <div class="mac">
-        <header class="mac__bar"><i></i><i></i><i></i><span class="mac__url">hearthwoodhome.com/admin/orders</span></header>
-        <div class="admin">
-          <p class="admin__title">Orders <em>Export</em></p>
-          <div class="admin__table">
-            <b>Order</b><b>Customer</b><b>Status</b><b class="is-num">Total</b>
-            {%- for row in [
-              "#10482|Northgate Interiors|Paid|€4,180", "#10481|Marlow & Finch|Pending|€1,260", "#10480|Casa Verde Hotels|Paid|€9,745",
-              "#10479|Northgate Interiors|Paid|€2,310", "#10478|Oakridge Lofts|Refunded|€860", "#10477|Harbour Studio|Paid|€3,420",
-              "#10476|Casa Verde Hotels|Pending|€5,105", "#10475|Linden & Rowe|Paid|€1,940", "#10474|Marlow & Finch|Paid|€2,775"
-            ] %}
-            {%- set c = row | split(pat="|") %}<span>{{ c[0] }}</span><span>{{ c[1] }}</span><span><em class="is-{{ c[2] | lower }}">{{ c[2] }}</em></span><span class="is-num">{{ c[3] }}</span>
-            {%- endfor %}
-          </div>
+      <div class="mock">
+        <div class="mock__tabs"><span class="is-on">All <small>128</small></span><span>Paid</span><span>Pending</span><span>Refunded</span></div>
+        <div class="mock__table mock__table--orders">
+          <b>Order</b><b>Customer</b><b>Status</b><b class="is-num">Total</b>
+          {%- for row in [
+            "#10482|Northgate Interiors|Paid|ok|€4,180", "#10481|Marlow & Finch|Pending|warn|€1,260", "#10480|Casa Verde Hotels|Paid|ok|€9,745",
+            "#10479|Northgate Interiors|Paid|ok|€2,310", "#10478|Oakridge Lofts|Refunded|mute|€860", "#10477|Harbour Studio|Paid|ok|€3,420",
+            "#10476|Casa Verde Hotels|Pending|warn|€5,105", "#10475|Linden & Rowe|Paid|ok|€1,940"
+          ] %}
+          {%- set c = row | split(pat="|") %}<span class="is-key">{{ c[0] }}</span><span>{{ c[1] }}</span><span><em class="badge badge--{{ c[3] }}">{{ c[2] }}</em></span><span class="is-num">{{ c[4] }}</span>
+          {%- endfor %}
         </div>
       </div>
     </div>
@@ -90,24 +80,19 @@
 
   <figure class="source">
     <div class="source__tile" aria-hidden="true">
-      <div class="mac mac--term">
-        <header class="mac__bar"><i></i><i></i><i></i><span>sensors — dc-rotterdam</span></header>
-        <div class="term">
-          <p><span class="term__ps">$</span> sensors stream --site all</p>
-          {%- for line in [
-            "09:41:07|Rotterdam|Bay 4|18.2 °C  54 %",
-            "09:41:02|Rotterdam|Dock 2|door open",
-            "09:40:55|Lyon|Bay 1|17.9 °C  51 %",
-            "09:40:48|Rotterdam|Scale 3|412.6 kg",
-            "09:40:41|Lyon|Bay 6|18.4 °C  49 %",
-            "09:40:36|Rotterdam|Dock 2|door closed",
-            "09:40:29|Rotterdam|Bay 4|18.3 °C  55 %",
-            "09:40:22|Lyon|Scale 1|96.0 kg",
-            "09:40:15|Lyon|Bay 2|18.0 °C  50 %",
-            "09:40:08|Rotterdam|Bay 5|18.6 °C  53 %",
-            "09:40:01|Rotterdam|Dock 1|door open"
-          ] %}{% set c = line | split(pat="|") %}<p class="term__line"><span class="term__dim">{{ c[0] }}</span><span>{{ c[1] }}</span><span>{{ c[2] }}</span><span class="term__ok">{{ c[3] }}</span></p>{% endfor %}
-          <p><span class="term__ps">$</span> <i class="term__caret"></i></p>
+      <div class="mock">
+        <div class="readings">
+          {%- for r in [
+            "Bay 4|Rotterdam|18.2 °C|0,9 10,7 20,8 30,5 40,6 50,4 60,5 70,3 80,4",
+            "Bay 1|Lyon|17.9 °C|0,5 10,6 20,4 30,6 40,7 50,5 60,6 70,7 80,6",
+            "Scale 3|Rotterdam|412.6 kg|0,10 10,9 20,9 30,7 40,7 50,6 60,4 70,3 80,2",
+            "Bay 6|Lyon|18.4 °C|0,6 10,5 20,7 30,6 40,5 50,6 60,4 70,5 80,4",
+            "Dock 2|Rotterdam|Door open|0,8 10,8 20,8 30,2 40,2 50,8 60,8 70,2 80,2",
+            "Bay 2|Lyon|18.0 °C|0,4 10,5 20,5 30,6 40,5 50,6 60,6 70,5 80,6",
+            "Bay 5|Rotterdam|18.6 °C|0,7 10,6 20,6 30,5 40,6 50,4 60,4 70,3 80,3"
+          ] %}{% set c = r | split(pat="|") %}
+          <p class="reading"><span class="reading__name"><b>{{ c[0] }}</b><small>{{ c[1] }}</small></span><svg viewBox="0 0 80 12" preserveAspectRatio="none"><polyline points="{{ c[3] }}"/></svg><span class="reading__value">{{ c[2] }}</span></p>
+          {%- endfor %}
         </div>
       </div>
     </div>

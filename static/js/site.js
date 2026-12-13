@@ -69,7 +69,7 @@
       }
       flies.forEach((f) => f.classList.toggle("is-active", f === fly));
       triggers.forEach((t) => t.setAttribute("aria-expanded", String(t === trigger)));
-      head.style.setProperty("--fly-h", phone.matches ? "0px" : `${fly.offsetHeight}px`);
+      head.style.setProperty("--fly-n", phone.matches ? 0 : fly.offsetHeight);
       head.classList.add("is-open");
       current = fly;
       clearTimeout(settle);
@@ -80,7 +80,7 @@
       clearTimeout(timer);
       flies.forEach((f) => f.classList.remove("is-active"));
       triggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
-      head.style.setProperty("--fly-h", "0px");
+      head.style.setProperty("--fly-n", 0);
       head.classList.remove("is-open");
       current = null;
     };

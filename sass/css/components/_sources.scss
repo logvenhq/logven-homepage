@@ -1,6 +1,8 @@
 /* "Every source comes in": four square tiles, one per kind of source. Each tile is the stage's
-   wallpaper with one macOS window on it, entering from the tile's bottom-right corner so its top-left
-   corner stays whole. Everything inside is sized in em off the tile's font size. */
+   wallpaper with one card on it, built from the app's parts (card, table, outline badges, tabs)
+   but showing the other software a team works in. The card enters from the tile's bottom-right, so
+   its top-left corner stays whole, and the tile's edges blur like a lens. Everything inside is
+   sized in em off the tile's font size, one em being the app's 13px. */
 
 .sources {
   display: grid;
@@ -12,7 +14,6 @@
   margin: 0;
 }
 
-/* The wallpaper, a different part of it on each tile. The font size tracks the tile's width. */
 .source__tile {
   position: relative;
   overflow: hidden;
@@ -20,8 +21,9 @@
   border-radius: var(--radius-card);
   background: var(--ink) url("../images/home/backdrop.webp") 0 30% / 280% auto no-repeat;
   color: var(--ink);
-  font-size: clamp(9px, 0.82vw, 12.5px);
+  font-size: clamp(8px, 0.78vw, 12px);
   line-height: 1.3;
+  isolation: isolate;
 
   p { margin: 0; }
 }
@@ -29,6 +31,19 @@
 .source:nth-child(2) .source__tile { background-position: 33% 45%; }
 .source:nth-child(3) .source__tile { background-position: 66% 35%; }
 .source:nth-child(4) .source__tile { background-position: 100% 55%; }
+
+/* The lens: the tile's rim blurs, its middle stays sharp. */
+.source__tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  mask-image: radial-gradient(farthest-corner at 40% 40%, transparent 58%, #000 96%);
+  -webkit-mask-image: radial-gradient(farthest-corner at 40% 40%, transparent 58%, #000 96%);
+  pointer-events: none;
+}
 
 /* Name and description: the same type as the blog strip's cards. */
 .source__name {
@@ -50,254 +65,190 @@
   text-wrap: pretty;
 }
 
-/* A macOS window: unified title bar with the three lights and a title, a hairline under it. */
-.mac {
+/* The card: the app's card on the wallpaper, one hairline and a wide soft shadow. */
+.mock {
   position: absolute;
-  top: 13%;
-  left: 12%;
+  top: 14%;
+  left: 13%;
   display: flex;
   flex-direction: column;
-  width: 118%;
-  height: 118%;
+  width: 125%;
+  height: 120%;
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--paper);
   box-shadow: var(--shadow-wide);
   color: var(--text);
+  font-size: 1em;
 }
 
-.mac__bar {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 0.5em;
-  height: 3em;
-  padding: 0 1.1em;
-  background: var(--chrome);
-  box-shadow: inset 0 -1px 0 var(--chrome-line);
-  color: var(--ink);
-  font-weight: 600;
+/* The app's data table: faint medium headers, hairline rows, ink keys. */
+.mock__table {
+  display: grid;
+  padding: 0.3em 1.15em 0;
+  font-size: 1.04em;
   white-space: nowrap;
 
-  i {
-    width: 0.95em;
-    height: 0.95em;
-    border-radius: 50%;
-    background: var(--light-close);
+  > * {
+    display: flex;
+    align-items: center;
+    min-height: 2.75em;
+    padding-right: 1.3em;
+    border-bottom: 1px solid var(--line);
   }
 
-  i:nth-child(2) { background: var(--light-min); }
-  i:nth-child(3) { background: var(--light-max); }
+  > b {
+    min-height: 2.6em;
+    color: var(--faint);
+    font-size: 0.88em;
+    font-weight: 500;
+  }
 
-  > span {
-    display: flex;
-    align-items: baseline;
-    gap: 0.6em;
-    margin-left: 1.2em;
+  .is-key { color: var(--ink); }
+
+  .is-num {
+    justify-content: flex-end;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.mock__table--sheet { grid-template-columns: repeat(5, max-content); }
+.mock__table--orders { grid-template-columns: repeat(4, max-content); }
+
+/* The app's outline badge: a pill with a coloured dot. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.32em 0.65em;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-size: 0.86em;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1;
+
+  &::before {
+    content: "";
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    background: var(--faint);
+  }
+}
+
+.badge--ok::before { background: var(--tone-ok); }
+.badge--info::before { background: var(--tone-info); }
+.badge--warn::before { background: var(--tone-warn); }
+.badge--bad::before { background: var(--tone-bad); }
+
+/* The app's tab track. */
+.mock__tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  margin: 1em 1.15em 0.2em;
+  padding: 2px;
+  border-radius: var(--radius-card);
+  background: var(--mist);
+  white-space: nowrap;
+
+  span {
+    padding: 0.42em 0.8em;
+    border-radius: calc(var(--radius-card) - 2px);
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .is-on {
+    background: var(--paper);
+    color: var(--ink);
   }
 
   small {
-    color: var(--muted);
-    font-size: 0.85em;
-    font-weight: 400;
+    margin-left: 0.3em;
+    color: var(--faint);
   }
 }
 
-/* The browser's address field. */
-.mac__url {
-  padding: 0.4em 1.2em;
-  border-radius: 0.5em;
-  background: var(--paper);
-  box-shadow: 0 0 0 1px var(--chrome-line);
-  color: var(--muted);
-  font-size: 0.9em;
-  font-weight: 400;
+/* The PDF: just the page, white on the wallpaper. */
+.mock.paper {
+  display: block;
+  width: 105%;
+  padding: 2.1em 2.3em;
+  font-size: 0.95em;
+  line-height: 1.55;
 }
 
-/* The spreadsheet (.cells): lettered columns, numbered rows, hairline cells, one selected cell. */
-.cells {
-  display: grid;
-  grid-template-columns: 2.4em repeat(5, max-content);
-  font-size: 0.92em;
-  font-variant-numeric: tabular-nums;
-
-  > * {
-    padding: 0.45em 0.8em;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    white-space: nowrap;
-  }
+.paper__from {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.9em;
+  border-bottom: 1px solid var(--line);
 
   b { color: var(--ink); font-weight: 600; }
-  .is-num { text-align: right; }
-
-  .is-sel {
-    position: relative;
-    z-index: 1;
-    background: var(--select-wash);
-    box-shadow: inset 0 0 0 2px var(--select);
-    color: var(--ink);
-  }
+  span { color: var(--faint); }
 }
 
-.cells__corner,
-.cells__col,
-.cells__row {
-  background: var(--wash);
-  color: var(--faint);
-  font-size: 0.9em;
-  text-align: center;
-
-  &.is-on {
-    background: var(--select-wash);
-    color: var(--select);
-  }
-}
-
-/* The PDF: a grey viewer with one white page and its soft shadow. */
-.viewer {
-  flex: 1;
-  padding: 1.6em 0 0 1.6em;
-  background: var(--mist);
-}
-
-.page {
-  width: 30em;
-  height: 100%;
-  padding: 2em 2.2em;
-  background: var(--paper);
-  box-shadow: 0 0 0 1px var(--ring), 0 0.4em 1.2em var(--ring);
-  font-size: 0.88em;
-  line-height: 1.55;
-
-  > p + p { margin-top: 0.7em; }
-}
-
-.page__from {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
+.paper .paper__title {
+  margin: 1.2em 0 0.9em;
   color: var(--ink);
-  font-weight: 600;
-
-  i {
-    width: 1.1em;
-    height: 1.1em;
-    border-radius: 0.25em;
-    background: var(--tint-violet);
-  }
-}
-
-.page p.page__title {
-  margin: 1.3em 0 0.8em;
-  color: var(--ink);
-  font-size: 1.5em;
+  font-size: 1.55em;
   font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
-.page__facts {
+.paper__facts {
   display: grid;
-  margin: 0 0 1em;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7em 1.4em;
+  margin: 0 0 1.2em;
 
-  div {
-    display: grid;
-    grid-template-columns: 7em 1fr;
-    padding: 0.35em 0;
-    border-top: 1px solid var(--line);
-  }
-
-  dt { color: var(--faint); }
-  dd { margin: 0; color: var(--ink); }
+  dt { color: var(--faint); font-size: 0.9em; }
+  dd { margin: 0.1em 0 0; color: var(--ink); }
 }
 
-/* The shop's admin: a title with a button, and a table with status badges. */
-.admin {
-  padding: 1.2em 0 0 1.4em;
+.paper .paper__text + .paper__text { margin-top: 0.7em; }
+
+/* Live sensors: name and site, a sparkline, the latest reading. */
+.readings {
+  padding: 0.2em 1.15em 0;
 }
 
-.admin__title {
-  display: flex;
+.reading {
+  display: grid;
+  grid-template-columns: 6.4em 6em auto;
   align-items: center;
   gap: 1em;
-  margin-bottom: 0.9em !important;
+  min-height: 3.1em;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+
+  svg {
+    width: 100%;
+    height: 1.3em;
+    overflow: visible;
+    fill: none;
+    stroke: var(--tone-info);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  polyline { vector-effect: non-scaling-stroke; }
+}
+
+.reading__name {
+  display: grid;
+
+  b { color: var(--ink); font-weight: 500; }
+  small { color: var(--faint); font-size: 0.86em; }
+}
+
+.reading__value {
   color: var(--ink);
-  font-size: 1.35em;
-  font-weight: 600;
-
-  em {
-    padding: 0.3em 0.8em;
-    border-radius: 0.45em;
-    box-shadow: 0 0 0 1px var(--shade);
-    font-size: 0.6em;
-    font-style: normal;
-    font-weight: 500;
-  }
-}
-
-.admin__table {
-  display: grid;
-  grid-template-columns: auto auto auto 1fr;
-  font-size: 0.92em;
-
-  > * {
-    padding: 0.6em 1.4em 0.6em 0;
-    border-bottom: 1px solid var(--line);
-    white-space: nowrap;
-  }
-
-  b { color: var(--faint); font-weight: 500; }
-  span:nth-child(4n + 1) { color: var(--ink); }
-  .is-num { font-variant-numeric: tabular-nums; }
-
-  em {
-    padding: 0.2em 0.6em;
-    border-radius: 999px;
-    background: var(--mist);
-    color: var(--ink);
-    font-size: 0.88em;
-    font-style: normal;
-  }
-
-  .is-paid { background: var(--tint-green); }
-  .is-pending { background: var(--tint-blue); }
-}
-
-/* The terminal: dark, monospaced, a stream of readings. */
-.mac--term {
-  background: var(--term);
-  color: var(--term-ink);
-
-  .mac__bar {
-    background: var(--term-bar);
-    box-shadow: none;
-    color: var(--term-dim);
-    font-weight: 500;
-  }
-}
-
-.term {
-  padding: 1em 1.3em;
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.82em;
-  line-height: 1.75;
-  white-space: pre;
-}
-
-.term__line {
-  display: grid;
-  grid-template-columns: 6.5em 6.5em 5em auto;
-}
-
-.term__dim { color: var(--term-dim); }
-.term__ok { color: var(--term-ok); }
-.term__ps { color: var(--term-ok); }
-
-.term__caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.1em;
-  background: var(--term-ink);
-  vertical-align: -0.2em;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 1100px) {

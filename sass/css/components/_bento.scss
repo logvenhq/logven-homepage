@@ -139,7 +139,7 @@
   }
 }
 
-/* Notes carry the app's icons; the private trio has small fineline drawings instead. */
+/* Notes carry the app's icons; the private trio is text only. */
 .note__icon {
   width: 2rem;
   height: 2rem;
@@ -163,7 +163,7 @@
   text-align: center;
 
   h3 {
-    margin: 1.5rem 0 0.4rem;
+    margin: 0 0 0.4rem;
     color: var(--ink);
     font-size: var(--t-text);
     font-weight: var(--w-strong);
@@ -178,30 +178,6 @@
     text-wrap: pretty;
   }
 }
-
-/* The drawings: the site's fineline language, hairlines, grey dots and small labels; Logven is
-   the one dark dot, and the line out to someone else's AI stops at your edge. */
-.trio__art {
-  width: 100%;
-  max-width: 17rem;
-  height: auto;
-  overflow: visible;
-  fill: none;
-  stroke: var(--shade-strong);
-  stroke-width: 1;
-
-  text {
-    fill: var(--muted);
-    stroke: none;
-    font-size: 9px;
-  }
-}
-
-.trio__edge { stroke-dasharray: 3 3; }
-.trio__dot { fill: var(--faint); stroke: none; }
-.trio__hub { fill: var(--ink); stroke: none; }
-.trio__out { fill: var(--paper); stroke: var(--faint); }
-.trio__cut { stroke: var(--faint); }
 
 @media (max-width: 720px) {
   .trio {

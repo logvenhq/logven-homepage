@@ -38,17 +38,11 @@
   --light-min: #ffbd2e;
   --light-max: #28c941;
 
-  /* Other software, drawn as macOS windows over the wallpaper in the sources tiles: the title bar,
-     the system's selection blue, and a dark terminal. */
-  --chrome: #ececee;
-  --chrome-line: #d8d8dc;
-  --select: #3478f6;
-  --select-wash: rgb(52 120 246 / 0.1);
-  --term: #1e1f24;
-  --term-ink: #d9dbe1;
-  --term-dim: #80848f;
-  --term-ok: #8fd19e;
-  --term-bar: #2b2c32;
+  /* The app's status tones, for the dots in the source cards' badges. */
+  --tone-ok: oklch(0.69 0.15 145);
+  --tone-info: oklch(0.575 0.165 259);
+  --tone-warn: oklch(0.73 0.165 52);
+  --tone-bad: oklch(0.57 0.175 27);
 
   /* The header, as on apple.com: a frosted bar, solid while a flyout is open, its link and heading
      greys, and the blurred curtain over the page. */

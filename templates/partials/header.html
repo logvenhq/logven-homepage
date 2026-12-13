@@ -1,4 +1,5 @@
-{#- The header, like apple.com's: one thin frosted bar with its links spread across a 1024px row.
+{#- The header, like apple.com's: one thin frosted bar, the star and the links on the left of the
+    column, the pilot button on the right.
     Hovering Product or Resources drops a full-width flyout with the app's icons: the bar's backdrop
     grows to fit it, its lines fade in one after another, moving between menus slides the content
     sideways, and the page behind blurs (static/js/site.js).
@@ -12,12 +13,13 @@
 <header class="gnav" data-head>
   <div class="gnav__curtain" data-curtain></div>
   <div class="gnav__bg" aria-hidden="true"></div>
+  <div class="gnav__sheet" aria-hidden="true"></div>
   <nav class="gnav__bar" aria-label="Main">
-    <a class="gnav__logo" href="{{ home }}" aria-label="Logven home">{% set logo_id = "head-logo-star" %}{% include "partials/logo.html" %}</a>
+    <a class="gnav__logo" href="{{ home }}" aria-label="Logven home">{% set logo_id = "head-logo-star" %}{% set logo_mark = true %}{% include "partials/logo.html" %}</a>
 
     <ul class="gnav__list" id="gnav-list">
       <li class="gnav__item">
-        <a class="gnav__link" href="{{ home }}#how-it-works" data-menu="product">Product</a>
+        <a class="gnav__link" href="{{ home }}#how-it-works" data-menu="product">Product<svg class="gnav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4 5 6.5 7.5 4"/></svg></a>
         <div class="gnav__fly" data-fly="product">
           <button class="gnav__back" type="button" data-back aria-label="Back to the menu"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg></button>
           <div class="gnav__inner">
@@ -31,7 +33,7 @@
             <div class="gnav__group">
               <p class="gnav__head">The whole company</p>
               <a class="gnav__card" href="{{ home }}#data-lake"><img src="{{ icons }}workspace.svg" alt="" width="28" height="28"><span><b>Map</b><small>All your data, connected</small></span></a>
-              <a class="gnav__card" href="{{ home }}#housekeeping"><img src="{{ icons }}spec-note.svg" alt="" width="28" height="28"><span><b>Housekeeping</b><small>Nightly checks, your say-so</small></span></a>
+              <a class="gnav__card" href="{{ home }}#housekeeping"><img src="{{ icons }}operation-container.svg" alt="" width="28" height="28"><span><b>Housekeeping</b><small>Nightly checks, your say-so</small></span></a>
               <a class="gnav__card" href="{{ home }}#private"><img src="{{ icons }}gateway-tower.svg" alt="" width="28" height="28"><span><b>On your servers</b><small>On-premises, inside your network</small></span></a>
               <a class="gnav__card" href="{{ home }}#private"><img src="{{ icons }}permissions-shield.svg" alt="" width="28" height="28"><span><b>Private by design</b><small>Small models, no one else’s AI</small></span></a>
             </div>
@@ -49,7 +51,7 @@
         </div>
       </li>
       <li class="gnav__item">
-        <a class="gnav__link" href="{{ home }}#beliefs" data-menu="resources">Resources</a>
+        <a class="gnav__link" href="{{ home }}#beliefs" data-menu="resources">Resources<svg class="gnav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4 5 6.5 7.5 4"/></svg></a>
         <div class="gnav__fly" data-fly="resources">
           <button class="gnav__back" type="button" data-back aria-label="Back to the menu"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg></button>
           <div class="gnav__inner">
