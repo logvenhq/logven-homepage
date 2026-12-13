@@ -266,3 +266,16 @@
   background: var(--term-ink);
   vertical-align: -0.2em;
 }
+
+/* The software you use: the window sits on a desktop wallpaper, the sentence in white. */
+.tile--wall {
+  background: var(--card) var(--wall) center / cover no-repeat;
+
+  .tile__text {
+    color: var(--on-wall-muted);
+
+    b {
+      color: var(--on-wall);
+    }
+  }
+}
