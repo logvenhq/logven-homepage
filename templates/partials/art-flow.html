@@ -1,0 +1,31 @@
+{#- Loose hairlines, one per source, meeting in one stream. -#}
+<div class="flow" aria-hidden="true">
+  <svg class="flow__art" viewBox="0 0 900 480" focusable="false">
+    <g class="flow__wires">
+      <path class="flow__wire" d="M0 58H120C250 58 248 170 402 170H470C585 170 588 241 720 241"/>
+      <path class="flow__wire" d="M0 116H155C270 116 275 192 410 192H500C590 192 605 241 720 241"/>
+      <path class="flow__wire" d="M0 184H190C292 184 300 218 425 218H548C620 218 636 241 720 241"/>
+      <path class="flow__wire" d="M0 252H210C315 252 325 242 445 242H620C665 242 682 241 720 241"/>
+      <path class="flow__wire" d="M0 326H165C275 326 292 282 420 282H520C604 282 614 241 720 241"/>
+      <path class="flow__wire" d="M0 402H120C248 402 255 310 405 310H485C590 310 594 241 720 241"/>
+      <path class="flow__spine" d="M720 241H900"/>
+    </g>
+    <g class="flow__labels">
+      <path class="flow__tick" d="M186 184V142"/>
+      <circle class="flow__anchor" cx="186" cy="184" r="2.5"/>
+      <path class="flow__tick" d="M440 310V356"/>
+      <circle class="flow__anchor" cx="440" cy="310" r="2.5"/>
+      <path class="flow__tick" d="M470 170V126"/>
+      <path class="flow__tick flow__tick--extension" d="M470 126V67"/>
+      <circle class="flow__anchor" cx="470" cy="170" r="2.5"/>
+      <path class="flow__tick" d="M548 218V154"/>
+      <circle class="flow__anchor" cx="548" cy="218" r="2.5"/>
+    </g>
+  </svg>
+  <ul class="flow__marks" role="list">
+    <li class="flow__mark flow__mark--spreadsheet" data-side="above">Spreadsheet</li>
+    <li class="flow__mark flow__mark--email" data-side="below">Email thread</li>
+    <li class="flow__mark flow__mark--pdf" data-side="above">PDF report</li>
+    <li class="flow__mark flow__mark--database" data-side="above">Database export</li>
+  </ul>
+</div>

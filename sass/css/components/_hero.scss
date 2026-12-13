@@ -95,18 +95,6 @@
   animation: s-word-in var(--dur-reveal) ease-out both;
 }
 
-@keyframes s-word-in {
-  from {
-    opacity: 0;
-    filter: blur(8px);
-  }
-
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
-}
-
 @media (max-width: 720px) {
   .s-hero__window { min-width: 760px; }
   .s-hero__preview { padding-top: 2rem; }

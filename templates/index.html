@@ -21,37 +21,7 @@
         <div class="feature__card">
           <div class="feature__art">
             <div class="feature__stage feature__stage--flow">
-            {#- Loose hairlines, one per source, meeting in one stream. -#}
-            <div class="flow" aria-hidden="true">
-              <svg class="flow__art" viewBox="0 0 900 480" focusable="false">
-                <g class="flow__wires">
-                  <path class="flow__wire" d="M0 58H120C250 58 248 170 402 170H470C585 170 588 241 720 241"/>
-                  <path class="flow__wire" d="M0 116H155C270 116 275 192 410 192H500C590 192 605 241 720 241"/>
-                  <path class="flow__wire" d="M0 184H190C292 184 300 218 425 218H548C620 218 636 241 720 241"/>
-                  <path class="flow__wire" d="M0 252H210C315 252 325 242 445 242H620C665 242 682 241 720 241"/>
-                  <path class="flow__wire" d="M0 326H165C275 326 292 282 420 282H520C604 282 614 241 720 241"/>
-                  <path class="flow__wire" d="M0 402H120C248 402 255 310 405 310H485C590 310 594 241 720 241"/>
-                  <path class="flow__spine" d="M720 241H900"/>
-                </g>
-                <g class="flow__labels">
-                  <path class="flow__tick" d="M186 184V142"/>
-                  <circle class="flow__anchor" cx="186" cy="184" r="2.5"/>
-                  <path class="flow__tick" d="M440 310V356"/>
-                  <circle class="flow__anchor" cx="440" cy="310" r="2.5"/>
-                  <path class="flow__tick" d="M470 170V126"/>
-                  <path class="flow__tick flow__tick--extension" d="M470 126V67"/>
-                  <circle class="flow__anchor" cx="470" cy="170" r="2.5"/>
-                  <path class="flow__tick" d="M548 218V154"/>
-                  <circle class="flow__anchor" cx="548" cy="218" r="2.5"/>
-                </g>
-              </svg>
-              <ul class="flow__marks" role="list">
-                <li class="flow__mark flow__mark--spreadsheet" data-side="above">Spreadsheet</li>
-                <li class="flow__mark flow__mark--email" data-side="below">Email thread</li>
-                <li class="flow__mark flow__mark--pdf" data-side="above">PDF report</li>
-                <li class="flow__mark flow__mark--database" data-side="above">Database export</li>
-              </ul>
-            </div>
+            {% include "partials/art-flow.html" %}
             </div>
           </div>
         </div>
@@ -160,52 +130,7 @@
           <p class="chapter__text"><b id="management-title">See the whole company from above.</b> As teams work, Logven draws how the company really runs. Managers can chart anything and see where work waits, without asking for a report.</p>
           <div class="chapter__art">
             <div class="feature__stage feature__stage--lines">
-            {#- The order-to-cash process seen from above: the usual path as one hairline with its counts,
-                and the detours dashed. -#}
-            <figure class="lines lines--wide" aria-hidden="true">
-              <svg class="lines__art" viewBox="0 0 1200 330" focusable="false">
-                <g>
-                  <path class="lines__wire lines__wire--dashed" d="M0 110H30C70 110 84 170 120 170"/>
-                  <path class="lines__wire lines__wire--dashed" d="M0 170H120"/>
-                  <path class="lines__wire lines__wire--dashed" d="M0 230H30C70 230 84 170 120 170"/>
-                  <path class="lines__wire lines__wire--dashed" d="M540 170C500 90 370 90 330 170"/>
-                  <path class="lines__wire lines__wire--dashed" d="M540 170C620 170 660 270 750 270C840 270 870 170 930 170"/>
-                  <path class="lines__rule" d="M120 170H1200"/>
-                </g>
-                <g>
-                  <rect class="lines__node" x="115" y="165" width="10" height="10"/>
-                  <rect class="lines__node" x="325" y="165" width="10" height="10"/>
-                  <rect class="lines__node" x="535" y="165" width="10" height="10"/>
-                  <rect class="lines__node" x="745" y="165" width="10" height="10"/>
-                  <rect class="lines__node" x="925" y="165" width="10" height="10"/>
-                  <rect class="lines__node" x="1105" y="165" width="10" height="10"/>
-                  <rect class="lines__node" x="745" y="265" width="10" height="10"/>
-                </g>
-                <g>
-                  <path class="lines__rule" d="M16 110V60"/>
-                  <circle class="lines__dot" cx="16" cy="110" r="2.5"/>
-                  <path class="lines__rule" d="M435 110V60"/>
-                  <circle class="lines__dot" cx="435" cy="110" r="2.5"/>
-                  <path class="lines__rule" d="M750 275V316"/>
-                </g>
-              </svg>
-              <ul class="lines__marks" role="list">
-                <li class="lines__mark" style="--x: 1.33%; --y: 18.18%">Email, phone and web shop</li>
-                <li class="lines__mark" style="--x: 36.25%; --y: 18.18%">Quotes sent back, one in three</li>
-                <li class="lines__mark" data-side="below" style="--x: 62.5%; --y: 4.24%">Back-ordered, waits four days</li>
-                <li class="lines__mark lines__mark--mid" style="--x: 10.00%; --y: 56.36%">Enquiry</li>
-                <li class="lines__mark lines__mark--mid" style="--x: 27.50%; --y: 56.36%">Quote</li>
-                <li class="lines__mark lines__mark--mid" style="--x: 45.00%; --y: 56.36%">Order</li>
-                <li class="lines__mark lines__mark--mid" style="--x: 62.50%; --y: 56.36%">Picked</li>
-                <li class="lines__mark lines__mark--mid" style="--x: 77.50%; --y: 56.36%">Shipped</li>
-                <li class="lines__mark lines__mark--mid" style="--x: 92.50%; --y: 56.36%">Paid</li>
-                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 18.75%; --y: 44.85%">1,240</li>
-                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 36.25%; --y: 44.85%">610</li>
-                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 53.75%; --y: 44.85%">480</li>
-                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 70.00%; --y: 44.85%">480</li>
-                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 85.00%; --y: 44.85%">596</li>
-              </ul>
-            </figure>
+            {% include "partials/art-process.html" %}
             </div>
           </div>
         </li>
@@ -213,39 +138,7 @@
           <p class="chapter__text"><b id="automations-title">Your operations, run like a program.</b> Logven learns how your company works from the work itself, and writes it down as plain code. Nobody has to map a thing. It runs the same way every time, and you can check every step.</p>
           <div class="chapter__art">
             <div class="feature__stage feature__stage--lines feature__stage--runs">
-              {#- Hand-done weeks, each a little different, settle into one steady line of runs. -#}
-              <figure class="lines lines--runs" aria-hidden="true">
-                <svg class="lines__art" viewBox="0 0 1200 300" focusable="false">
-                  <g>
-                    <path class="lines__wire" d="M0 78C110 58 170 128 262 112S388 74 470 150"/>
-                    <path class="lines__wire" d="M0 150C96 182 168 122 270 160S392 192 470 150"/>
-                    <path class="lines__wire" d="M0 226C128 244 190 178 284 206S402 232 470 150"/>
-                    <path class="lines__rule" d="M470 150H1200"/>
-                  </g>
-                  <g>
-                    <path class="lines__rule" d="M262 112V70"/>
-                    <circle class="lines__dot" cx="262" cy="112" r="2.5"/>
-                    <path class="lines__rule" d="M470 150V196"/>
-                    <circle class="lines__dot" cx="470" cy="150" r="2.5"/>
-                    <path class="lines__rule" d="M640 150V112"/>
-                    <circle class="lines__dot" cx="640" cy="150" r="2.5"/>
-                    <path class="lines__rule" d="M800 150V112"/>
-                    <path class="lines__rule" d="M800 150V196"/>
-                    <circle class="lines__dot" cx="800" cy="150" r="2.5"/>
-                    <path class="lines__rule" d="M960 150V112"/>
-                    <circle class="lines__dot" cx="960" cy="150" r="2.5"/>
-                    <circle class="lines__dot" cx="1120" cy="150" r="2.5"/>
-                  </g>
-                </svg>
-                <ul class="lines__marks" role="list">
-                  <li class="lines__mark" style="--x: 21.83%; --y: 23.33%">By hand, every Monday</li>
-                  <li class="lines__mark" data-side="below" style="--x: 39.17%; --y: 34.67%">Approved once</li>
-                  <li class="lines__mark" style="--x: 53.33%; --y: 37.33%">Mon 2 Dec</li>
-                  <li class="lines__mark" style="--x: 66.67%; --y: 37.33%">Mon 9 Dec</li>
-                  <li class="lines__mark" style="--x: 80%; --y: 37.33%">Mon 16 Dec</li>
-                  <li class="lines__mark" data-side="below" style="--x: 66.67%; --y: 34.67%">412 rows, each traced to its source</li>
-                </ul>
-              </figure>
+              {% include "partials/art-runs.html" %}
             </div>
           </div>
         </li>

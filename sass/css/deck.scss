@@ -1,13 +1,24 @@
-// The sales deck's own stylesheet, compiled to /css/deck.css and loaded only by templates/deck.html.
-// It borrows the site's tokens, base, type, badges and source windows.
 @import "base/tokens";
 @import "base/reset";
 @import "base/a11y";
 @import "base/mixins";
+
 @import "primitives/type";
+@import "primitives/button";
+@import "primitives/link";
+@import "primitives/icon";
 @import "primitives/card";
 @import "primitives/badge";
-@import "layout/section";
+
+@import "components/hero";
+@import "components/feature";
+@import "components/flow";
+@import "components/lines";
+@import "components/bento";
+@import "components/map";
 @import "components/sources";
+@import "components/trio";
+@import "components/pricing";
+
 @import "deck/deck";
 @import "base/motion";
