@@ -4,21 +4,7 @@
    (.feature__stage, _feature.scss). */
 
 .chapter-strip__track {
-  display: grid;
-  grid-auto-flow: column;
   grid-auto-columns: min(var(--col), 58rem);
-  column-gap: clamp(0.75rem, 1.2vw, 1.25rem);
-  margin: 0;
-  padding: 0 calc((100vw - var(--col)) / 2) 1rem;
-  overflow-x: auto;
-  list-style: none;
-  scroll-padding-inline: calc((100vw - var(--col)) / 2);
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
 }
 
 .chapter {

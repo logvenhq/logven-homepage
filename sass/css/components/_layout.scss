@@ -23,3 +23,20 @@
   height: 100%;
   object-fit: cover;
 }
+
+/* Cards scroll to the viewport edges and snap to the content column. */
+.carousel-track {
+  --gutter: calc((100% - var(--col)) / 2);
+  display: grid;
+  grid-auto-flow: column;
+  column-gap: clamp(0.75rem, 1.2vw, 1.25rem);
+  margin: 0;
+  padding: 0 var(--gutter) 1rem;
+  overflow-x: auto;
+  list-style: none;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
