@@ -101,12 +101,6 @@
     }
   }
 
-  /* The questions, alone, centred in the column. */
-  @media (min-width: 1101px) {
-    .faq__label { grid-column: 3 / 5; }
-    .faq { grid-column: 5 / 11; }
-  }
-
   /* The way back: the page's icon and name above the title, plain text. */
   .feature-page__eyebrow {
     display: inline-flex;
@@ -133,16 +127,6 @@
     background: none;
 
     @media (max-width: 720px) { min-height: 19rem; }
-  }
-
-  /* The carousel's cards hold three lines of copy, so their captures start on one line. */
-  .chapter__text {
-    min-height: calc(var(--lh-text) * 3em + 2 * clamp(1.5rem, 2.4vw, 2.25rem));
-  }
-
-  /* A capture in a carousel card, framed like the bento's. */
-  .chapter .tile__shot {
-    min-height: 18rem;
   }
 
   /* Related pages: the roadmap's cards, the whole card a link. */
@@ -178,21 +162,12 @@
   --anchor: 52%;
 }
 
-/* A dialog is narrower than a page: shown at the plan's scale, still running off both edges. */
-.tile__shot--workers-trigger img { width: 100%; }
-
-/* The code in the carousel, at the scale of the plan beside it. */
-.chapter .tile__shot--app-code img { width: 110%; }
-
 @media (max-width: 720px) {
   .feature__stage--workers {
     --stage: 34rem;
     --anchor: 45%;
     --edge: 14cqw;
   }
-
-  .chapter .tile__shot--app-code img { width: 200%; }
-  .tile__shot--workers-trigger img { width: 110%; }
 }
 
 /* Operations team: eight stores' counts coming together by hand into one list. */
@@ -231,20 +206,6 @@
   --edge: 7cqw;
 }
 
-.feature-page .chapter .tile__shot[class*="tile__shot--demo-"] img {
-  width: 110%;
-  @media (max-width: 720px) { width: 200%; }
-}
-
-.feature-page .tile__shot--demo-panel img,
-.feature-page .tile__shot--assistant-answer img {
-  width: 100%;
-}
-
-.feature-page .chapter .tile__shot--assistant-answer img {
-  width: min(94%, 28rem);
-}
-
 /* On small screens leave enough height between adjacent rows of labels. */
 @container (max-width: 36rem) {
   .feature-page__drawing .feature__art {
@@ -280,9 +241,23 @@
   }
 }
 
-.feature-page .chapter .tile__shot--app-board {
-  flex: 0 0 auto;
-  min-height: 0;
+.feature-page .feature-hero__shot--settings {
+  top: 46%;
+  left: calc(var(--shot-left) - var(--pad) + min(18vw, 18rem));
+
+  img { width: min(35rem, 43vw); }
+
+  @media (max-width: 1000px) {
+    inset: auto;
+    margin-left: calc(22vw - var(--pad));
+    height: min(17rem, 54vw);
+    align-self: end;
+    img { width: min(30rem, 78vw); }
+  }
+}
+
+@media (max-width: 1000px) {
+  .feature-page .feature-hero__shot--chat { grid-row: 2; }
 }
 
 /* The sheet centres align with the top, middle and bottom of the connector. */
@@ -368,8 +343,6 @@
 @container (max-width: 19rem) {
   .board-sources__node small { display: none; }
 }
-
-.tile__shot--assistant-answer { @extend .tile__shot--plan; }
 
 /* Purchase Orders, from the sheet to the buyers' daily follow-up. */
 .orders {
@@ -579,4 +552,89 @@
     border-radius: var(--radius-card);
     background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--card) 0);
   }
+}
+
+/* Each destination sits halfway between two rows of the source list. */
+.retail-map {
+  grid-column: 3;
+  margin: 0 calc((100vw - var(--col)) / 2) 0 clamp(3rem, 6vw, 6rem);
+  text-align: left;
+  min-width: 0;
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--ink);
+    font-size: var(--t-text);
+    font-weight: var(--w-strong);
+    margin-bottom: 0.6rem;
+  }
+
+  .board-sources {
+    --pitch: clamp(6.5rem, 8vw, 8rem);
+    grid-template-columns: min(41%, 16rem) 1fr min(44%, 17rem);
+    padding: 0;
+    &::before { inset: -4rem -8rem; }
+  }
+
+  .board-sources__node { box-shadow: var(--shadow-window); }
+  .board-sources__links { height: calc(3 * var(--pitch)); }
+
+  .board-sources__sheets li:nth-child(2)::after,
+  .retail-map__uses .board-sources__node::after { background: var(--app-blue); }
+
+  @media (max-width: 1000px) {
+    grid-column: 2;
+    width: min(var(--col), 48rem);
+    margin: 0 0 2rem;
+  }
+}
+
+.retail-map__uses {
+  display: grid;
+  align-items: center;
+  grid-auto-rows: calc(2 * var(--pitch));
+
+  .board-sources__node::after { left: -3px; right: auto; }
+}
+
+.retail-map__route { stroke: var(--app-blue); }
+
+@container (max-width: 25rem) {
+  .retail-map .board-sources__node {
+    flex-direction: column;
+    text-align: center;
+    text-wrap: balance;
+    line-height: 1.2;
+    padding: 0.6rem 0.25rem;
+
+    &::after { top: calc(50% - 3px); }
+  }
+}
+
+.chair-order {
+  max-width: 34rem;
+  width: min(34rem, calc(100% - 8rem));
+  justify-self: center;
+  margin-inline: auto;
+
+  @media (max-width: 1000px) { width: var(--col); margin-inline: 0; }
+}
+
+.chair-order__ticket {
+  margin-top: 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: var(--radius-menu);
+  box-shadow: var(--shadow-window);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+
+  div { display: flex; justify-content: space-between; gap: .5rem; }
+  h2 { margin: 1.25rem 0; font-size: var(--t-body); letter-spacing: -.025em; }
+  b, h2 { color: var(--ink); font-weight: var(--w-strong); }
+  svg { display: block; width: 100%; color: var(--app-blue); margin-bottom: .75rem; }
+  div:nth-last-child(4) { padding-bottom: 1.25rem; border-bottom: 1px dashed var(--shade-strong); }
+  div:nth-last-child(-n+3) { margin-top: .9rem; }
 }

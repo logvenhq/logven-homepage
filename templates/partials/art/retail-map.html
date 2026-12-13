@@ -1,0 +1,27 @@
+<figure class="retail-map" role="img" aria-label="Operation map. Weekly Store Sales and Store Stock feed the Retail Performance board. The Store Replenishment worker reads Store Stock, Product Range and Suppliers.">
+  <figcaption><img src="{{ icons }}operation-container.svg" width="22" height="22" alt="">Operations</figcaption>
+  <div class="board-sources">
+    <ul class="board-sources__sheets" role="list">
+      {% for sheet in e.hero.sources %}
+      <li class="board-sources__node">
+        <img src="{{ icons }}sheets-cube.svg" width="22" height="22" alt="">
+        <span>{{ sheet.0 }}<small>{{ sheet.1 }}</small></span>
+      </li>
+      {% endfor %}
+    </ul>
+    <svg class="board-sources__links" viewBox="0 0 160 300" preserveAspectRatio="none" aria-hidden="true">
+      <path class="lines__rule" d="M0 0C75 0 85 50 160 50M0 200C75 200 85 250 160 250M0 300C75 300 85 250 160 250"/>
+      <path class="lines__rule retail-map__route" d="M0 100C75 100 85 50 160 50M0 100C85 100 65 250 160 250"/>
+    </svg>
+    <div class="retail-map__uses">
+      <div class="board-sources__node">
+        <img src="{{ icons }}boards-cube.svg" width="22" height="22" alt="">
+        <span>Retail Performance<small>Board</small></span>
+      </div>
+      <div class="board-sources__node">
+        <img src="{{ icons }}workers-cube.svg" width="22" height="22" alt="">
+        <span>Store Replenishment<small>Worker</small></span>
+      </div>
+    </div>
+  </div>
+</figure>

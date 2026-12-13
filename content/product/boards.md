@@ -13,68 +13,69 @@ summary = "Build reports from your saved views."
 title = "Build a board <strong>from your sheets</strong>."
 body = "Describe the report you need. Logven puts totals, charts and lists together, with a saved view behind each one."
 image = "boards-hero"
-alt = "Nordhem’s Retail Performance board shows sales over ten weeks, average basket and revenue by store."
+alt = "A board with a sales total, an average, charts by store and week, and a table of items running low."
 
 [extra.problem]
 art = "boards"
-title = "The weekly report <strong>goes out of date</strong>"
+title = "Keep your report <strong>connected to its source</strong>"
 body = [
-  "You copy Friday’s sales into a chart. On Monday one store corrects a figure in the sheet.",
-  "Now you have to find every total, chart and slide that used the old number.",
+  "Copying a figure into a slide leaves the report behind as soon as the source changes.",
+  "A board reads directly from saved views. Correct the original entry and every panel that uses it can show the new figure.",
 ]
 
 [extra.how]
 title = "What goes <strong>behind each panel</strong>"
-intro = "A panel is one part of a board. Its saved view picks the rows, and you choose whether to show a number, a chart or a table."
+intro = "A panel displays a number, a chart or a table. Give each panel a saved view to control which rows it includes and how it groups them."
 
 [[extra.how.tiles]]
 icon = "boards-cube"
-text = "<b>Describe the report.</b> Ask for sales by store, the average basket and a list of low stock. Check the Assistant’s plan before it builds the board."
-image = "demo-sales"
-alt = "Retail Performance shows net sales, average basket and revenue by store."
+text = "<b>Describe the report.</b> Tell the Assistant which figures to show together. Review its plan for the panels and their sources before it builds the board."
+image = "app-board"
+alt = "A board showing totals, charts and a table from two different sheets."
 
 [[extra.how.tiles]]
 icon = "views-funnel"
-text = "<b>Choose the source.</b> One panel can use a view of weekly sales while another uses a filtered stock list."
-image = "operations-views"
-alt = "The five saved views of Retail Operations, from store stock below reorder point to net sales, with the sheet each one reads."
+text = "<b>Choose a view.</b> Use a filter to narrow the results or group rows by a field. Panels on the same board can read from different sheets."
+diagram = "retail-flow"
+steps = [
+  { label = "Sales", note = "One row per transaction", icon = "sheets-cube" },
+  { label = "Monthly totals", note = "Group by month and add sales", icon = "views-funnel" },
+  { label = "Sales report", note = "One bar per month", icon = "boards-cube" },
+]
 
 [[extra.how.tiles]]
 icon = "totals-sigma"
-text = "<b>Show a single figure.</b> Pick a total from the view, such as the sum of sales or the average basket."
-image = "teams-operations-sales"
-alt = "Weekly Store Sales shows revenue and basket size by store and week."
+text = "<b>Highlight a figure.</b> A number panel shows a total, count or average. Name the period so readers know what the figure covers."
+diagram = "retail-total"
+heading = "Orders completed this month"
+total = "84 of 120"
+count = 20
+highlight = 14
+note = "70% complete"
 
 [[extra.how.tiles]]
 icon = "field-type"
-text = "<b>Compare values.</b> Pick the label and number for a chart. Here each bar is a store and its height is revenue."
-image = "demo-panel"
-alt = "The Revenue by store panel uses a saved view of Weekly Store Sales and a bar chart."
+text = "<b>Compare values.</b> Choose a label and a number for each point on the chart. A bar chart makes monthly differences easy to spot."
+diagram = "retail-bars"
+heading = "Monthly sales · € thousands"
+bars = [
+  { name = "Jan", value = 48 },
+  { name = "Feb", value = 36 },
+  { name = "Mar", value = 54 },
+  { name = "Apr", value = 45 },
+]
 
 [[extra.how.tiles]]
 icon = "sheets-cube"
-text = "<b>Keep the detail.</b> A table can show which products need ordering, with the count and reorder point beside each one."
-image = "demo-shortages"
-alt = "Retail Performance lists each low-stock product with the store, count and reorder point."
-
-[extra.story]
-title = "How Nordhem <strong>reviews eight stores</strong>"
-intro = "Liv wants the store leads to see where sales differ and which products need attention. Both questions fit on one board."
-
-[[extra.story.steps]]
-text = "<b>Compare locations.</b> Each bar adds up the weekly sales rows for one store. Liv can see which stores account for most of the revenue."
-image = "app-board"
-alt = "Retail Performance shows net sales, average basket, revenue by store and week, and products below their reorder point."
-
-[[extra.story.steps]]
-text = "<b>Check the period.</b> The headline adds up ten weeks of net sales. The line below shows how revenue changed from week to week."
-image = "teams-operations-boardweek"
-alt = "Retail Performance shows ten weeks of net sales, the average basket and revenue by store and week."
-
-[[extra.story.steps]]
-text = "<b>Find the products.</b> The stock panel uses a separate view. It lists the store and product wherever a count falls below its reorder point."
-image = "operations-reorder"
-alt = "The Store Stock view “Store stock below reorder point”: products at Aarhus Tilst and Bergen Åsane with their stock on hand and reorder points."
+text = "<b>Show the exceptions.</b> Add a filtered table beside a total so readers can find the individual records that still need attention."
+diagram = "retail-register"
+heading = "Orders awaiting dispatch"
+fields = ["Order", "Due", "Units"]
+rows = [
+  ["1028", "8 Apr", "12"],
+  ["1034", "9 Apr", "30"],
+  ["1041", "11 Apr", "8"],
+]
 
 [extra.trio]
 title = "What happens <strong>when a figure changes</strong>"
@@ -82,7 +83,7 @@ title = "What happens <strong>when a figure changes</strong>"
 [[extra.trio.items]]
 icon = "sheets-cube"
 title = "The source row"
-text = "A store corrects its sales in the weekly sheet. That’s the only figure it needs to enter again."
+text = "Correct a value in the original sheet, even if several reports use it."
 
 [[extra.trio.items]]
 icon = "record-link"
@@ -96,7 +97,7 @@ text = "Every panel using that view shows the revised figures when you open the 
 
 [[extra.faq.items]]
 question = "Can one board use several sheets?"
-answer = "Yes. Each panel has its own saved view. The stock list and sales chart can come from different sheets."
+answer = "Yes. Each panel has its own saved view. You can combine an order table with a chart from a separate sales sheet."
 
 [[extra.faq.items]]
 question = "Can I see exceptions without changing the main total?"

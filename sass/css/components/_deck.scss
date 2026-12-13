@@ -402,7 +402,7 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
 .d-shot__window {
   position: relative;
   z-index: 1;
-  width: 64cqi;
+  width: 100%;
   overflow: hidden;
   border-radius: 0.6cqi 0 0 0;
   background: var(--paper);
@@ -441,7 +441,15 @@ $ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   .tile__text { margin: 0; font-size: 1.05cqi; line-height: 1.4; }
   .tile__shot { position: relative; flex: 1; overflow: hidden; }
   .mock { font-size: 0.65cqi; }
-  .mock.term { width: max-content; }
+  .mock.term { width: max-content; font-size: 0.55cqi; }
+  .mock.sheet {
+    grid-template-columns: 1fr 1.65fr 1fr 1.3fr;
+    > :nth-child(6n+3), > :nth-child(6n+5), b i, b svg { display: none; }
+  }
+  .mock__table--orders {
+    grid-template-columns: max-content 1fr max-content;
+    > :nth-child(4n) { display: none; }
+  }
 }
 
 /* Housekeeping: one hairline the nightly check runs along, a note under each tick. */

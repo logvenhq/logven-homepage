@@ -1,0 +1,156 @@
+/* Worked examples shared by the Nordhem team pages. */
+.nord-chair__drawing,
+.nord-share {
+  dl { margin: 0.9rem 0 0; }
+  dl div { display: flex; justify-content: space-between; padding-block: 0.4rem; }
+  dt { color: var(--text); }
+  dd { margin: 0; }
+  strong { display: block; font-size: var(--t-body); font-weight: var(--w-strong); }
+}
+
+.nord-chair__drawing {
+  display: flex;
+  gap: clamp(0.75rem, 5cqw, 3rem);
+  align-items: center;
+  margin: 0;
+  width: min(100%, 32rem);
+
+  svg { width: 40%; stroke: var(--muted); fill: var(--paper); stroke-linejoin: round; }
+  figcaption { flex: 1; }
+  dl { font-weight: var(--w-text); }
+  dl div + div { border-top: 1px solid var(--shade-strong); }
+  small { margin: 0 0 0.4rem; }
+  @container (max-width: 22rem) {
+    svg { width: 34%; }
+    strong { font-size: var(--t-text); }
+    dl { font-size: var(--t-label); }
+  }
+}
+
+.nord-chair__guides { fill: none; stroke-dasharray: 3 4; stroke: var(--shade-strong); }
+.nord-chair__accent { fill: var(--mist); }
+
+.nord-slip__paper {
+  width: min(100%, 19rem);
+  padding-block: 1.5rem;
+  border-radius: var(--radius) var(--radius) 0 0;
+  mask: radial-gradient(circle at 50% 100%, transparent 3px, var(--ink) 3.5px) center bottom / 10px 100%;
+  .quality__barcode { height: 1.65rem; }
+}
+
+.nord-share {
+  width: min(100%, 19rem);
+  strong { margin-top: 0.5rem; }
+  i, dl div { --swatch: var(--app-blue); }
+  i:nth-child(2), dl div:nth-child(2) { --swatch: var(--app-teal); }
+  i:nth-child(3), dl div:nth-child(3) { --swatch: var(--app-purple); }
+  dt::before {
+    content: "";
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    margin-right: 0.55rem;
+    background: var(--swatch);
+  }
+}
+
+.nord-share__bar {
+  display: flex;
+  gap: 2px;
+  height: 1rem;
+  margin-top: 0.9rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  i { background: var(--swatch); }
+}
+
+.nord-invoices {
+  .nord-share__ring {
+    --first: calc(1turn * var(--disputed) / var(--total));
+    --last: calc(1turn - 1turn * var(--paid) / var(--total));
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    aspect-ratio: 1;
+    margin: 0.9rem auto;
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, var(--paper) 73%, transparent 75%),
+      conic-gradient(
+        var(--app-blue) 0 calc(var(--first) - 1deg), var(--paper) 0 var(--first),
+        var(--app-orange) 0 calc(var(--last) - 1deg), var(--paper) 0 var(--last),
+        var(--app-yellow) 0 359deg, var(--paper) 0
+      );
+  }
+  dl div { padding-block: 0.2rem; }
+  dl div:nth-child(2) { --swatch: var(--app-orange); }
+  dl div:nth-child(3) { --swatch: var(--app-yellow); }
+}
+
+.nord-calendar {
+  margin: 0;
+  width: min(100%, 31rem);
+  figcaption, div { display: flex; justify-content: space-between; align-items: baseline; }
+  small { margin: 0; }
+  ol {
+    display: flex;
+    gap: clamp(3px, 1.5cqw, 0.75rem);
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0.9rem;
+  }
+  li {
+    flex: 1;
+    padding: 0.9rem 0;
+    text-align: center;
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--muted);
+    font-size: var(--t-label);
+    strong {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--ink);
+      font-size: var(--t-body);
+      font-weight: var(--w-strong);
+    }
+    &:first-child, &:first-child strong { background: var(--app-blue); color: var(--paper); }
+  }
+  div {
+    position: relative;
+    padding-top: 0.8rem;
+    color: var(--text);
+    font-size: var(--t-label);
+    background: linear-gradient(var(--shade-strong), var(--shade-strong)) center 3px / 100% 1px no-repeat;
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--app-blue);
+    }
+    &::after { right: 0; background: var(--app-orange); }
+  }
+}
+
+.nord-queues__key {
+  margin: 0;
+  width: min(100%, 30rem);
+  div, dd { display: grid; align-items: center; gap: 1rem; }
+  div { grid-template-columns: 8rem 1fr; --swatch: var(--app-blue); }
+  div + div { margin-top: 1.75rem; }
+  div:nth-child(2) { --swatch: var(--app-orange); }
+  div:nth-child(3) { --swatch: var(--app-purple); }
+  dt { color: var(--text); }
+  dd { margin: 0; grid-template-columns: 1fr 1.5rem; font-weight: var(--w-strong); text-align: right; }
+  span { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+  i { background: var(--swatch); border-radius: 50%; aspect-ratio: 1; }
+  @container (max-width: 23rem) {
+    div { display: block; }
+    div + div { margin-top: 1rem; }
+    dt { font-size: var(--t-label); }
+  }
+}

@@ -1,15 +1,16 @@
 {% extends "base.html" %}
 {% block content %}
+  {% set icons = get_url(path="images/icons") ~ "/" %}
   <section class="col s-hero s-hero--home" aria-labelledby="hero-title">
     <h1 id="hero-title" class="s-hero__title" data-words>Bring your teams’ data work into <strong>one place</strong>.</h1>
-    <p class="s-hero__body">Logven gathers what your teams already work with into one tidy data lake, then runs the work they repeat.</p>
+    <p class="s-hero__body">Logven connects your teams’ files and spreadsheets in one data lake and automates the work they repeat.</p>
     <div class="actions">
       <a class="button" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
       <a class="button button--tint" href="#how-it-works">How it works</a>
     </div>
     <div class="s-hero__preview">
       <div class="s-hero__window">
-        <img src="{{ get_url(path='images/home/app-hero.webp', cachebust=true) }}" width="2880" height="1800" fetchpriority="high" alt="Nordhem’s dashboard shows 30 days of activity by team. The Assistant checks a delayed order for 300 units in Supply Chain.">
+        <img src="{{ get_url(path='images/home/app-hero.webp', cachebust=true) }}" width="2880" height="1800" fetchpriority="high" alt="Nordhem’s dashboard shows 30 days of activity by team. The Assistant checks a late order for 300 MOLN cushion covers.">
       </div>
     </div>
   </section>
@@ -45,19 +46,19 @@
                 </g>
               </svg>
               <ul class="flow__marks" role="list">
-                <li class="flow__mark flow__mark--spreadsheet" data-side="above">Spreadsheet</li>
-                <li class="flow__mark flow__mark--email" data-side="below">Email thread</li>
-                <li class="flow__mark flow__mark--pdf" data-side="above">PDF report</li>
-                <li class="flow__mark flow__mark--database" data-side="above">Database export</li>
+                <li class="flow__mark flow__mark--spreadsheet" data-side="above">Stock sheet</li>
+                <li class="flow__mark flow__mark--email" data-side="below">Supplier email</li>
+                <li class="flow__mark flow__mark--pdf" data-side="above">Invoice PDF</li>
+                <li class="flow__mark flow__mark--database" data-side="above">Sales export</li>
               </ul>
             </div>
             </div>
           </div>
         </div>
         <div class="feature__copy">
-          <h2 id="problem-title" class="block__title">Before every decision, someone spends <strong>days chasing data</strong></h2>
-          <p class="block__body">It sits in inboxes, shared drives and a dozen spreadsheets. Someone has to find it, clean it up and stitch it together by hand, every time.</p>
-          <p class="block__body">AI assistants find bits of it, but you can’t trust the answers. Big data platforms need a data team most companies don’t have.</p>
+          <h2 id="problem-title" class="block__title">One stock question, <strong>four places to look</strong></h2>
+          <p class="block__body">A store sells its last chair. How many more should the buyer order? The store has the count, finance has the latest price and the supplier emailed a delivery date.</p>
+          <p class="block__body">By the time someone puts the figures together, a shipment may already be on the way.</p>
         </div>
       </div>
     </section>
@@ -66,9 +67,9 @@
       <div class="container">
         <div class="grid section-top" data-reveal>
           <h2 id="tools-title" class="block__title section-top__title">Give each team <strong>simple tools</strong> for <strong>its own data work</strong></h2>
-          <p class="block__body section-top__intro">Teams keep working the way they do now, minus the copying, pasting and chasing. The repetitive steps run on their own. No data project and no month-long setup: a team can start this week.</p>
+          <p class="block__body section-top__intro">Meet Nordhem, a fictional furniture retailer with eight stores. Here’s how its teams use Logven to keep shelves stocked, from the first count to the next order.</p>
         </div>
-        {#- Bento: one tile per tool, each with the app's own icon and a real capture fading out. -#}
+        {#- Bento: one tile per tool, with examples from Nordhem’s stock check. -#}
         <div class="bento">
           <article id="sheets" class="tile tile--wide" data-reveal>
             <div class="tile__copy">
@@ -82,28 +83,30 @@
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/agent-cursor.svg" alt="" width="44" height="44">
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/assistant.md') }}">Assistant</a>.</b> Ask about your data in plain words. It answers from your sheets and drafts a plan you check before anything is built.</p>
             </div>
-            <div class="tile__shot tile__shot--plan"><img src="{{ get_url(path='images/home/assistant-answer.webp', cachebust=true) }}" width="886" height="780" loading="lazy" decoding="async" alt="The Assistant lists the sheets, worker and board in Supply Chain and explains which linked sheets are outside it."></div>
+            <div class="tile__shot tile__shot--plan"><img src="{{ get_url(path='images/home/app-plan.webp', cachebust=true) }}" width="894" height="1800" loading="lazy" decoding="async" alt="The Assistant’s plan for weekly reorder emails: add an email field to the Store Directory, then a worker that sends each store its list."></div>
           </article>
           <article id="workers" class="tile" data-reveal>
             <div class="tile__copy">
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/workers-cube.svg" alt="" width="44" height="44">
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/workers.md') }}">Workers</a>.</b> Describe a task once. It becomes plain code that runs on a schedule or with every new record.</p>
             </div>
-            <div class="tile__shot tile__shot--worker"><img src="{{ get_url(path='images/home/workers-spec.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Store Replenishment’s goal, steps and permission to read three sheets."></div>
+            <div class="tile__shot tile__shot--worker"><img src="{{ get_url(path='images/home/app-worker.webp', cachebust=true) }}" width="2320" height="1200" loading="lazy" decoding="async" alt="The Store Replenishment worker: its goal, the data it reads, its approach and the sheets it may use."></div>
           </article>
           <article id="boards" class="tile" data-reveal>
             <div class="tile__copy">
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/boards-cube.svg" alt="" width="44" height="44">
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/boards.md') }}">Boards</a>.</b> Charts and numbers from your sheets, built from one sentence.</p>
             </div>
-            <div class="tile__shot tile__shot--app-board"><img src="{{ get_url(path='images/home/app-board.webp', cachebust=true) }}" width="1860" height="1644" loading="lazy" decoding="async" alt="Retail Performance shows net sales, average basket, revenue by store and week, and products below their reorder point."></div>
+            {% set tile = section.extra.board %}
+            {% include "partials/art/retail.html" %}
           </article>
           <article id="runs" class="tile" data-reveal>
             <div class="tile__copy">
               <img class="tile__icon" src="{{ get_url(path='images/icons') }}/runs-ticket.svg" alt="" width="44" height="44">
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/runs.md') }}">Runs</a>.</b> Every run shows what went in and what came out, step by step.</p>
             </div>
-            <div class="tile__shot tile__shot--run"><img src="{{ get_url(path='images/home/workers-run.webp', cachebust=true) }}" width="1760" height="1680" loading="lazy" decoding="async" alt="A completed Store Replenishment run with shortfalls, supplier lead times and suggested orders."></div>
+            {% set tile = section.extra.run %}
+            {% include "partials/art/retail.html" %}
           </article>
         </div>
       </div>
@@ -112,7 +115,7 @@
     <section id="data-lake" class="block" aria-labelledby="lake-title">
       <div class="container lake-copy" data-reveal>
         <h2 id="lake-title" class="block__title">One place for <strong>all your data</strong></h2>
-        <p class="block__body">Spreadsheets, databases and the software you already use, plus reports, emails, PDFs and photos. Logven brings it together, clean and connected, without anyone loading it by hand.</p>
+        <p class="block__body">Logven links the records your teams keep in separate tools. Follow a stock count to the report it feeds, or find a supplier agreement another team already has.</p>
       </div>
       {#- The workspace map from the app, Linear-style: a wide window whose edges fade into the page. -#}
       <div class="container lake-map" data-reveal>
@@ -125,8 +128,8 @@
     <section id="sources" class="block" aria-labelledby="system-title">
       <div class="container">
         <div class="grid section-top" data-reveal>
-          <h2 id="system-title" class="block__title section-top__title"><strong>Every source</strong> comes in, <strong>structured or not</strong></h2>
-          <p class="block__body section-top__intro">Each team connects the data it works with, from spreadsheets to sensor readings. Logven links it all up, ready to use.</p>
+          <h2 id="system-title" class="block__title section-top__title">Start with <strong>what your teams already use</strong></h2>
+          <p class="block__body section-top__intro">A team can start this week with a single spreadsheet. Connect other tools as you need them, without a separate data project.</p>
         </div>
         {% include "partials/sources.html" %}
       </div>
@@ -137,7 +140,7 @@
     <section id="running" class="block chapter-strip" aria-labelledby="running-title" data-carousel>
       <div class="container">
         <div class="soon-strip__top" data-reveal>
-          <h2 id="running-title" class="block__title">Then it <strong>keeps itself running</strong></h2>
+          <h2 id="running-title" class="block__title">What happens <strong>as more teams join</strong></h2>
           <div class="carousel-nav">
             <button class="carousel-nav__btn" type="button" data-prev aria-label="Previous" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
             <button class="carousel-nav__btn" type="button" data-next aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
@@ -146,25 +149,25 @@
       </div>
       <ul class="carousel-track chapter-strip__track" data-track role="list" data-reveal>
         <li id="housekeeping" class="chapter" aria-labelledby="housekeeping-title">
-          <p class="chapter__text"><b id="housekeeping-title">It stays tidy as it grows.</b> Every night Logven checks your data and suggests fixes. Nothing changes until you say yes.</p>
+          <p class="chapter__text"><b id="housekeeping-title">Keep the data lake tidy.</b> Each night Logven checks which sheets belong together and flags work that may have fallen out of use. Your team reviews the suggestions.</p>
           <div class="chapter__art">
             <div class="feature__stage feature__stage--tidy">
               <figure class="tidy" aria-hidden="true" data-tidy>
                 <svg class="tidy__art" data-tidy-art focusable="false"></svg>
                 <ul class="tidy__marks" role="list">
-                  <li class="tidy__mark" data-mark="moved">A sheet in the wrong process</li>
-                  <li class="tidy__mark" data-mark="merged">The same list, kept by two teams</li>
-                  <li class="tidy__mark" data-mark="flagged">An automation unused for nine days</li>
+                  <li class="tidy__mark" data-mark="moved">Stock sheet in Finance</li>
+                  <li class="tidy__mark" data-mark="merged">Two supplier lists</li>
+                  <li class="tidy__mark" data-mark="flagged">No recent runs</li>
                 </ul>
               </figure>
             </div>
           </div>
         </li>
         <li id="management" class="chapter" aria-labelledby="management-title">
-          <p class="chapter__text"><b id="management-title">See the whole company from above.</b> As teams work, Logven draws how the company really runs. Managers can chart anything and see where work waits, without asking for a report.</p>
+          <p class="chapter__text"><b id="management-title">See where orders get held up.</b> Managers can follow orders from checkout to delivery and see where customers are waiting. Logven counts work by team, never by person.</p>
           <div class="chapter__art">
             <div class="feature__stage feature__stage--lines">
-            {#- The order-to-cash process seen from above: the usual path as one hairline with its counts,
+            {#- Home deliveries seen from above: the usual path as one hairline with its counts,
                 and the detours dashed. -#}
             <figure class="lines lines--wide" aria-hidden="true">
               <svg class="lines__art" viewBox="0 0 1200 330" focusable="false">
@@ -194,27 +197,27 @@
                 </g>
               </svg>
               <ul class="lines__marks" role="list">
-                <li class="lines__mark" style="--x: 1.33%; --y: 18.18%">Email, phone and web shop</li>
-                <li class="lines__mark" style="--x: 36.25%; --y: 18.18%">Quotes sent back, one in three</li>
-                <li class="lines__mark" data-side="below" style="--x: 62.5%; --y: 4.24%">Back-ordered, waits four days</li>
-                <li class="lines__mark lines__mark--mid" style="--x: 10.00%; --y: 56.36%">Enquiry</li>
-                <li class="lines__mark lines__mark--mid" style="--x: 27.50%; --y: 56.36%">Quote</li>
-                <li class="lines__mark lines__mark--mid" style="--x: 45.00%; --y: 56.36%">Order</li>
-                <li class="lines__mark lines__mark--mid" style="--x: 62.50%; --y: 56.36%">Picked</li>
+                <li class="lines__mark" style="--x: 1.33%; --y: 18.18%">In store and online</li>
+                <li class="lines__mark" style="--x: 36.25%; --y: 18.18%">3 bookings cancelled</li>
+                <li class="lines__mark" data-side="below" style="--x: 62.5%; --y: 4.24%">4 deliveries running late</li>
+                <li class="lines__mark lines__mark--mid" style="--x: 10.00%; --y: 56.36%">Order</li>
+                <li class="lines__mark lines__mark--mid" style="--x: 27.50%; --y: 56.36%">Booked</li>
+                <li class="lines__mark lines__mark--mid" style="--x: 45.00%; --y: 56.36%">Picked</li>
+                <li class="lines__mark lines__mark--mid" style="--x: 62.50%; --y: 56.36%">Packed</li>
                 <li class="lines__mark lines__mark--mid" style="--x: 77.50%; --y: 56.36%">Shipped</li>
-                <li class="lines__mark lines__mark--mid" style="--x: 92.50%; --y: 56.36%">Paid</li>
-                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 18.75%; --y: 44.85%">1,240</li>
-                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 36.25%; --y: 44.85%">610</li>
-                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 53.75%; --y: 44.85%">480</li>
-                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 70.00%; --y: 44.85%">480</li>
-                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 85.00%; --y: 44.85%">596</li>
+                <li class="lines__mark lines__mark--mid" style="--x: 92.50%; --y: 56.36%">Delivered</li>
+                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 18.75%; --y: 44.85%">36</li>
+                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 36.25%; --y: 44.85%">33</li>
+                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 53.75%; --y: 44.85%">29</li>
+                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 70.00%; --y: 44.85%">25</li>
+                <li class="lines__mark lines__mark--mid lines__mark--count" style="--x: 85.00%; --y: 44.85%">21</li>
               </ul>
             </figure>
             </div>
           </div>
         </li>
         <li id="automations" class="chapter" aria-labelledby="automations-title">
-          <p class="chapter__text"><b id="automations-title">Your operations, run like a program.</b> Logven learns how your company works from the work itself, and writes it down as plain code. Nobody has to map a thing. It runs the same way every time, and you can check every step.</p>
+          <p class="chapter__text"><b id="automations-title">Turn a routine into software.</b> Tell Logven how to compare stock with the reorder point. It writes and tests the code, runs the check on schedule and saves each result for review.</p>
           <div class="chapter__art">
             <div class="feature__stage feature__stage--lines feature__stage--runs">
               {#- Hand-done weeks, each a little different, settle into one steady line of runs. -#}
@@ -242,12 +245,12 @@
                   </g>
                 </svg>
                 <ul class="lines__marks" role="list">
-                  <li class="lines__mark" style="--x: 21.83%; --y: 23.33%">By hand, every Monday</li>
+                  <li class="lines__mark" style="--x: 21.83%; --y: 23.33%">Daily stock check</li>
                   <li class="lines__mark" data-side="below" style="--x: 39.17%; --y: 34.67%">Approved once</li>
-                  <li class="lines__mark" style="--x: 53.33%; --y: 37.33%">Mon 2 Dec</li>
-                  <li class="lines__mark" style="--x: 66.67%; --y: 37.33%">Mon 9 Dec</li>
-                  <li class="lines__mark" style="--x: 80%; --y: 37.33%">Mon 16 Dec</li>
-                  <li class="lines__mark" data-side="below" style="--x: 66.67%; --y: 34.67%">412 rows, each traced to its source</li>
+                  <li class="lines__mark" style="--x: 53.33%; --y: 37.33%">Wed 9 Dec</li>
+                  <li class="lines__mark" style="--x: 66.67%; --y: 37.33%">Thu 10 Dec</li>
+                  <li class="lines__mark" style="--x: 80%; --y: 37.33%">Fri 11 Dec</li>
+                  <li class="lines__mark" data-side="below" style="--x: 66.67%; --y: 34.67%">208 stock counts across 8 stores</li>
                 </ul>
               </figure>
             </div>
@@ -349,10 +352,6 @@
       <div class="container grid">
         <h2 id="faq-title" class="block__title faq__label">Questions</h2>
         {% include "partials/faq.html" %}
-        {#- A worker as the app shows it, plain code, coming in from the right beside the answers. -#}
-        <figure class="faq__shot" data-reveal>
-          <img src="{{ get_url(path='images/home/workers-code.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Store Replenishment reads product, supplier and stock records and calculates suggested orders.">
-        </figure>
       </div>
     </section>
 

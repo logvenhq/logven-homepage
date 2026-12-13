@@ -1,18 +1,16 @@
 +++
 title = "Finance"
-weight = 4
+weight = 5
 template = "feature.html"
-description = "Link each bill to its supplier, purchase order and department. Check what makes up the amount before you approve a payment."
+description = "Nordhem’s finance team uses Logven to trace a €9,433.46 bill to the right purchase order and check how much of the difference is VAT."
 
 [extra]
 icon = "team-finance"
-summary = "Match invoices to purchase orders and flag overdue bills."
+summary = "Match supplier invoices to orders and separate tax from the agreed price."
 
 [extra.hero]
-title = "Trace an overdue invoice <strong>back to the order</strong>."
-body = "Link each bill to its supplier, purchase order and department. Check what makes up the amount before you approve a payment."
-image = "teams-finance-hero"
-alt = "The Finance & People hub links invoices and budgets to Nordhem’s Finance & Performance board."
+title = "Why is the invoice <strong>higher than the order?</strong>"
+body = "Nordhem’s finance team uses Logven to trace a €9,433.46 bill to the right purchase order and check how much of the difference is VAT."
 
 [extra.problem]
 art = "teams-finance"
@@ -23,62 +21,76 @@ body = [
 ]
 
 [extra.how]
-title = "How finance <strong>checks a bill</strong>"
-intro = "The invoice and order keep their own amounts. A shared order reference lets you compare the right two records."
-
-[[extra.how.tiles]]
-icon = "sheets-cube"
-text = "<b>Keep an invoice register.</b> Record the supplier’s reference, due date, payment status and amounts before and after tax."
-image = "demo-invoices"
-alt = "Nordhem’s invoices with their references, due dates, amounts and payment status."
-
-[[extra.how.tiles]]
-icon = "record-link"
-text = "<b>Open one invoice.</b> The record links to the supplier, purchase order and department responsible for the cost."
-image = "demo-record"
-alt = "An invoice with its supplier, order reference, department, amount and due date."
-
-[[extra.how.tiles]]
-icon = "delivery-box"
-text = "<b>Check the agreed price.</b> Look up the units and unit cost on the order before comparing the subtotal with the bill."
-image = "demo-orders"
-alt = "Purchase Orders lists order references, quantities and costs."
+title = "Check the bill <strong>before releasing payment</strong>"
+intro = "Tobias starts with 15 overdue invoices. Logven connects the oldest bill to the order the buyer placed, so he can follow up without searching through email."
 
 [[extra.how.tiles]]
 icon = "views-funnel"
-text = "<b>Separate the exceptions.</b> Save a view of overdue invoices, sorted by due date, with the department beside each amount."
-image = "demo-overdue"
-alt = "Overdue invoices with supplier, department, due date and total."
+text = "<b>Start with the oldest bill.</b> A saved view shows overdue invoices in due date order. The first is a September bill from Vilkas Textiles."
+diagram = "retail-register"
+heading = "Supply Chain · Overdue"
+fields = ["Due", "Invoice", "Total"]
+rows = [["23 Sep", "09324", "€9,433.46"], ["11 Oct", "09323", "€14,676.48"], ["11 Oct", "09318", "€15,504.00"]]
+
+[[extra.how.tiles]]
+icon = "record-link"
+text = "<b>Follow the order number.</b> Vilkas has several orders with Nordhem. The invoice links to the one the buyer needs to check."
+diagram = "retail-flow"
+steps = [
+  {icon = "file-page", label = "Invoice 09324", note = "Vilkas Textiles"},
+  {icon = "delivery-box", label = "Purchase order 04124", note = "Supply Chain", link = "Billed against"}
+]
+
+[[extra.how.tiles]]
+icon = "price-tag"
+text = "<b>Separate the tax.</b> A 1% discount brings the €7,623 order to €7,546.77 before VAT. The full invoice total belongs on the payment list."
+diagram = "nord-slip"
+caption = "Invoice 09324"
+issuer = "Vilkas Textiles"
+rows = [["Before tax", "€7,546.77"], ["VAT", "€1,886.69"]]
+amount = ["Due", "€9,433.46"]
+
+[[extra.how.tiles]]
+icon = "checklist-clipboard"
+text = "<b>Confirm receipt.</b> Before approving payment, Tobias asks the warehouse to verify the quantity against its delivery record."
+diagram = "retail-steps"
+steps = [
+  {label = "Buying", note = "Check agreed unit price"},
+  {label = "Receiving", note = "Confirm quantity delivered"},
+  {label = "Finance", note = "Approve the bill"}
+]
 
 [[extra.how.tiles]]
 icon = "boards-cube"
-text = "<b>Check the forecast.</b> See overdue bills alongside the gap between each department’s budget and forecast."
-image = "demo-budget"
-alt = "Finance & Performance shows overdue invoices and spending by department."
+text = "<b>Separate disputes.</b> The board counts overdue bills separately from invoices under dispute. Each list needs a different follow-up."
+diagram = "nord-invoices"
+caption = "Invoices by status"
+total = "24"
+segments = [["Disputed", "4"], ["Overdue", "15"], ["Paid", "5"]]
 
 [extra.week]
-title = "A week <strong>checking Nordhem’s overdue bills</strong>"
-intro = "Nora starts with 15 overdue invoices. The first is a €9,433.46 bill from Vilkas Textiles."
+title = "A week <strong>with invoice 09324</strong>"
+intro = "Tobias needs a decision from buying and proof of delivery from the warehouse before she can clear the Vilkas bill."
 
 [[extra.week.days]]
 day = "Monday"
-text = "<b>Find the bill.</b> The first overdue invoice is 09324. It belongs to Supply Chain."
+text = "<b>Find the owner.</b> The overdue list points Tobias to Supply Chain. He sends the buyer a link to the invoice."
 
 [[extra.week.days]]
 day = "Tuesday"
-text = "<b>Trace the order.</b> The invoice links to order 04124 and the terms buying agreed."
+text = "<b>Check the terms.</b> The buyer confirms a 1% discount on 700 items at €10.89 each."
 
 [[extra.week.days]]
 day = "Wednesday"
-text = "<b>Separate the tax.</b> Nora finds €7,546.77 before tax and €1,886.69 in VAT."
+text = "<b>Reconcile the total.</b> Tobias adds €1,886.69 in VAT to the discounted price of €7,546.77. That matches the bill."
 
 [[extra.week.days]]
 day = "Thursday"
-text = "<b>Check the price.</b> The total is right. Nora compares the subtotal with the order."
+text = "<b>Check the goods.</b> Receiving confirms the count against the order. Tobias approves the bill in the accounting system."
 
 [[extra.week.days]]
 day = "Friday"
-text = "<b>Record payment.</b> A paid bill leaves the overdue list and stays in the register."
+text = "<b>Record the payment.</b> The paid invoice leaves the overdue view. Its link to the order stays in the register."
 
 [extra.trio]
 title = "Three ways to <strong>read the same register</strong>"
@@ -109,24 +121,4 @@ answer = "Yes. Filter the payment view by status and keep a separate view of dis
 [[extra.faq.items]]
 question = "Does changing the status release a payment?"
 answer = "No. This setup tracks the bill and the checks around it. Finance still authorises payments in its usual system."
-
-[[extra.more]]
-page = "teams/operations.md"
-text = "Turn store counts into suggested orders for buyers."
-
-[[extra.more]]
-page = "teams/supply-chain.md"
-text = "Rank late orders and track shipments to each warehouse."
-
-[[extra.more]]
-page = "teams/customer-service.md"
-text = "Prioritise open returns and check refunds against payouts."
-
-[[extra.more]]
-page = "teams/engineering.md"
-text = "Test a worker’s rules against results you can verify."
-
-[[extra.more]]
-page = "teams/management.md"
-text = "Find out which team needs help and which cases are waiting."
 +++

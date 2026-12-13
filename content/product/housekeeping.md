@@ -13,65 +13,55 @@ summary = "Review unused lists and suggested moves."
 title = "Keep <strong>your data lake</strong> in order."
 body = "Each night Logven checks how sheets, workers and boards are used. You get suggested moves and a list of items to review."
 image = "housekeeping-hero"
-alt = "Nordhem’s nightly review shows how many items are in use and lists the ones to check."
+alt = "The Optimization page shows how many items are in use and lists the ones to check."
 
 [extra.problem]
 art = "housekeeping"
-title = "Which supplier list <strong>can you retire</strong>?"
+title = "Which lists <strong>are still in use</strong>?"
 body = [
-  "Two lists have almost the same name. One feeds a report. A buyer opens the other before calling suppliers.",
-  "The date of the last edit won’t tell you which one still matters.",
+  "Two sheets can have similar names and very different uses. One may feed a report while the other supplies a worker.",
+  "Logven checks recent activity and connections across the workspace. It flags items for review and leaves the decision to you.",
 ]
 
 [extra.how]
 title = "What the <strong>nightly check</strong> looks for"
-intro = "Logven asks two separate questions. Is a sheet grouped with the work that uses it? Can Logven still see a use for it?"
+intro = "Open Optimization to review two kinds of suggestions. One helps you decide where a sheet belongs. The other points out work that may have fallen out of use."
 
 [[extra.how.tiles]]
 icon = "health-pulse"
-text = "<b>Check placement.</b> The summary shows how many sheets have a suggested move and how much of the workspace appears to be in use."
-image = "demo-analysis"
-alt = "Logven counts 21 items in use out of 30 and nine marked unused."
+text = "<b>Check for signs of use.</b> Logven looks for recent activity and a connection to an output, such as a board or a message."
+diagram = "retail-register"
+heading = "Usage review"
+fields = ["Check", "Evidence"]
+rows = [
+  ["Recent activity", "Last run or edit"],
+  ["Connections", "Linked reports"],
+  ["Outside actions", "Messages sent"],
+]
 
 [[extra.how.tiles]]
 icon = "checklist-clipboard"
-text = "<b>Read the flag.</b> An item may have no recent activity, no link to an output, or both. Each reason calls for a different check."
-image = "demo-unused"
-alt = "The nightly review lists items with no path to an output, including Suppliers and Stores."
+text = "<b>Read the reason.</b> An active worker can appear on the unused list when Logven cannot trace what happens to its result."
+diagram = "retail-flow"
+steps = [
+  { label = "Worker", note = "Runs each morning", icon = "workers-cube" },
+  { label = "Check with the team", note = "No linked output found", icon = "late-flag", link = "Flagged for review" },
+]
 
 [[extra.how.tiles]]
 icon = "feature-map"
-text = "<b>Trace the connections.</b> Purchase Orders feeds both the inventory board and the worker that finds late orders."
+text = "<b>Trace the connections.</b> Follow links from a sheet to its reports and automations before deciding whether to keep it."
 diagram = "order-links"
 
 [[extra.how.tiles]]
 icon = "operation-container"
-text = "<b>Review a move.</b> Logven suggests moving Purchase Orders to Supply Chain, where buyers follow up on late deliveries."
+text = "<b>Review a suggested move.</b> Logven checks which sheets are used together and suggests an operation that better fits the work."
 diagram = "order-move"
 
 [[extra.how.tiles]]
 icon = "history-log"
-text = "<b>Check recent runs.</b> The worker flagged late orders three days in a row. Buyers handled the follow-up by phone."
+text = "<b>Check recent runs.</b> The run history can show that a job still produces results, even if someone acts on them outside Logven."
 diagram = "order-runs"
-
-[extra.story]
-title = "Why Nordhem <strong>keeps a worker on the unused list</strong>"
-intro = "Purchase Order Follow-up appears on the list even though the buying team uses it. Mira checks the reason before deciding what to keep."
-
-[[extra.story.steps]]
-text = "<b>Read the reason.</b> Logven can’t trace the worker to an output such as a board or a message sent to another tool."
-image = "demo-unused"
-alt = "The nightly review lists items with no path to an output, including Suppliers and Stores."
-
-[[extra.story.steps]]
-text = "<b>Look for activity.</b> The Supply Chain hub shows three completed runs. The job still produces results for the buyers."
-image = "demo-activity"
-alt = "Supply Chain shows how often its sheets and Purchase Order Follow-up were used."
-
-[[extra.story.steps]]
-text = "<b>Find the missing step.</b> The worker ranks late orders. Buyers phone suppliers, so the last step happens outside Logven."
-image = "demo-handoff"
-alt = "Purchase Order Follow-up lists four late orders with their suppliers, delay in days, value and destination."
 
 [extra.trio]
 title = "What you can do <strong>with a suggestion</strong>"

@@ -10,70 +10,69 @@ group = "tools"
 summary = "Ask about a sheet or plan a new tool in plain words."
 
 [extra.hero]
-title = "Ask about <strong>the work in front of you</strong>."
+title = "Ask questions and <strong>plan changes</strong>."
 body = "The Assistant can read a sheet, look across a team’s work or propose a new report. You choose what it sees."
 image = "assistant-hero"
 alt = "The Assistant explains which date to use for late orders and lists the Supply Chain records it can see."
 
 [extra.problem]
 art = "assistant"
-title = "The answer depends on <strong>which list you mean</strong>"
+title = "How does the Assistant <strong>know where to look?</strong>"
 body = [
-  "Ask which deliveries are late and you might get two sensible answers. Buying tracks suppliers’ promises. The warehouse tracks when goods are due to arrive.",
-  "Before anyone counts, you need to agree on the source and the date to use.",
+  "Two sheets can describe the same order. One holds the date the supplier promised. The other holds the carrier’s latest estimate.",
+  "Add the relevant sheets to the conversation and say which date matters. Expand the steps under your question to see what the Assistant checked.",
 ]
 
 [extra.how]
-title = "How the Assistant <strong>gets its bearings</strong>"
-intro = "The pages and records you bring into a conversation give the Assistant context. You can check that context before asking it to work."
-
-[[extra.how.tiles]]
-icon = "operation-container"
-text = "<b>Start with a page.</b> Open the Assistant from a team’s hub to ask about the sheets, workers and boards that belong together."
-image = "demo-sourcing"
-alt = "Supply Chain links Purchase Orders to a follow-up worker and the Supply & Inventory board."
+title = "Inside <strong>the Assistant</strong>"
+intro = "Open Assistant settings to see which agents can take part in a conversation, which tools they can call and which instructions they follow."
 
 [[extra.how.tiles]]
 icon = "agent-cursor"
-text = "<b>Check the scope.</b> Ask what’s included. The Assistant can point out linked sheets that sit outside the current conversation."
-image = "assistant-answer"
-alt = "The Assistant lists four sheets, a worker and a board in Supply Chain and identifies the linked sheets outside it."
+text = "<b>Subagents take on specific tasks.</b> The Searcher finds missing records or sheets. The Reviewer checks a new plan for problems before you build it."
+diagram = "retail-flow"
+steps = [
+  { label = "Searcher", note = "Find relevant sheets", icon = "agent-cursor" },
+  { label = "Assistant", note = "Draft a plan", icon = "spec-note" },
+  { label = "Reviewer", note = "Check the plan", icon = "checklist-clipboard" },
+]
+
+[[extra.how.tiles]]
+icon = "skill-package"
+text = "<b>Skills give the Assistant instructions.</b> It loads the guidance for the part of Logven you’re using. Open the skill in the conversation to read it yourself."
+diagram = "retail-steps"
+steps = [
+  { label = "Sheets", note = "Structure records and links" },
+  { label = "Workers", note = "Define steps and checks" },
+  { label = "Boards", note = "Choose views and charts" },
+]
+
+[[extra.how.tiles]]
+icon = "tool-case"
+text = "<b>Tools do the work.</b> The Assistant can look up rows in a sheet or read a worker’s recent runs to answer your question."
+diagram = "retail-ticket"
+heading = "Read records"
+note = "Sheets tool"
+rows = [["Source", "Orders"], ["Filter", "Past due"], ["Matches", "4 records"]]
 
 [[extra.how.tiles]]
 icon = "sheets-cube"
-text = "<b>Ask about the data.</b> Specify the date and the exceptions. For example, which open orders are past their promised date?"
-image = "demo-orders"
-alt = "Purchase Orders lists order references, quantities and costs."
+text = "<b>Context sets the scope.</b> Add an operation, a sheet or a single record. Check the context list before asking a follow-up."
+diagram = "retail-flow"
+steps = [
+  { label = "Orders", note = "Sheet", icon = "sheets-cube" },
+  { label = "Order follow-up", note = "Worker", icon = "workers-cube" },
+]
 
 [[extra.how.tiles]]
-icon = "workers-cube"
-text = "<b>Repeat the check.</b> Ask a worker to rank late orders each morning. For orders equally overdue, put the higher value first."
-diagram = "late"
-
-[[extra.how.tiles]]
-icon = "boards-cube"
-text = "<b>Keep the answer in view.</b> Ask for a board if you want to follow a figure as the underlying records change."
-image = "demo-supply"
-alt = "Supply & Inventory shows 30 products below their reorder point and four late shipments."
-
-[extra.story]
-title = "How Nordhem <strong>defines a late order</strong>"
-intro = "Mira needs to know which suppliers to call. She wants orders past their promised date, even if the carrier has given a new arrival date."
-
-[[extra.story.steps]]
-text = "<b>Find the right sheet.</b> The Assistant lists Purchase Orders and Inbound Shipments. The date Mira wants belongs to the order."
-image = "assistant-answer"
-alt = "The Assistant lists four sheets, a worker and a board in Supply Chain and identifies the linked sheets outside it."
-
-[[extra.story.steps]]
-text = "<b>Try the rule on real rows.</b> Mira checks open orders by expected date. An order due today stays off the late list."
-image = "management-orders"
-alt = "The Open purchase orders view, filtered to confirmed, in production, in transit and delayed orders and sorted by expected date, with the four delayed ones first."
-
-[[extra.story.steps]]
-text = "<b>Make the check repeatable.</b> The worker skips cancelled and received orders, then ranks late ones by days overdue and order value."
-image = "demo-followup"
-alt = "Purchase Order Follow-up reads the orders and checks which suppliers need a reminder."
+icon = "history-log"
+text = "<b>Check the steps.</b> Expand an answer to see the skills and tools used. Open a subagent’s transcript to read what it found."
+diagram = "retail-steps"
+steps = [
+  {label = "Searcher", note = "Found the Orders sheet"},
+  {label = "Sheets skill", note = "Read the instructions"},
+  {label = "Read records", note = "Checked 40 orders"},
+]
 
 [extra.trio]
 title = "When to ask for <strong>a plan</strong>"

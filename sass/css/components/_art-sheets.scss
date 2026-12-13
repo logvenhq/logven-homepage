@@ -4,18 +4,10 @@
   --anchor: 60%;
 }
 
-/* A dialog is narrower than a page: shown at the trigger dialog's scale, running off both edges. */
+/* Keep the sheet change warning legible in the narrow tile. */
 .tile__shot--sheets-review img { width: 100%; }
 
-/* The carousel's page captures, at the scale of Workers' code chapter. */
-.chapter .tile__shot--sheets-stores img,
-.chapter .tile__shot--sheets-low img,
-.chapter .tile__shot--sheets-totals img { width: 110%; }
-
 @media (max-width: 720px) {
-  .chapter .tile__shot--sheets-stores img,
-  .chapter .tile__shot--sheets-low img,
-  .chapter .tile__shot--sheets-totals img { width: 200%; }
 
   .feature__stage--sheets {
     --stage: 34rem;
