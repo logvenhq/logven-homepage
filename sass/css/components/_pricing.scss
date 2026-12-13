@@ -220,6 +220,31 @@
   animation: price-up 420ms var(--ease) both;
 }
 
+/* The rolling price (site.js): digit columns, one line tall, each a strip of 0–9. */
+.roll {
+  display: inline-flex;
+}
+
+.roll__col {
+  display: inline-block;
+  height: 1.3em;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+
+.roll__strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--n, 0) * -1.3em));
+  transition: transform 700ms var(--ease) var(--d, 0ms);
+
+  span {
+    height: 1.3em;
+    text-align: center;
+  }
+}
+
 @keyframes price-up {
   from { opacity: 0; transform: translateY(0.45em); }
 }

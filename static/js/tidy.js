@@ -33,7 +33,7 @@
   const ITEMS = ["Oak shelf", "Linen sofa", "Desk lamp", "Wool rug", "Bed frame", "Side table", "Wall mirror", "Dining chair", "Bookcase", "Floor lamp", "Armchair"];
   const STORES = ["Oslo", "Lyon", "Leeds", "Ghent", "Turin", "Porto", "Malmö", "Graz", "Cork", "Bonn"];
   // Stores read like an enum column: each one keeps its own small coloured circle.
-  const TINTS = ["blue", "violet", "green", "sky"];
+  const TINTS = ["blue", "purple", "green", "teal"];
   const KINDS = [
     { width: 92, cell: (n) => `HW-${20400 + ((n * 97) % 600)}` },
     { width: 104, cell: (n) => ITEMS[(n * 7) % ITEMS.length] },

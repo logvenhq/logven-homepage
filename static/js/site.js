@@ -180,6 +180,39 @@
     });
   }
 
+  // Prices roll like an odometer when the billing period changes: each digit is a column of 0–9
+  // that slides to its new value, one after another. Without JS the CSS swaps the two values.
+  const pricing = document.querySelector(".pricing");
+  if (pricing) {
+    const rolls = [...pricing.querySelectorAll(".plan__price")].flatMap((p) => {
+      const annual = p.querySelector('[data-billing="annual"]');
+      const monthly = p.querySelector('[data-billing="monthly"]');
+      if (!annual || !monthly) return [];
+      const values = { annual: annual.textContent, monthly: monthly.textContent };
+      const roll = document.createElement("strong");
+      roll.className = "roll";
+      roll.innerHTML = [...values.annual]
+        .map((ch, i) =>
+          /\d/.test(ch)
+            ? `<span class="roll__col" style="--d:${i * 60}ms"><span class="roll__strip">${"0123456789".split("").map((n) => `<span>${n}</span>`).join("")}</span></span>`
+            : `<span>${ch}</span>`,
+        )
+        .join("");
+      annual.replaceWith(roll);
+      monthly.remove();
+      return [{ roll, values }];
+    });
+    const set = (period) =>
+      rolls.forEach(({ roll, values }) => {
+        roll.setAttribute("aria-label", values[period]);
+        const digits = [...values[period]].filter((ch) => /\d/.test(ch));
+        roll.querySelectorAll(".roll__strip").forEach((strip, i) => strip.style.setProperty("--n", digits[i]));
+      });
+    const checked = () => pricing.querySelector('input[name="billing"]:checked')?.value || "annual";
+    set(checked());
+    pricing.addEventListener("change", () => set(checked()));
+  }
+
   // Each section fades up as one block as it scrolls in; its title's underline draws in with it.
   const sections = new Set();
   document.querySelectorAll("[data-reveal], .block__title strong, .cta__title strong").forEach((el) => {

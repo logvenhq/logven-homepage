@@ -1,6 +1,6 @@
 /* One palette, light only. Neutrals follow the Logven app's grey scale. No accent colour: hovers
    and focus stay grey and ink. Colour comes from the app itself: its captures, its icons, the logo's
-   blue and the wallpaper behind the stage. */
+   blue, its palette (--app-*) and the wallpaper behind the stage. */
 :root {
   color-scheme: light;
 
@@ -19,12 +19,14 @@
   --shade: #e2e3e8;
   --shade-strong: #d9dbe0;
 
-  /* Soft cool tints, taken from the app's icons: the small square in each source window and the
-     store circles in the housekeeping sheet. */
-  --tint-blue: #c9d8f4;
-  --tint-violet: #d9d1f3;
-  --tint-green: #c5e4cf;
-  --tint-sky: #c4e2ee;
+  /* The app's own palette (light mode), the colours of its option dots and badges: the housekeeping
+     sheet's store dots and the source cards' status badges use these. */
+  --app-blue: oklch(0.575 0.165 259);
+  --app-green: oklch(0.69 0.15 145);
+  --app-purple: oklch(0.56 0.17 318);
+  --app-teal: oklch(0.68 0.115 195);
+  --app-orange: oklch(0.73 0.165 52);
+  --app-red: oklch(0.57 0.175 27);
 
   /* Apple-style surfaces: a cool grey card, its hover, and the frosted header. */
   --card: #f5f5f7;
@@ -39,10 +41,10 @@
   --light-max: #28c941;
 
   /* The app's status tones, for the dots in the source cards' badges. */
-  --tone-ok: oklch(0.69 0.15 145);
-  --tone-info: oklch(0.575 0.165 259);
-  --tone-warn: oklch(0.73 0.165 52);
-  --tone-bad: oklch(0.57 0.175 27);
+  --tone-ok: var(--app-green);
+  --tone-info: var(--app-blue);
+  --tone-warn: var(--app-orange);
+  --tone-bad: var(--app-red);
 
   /* The terminal in the sources tiles. */
   --term: #1c1d22;
