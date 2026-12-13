@@ -82,3 +82,8 @@ button {
   white-space: nowrap;
   border: 0;
 }
+
+/* The app's icons in plain grey across the page: flat, light, no shadow. The header keeps them in colour. */
+.icon-grey {
+  filter: grayscale(1) brightness(1.18) contrast(0.82);
+}

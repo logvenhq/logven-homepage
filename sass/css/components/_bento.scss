@@ -35,10 +35,9 @@
 }
 
 .tile__icon {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
   margin-bottom: 1rem;
-  filter: drop-shadow(0 0.4rem 0.6rem var(--scrim));
 }
 
 .tile__text {
@@ -168,10 +167,10 @@
   }
 }
 
-/* Notes carry the app's icons; the private trio is text only. */
+/* Notes carry the site's grey glyphs; the private trio is text only. */
 .note__icon {
-  width: 2rem;
-  height: 2rem;
+  width: 1.5rem;
+  height: 1.5rem;
   margin-bottom: 0.9rem;
 }
 
