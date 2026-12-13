@@ -23,10 +23,13 @@
   transition: background-color 320ms var(--ease-nav);
 }
 
+/* Opening a flyout turns the bar solid at once, together with the sheet below it, so the two
+   never show a seam; closing fades back. */
 .gnav.is-open .gnav__bg {
   background: var(--nav-solid);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  transition: none;
 }
 
 /* The flyout's backdrop: one solid pixel stretched to the open flyout's height (--fly-n, from
