@@ -182,7 +182,7 @@
 .trio__card {
   display: grid;
   justify-items: center;
-  align-content: start;
+  align-content: center;
   padding: clamp(2rem, 3.5vw, 3rem) 1.5rem;
   border-radius: var(--radius-card);
   background: var(--card);
