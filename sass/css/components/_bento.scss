@@ -100,11 +100,6 @@
   display: none;
 }
 
-.tile__shot--board::after {
-  mask-image: linear-gradient(to right, transparent 75%, #000);
-  -webkit-mask-image: linear-gradient(to right, transparent 75%, #000);
-}
-
 .tile__shot--sheet img {
   width: 125%;
 }
@@ -122,14 +117,17 @@
 }
 
 .tile__shot--board img {
-  top: 0.5rem;
-  width: 112%;
-  border-radius: var(--radius-card) 0 0 var(--radius-card);
-  mask-image: linear-gradient(to right, #000 65%, transparent 98%);
+  width: 118%;
 }
 
 .tile__shot--run img {
   width: 130%;
+}
+
+/* The three small tiles match: three lines of copy each, so their captures start on one line and
+   bleed off the same corner. */
+.tile:not(.tile--wide, .tile--tall) .tile__text {
+  min-height: calc(var(--lh-text) * 3em);
 }
 
 @media (max-width: 1100px) {
