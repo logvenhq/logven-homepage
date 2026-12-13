@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "partials/directory-card.html" as directory_list %}
+
+{% block content %}
+  <div class="col directory">
+    <header class="directory__head">
+      <h1 class="s-hero__title" data-words>{{ section.extra.headline | default(value=section.title) }}</h1>
+      <p>{{ section.description }}</p>
+    </header>
+    <div data-reveal>
+      {% block entries %}
+        {{ directory_list::entries(items=section.pages) }}
+      {% endblock entries %}
+    </div>
+  </div>
+{% endblock content %}

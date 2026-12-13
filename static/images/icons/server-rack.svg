@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0.91 0.91 12.17 12.17" overflow="visible" id="Server-Rack--Logven" height="14" width="14">
+  <defs>
+    <clipPath id="server-rack-clip"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.4 1.3H11.6A1.1 1.1 0 0 1 12.7 2.4V4.1A1.1 1.1 0 0 1 11.6 5.2H2.4A1.1 1.1 0 0 1 1.3 4.1V2.4A1.1 1.1 0 0 1 2.4 1.3Z M3.2 2.65H4.4V3.85H3.2Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M2.4 5.55H11.6A1.1 1.1 0 0 1 12.7 6.65V7.35A1.1 1.1 0 0 1 11.6 8.45H2.4A1.1 1.1 0 0 1 1.3 7.35V6.65A1.1 1.1 0 0 1 2.4 5.55Z M3.2 6.4H4.4V7.6H3.2Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M2.4 8.8H11.6A1.1 1.1 0 0 1 12.7 9.9V11.6A1.1 1.1 0 0 1 11.6 12.7H2.4A1.1 1.1 0 0 1 1.3 11.6V9.9A1.1 1.1 0 0 1 2.4 8.8Z M3.2 10.15H4.4V11.35H3.2Z"></path></clipPath>
+    <filter id="server-rack-blur" x="-6" y="-6" width="26" height="26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.5"></feGaussianBlur></filter>
+  </defs>
+  <g clip-path="url(#server-rack-clip)">
+    <rect width="14" height="14" fill="#6A81F2"></rect>
+    <g filter="url(#server-rack-blur)"><ellipse cx="3.04" cy="2.8" rx="3.96" ry="3.24" fill="#7EB4FF"></ellipse><ellipse cx="11.56" cy="3.64" rx="3.12" ry="2.64" fill="#6E98FF"></ellipse><ellipse cx="11.2" cy="11.56" rx="3.84" ry="3.24" fill="#5B59CD"></ellipse><ellipse cx="2.8" cy="11.44" rx="3.12" ry="2.64" fill="#666EE0"></ellipse><ellipse cx="7" cy="7.24" rx="2.28" ry="2.04" fill="#6A81F2"></ellipse></g>
+  </g>
+</svg>

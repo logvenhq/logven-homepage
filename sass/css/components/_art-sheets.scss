@@ -1,0 +1,35 @@
+/* The Sheets page: five copies of the stock list against today (partials/art/sheets.html). */
+.feature__stage--sheets {
+  --stage: 48rem;
+  --anchor: 60%;
+}
+
+/* A dialog is narrower than a page: shown at the trigger dialog's scale, running off both edges. */
+.tile__shot--sheets-review img { width: 100%; }
+
+/* The carousel's page captures, at the scale of Workers' code chapter. */
+.chapter .tile__shot--sheets-stores img,
+.chapter .tile__shot--sheets-low img,
+.chapter .tile__shot--sheets-totals img { width: 110%; }
+
+@media (max-width: 720px) {
+  .chapter .tile__shot--sheets-stores img,
+  .chapter .tile__shot--sheets-low img,
+  .chapter .tile__shot--sheets-totals img { width: 200%; }
+
+  .feature__stage--sheets {
+    --stage: 34rem;
+    --anchor: 52%;
+    --edge: 14cqw;
+  }
+
+  .tile__shot--sheets-review img { width: 110%; }
+}
+
+@container (max-width: 36rem) {
+  .feature__stage--sheets {
+    --stage: min(34rem, 138cqw);
+    --anchor: 52%;
+    --edge: 5cqw;
+  }
+}

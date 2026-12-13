@@ -4,6 +4,23 @@
   const root = document.documentElement;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const cookieCard = document.querySelector(".cookie-card");
+  if (cookieCard) {
+    const key = "logven.cookieNoticeDismissed";
+    const restoreNotice = () => {
+      try {
+        if (sessionStorage.getItem(key)) cookieCard.open = false;
+      } catch { /* The native close control still works without storage. */ }
+    };
+    restoreNotice();
+    window.addEventListener("pageshow", restoreNotice);
+    cookieCard.addEventListener("toggle", () => {
+      if (!cookieCard.open) {
+        try { sessionStorage.setItem(key, "1"); } catch { /* Storage is optional. */ }
+      }
+    });
+  }
+
   // Start narrow screens on the dashboard, with both sidebars a swipe away.
   const preview = document.querySelector(".s-hero__preview");
   if (preview) {
@@ -53,6 +70,8 @@
     const triggers = [...head.querySelectorAll("[data-menu]")];
     const flies = [...head.querySelectorAll("[data-fly]")];
     const burger = head.querySelector("[data-burger]");
+    const behindMenu = document.querySelectorAll(".skip-link, .gnav__logo, #main-content, #footer");
+    const menuLinks = head.querySelectorAll(".gnav__item > a");
     const phone = window.matchMedia("(max-width: 833px)");
     const hover = window.matchMedia("(hover: hover)");
     let current = null;
@@ -62,7 +81,7 @@
     head.querySelectorAll(".gnav__link").forEach((el, i) => el.style.setProperty("--i", i));
     triggers.forEach((t) => {
       t.setAttribute("role", "button");
-      t.setAttribute("aria-haspopup", "true");
+      t.setAttribute("aria-controls", `nav-${t.dataset.menu}`);
       t.setAttribute("aria-expanded", "false");
     });
 
@@ -80,6 +99,8 @@
       head.style.setProperty("--fly-n", phone.matches ? 0 : fly.offsetHeight);
       head.classList.add("is-open");
       current = fly;
+      fly.scrollTop = 0;
+      if (phone.matches) menuLinks.forEach((link) => link.inert = true);
     };
 
     const hide = () => {
@@ -93,13 +114,18 @@
       head.style.setProperty("--fly-n", 0);
       head.classList.remove("is-open");
       current = null;
+      menuLinks.forEach((link) => link.inert = false);
     };
 
     const setMenu = (on) => {
       hide();
       burger.setAttribute("aria-expanded", String(on));
       head.classList.toggle("is-menu", on);
+      burger.setAttribute("aria-label", on ? "Close menu" : "Menu");
       root.style.overflow = on ? "hidden" : "";
+      // Only the visible menu screen and its close button belong in the phone tab order.
+      behindMenu.forEach((el) => el.inert = on);
+      if (on) menuLinks[0].focus();
     };
 
     triggers.forEach((t) => {
@@ -111,7 +137,7 @@
       });
       t.addEventListener("click", (e) => {
         e.preventDefault();
-        if (t.getAttribute("aria-expanded") === "true" && !phone.matches && !hover.matches) hide();
+        if (t.getAttribute("aria-expanded") === "true" && !phone.matches && (!hover.matches || e.detail === 0)) hide();
         else show(t);
         if (phone.matches) current?.querySelector("[data-back]")?.focus();
       });
@@ -165,6 +191,9 @@
         setMenu(false);
         burger.focus();
       }
+    });
+    head.addEventListener("focusin", (e) => {
+      if (!phone.matches && current && !current.parentElement.contains(e.target)) hide();
     });
     head.addEventListener("focusout", (e) => !phone.matches && current && !head.contains(e.relatedTarget) && hide());
     phone.addEventListener("change", () => setMenu(false));
@@ -225,7 +254,7 @@
     sections.forEach((el) => io.observe(el));
   }
 
-  // Carousels: the beliefs strip and the roadmap page one card at a time.
+  // Move one card at a time in each carousel.
   document.querySelectorAll("[data-carousel]").forEach((box) => {
     const track = box.querySelector("[data-track]");
     const prev = box.querySelector("[data-prev]");

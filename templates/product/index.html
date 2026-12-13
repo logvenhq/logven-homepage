@@ -1,0 +1,15 @@
+{% extends "hub.html" %}
+{% import "partials/directory-card.html" as catalog %}
+
+{% block entries %}
+  <div class="directory__groups" style="--entries: {{ [tools | length, platform | length] | sort | last }}">
+    <section>
+      <h2>Tools</h2>
+      {{ catalog::entries(items=tools) }}
+    </section>
+    <section>
+      <h2>Platform</h2>
+      {{ catalog::entries(items=platform) }}
+    </section>
+  </div>
+{% endblock entries %}

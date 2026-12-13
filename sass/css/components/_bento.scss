@@ -111,8 +111,23 @@
   width: 190%;
 }
 
-.tile__shot--board img {
-  width: 118%;
+/* Keep both charts in view and soften the stock rows at the bottom. */
+.tile__shot--app-board {
+  --fade-bottom: linear-gradient(to bottom, var(--ink) 70%, transparent);
+  mask-image: var(--fade-bottom);
+  mask-composite: add;
+
+  &::after { mask-image: var(--blur-bottom); }
+
+  img {
+    position: relative;
+    display: block;
+    left: auto;
+    margin-inline: auto;
+    width: min(calc(100% - var(--tile-inset)), 32rem);
+    min-height: 0;
+    border-radius: var(--radius-card);
+  }
 }
 
 .tile__shot--run img {
@@ -149,10 +164,6 @@
   .tile__shot--sheet img,
   .tile__shot--worker img {
     width: 230%;
-  }
-
-  .tile__shot--board img {
-    width: 150%;
   }
 
   .tile__shot--run img {
@@ -202,4 +213,13 @@
     grid-template-columns: 1fr;
     row-gap: 2rem;
   }
+}
+
+.tile__text a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.18em;
+
+  &:hover { text-decoration-color: currentColor; }
 }

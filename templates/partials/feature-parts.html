@@ -1,0 +1,23 @@
+{#- A real capture from images/home/, its size read from the file. -#}
+{% macro image(src, alt, lead=false) %}
+{%- set path = "images/home/" ~ src ~ ".webp" -%}
+{%- set meta = get_image_metadata(path=path) -%}
+<img src="{{ get_url(path=path, cachebust=true) }}" width="{{ meta.width }}" height="{{ meta.height }}"{% if lead %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" alt="{{ alt }}">
+{%- endmacro %}
+
+{#- A capture in a bento card, placed exactly like the homepage's: from the tile's left inset,
+    running off its right and bottom edges. `kind` names the homepage tile whose size it takes
+    (sheet for the large tiles, worker for the small ones, run for a narrower run capture); left out, a portrait capture stands
+    centred like the homepage's plan. -#}
+{% macro shot(src, alt, kind="") %}
+{%- set meta = get_image_metadata(path="images/home/" ~ src ~ ".webp") -%}
+{%- if kind == "worker" and meta.width < 2000 %}{% set size = "run" %}{% elif kind %}{% set size = kind %}{% elif meta.height > meta.width %}{% set size = "plan" %}{% else %}{% set size = "" %}{% endif -%}
+<div class="tile__shot tile__shot--{{ src }}{% if size %} tile__shot--{{ size }}{% endif %}">{{ self::image(src=src, alt=alt) }}</div>
+{%- endmacro %}
+
+{% macro nav() %}
+<div class="carousel-nav">
+  <button class="carousel-nav__btn" type="button" data-prev aria-label="Previous" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+  <button class="carousel-nav__btn" type="button" data-next aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+</div>
+{%- endmacro %}

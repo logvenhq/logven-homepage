@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <article class="col legal">
+    <header class="legal__head">
+      <a class="legal__back" href="{{ get_url(path='@/legal/_index.md') }}"><span aria-hidden="true">←</span> Legal</a>
+      <h1 class="legal__title">{{ page.title }}</h1>
+      <p class="legal__meta">Draft for review · Pending approval</p>
+    </header>
+    <div class="legal__body">
+      {%- if page.toc %}
+      <aside class="legal__toc">
+        <p class="legal__toc-title">Contents</p>
+        <ol>{% for h in page.toc %}<li><a href="#{{ h.id }}"><span>{{ loop.index }}</span>{{ h.title }}</a></li>{% endfor %}</ol>
+      </aside>
+      {%- endif %}
+      <div class="legal__prose">
+        <p class="legal__lede">{{ page.description }}</p>
+        {{ page.content | safe }}
+      </div>
+    </div>
+  </article>
+{% endblock content %}
