@@ -7,7 +7,7 @@ description = "Describe the report you need. Logven puts totals, charts and list
 [extra]
 icon = "boards-cube"
 group = "tools"
-summary = "Build reports from your saved views."
+summary = "Build a report from the views your teams already use."
 
 [extra.hero]
 title = "Build a board <strong>from your sheets</strong>."
@@ -21,7 +21,7 @@ intro = "A board puts totals, charts and lists from your sheets on one page. Des
 
 [[extra.features]]
 icon = "board-describe"
-title = "A sentence to start"
+title = "Start from a sentence"
 text = "Ask for weekly sales by store with the slowest sellers underneath. Logven lays the board out for you."
 size = "large"
 piece = "boards"
@@ -29,7 +29,7 @@ piece = "boards"
 [[extra.features]]
 icon = "board-chart"
 title = "Charts on saved views"
-text = "Each chart sits on a saved view, so you always know where its numbers come from."
+text = "Each chart is built on a saved view, so you always know where its numbers come from."
 
 [[extra.features]]
 icon = "board-rows"
@@ -72,7 +72,7 @@ cells = ["yes", "yes", "part|By hand"]
 
 [[extra.compare.rows]]
 job = "Let a team leader build one"
-cells = ["yes", "part|Usually an analyst", "yes"]
+cells = ["yes", "part|Usually needs an analyst", "yes"]
 
 [[extra.compare.rows]]
 job = "Use data from every team in one report"
@@ -83,8 +83,8 @@ job = "Keep figures current as sheets change"
 cells = ["yes", "part|Once connected", "part|Same file only"]
 
 [[extra.compare.rows]]
-job = "Come without an extra licence"
-cells = ["yes", "no|Extra licence", "yes"]
+job = "Use it without buying another licence"
+cells = ["yes", "no|Separate licence", "yes"]
 
 [[extra.faq]]
 question = "Who can build a board?"

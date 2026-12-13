@@ -7,7 +7,7 @@ description = "The Assistant can read a sheet, look across a team’s work or pr
 [extra]
 icon = "agent-cursor"
 group = "tools"
-summary = "Ask about a sheet or plan a new tool in plain words."
+summary = "Ask about a sheet or review a plan for a new tool."
 
 [extra.hero]
 title = "Ask about <strong>the work in front of you</strong>."
@@ -30,8 +30,8 @@ piece = "assistant"
 
 [[extra.features]]
 icon = "ask-sources"
-title = "Records it used"
-text = "Under each answer, it lists the records it read, so you can check."
+title = "The records behind each answer"
+text = "Under each answer, it lists the records it read, so you can check them."
 
 [[extra.features]]
 icon = "ask-scope"
@@ -51,7 +51,7 @@ text = "It follows how your teams’ sheets connect, so one answer can cover a w
 [[extra.features]]
 icon = "model-chip"
 title = "Private models"
-text = "It runs on small models beside your data, on your servers or in Europe."
+text = "It runs on small, private models beside your data, on your own servers or in our European cloud."
 
 [extra.compare]
 intro = "When people have a question about the numbers, they ask a chat assistant or a colleague. Here’s how the Assistant compares."
@@ -70,19 +70,19 @@ cells = ["yes", "no", "part|Usually"]
 
 [[extra.compare.rows]]
 job = "Show which records it used"
-cells = ["yes", "no", "part|If you ask nicely"]
+cells = ["yes", "no", "part|If you ask"]
 
 [[extra.compare.rows]]
 job = "Draft a new report for you to review"
 cells = ["yes", "no", "part|When they have time"]
 
 [[extra.compare.rows]]
-job = "Keep your data on your servers or in Europe"
+job = "Keep your data on your servers or in our European cloud"
 cells = ["yes", "part|Depends on the plan", "yes"]
 
 [[extra.compare.rows]]
 job = "Answer at eleven at night"
-cells = ["yes", "yes", "no|Not ideally"]
+cells = ["yes", "yes", "no|Not usually"]
 
 [[extra.faq]]
 question = "What can the Assistant see?"
@@ -90,7 +90,7 @@ answer = "Only what you let it. It reads the sheet you open or a team’s work, 
 
 [[extra.faq]]
 question = "Does our data go to an outside company?"
-answer = "No. Logven runs small private models on your servers or in our European cloud."
+answer = "No. Logven runs small, private models on your own servers or in our European cloud."
 
 [[extra.faq]]
 question = "What if it gets an answer wrong?"

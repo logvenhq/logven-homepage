@@ -13,7 +13,7 @@ The website code sets no cookies and includes no advertising pixels or analytics
 
 [Verify the production host and any traffic protection services. List any cookies they set, their purpose and expiry.]
 
-## While you explore
+## While you browse
 
 When you dismiss the cookie notice, this tab remembers that choice in session storage. The site uses it only to keep the notice closed as you browse. The pricing switch resets when you reload the page.
 

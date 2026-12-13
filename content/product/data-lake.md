@@ -7,7 +7,7 @@ description = "Each team keeps its own sheets and files. Logven links their reco
 [extra]
 icon = "feature-data-lake"
 group = "platform"
-summary = "Connect records and files across teams."
+summary = "Connect orders, files and invoices across teams."
 
 [extra.hero]
 title = "Build <strong>one data lake</strong> from everyday work."
@@ -34,7 +34,7 @@ text = "PDFs and certificates sit on the records they cover."
 [[extra.features]]
 icon = "lake-fill"
 title = "No pipeline to build"
-text = "Every sheet a team keeps adds to it as people work."
+text = "Every sheet a team keeps adds to the data lake as people work."
 
 [[extra.features]]
 icon = "lake-teams"
@@ -43,16 +43,16 @@ text = "Each team keeps its own sheets, and the links run between them."
 
 [[extra.features]]
 icon = "lake-flag"
-title = "Days to start"
+title = "Start in days"
 text = "Begin with one team’s sheets this week and add the rest when it helps."
 
 [[extra.features]]
 icon = "server-rack"
-title = "Your servers or Europe"
-text = "It sits on your own servers or in our European cloud."
+title = "On your servers or in Europe"
+text = "Your data lake sits on your own servers or in our European cloud."
 
 [extra.compare]
-intro = "Most companies keep their files in shared drives, or start a data warehouse project to pull them together. The data lake fills from the work teams already do."
+intro = "Most companies keep their files in shared drives, or start a data warehouse project to pull them together. The data lake fills up as teams do their usual work."
 columns = [
   { name = "Data warehouse projects", icon = "cmp-warehouse" },
   { name = "Shared drives", icon = "cmp-folder" },

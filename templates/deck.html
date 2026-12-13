@@ -35,7 +35,7 @@
             <div class="slide__copy">
               <h2 class="block__title slide__title" data-words>Before every decision, someone spends <strong>days chasing data</strong></h2>
               <p class="slide__body" data-in style="--d: 0.7s">It sits in inboxes, shared drives and a dozen spreadsheets. Someone has to find it, clean it up and stitch it together by hand, every time.</p>
-              <p class="slide__body" data-in style="--d: 0.85s">AI assistants find bits of it, but you can’t trust the answers. Big data platforms need a data team most companies don’t have.</p>
+              <p class="slide__body" data-in style="--d: 0.85s">Chat assistants find bits of it, but you can’t trust the answers. Big data platforms need a data team most companies don’t have.</p>
             </div>
             <figure class="d-art d-art--flow" aria-hidden="true">
               <svg viewBox="0 0 900 480" focusable="false">
@@ -84,7 +84,7 @@
             <p class="slide__kicker" data-in>The data lake</p>
             <div class="slide__copy">
               <h2 class="block__title slide__title" data-words>One place for <strong>all your data</strong></h2>
-              <p class="slide__body" data-in style="--d: 0.6s">Spreadsheets, databases and the software you already use, plus reports, emails, PDFs and photos. Logven brings it together, clean and connected, without anyone loading it by hand.</p>
+              <p class="slide__body" data-in style="--d: 0.6s">Spreadsheets, databases and the software you already use, plus reports, emails, PDFs and photos. Logven brings it together, cleans it and links it, without anyone loading it by hand.</p>
             </div>
             <figure class="d-art d-art--lake" aria-hidden="true">
               <svg viewBox="0 0 1200 340" focusable="false">
@@ -115,7 +115,7 @@
                 <li class="d-mark d-mark--start" style="--x: 3.333%; --y: 61.8%; --d: 1.4s">The software you use</li>
                 <li class="d-mark d-mark--start" style="--x: 3.333%; --y: 85.3%; --d: 1.5s">Sensors, forms and photos</li>
                 <li class="d-mark" data-side="below" style="--x: 70%; --y: 14.7%; --d: 2.3s">One data lake</li>
-                <li class="d-mark" style="--x: 87.5%; --y: 37.06%; --d: 2.4s">Clean, connected, ready to use</li>
+                <li class="d-mark" style="--x: 87.5%; --y: 37.06%; --d: 2.4s">Cleaned, linked and ready to use</li>
               </ul>
             </figure>
           </li>
@@ -144,7 +144,7 @@
                 "Everything in its place|Logven spots sheets that sit apart from their process and suggests where they belong.",
                 "One copy of everything|Two teams keeping the same list? Logven finds both and offers to merge them.",
                 "Nothing forgotten|Automations that stopped running and sheets nobody opens get flagged.",
-                "Repeated work, spotted|Steps your team repeats every week come back as a suggested automation. Approve it and it runs."
+                "Repeated work becomes software|Steps your team repeats every week come back as a suggested automation. Approve it and it runs."
               ] %}
               {%- for note in notes %}{% set n = note | split(pat="|") %}
               <div class="d-note" style="--d: {{ 1.1 + loop.index0 * 0.35 }}s">
@@ -247,12 +247,12 @@
             <p class="slide__kicker" data-in>Privacy</p>
             <div class="slide__copy">
               <h2 class="block__title slide__title" data-words>Your data <strong>stays yours</strong></h2>
-              <p class="slide__body" data-in style="--d: 0.5s">Run Logven on your own servers or in our European cloud. It uses small, private AI models, so your data never leaves your control.</p>
+              <p class="slide__body" data-in style="--d: 0.5s">Run Logven on your own servers or in our European cloud. It uses small, private models, so your data never leaves your control.</p>
               <dl class="d-ledger">
                 {%- for row in [
                   "Where it runs|Your servers, or our European cloud",
-                  "AI models|Small and private",
-                  "Automations|Plain code, same answer every time",
+                  "Models|Small and private",
+                  "Automations|Plain code that gives the same answer every time",
                   "Every number|Traced back to its source"
                 ] %}{% set r = row | split(pat="|") %}
                 <div data-in style="--d: {{ 0.8 + loop.index0 * 0.12 }}s"><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>
