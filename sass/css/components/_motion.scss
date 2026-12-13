@@ -16,13 +16,21 @@
 }
 
 /* The title's selection sweeps in from the left once its section is in view. */
+/* One slow, even sweep; a second keyword in the same title follows once the first is done, its
+   caret coming in as its sweep ends. */
 .js-reveal :is(.block__title, .cta__title) strong {
+  --sweep: 300ms;
   background-size: 0% 100%;
-  transition: background-size 550ms var(--ease) 250ms;
+  transition: background-size 900ms cubic-bezier(0.65, 0, 0.35, 1) var(--sweep);
+
+  &::after {
+    opacity: 0;
+    transition: opacity 350ms var(--ease) calc(var(--sweep) + 800ms);
+  }
 }
 
-.js-reveal :is(.block__title, .cta__title) strong::after {
-  opacity: 0;
+.js-reveal :is(.block__title, .cta__title) strong:nth-of-type(2) {
+  --sweep: 1100ms;
 }
 
 .js-reveal section.is-in :is(.block__title, .cta__title) strong,
