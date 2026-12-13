@@ -98,7 +98,9 @@
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/boards.md') }}">Boards</a>.</b> Charts and numbers from your sheets, built from one sentence.</p>
             </div>
             {% set tile = section.extra.board %}
-            {% include "partials/art/retail.html" %}
+            <div class="tile__shot tile__shot--art">
+              {% include "partials/art/retail.html" %}
+            </div>
           </article>
           <article id="runs" class="tile" data-reveal>
             <div class="tile__copy">
@@ -106,7 +108,9 @@
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/runs.md') }}">Runs</a>.</b> Every run shows what went in and what came out, step by step.</p>
             </div>
             {% set tile = section.extra.run %}
-            {% include "partials/art/retail.html" %}
+            <div class="tile__shot tile__shot--art">
+              {% include "partials/art/retail.html" %}
+            </div>
           </article>
         </div>
       </div>
