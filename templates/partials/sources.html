@@ -26,7 +26,7 @@
           "HHU-48329|Izmir Cotton Mills|Izmir|5 Jan|929|At port|warn",
           "HHU-48336|Baltic Timber Works|Klaipėda|7 Jan|1,066|Booked|mute"
         ] %}
-        {%- set c = row | split(pat="|") %}<span class="is-key">{{ c[0] }}</span><span>{{ c[1] }}</span><span>{{ c[2] }}</span><span>{{ c[3] }}</span><span class="is-num">{{ c[4] }}</span><span><em class="badge badge--{{ c[6] }}">{{ c[5] }}</em></span>
+        {%- set c = row | split(pat="|") %}<span class="is-key">{{ c[0] }}</span><span>{{ c[1] }}</span><span>{{ c[2] }}</span><span>{{ c[3] }}</span><span class="is-num">{{ c[4] }}</span><span class="sheet__enum badge--{{ c[6] }}">{{ c[5] }}</span>
         {%- endfor %}
       </div>
     </div>

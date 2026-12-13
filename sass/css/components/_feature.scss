@@ -70,18 +70,28 @@
   position: relative;
   flex: 1;
   min-height: 16rem;
+}
 
-  /* The lens: the sides and the bottom blur softly as they fade. */
+/* Limit backdrop sampling to the two narrow edges of each drawing. */
+.feature__art,
+.chapter__art {
+  &::before,
   &::after {
     content: "";
     position: absolute;
-    inset: 0;
+    inset-block: 0;
+    width: 14%;
     z-index: 1;
     backdrop-filter: blur(1.5px);
     -webkit-backdrop-filter: blur(1.5px);
-    mask-image: linear-gradient(to right, #000, transparent 18%, transparent 82%, #000);
-    -webkit-mask-image: linear-gradient(to right, #000, transparent 18%, transparent 82%, #000);
+    mask-image: linear-gradient(to right, var(--ink), transparent);
     pointer-events: none;
+  }
+
+  &::before { left: 0; }
+  &::after {
+    right: 0;
+    mask-image: linear-gradient(to left, var(--ink), transparent);
   }
 }
 
@@ -127,10 +137,6 @@
   --zoom: 1.3;
 }
 
-.chapter .feature__stage--tidy {
-  --anchor: 46%;
-}
-
 .feature__stage--lines {
   --stage: 60rem;
 }
@@ -164,4 +170,28 @@
 /* Zoomed in the carousel, the runs drawing is framed from the merge onward. */
 .chapter .feature__stage--runs {
   --anchor: 47%;
+}
+
+/* Draw each vertical callout from its anchor, then bring in its label. */
+@media (prefers-reduced-motion: no-preference) {
+  .feature__stage { --callout-ease: cubic-bezier(0.68, 0.02, 0.76, 0.4); }
+  .callout-tick {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    transition: transform 760ms var(--callout-ease);
+  }
+
+  .callout-tick--down { transform-origin: top; }
+
+  .feature__stage :is(.flow__mark, .tidy__mark[data-side], .lines__mark:not(.lines__mark--mid)) {
+    transition: opacity 380ms var(--ease) 490ms;
+  }
+
+  .callouts-pending {
+    .callout-tick { transform: scaleY(0); transition: none; }
+    .feature__stage :is(.flow__mark, .tidy__mark[data-side], .lines__mark:not(.lines__mark--mid)) {
+      opacity: 0;
+      transition: none;
+    }
+  }
 }

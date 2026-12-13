@@ -89,7 +89,20 @@
   }
 
   .is-num { justify-content: flex-end; font-variant-numeric: tabular-nums; }
-  .badge { font-size: 0.92em; padding-block: 0.15em; }
+
+  /* The app uses an 8px dot and a 6px gap at 13px cell text. */
+  .sheet__enum {
+    gap: 0.46em;
+
+    &::before {
+      content: "";
+      flex: none;
+      width: 0.615em;
+      height: 0.615em;
+      border-radius: 50%;
+      background: var(--status-tone, var(--app-gray));
+    }
+  }
 }
 
 /* The app's data table: faint medium headers, hairline rows, ink keys. */
@@ -143,14 +156,14 @@
     width: 0.45em;
     height: 0.45em;
     border-radius: 50%;
-    background: var(--faint);
+    background: var(--status-tone, var(--faint));
   }
 }
 
-.badge--ok::before { background: var(--tone-ok); }
-.badge--info::before { background: var(--tone-info); }
-.badge--warn::before { background: var(--tone-warn); }
-.badge--bad::before { background: var(--tone-bad); }
+.badge--ok { --status-tone: var(--tone-ok); }
+.badge--info { --status-tone: var(--tone-info); }
+.badge--warn { --status-tone: var(--tone-warn); }
+.badge--bad { --status-tone: var(--tone-bad); }
 
 /* The app's tab track. */
 .mock__tabs {
@@ -213,7 +226,7 @@
 .paper .paper__text + .paper__text { margin-top: 0.8em; }
 
 /* The terminal enters from the tile's top left, running off both edges with its bottom-right corner
-   whole, no fade or blur; the sentence sits below it on the right. */
+   whole. The lens softens only the cropped edges. */
 .tile--flip {
   flex-direction: column-reverse;
 

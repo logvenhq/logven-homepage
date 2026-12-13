@@ -92,12 +92,14 @@
 /* Pieces that only fade at the bottom only blur there. */
 .tile__shot--plan::after,
 .tile__shot--sheet::after {
-  mask-image: linear-gradient(to bottom, transparent 65%, #000);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 65%, #000);
+  top: 65%;
+  mask-image: linear-gradient(to bottom, transparent, #000);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000);
 }
 
 .tile__shot--term::after {
-  display: none;
+  mask-image: linear-gradient(to left, transparent 86%, var(--term)), linear-gradient(to top, transparent 75%, var(--term));
+  -webkit-mask-image: linear-gradient(to left, transparent 86%, var(--term)), linear-gradient(to top, transparent 75%, var(--term));
 }
 
 .tile__shot--sheet img {
@@ -165,7 +167,7 @@
   }
 }
 
-/* Notes carry the site's grey glyphs; the private trio is text only. */
+/* Notes and the privacy section share the grey glyphs. */
 .note__icon {
   width: 1.25rem;
   height: 1.25rem;
@@ -179,16 +181,14 @@
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
-.trio__card {
+.trio__item {
   display: grid;
   justify-items: center;
-  align-content: center;
-  padding: clamp(2rem, 3.5vw, 3rem) 1.5rem;
-  border-radius: var(--radius-card);
-  background: var(--card);
+  align-content: start;
   text-align: center;
 
   .icon-grey {
+    opacity: 0.62;
     width: 1.5rem;
     height: 1.5rem;
     margin-bottom: 0.9rem;
@@ -214,5 +214,6 @@
 @media (max-width: 720px) {
   .trio {
     grid-template-columns: 1fr;
+    row-gap: 2rem;
   }
 }

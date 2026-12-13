@@ -6,8 +6,8 @@ date = 2026-11-10
 [extra]
 cover = "code"
 cover_width = 1536
-cover_height = 1024
-cover_alt = "A laptop switched off on a wooden side table by an armchair, a glass of iced tea and a phone beside it"
+cover_height = 962
+cover_alt = "A BASIC program with the multiplication table it produces"
 cover_position = "50% 50%"
 +++
 

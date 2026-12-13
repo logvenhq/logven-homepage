@@ -88,6 +88,8 @@
   --inset: clamp(1.25rem, 4.4vw, 5rem);
   --gap: clamp(1rem, 2vw, 2rem);
   --header-height: 44px;
+  --hero-pad: clamp(20px, 3vw, 3rem);
+  --hero-width: min(1440px, 100vw - 2 * var(--hero-pad));
 
   /* One centred column. */
   --col: min(84rem, 100vw - 6rem);

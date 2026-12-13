@@ -10,7 +10,7 @@
 {%- set journal = get_section(path="journal/_index.md") -%}
 {%- set icons = get_url(path="images/icons") ~ "/" -%}
 {%- set here = current_path | default(value="") -%}
-<header class="gnav" data-head>
+<header class="gnav{% if here == "/" %} is-wide{% endif %}" data-head>
   <div class="gnav__curtain" data-curtain></div>
   <div class="gnav__bg" aria-hidden="true"></div>
   <div class="gnav__sheet" aria-hidden="true"></div>

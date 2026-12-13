@@ -1,34 +1,11 @@
-/* Hero and footer, from logven-site: the upside-down keyboard photo and a washed footer panel in
-   the column. The header lives in _head.scss. Every rule is scoped to its root class. */
-
-/* Hero: the keyboard photo turned upside down, so the arms come in from the top. */
-
 .s-hero {
-  /* The site's hero, at the site's own 800px width, inside the wider page column. */
-  width: min(800px, var(--col));
-  /* Exactly the first screen: the photo takes whatever height the copy leaves. */
   display: flex;
   flex-direction: column;
-  height: 100svh;
-  min-height: 600px;
-  /* Lifts the copy off the fold; the photo gives up the empty desk under the keyboard. */
-  padding-bottom: 10svh;
   text-align: center;
 }
 
-.s-hero__img {
-  flex: 1 1 0;
-  width: 100%;
-  min-height: 0;
-  object-fit: cover;
-  /* Flipped so the hands reach down from the top; crops away the empty desk first. */
-  object-position: 50% 100%;
-  rotate: 180deg;
-  margin-bottom: 1.5rem;
-  /* The photo's backdrop is a touch off-white: fade its sides and lower edge into the page. */
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
-    linear-gradient(to top, #000 70%, transparent);
-  mask-composite: intersect;
+.s-hero--page {
+  max-width: 800px;
 }
 
 .s-hero__title {
@@ -51,35 +28,68 @@
   text-wrap: balance;
 }
 
-/* Phones: the hero is exactly the first screen, buttons included. The photo is drawn larger than
-   the screen and runs off the right edge, so you see the hands up close; it takes whatever height
-   the copy leaves and crops the empty desk first. */
-@media (max-width: 720px) {
-  .s-hero {
-    width: 100vw;
-    height: 100svh;
-    min-height: 560px;
-    padding: 0 calc((100vw - var(--col)) / 2) 8svh;
-    overflow-x: clip;
-  }
-
-  .s-hero__img {
-    width: 165vw;
-    max-width: none;
-    margin: 0 0 1.5rem calc((var(--col) - 100vw) / 2);
-    /* Drops the photo up to 20vw so the keyboard sits just above the title, but never further than
-       the photo overflows its box (100%), so no gap opens at the top. */
-    object-position: 50% max(-20vw, 100%);
-    /* Off the right edge already, so only the lower edge melts into the page. */
-    mask-image: linear-gradient(to top, #000 88%, transparent);
-    -webkit-mask-image: linear-gradient(to top, #000 88%, transparent);
-  }
-}
-
 .s-hero .actions {
   justify-content: center;
   gap: 0.5rem;
   margin-top: 2rem;
+}
+
+.s-hero--home {
+  padding-top: calc(var(--header-height) + 6px + clamp(2.5rem, 6svh, 4.5rem));
+
+  .s-hero__title {
+    font-size: clamp(24px, 2.2vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .s-hero__body {
+    max-width: 48ch;
+    margin-top: 10px;
+    line-height: 1.45;
+  }
+
+  .actions { margin-top: 20px; }
+}
+
+/* Let the capture extend evenly past the text column, up to its native 2x size. */
+.s-hero__preview {
+  align-self: center;
+  width: calc(var(--hero-width) + 2 * var(--hero-pad));
+  padding: 3rem var(--hero-pad) 0;
+  margin-top: calc(6px + clamp(0rem, 5svh - 3rem, 1rem));
+  mask-image: linear-gradient(to bottom, var(--ink) 70%, transparent 98%);
+}
+
+.s-hero__window {
+  position: relative;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-window);
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 72% 0 0;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    mask-image: linear-gradient(to bottom, transparent, var(--ink));
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .s-hero__preview {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .s-hero__window { min-width: 960px; }
 }
 
 /* The site's small app buttons: the hero's and the header's. */

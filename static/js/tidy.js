@@ -147,7 +147,7 @@
       // starts from the ring's edge rather than its centre.
       const end = Y(to);
       const start = name === "flagged" ? y + Math.sign(end - y) * 4.5 : y;
-      el("path", { d: `M${x} ${start}L${x} ${end}`, class: "tidy__tick" }, ticks);
+      el("path", { d: `M${x} ${start}L${x} ${end}`, class: end < y ? "tidy__tick callout-tick" : "tidy__tick callout-tick callout-tick--down" }, ticks);
       if (name !== "flagged") el("circle", { cx: x, cy: y, r: 2.5, class: "tidy__anchor" }, ticks);
       const above = end < y;
       mark.style.left = `${x}px`;

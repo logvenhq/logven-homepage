@@ -4,10 +4,21 @@
   const root = document.documentElement;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // At the top of the page the header is clear; once the page scrolls it frosts.
-  const mark = () => root.classList.toggle("is-scrolled", window.scrollY > 4);
-  window.addEventListener("scroll", mark, { passive: true });
-  mark();
+  // Wheel ticks can each fire scrollend. Restore the lens only after a quiet gap.
+  let lensTimer;
+  const restoreLens = () => {
+    root.classList.remove("is-scrolling");
+    lensTimer = null;
+  };
+  document.addEventListener("scroll", () => {
+    if (!lensTimer) root.classList.add("is-scrolling");
+    clearTimeout(lensTimer);
+    lensTimer = setTimeout(restoreLens, 140);
+  }, { passive: true });
+
+  // Start narrow screens on the dashboard, with both sidebars a swipe away.
+  const preview = document.querySelector(".s-hero__preview");
+  if (preview) preview.scrollLeft = (preview.scrollWidth - preview.clientWidth) / 2;
 
   // Hero: the title's words fade in one after another.
   const title = document.querySelector("[data-words]");
@@ -37,6 +48,15 @@
   // screen, and a menu opens as its own screen with a back button.
   const head = document.querySelector("[data-head]");
   if (head) {
+    // Switch columns as the top of the viewport reaches the window’s fade.
+    const hero = document.querySelector(".s-hero--home");
+    if (hero && "IntersectionObserver" in window) {
+      const headerWidth = new IntersectionObserver(([entry]) => {
+        head.classList.toggle("is-wide", entry.isIntersecting);
+      }, { rootMargin: "-220px 0px 0px" });
+      headerWidth.observe(hero);
+    }
+
     const triggers = [...head.querySelectorAll("[data-menu]")];
     const flies = [...head.querySelectorAll("[data-fly]")];
     const burger = head.querySelector("[data-burger]");
@@ -44,7 +64,6 @@
     const hover = window.matchMedia("(hover: hover)");
     let current = null;
     let timer;
-    let settle;
 
     flies.forEach((fly) => fly.querySelectorAll(".gnav__head, .gnav__card, .gnav__soon, .gnav__more").forEach((el, i) => el.style.setProperty("--i", i)));
     head.querySelectorAll(".gnav__link").forEach((el, i) => el.style.setProperty("--i", i));
@@ -58,32 +77,25 @@
       clearTimeout(timer);
       const fly = flies.find((f) => f.dataset.fly === trigger.dataset.menu);
       if (fly === current) return;
-      const swap = current && !phone.matches && !still;
-      flies.forEach((f) => f.classList.remove("is-enter-left", "is-enter-right", "is-exit-left", "is-exit-right"));
-      if (swap) {
-        // Like attio.com: moving right, the new menu enters from the right and the old exits left.
-        const right = flies.indexOf(fly) > flies.indexOf(current);
-        current.classList.add(right ? "is-exit-left" : "is-exit-right");
-        fly.classList.add(right ? "is-enter-right" : "is-enter-left");
-        head.classList.add("is-swapping");
-      }
-      flies.forEach((f) => f.classList.toggle("is-active", f === fly));
+      head.classList.toggle("is-swapping", !!current && !phone.matches && !still);
+      flies.forEach((f) => {
+        f.classList.remove("is-closing");
+        f.classList.toggle("is-active", f === fly);
+        f.inert = f !== fly;
+      });
       triggers.forEach((t) => t.setAttribute("aria-expanded", String(t === trigger)));
       head.style.setProperty("--fly-n", phone.matches ? 0 : fly.offsetHeight);
       head.classList.add("is-open");
       current = fly;
-      clearTimeout(settle);
-      // The old menu keeps its exit state (faded out) until the next change.
-      settle = setTimeout(() => {
-        head.classList.remove("is-swapping");
-        fly.classList.remove("is-enter-left", "is-enter-right");
-      }, 240);
     };
 
     const hide = () => {
       clearTimeout(timer);
-      flies.forEach((f) => f.classList.remove("is-enter-left", "is-enter-right", "is-exit-left", "is-exit-right"));
-      flies.forEach((f) => f.classList.remove("is-active"));
+      if (!current) return;
+      current.classList.toggle("is-closing", !phone.matches);
+      current.classList.remove("is-active");
+      current.inert = true;
+      head.classList.remove("is-swapping");
       triggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
       head.style.setProperty("--fly-n", 0);
       head.classList.remove("is-open");
@@ -101,7 +113,8 @@
       t.addEventListener("pointerenter", () => {
         if (!hover.matches || phone.matches) return;
         clearTimeout(timer);
-        timer = setTimeout(() => show(t), current ? 0 : 120);
+        if (current || still) show(t);
+        else timer = setTimeout(() => show(t), 100);
       });
       t.addEventListener("click", (e) => {
         e.preventDefault();
@@ -124,7 +137,7 @@
     head.addEventListener("pointerleave", () => {
       if (!hover.matches || phone.matches) return;
       clearTimeout(timer);
-      timer = setTimeout(hide, 120);
+      timer = setTimeout(hide, still ? 0 : 60);
     });
     head.addEventListener("pointerenter", () => current && clearTimeout(timer));
     // The curtain is part of the header, so reaching it counts as leaving.
@@ -133,9 +146,9 @@
     curtain.addEventListener("pointerenter", () => {
       if (!hover.matches || phone.matches) return;
       clearTimeout(timer);
-      timer = setTimeout(hide, 120);
+      timer = setTimeout(hide, still ? 0 : 60);
     });
-    head.querySelectorAll(".gnav__bar, .gnav__fly").forEach((el) => el.addEventListener("pointerenter", () => current && !el.contains(document.activeElement) && clearTimeout(timer)));
+    head.querySelectorAll(".gnav__bar, .gnav__fly").forEach((el) => el.addEventListener("pointerenter", () => current && clearTimeout(timer)));
     head.querySelectorAll("[data-back]").forEach((b) =>
       b.addEventListener("click", () => {
         const t = triggers.find((t) => t.getAttribute("aria-expanded") === "true");
@@ -219,8 +232,20 @@
     sections.forEach((el) => io.observe(el));
   }
 
-
-
+  // Observe the visible crop, since the drawings extend beyond their cards.
+  if (!still && "IntersectionObserver" in window) {
+    const callouts = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < 0.2) continue;
+        entry.target.classList.remove("callouts-pending");
+        callouts.unobserve(entry.target);
+      }
+    }, { threshold: 0.2 });
+    document.querySelectorAll(".feature__art, .chapter__art").forEach((art) => {
+      art.classList.add("callouts-pending");
+      callouts.observe(art);
+    });
+  }
 
   // Carousels: the beliefs strip and the roadmap page one card at a time.
   document.querySelectorAll("[data-carousel]").forEach((box) => {

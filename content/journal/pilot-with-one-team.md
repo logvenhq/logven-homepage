@@ -5,9 +5,9 @@ date = 2026-10-13
 
 [extra]
 cover = "team"
-cover_width = 1536
-cover_height = 1024
-cover_alt = "A drawing of a sprout in a blue wire pot, with three small sprouts beside it"
+cover_width = 1448
+cover_height = 1086
+cover_alt = "Two hands typing on a white keyboard"
 cover_position = "50% 50%"
 +++
 

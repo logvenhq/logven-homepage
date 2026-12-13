@@ -5,10 +5,21 @@
    two-line button that opens every link full screen. */
 
 .gnav {
+  --nav-width: var(--col);
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
   height: var(--header-height);
+}
+
+@media (min-width: 1001px) {
+  .gnav.is-wide { --nav-width: var(--hero-width); }
+
+  .gnav__bar { transition: width 560ms var(--ease); }
+
+  .gnav__inner {
+    transition: width 560ms var(--ease), margin-left 560ms var(--ease);
+  }
 }
 
 /* The bar's frosted backdrop. */
@@ -44,41 +55,12 @@
   background: var(--nav-solid);
   transform: scaleY(var(--fly-n, 0));
   transform-origin: 50% 0;
-  transition: transform 380ms var(--ease);
+  transition: transform 240ms var(--ease-nav);
   will-change: transform;
 }
 
 .gnav:not(.is-open) .gnav__sheet {
-  transition: transform 320ms var(--ease-nav);
-}
-
-/* At the top of the page, with nothing open, the bar is clear: only the original header's soft
-   blur band, fading to nothing over the hero's photo. */
-.gnav::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: 5rem;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  mask-image: linear-gradient(to bottom, #000, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 320ms var(--ease-nav);
-}
-
-html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
-  &::before {
-    opacity: 1;
-  }
-
-  .gnav__bg {
-    background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
+  transition: transform 240ms var(--ease-nav) 120ms;
 }
 
 /* The page behind an open flyout blurs under a pale veil. */
@@ -91,7 +73,7 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   opacity: 0;
-  transition: opacity 320ms var(--ease-nav) 80ms, visibility 320ms steps(1) 80ms;
+  transition: opacity 240ms var(--ease-nav) 120ms, visibility 0s linear 360ms;
 }
 
 .gnav.is-open .gnav__curtain {
@@ -104,7 +86,7 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
   display: flex;
   align-items: center;
   gap: 4px;
-  width: var(--col);
+  width: var(--nav-width);
   height: var(--header-height);
   margin-inline: auto;
 }
@@ -195,7 +177,7 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
 }
 
 .gnav__fly {
-  transition: visibility 0s linear 380ms;
+  transition: visibility 0s linear 240ms;
 }
 
 .gnav__fly.is-active {
@@ -206,8 +188,8 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
 .gnav__inner {
   display: flex;
   gap: 8px;
-  width: calc(var(--col) + 8px);
-  margin-left: calc((100% - var(--col)) / 2 - 8px);
+  width: calc(var(--nav-width) + 8px);
+  margin-left: calc((100% - var(--nav-width)) / 2 - 8px);
   padding: 28px 0 44px;
 }
 
@@ -330,8 +312,8 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
 .gnav__soon,
 .gnav__more {
   opacity: 0;
-  transform: translateY(-6px);
-  transition: opacity 160ms var(--ease-nav), transform 160ms var(--ease-nav), background-color 150ms ease, color 150ms ease;
+  transform: translateY(-4px);
+  transition: opacity 240ms ease, transform 240ms ease, background-color 150ms ease, color 150ms ease;
 }
 
 .gnav__fly.is-active :is(.gnav__head, .gnav__card, .gnav__soon, .gnav__more) {
@@ -344,7 +326,7 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
 /* The Coming soon box fades with its lines, so its grey card never outlasts them. */
 .gnav__aside {
   opacity: 0;
-  transition: opacity 160ms var(--ease-nav);
+  transition: opacity 240ms ease;
 }
 
 .gnav__fly.is-active .gnav__aside {
@@ -359,50 +341,32 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
   transition: background-color 150ms ease, color 150ms ease;
 }
 
-/* Moving from one menu to another, like attio.com: the old content slides 200px out to one side
-   and blurs away while the new one slides in from the other, sharpening, in 200ms; the backdrop
-   resizes in 150ms on the same in-out curve. The lines don't stagger during a swap. */
-.gnav.is-swapping {
-  :is(.gnav__head, .gnav__card, .gnav__soon, .gnav__more) {
-    opacity: 1;
-    transform: none;
-    transition: background-color 150ms ease, color 150ms ease;
+/* Park the two menus on opposite sides. Transitions reverse from the current
+   frame when the pointer changes direction during a swap. */
+@media (min-width: 834px) {
+  .gnav__fly:not(.is-active) { pointer-events: none; }
+
+  .gnav__fly:not(.is-active, .is-closing) .gnav__inner {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateX(var(--offset, 200px));
   }
 
-  .gnav__aside {
-    opacity: 1;
-    transition: none;
+  .gnav__fly[data-fly="product"] { --offset: -200px; }
+
+  .gnav.is-swapping {
+    .gnav__inner {
+      transition: transform 200ms var(--ease-swap), opacity 200ms var(--ease-swap), filter 200ms var(--ease-swap), width 560ms var(--ease), margin-left 560ms var(--ease);
+    }
+
+    .gnav__sheet { transition: transform 150ms var(--ease-swap); }
+
+    .gnav__fly :is(.gnav__head, .gnav__card, .gnav__soon, .gnav__more, .gnav__aside) {
+      opacity: 1;
+      transform: none;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
   }
-
-  .gnav__sheet {
-    transition: transform 150ms var(--ease-swap);
-  }
-}
-
-.gnav__fly:is(.is-exit-left, .is-exit-right) {
-  visibility: visible;
-  pointer-events: none;
-}
-
-.gnav__fly.is-enter-right .gnav__inner { animation: gnav-enter-right 200ms var(--ease-swap) both; }
-.gnav__fly.is-enter-left .gnav__inner { animation: gnav-enter-left 200ms var(--ease-swap) both; }
-.gnav__fly.is-exit-left .gnav__inner { animation: gnav-exit-left 200ms var(--ease-swap) both; }
-.gnav__fly.is-exit-right .gnav__inner { animation: gnav-exit-right 200ms var(--ease-swap) both; }
-
-@keyframes gnav-enter-right {
-  from { opacity: 0; filter: blur(8px); transform: translateX(200px); }
-}
-
-@keyframes gnav-enter-left {
-  from { opacity: 0; filter: blur(8px); transform: translateX(-200px); }
-}
-
-@keyframes gnav-exit-left {
-  to { opacity: 0; filter: blur(8px); transform: translateX(-200px); }
-}
-
-@keyframes gnav-exit-right {
-  to { opacity: 0; filter: blur(8px); transform: translateX(200px); }
 }
 
 .gnav__back,

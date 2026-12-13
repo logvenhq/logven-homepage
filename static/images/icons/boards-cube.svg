@@ -2,15 +2,11 @@
   <defs>
     <clipPath id="boards-clip"><path d="M4 2.15L10 2.15Q12.1 2.15 12.1 4.25L12.1 7.3Q12.1 8.4 11 8.4L3 8.4Q1.9 8.4 1.9 7.3L1.9 4.25Q1.9 2.15 4 2.15Z"></path><path d="M6.9 0.9L7.1 0.9Q8.1 0.9 8.1 1.9L8.1 2.3Q8.1 2.7 7.7 2.7L6.3 2.7Q5.9 2.7 5.9 2.3L5.9 1.9Q5.9 0.9 6.9 0.9Z"></path><path d="M1.8 7.95L12.2 7.95Q13 7.95 13 8.75L13 8.75Q13 9.55 12.2 9.55L1.8 9.55Q1 9.55 1 8.75L1 8.75Q1 7.95 1.8 7.95Z"></path><path d="M6.22 9L6.22 12.2A0.78 0.78 0 0 0 7.78 12.2L7.78 9A0.78 0.78 0 0 0 6.22 9Z"></path><path d="M4.09 8.62L1.54 11.82A0.78 0.78 0 0 0 2.76 12.78L5.31 9.58A0.78 0.78 0 0 0 4.09 8.62Z"></path><path d="M8.69 9.58L11.24 12.78A0.78 0.78 0 0 0 12.46 11.82L9.91 8.62A0.78 0.78 0 0 0 8.69 9.58Z"></path></clipPath>
     <filter id="boards-blur" x="-6" y="-6" width="26" height="26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.6"></feGaussianBlur></filter>
-    <filter id="boards-soft" x="-6" y="-6" width="26" height="26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="0.8"></feGaussianBlur></filter>
   </defs>
   <g clip-path="url(#boards-clip)">
-    <rect width="14" height="14" fill="#E4794E"></rect>
+    <rect width="14" height="14" fill="#F16D4C"></rect>
     <g filter="url(#boards-blur)">
-      <ellipse cx="3.4" cy="2.8" rx="4" ry="3" fill="#F7B06A"></ellipse><ellipse cx="11.6" cy="3.4" rx="3" ry="2.6" fill="#F09458"></ellipse><ellipse cx="11.4" cy="11.8" rx="3.6" ry="3" fill="#CA5747"></ellipse><ellipse cx="2.6" cy="11.4" rx="3" ry="2.6" fill="#D96A51"></ellipse><ellipse cx="7.2" cy="6.6" rx="2.4" ry="2" fill="#F09458"></ellipse>
+      <ellipse cx="3.2" cy="2.6" rx="4" ry="3" fill="#FFC77A"></ellipse><ellipse cx="11.6" cy="3.2" rx="3.2" ry="2.8" fill="#FF7F5C"></ellipse><ellipse cx="11.4" cy="11.8" rx="3.8" ry="3.2" fill="#C93A5C"></ellipse><ellipse cx="2.6" cy="11.4" rx="3.2" ry="2.8" fill="#EE6A3E"></ellipse><ellipse cx="7.2" cy="6.6" rx="2.4" ry="2" fill="#FF9655"></ellipse>
     </g>
-    <path fill="#7A3525" fill-opacity="0.2" d="M-1 7.95L15 7.95L15 15L-1 15Z"></path>
-    <path fill="#FFFFFF" fill-opacity="0.28" d="M-1 7.95L15 7.95L15 8.6L-1 8.6Z"></path>
-    <g filter="url(#boards-soft)"><ellipse cx="4.6" cy="4" rx="2.2" ry="0.85" fill="#FFFFFF" fill-opacity="0.5" transform="rotate(-18 4.6 4)"></ellipse></g>
   </g>
 </svg>

@@ -35,3 +35,10 @@
     transform: none;
   }
 }
+
+/* Keep the static masks while the page moves. */
+.is-scrolling :is(.feature__art, .chapter__art)::before,
+.is-scrolling :is(.feature__art, .chapter__art, .tile__shot, .lake-map__window, .faq__shot, .s-hero__window)::after {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

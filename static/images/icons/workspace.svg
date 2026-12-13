@@ -1,25 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0.24 0.24 13.52 13.52" overflow="visible" id="Workspace--Logven" height="14" width="14">
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0.91 0.91 12.17 12.17" overflow="visible" id="Workspace--Logven" height="14" width="14">
   <defs>
-    <clipPath id="workspace-orange-clip"><path d="M7 0.24L7.08 0.24L7.17 0.26L7.24 0.28L7.32 0.32L12.72 3.33L12.79 3.38L12.86 3.43L12.91 3.5L12.96 3.57L13 3.65L13.03 3.73L13.04 3.81L13.05 3.9V6.63L7 10L0.95 6.63V3.9L0.96 3.81L0.97 3.73L1 3.65L1.04 3.57L1.09 3.5L1.14 3.43L1.21 3.38L1.28 3.33L6.68 0.32L6.76 0.28L6.83 0.26L6.92 0.24H7Z"></path></clipPath>
-    <clipPath id="workspace-purple-clip"><path d="M0.95 6.63L7 10L13.05 6.63V10.09L13.04 10.18L13.03 10.26L13 10.34L12.96 10.42L12.91 10.49L12.86 10.56L12.79 10.61L7.32 13.67L7.24 13.71L7.17 13.73L7.08 13.75H6.92L6.83 13.73L6.76 13.71L6.68 13.67L1.21 10.61L1.14 10.56L1.09 10.49L1.04 10.42L1 10.34L0.97 10.26L0.96 10.18L0.95 10.09V6.63Z"></path></clipPath>
+    <clipPath id="workspace-orange-clip"><path d="M5.89 0.91Q7.00 0.24 8.11 0.91L11.94 3.23Q13.05 3.90 13.05 5.20L13.05 6.63L7.00 10.00L0.95 6.63L0.95 5.20Q0.95 3.90 2.06 3.23Z"></path></clipPath>
+    <clipPath id="workspace-purple-clip"><path d="M0.95 6.63L7.00 10.00L13.05 6.63L13.05 8.79Q13.05 10.09 11.94 10.76L8.11 13.08Q7.00 13.75 5.89 13.08L2.06 10.76Q0.95 10.09 0.95 8.79Z"></path></clipPath>
     <filter id="workspace-gradient-blur" x="-4" y="-4" width="22" height="22" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.5"></feGaussianBlur></filter>
   </defs>
   <g clip-path="url(#workspace-orange-clip)">
-    <rect width="14" height="14" fill="#F9A849"></rect>
+    <rect width="14" height="14" fill="#FEA639"></rect>
     <g filter="url(#workspace-gradient-blur)">
-      <ellipse cx="3" cy="3.5" rx="5" ry="3.5" fill="#FECB86"></ellipse>
-      <ellipse cx="11" cy="7" rx="4.5" ry="3.5" fill="#ED7458"></ellipse>
-      <circle cx="11.5" cy="2.5" r="2.5" fill="#FA964A"></circle>
-      <circle cx="2.5" cy="8" r="2.5" fill="#FDB765"></circle>
+      <ellipse cx="3" cy="3.5" rx="5" ry="3.5" fill="#FFCB84"></ellipse>
+      <ellipse cx="11" cy="7" rx="4.5" ry="3.5" fill="#F76B4B"></ellipse>
+      <circle cx="11.5" cy="2.5" r="2.5" fill="#FD9442"></circle>
+      <circle cx="2.5" cy="8" r="2.5" fill="#FEB763"></circle>
     </g>
   </g>
   <g clip-path="url(#workspace-purple-clip)">
-    <rect width="14" height="14" fill="#8C7AD6"></rect>
+    <rect width="14" height="14" fill="#8D76E1"></rect>
     <g filter="url(#workspace-gradient-blur)">
-      <ellipse cx="3" cy="9.5" rx="4.5" ry="3" fill="#9C8DE2"></ellipse>
-      <ellipse cx="11" cy="11.5" rx="4.5" ry="3.5" fill="#7D69CF"></ellipse>
-      <circle cx="2.5" cy="13" r="2.5" fill="#AB9FEA"></circle>
-      <circle cx="11.5" cy="7.5" r="2.5" fill="#9382DE"></circle>
+      <ellipse cx="3" cy="9.5" rx="4.5" ry="3" fill="#9D8AEC"></ellipse>
+      <ellipse cx="11" cy="11.5" rx="4.5" ry="3.5" fill="#7E64DB"></ellipse>
+      <circle cx="2.5" cy="13" r="2.5" fill="#AB9DF3"></circle>
+      <circle cx="11.5" cy="7.5" r="2.5" fill="#947EE9"></circle>
     </g>
   </g>
 </svg>

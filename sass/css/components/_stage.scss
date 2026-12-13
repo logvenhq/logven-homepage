@@ -25,11 +25,11 @@
   &::after {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: 65% 0 0;
     backdrop-filter: blur(1.5px);
     -webkit-backdrop-filter: blur(1.5px);
-    mask-image: linear-gradient(to bottom, transparent 65%, #000);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 65%, #000);
+    mask-image: linear-gradient(to bottom, transparent, #000);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000);
     pointer-events: none;
   }
 }

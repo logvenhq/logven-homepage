@@ -2,7 +2,6 @@
   <defs>
     <clipPath id="revisions-stack-clip"><path d="M8.44 1.08Q10.36 0.91 11.9 2.07Q13.53 2.54 13.06 4.18Q12.94 7.16 11.47 9.75Q11 11.39 9.36 10.92Q7.44 11.09 5.9 9.93Q4.27 9.46 4.74 7.82Q4.86 4.84 6.33 2.25Q6.8 0.61 8.44 1.08Z"></path></clipPath><clipPath id="revisions-stack-clip2"><path d="M6.12 1.75Q8.07 1.22 9.9 2.08Q11.6 2.23 11.45 3.93Q11.88 6.97 10.92 9.9Q10.78 11.6 9.08 11.45Q7.13 11.98 5.3 11.12Q3.6 10.97 3.75 9.27Q3.32 6.23 4.28 3.3Q4.42 1.6 6.12 1.75Z"></path></clipPath><clipPath id="revisions-stack-clip3"><path d="M3.27 3.36Q5.02 2.27 7.03 2.76Q8.8 2.48 9.09 4.26Q10.34 7.1 10.02 10.18Q10.31 11.96 8.53 12.24Q6.78 13.33 4.77 12.84Q3 13.12 2.71 11.34Q1.46 8.5 1.78 5.42Q1.49 3.64 3.27 3.36Z"></path></clipPath>
     <filter id="revisions-stack-blur" x="-6" y="-6" width="26" height="26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.6"></feGaussianBlur></filter>
-    <filter id="revisions-stack-soft" x="-6" y="-6" width="26" height="26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="0.8"></feGaussianBlur></filter>
   </defs>
   <g clip-path="url(#revisions-stack-clip)">
     <rect width="14" height="14" fill="#A791FA"></rect>
@@ -12,11 +11,10 @@
   <g clip-path="url(#revisions-stack-clip2)">
     <rect width="14" height="14" fill="#A791FA"></rect>
     <g filter="url(#revisions-stack-blur)"><ellipse cx="3.04" cy="2.8" rx="3.96" ry="3.24" fill="#BBC6FF"></ellipse><ellipse cx="11.56" cy="3.64" rx="3.12" ry="2.64" fill="#AEA9FF"></ellipse><ellipse cx="11.2" cy="11.56" rx="3.84" ry="3.24" fill="#936AD1"></ellipse><ellipse cx="2.8" cy="11.44" rx="3.12" ry="2.64" fill="#A17EE5"></ellipse><ellipse cx="7" cy="7.24" rx="2.28" ry="2.04" fill="#A791FA"></ellipse></g>
-    <path fill="#FFFFFF" fill-opacity="0.12" d="M-1 -1L15 -1L15 15L-1 15Z"></path><path fill="#3A2D62" fill-opacity="0.12" d="M10.01 -1L14.99 -1Q15 -1 15 -0.99L15 14.99Q15 15 14.99 15L9.01 15Q9 15 9 14.99L10 -0.99Q10 -1 10.01 -1Z"></path>
+    <path fill="#FFFFFF" fill-opacity="0.12" d="M-1 -1L15 -1L15 15L-1 15Z"></path>
   </g>
   <g clip-path="url(#revisions-stack-clip3)">
     <rect width="14" height="14" fill="#9867E1"></rect>
     <g filter="url(#revisions-stack-blur)"><ellipse cx="3.03" cy="4.08" rx="2.97" ry="2.83" fill="#A79EFF"></ellipse><ellipse cx="9.42" cy="4.81" rx="2.34" ry="2.31" fill="#9E7FF9"></ellipse><ellipse cx="9.15" cy="11.74" rx="2.88" ry="2.83" fill="#843DB5"></ellipse><ellipse cx="2.85" cy="11.63" rx="2.34" ry="2.31" fill="#9254CA"></ellipse><ellipse cx="6" cy="7.96" rx="1.71" ry="1.79" fill="#9867E1"></ellipse></g>
-    <path fill="#FFFFFF" fill-opacity="0.16" d="M-0.99 -1L14.99 -1Q15 -1 15 -0.99L15 4.39Q15 4.4 14.99 4.4L-0.99 5.4Q-1 5.4 -1 5.39L-1 -0.99Q-1 -1 -0.99 -1Z"></path><path fill="#402B5F" fill-opacity="0.18" d="M6.01 -1L14.99 -1Q15 -1 15 -0.99L15 14.99Q15 15 14.99 15L6.81 15Q6.8 15 6.8 14.99L6 -0.99Q6 -1 6.01 -1Z"></path><path fill="#FFFFFF" fill-opacity="0.75" d="M3.55 7.03L8 6.33A0.47 0.47 0 0 0 7.85 5.39L3.4 6.09A0.47 0.47 0 0 0 3.55 7.03Z"></path><path fill="#FFFFFF" fill-opacity="0.75" d="M3.91 9.3L7.07 8.8A0.47 0.47 0 0 0 6.92 7.87L3.76 8.37A0.47 0.47 0 0 0 3.91 9.3Z"></path><g filter="url(#revisions-stack-soft)"><ellipse cx="3.6" cy="4" rx="1.6" ry="0.55" fill="#FFFFFF" fill-opacity="0.55" transform="rotate(-40 3.6 4)"></ellipse></g>
   </g>
 </svg>
