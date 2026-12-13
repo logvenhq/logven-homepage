@@ -1,12 +1,12 @@
-/* One palette, light only. Neutrals follow the Logven app's grey scale. No accent colour: hovers
-   and focus stay grey and ink. Colour comes from the app itself: its captures, its icons, the logo's
-   blue and its palette (--app-*). */
+/* Light palette with the app’s greys and blue primary actions. */
 :root {
   color-scheme: light;
 
+  --button-primary: #0071e3;
+  --button-primary-hover: #0066cc;
+
   /* Text, darkest to lightest. */
   --ink: #1d2027;
-  --ink-hover: #343841;
   --text: #545862;
   --muted: #6b6e78;
   --faint: #9ea3b0;

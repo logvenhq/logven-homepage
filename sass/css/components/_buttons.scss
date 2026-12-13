@@ -17,7 +17,7 @@
   padding: 0 1rem;
   border-radius: var(--radius-ctl);
   color: var(--paper);
-  background: var(--ink);
+  background: var(--button-primary);
   font-size: var(--t-button);
   font-weight: var(--w-button);
   text-decoration: none;
@@ -29,7 +29,7 @@
 }
 
 .button:hover {
-  background: var(--ink-hover);
+  background: var(--button-primary-hover);
 }
 
 .button:active {
