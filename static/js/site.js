@@ -160,6 +160,26 @@
     window.addEventListener("resize", () => !phone.matches && hide());
   }
 
+  // Title underlines: the same three pencil strokes as the CSS, drawn inline so the stroke can draw
+  // itself along its path when its section comes in.
+  const strokes = {
+    a: "M3 7.5C40 5.2 82 4.6 120 5.4S176 7 197 5.6",
+    b: "M2 6.2C35 8 70 7.6 108 6.4S168 4.4 198 6.9",
+    c: "M4 5.8C50 4.4 96 7.6 140 6.6S184 5 194 6.2C199 6.9 198.5 8.6 193 8.9C181 9.3 166 8.8 152 8.9",
+  };
+  if (!still) {
+    document.querySelectorAll(".block__title strong, .cta__title strong").forEach((el) => {
+      const kind = el.matches(".block__title:nth-of-type(odd) strong:first-of-type, .cta__title strong:first-of-type")
+        ? "c"
+        : el.matches("strong:nth-of-type(2)") ? "b" : "a";
+      el.insertAdjacentHTML(
+        "beforeend",
+        `<svg class="scribble" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="${strokes[kind]}" pathLength="1"/></svg>`,
+      );
+      el.classList.add("has-scribble");
+    });
+  }
+
   // Each section fades up as one block as it scrolls in; its title's underline draws in with it.
   const sections = new Set();
   document.querySelectorAll("[data-reveal], .block__title strong, .cta__title strong").forEach((el) => {

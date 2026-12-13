@@ -15,20 +15,40 @@
   transform: none;
 }
 
-/* The underline draws in from the left once its section is in view. */
-.js-reveal section :is(.block__title, .cta__title) strong::after {
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 900ms var(--ease) 250ms;
+/* The underline draws itself like a pen stroke once its section is in view (the inline .scribble
+   from site.js replaces the CSS one). */
+.has-scribble::after {
+  display: none;
 }
 
-.js-reveal section.is-in :is(.block__title, .cta__title) strong::after {
-  clip-path: inset(0 0 0 0);
+.scribble {
+  position: absolute;
+  left: -0.05em;
+  right: -0.1em;
+  bottom: -0.2em;
+  width: calc(100% + 0.15em);
+  height: 0.32em;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: var(--faint);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1100ms cubic-bezier(0.45, 0, 0.25, 1) 300ms;
+  }
+}
+
+section.is-in .scribble path,
+html:not(.js-reveal) .scribble path {
+  stroke-dashoffset: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js-reveal section :is(.block__title, .cta__title) strong::after {
-    clip-path: none;
-  }
 
   html {
     scroll-behavior: auto;
