@@ -341,9 +341,9 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
   transition-delay: calc(80ms + var(--i, 0) * 20ms), calc(80ms + var(--i, 0) * 20ms), 0s, 0s;
 }
 
-/* Moving from one menu to another, as in the old dropdown: the new content slides in from its side
-   (--pos, -1 or 1) while the old slides out the other way and they cross-fade, as the backdrop
-   resizes. .is-prep places the new one without animating. */
+/* Moving from one menu to another, like attio.com: the old content slides 200px out to one side
+   and blurs away while the new one slides in from the other, sharpening, in 200ms; the backdrop
+   resizes in 150ms on the same in-out curve. The lines don't stagger during a swap. */
 .gnav.is-swapping {
   :is(.gnav__head, .gnav__card, .gnav__soon, .gnav__more) {
     opacity: 1;
@@ -351,22 +351,35 @@ html:not(.is-scrolled) .gnav:not(.is-open, .is-menu) {
     transition: background-color 150ms ease, color 150ms ease;
   }
 
-  .gnav__inner {
-    opacity: 0;
-    transform: translateX(calc(var(--pos, 1) * 1.5rem));
-    will-change: transform, opacity;
-    transition: opacity 260ms var(--ease), transform 380ms var(--ease);
-  }
-
-  .gnav__fly.is-active .gnav__inner {
-    opacity: 1;
-    transform: none;
-    transition: opacity 300ms var(--ease) 60ms, transform 380ms var(--ease);
+  .gnav__sheet {
+    transition: transform 150ms var(--ease-swap);
   }
 }
 
-.gnav.is-prep .gnav__inner {
-  transition: none !important;
+.gnav__fly:is(.is-exit-left, .is-exit-right) {
+  visibility: visible;
+  pointer-events: none;
+}
+
+.gnav__fly.is-enter-right .gnav__inner { animation: gnav-enter-right 200ms var(--ease-swap) both; }
+.gnav__fly.is-enter-left .gnav__inner { animation: gnav-enter-left 200ms var(--ease-swap) both; }
+.gnav__fly.is-exit-left .gnav__inner { animation: gnav-exit-left 200ms var(--ease-swap) both; }
+.gnav__fly.is-exit-right .gnav__inner { animation: gnav-exit-right 200ms var(--ease-swap) both; }
+
+@keyframes gnav-enter-right {
+  from { opacity: 0; filter: blur(8px); transform: translateX(200px); }
+}
+
+@keyframes gnav-enter-left {
+  from { opacity: 0; filter: blur(8px); transform: translateX(-200px); }
+}
+
+@keyframes gnav-exit-left {
+  to { opacity: 0; filter: blur(8px); transform: translateX(-200px); }
+}
+
+@keyframes gnav-exit-right {
+  to { opacity: 0; filter: blur(8px); transform: translateX(200px); }
 }
 
 .gnav__back,

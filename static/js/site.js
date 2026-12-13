@@ -59,13 +59,13 @@
       const fly = flies.find((f) => f.dataset.fly === trigger.dataset.menu);
       if (fly === current) return;
       const swap = current && !phone.matches && !still;
+      flies.forEach((f) => f.classList.remove("is-enter-left", "is-enter-right", "is-exit-left", "is-exit-right"));
       if (swap) {
-        // Every menu waits on its side of the new one; the old one slides out to its side.
-        const index = flies.indexOf(fly);
-        flies.forEach((f, i) => f.style.setProperty("--pos", i < index ? -1 : 1));
-        head.classList.add("is-swapping", "is-prep");
-        void fly.offsetWidth;
-        head.classList.remove("is-prep");
+        // Like attio.com: moving right, the new menu enters from the right and the old exits left.
+        const right = flies.indexOf(fly) > flies.indexOf(current);
+        current.classList.add(right ? "is-exit-left" : "is-exit-right");
+        fly.classList.add(right ? "is-enter-right" : "is-enter-left");
+        head.classList.add("is-swapping");
       }
       flies.forEach((f) => f.classList.toggle("is-active", f === fly));
       triggers.forEach((t) => t.setAttribute("aria-expanded", String(t === trigger)));
@@ -73,11 +73,16 @@
       head.classList.add("is-open");
       current = fly;
       clearTimeout(settle);
-      settle = setTimeout(() => head.classList.remove("is-swapping"), 480);
+      // The old menu keeps its exit state (faded out) until the next change.
+      settle = setTimeout(() => {
+        head.classList.remove("is-swapping");
+        fly.classList.remove("is-enter-left", "is-enter-right");
+      }, 240);
     };
 
     const hide = () => {
       clearTimeout(timer);
+      flies.forEach((f) => f.classList.remove("is-enter-left", "is-enter-right", "is-exit-left", "is-exit-right"));
       flies.forEach((f) => f.classList.remove("is-active"));
       triggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
       head.style.setProperty("--fly-n", 0);
