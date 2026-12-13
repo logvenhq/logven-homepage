@@ -259,14 +259,6 @@
   }
 }
 
-/* On wide screens the card takes the columns' height, never more. */
-@media (min-width: 834px) {
-  .gnav__aside {
-    contain: size;
-    overflow: hidden;
-  }
-}
-
 .gnav__soon,
 .gnav__more {
   display: flex;
