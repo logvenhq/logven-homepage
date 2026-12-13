@@ -1,0 +1,85 @@
+/* Chapters: housekeeping, the view from above and the runs as one carousel of large
+   bento cards, paged like the roadmap. Each card has its section's title and words on top and
+   its fineline drawing below, running off the card with a fade and the lens blur
+   (.feature__stage, _feature.scss). */
+
+.chapter-strip__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(var(--col), 58rem);
+  column-gap: clamp(0.75rem, 1.2vw, 1.25rem);
+  margin: 0;
+  padding: 0 calc((100vw - var(--col)) / 2) 1rem;
+  overflow-x: auto;
+  list-style: none;
+  scroll-padding-inline: calc((100vw - var(--col)) / 2);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.chapter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 36rem;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  scroll-snap-align: start;
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+  container-type: inline-size;
+}
+
+.chapter__copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 0.9rem;
+  max-width: 34rem;
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+
+  .block__body {
+    color: var(--muted);
+  }
+}
+
+.chapter__art {
+  position: relative;
+  flex: 1;
+  min-height: 18rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+    mask-image: linear-gradient(to right, #000, transparent 14%, transparent 86%, #000);
+    -webkit-mask-image: linear-gradient(to right, #000, transparent 14%, transparent 86%, #000);
+    pointer-events: none;
+  }
+}
+
+/* The code window follows the carousel. */
+.chapter-strip .code-window {
+  margin-top: calc(clamp(3rem, 6vw, 5rem) - var(--window-pad));
+}
+
+@media (max-width: 720px) {
+  .chapter-strip .carousel-nav {
+    display: none;
+  }
+
+  .chapter-strip__track {
+    grid-auto-columns: 86vw;
+  }
+
+  .chapter {
+    min-height: 32rem;
+  }
+}

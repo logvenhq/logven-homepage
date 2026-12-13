@@ -128,59 +128,43 @@
       </div>
     </section>
 
-    <section id="housekeeping" class="block" aria-labelledby="housekeeping-title">
+    {#- Once the data is in: three stories in one carousel, each a bento card with the section's
+        own words on top and its fineline drawing running off the card below. -#}
+    <section id="running" class="block chapter-strip" aria-labelledby="running-title" data-carousel>
       <div class="container">
-        <div class="grid feature" data-reveal>
-          <div class="feature__copy">
-            <h2 id="housekeeping-title" class="block__title">It <strong>stays tidy</strong> as it <strong>grows</strong></h2>
-            <p class="block__body">Every night Logven checks your data and suggests fixes. Nothing changes until you say yes.</p>
-          </div>
-          <div class="feature__card">
-            <p class="feature__note"><b>One night’s check.</b> A sheet in the wrong place, a list kept twice and an automation nobody uses.</p>
-            <div class="feature__art">
-              <div class="feature__stage feature__stage--tidy">
-                <figure class="tidy" aria-hidden="true" data-tidy>
-                  <svg class="tidy__art" data-tidy-art focusable="false"></svg>
-                  <ul class="tidy__marks" role="list">
-                    <li class="tidy__mark" data-mark="moved">A sheet in the wrong process</li>
-                    <li class="tidy__mark" data-mark="merged">The same list, kept by two teams</li>
-                    <li class="tidy__mark" data-mark="flagged">An automation unused for nine days</li>
-                  </ul>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="grid notes" data-reveal>
-          <div class="note">
-            <img class="note__icon icon-grey" src="{{ get_url(path='images/icons') }}/operation-container.svg" alt="" width="32" height="32">
-            <h3 class="note__name">Everything in its place</h3>
-            <p class="note__text">Logven spots sheets that sit apart from their process and suggests where they belong.</p>
-          </div>
-          <div class="note">
-            <img class="note__icon icon-grey" src="{{ get_url(path='images/icons') }}/sheets-cube.svg" alt="" width="32" height="32">
-            <h3 class="note__name">One copy of everything</h3>
-            <p class="note__text">Two teams keeping the same list? Logven finds both and offers to merge them.</p>
-          </div>
-          <div class="note">
-            <img class="note__icon icon-grey" src="{{ get_url(path='images/icons') }}/trigger-clock.svg" alt="" width="32" height="32">
-            <h3 class="note__name">Nothing forgotten</h3>
-            <p class="note__text">Automations that stopped running and sheets nobody opens get flagged.</p>
-          </div>
-          <div class="note">
-            <img class="note__icon icon-grey" src="{{ get_url(path='images/icons') }}/workers-cube.svg" alt="" width="32" height="32">
-            <h3 class="note__name">Repeated work, spotted</h3>
-            <p class="note__text">Steps your team repeats every week come back as a suggested automation. Approve it and it runs.</p>
+        <div class="soon-strip__top" data-reveal>
+          <h2 id="running-title" class="block__title">Then it <strong>keeps itself running</strong></h2>
+          <div class="carousel-nav">
+            <button class="carousel-nav__btn" type="button" data-prev aria-label="Previous" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+            <button class="carousel-nav__btn" type="button" data-next aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
           </div>
         </div>
       </div>
-    </section>
-
-    <section id="management" class="block" aria-labelledby="management-title">
-      <div class="container grid feature feature--flip" data-reveal>
-        <div class="feature__card">
-          <p class="feature__note"><b>Order to cash, from above.</b> The usual path, its detours and where work waits. Counted by team, never by person.</p>
-          <div class="feature__art">
+      <ul class="chapter-strip__track" data-track role="list" data-reveal>
+        <li id="housekeeping" class="chapter" aria-labelledby="housekeeping-title">
+          <div class="chapter__copy">
+            <h3 id="housekeeping-title" class="block__title">It <strong>stays tidy</strong> as it <strong>grows</strong></h3>
+            <p class="block__body">Every night Logven checks your data and suggests fixes. Nothing changes until you say yes.</p>
+          </div>
+          <div class="chapter__art">
+            <div class="feature__stage feature__stage--tidy">
+              <figure class="tidy" aria-hidden="true" data-tidy>
+                <svg class="tidy__art" data-tidy-art focusable="false"></svg>
+                <ul class="tidy__marks" role="list">
+                  <li class="tidy__mark" data-mark="moved">A sheet in the wrong process</li>
+                  <li class="tidy__mark" data-mark="merged">The same list, kept by two teams</li>
+                  <li class="tidy__mark" data-mark="flagged">An automation unused for nine days</li>
+                </ul>
+              </figure>
+            </div>
+          </div>
+        </li>
+        <li id="management" class="chapter" aria-labelledby="management-title">
+          <div class="chapter__copy">
+            <h3 id="management-title" class="block__title">See the <strong>whole company</strong> from above</h3>
+            <p class="block__body">As teams work, Logven draws how the company really runs. Managers can chart anything and see where work waits, without asking for a report.</p>
+          </div>
+          <div class="chapter__art">
             <div class="feature__stage feature__stage--lines">
             {#- The order-to-cash process seen from above: the usual path as one hairline with its counts,
                 and the detours dashed. -#}
@@ -230,69 +214,58 @@
             </figure>
             </div>
           </div>
-        </div>
-        <div class="feature__copy">
-          <h2 id="management-title" class="block__title">See the <strong>whole company</strong> from above</h2>
-          <p class="block__body">As teams work, Logven draws how the company really runs. Managers can chart anything and see where work waits, without asking for a report.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="automations" class="block" aria-labelledby="automations-title">
-      <div class="container">
-        <div class="grid feature" data-reveal>
-          <div class="feature__copy">
-            <h2 id="automations-title" class="block__title">Your operations, <strong>run like a program</strong></h2>
+        </li>
+        <li id="automations" class="chapter" aria-labelledby="automations-title">
+          <div class="chapter__copy">
+            <h3 id="automations-title" class="block__title">Your operations, <strong>run like a program</strong></h3>
             <p class="block__body">Logven learns how your company works from the work itself, and writes it down as plain code. Nobody has to map a thing. It runs the same way every time, and you can check every step.</p>
           </div>
-          <div class="feature__card">
-            <p class="feature__note"><b>From hand to code.</b> Weeks done by hand, approved once, then run the same way every Monday.</p>
-            <div class="feature__art">
-              <div class="feature__stage feature__stage--lines feature__stage--runs">
-                {#- Hand-done weeks, each a little different, settle into one steady line of runs. -#}
-                <figure class="lines lines--runs" aria-hidden="true">
-                  <svg class="lines__art" viewBox="0 0 1200 300" focusable="false">
-                    <g>
-                      <path class="lines__wire" d="M0 78C110 58 170 128 262 112S388 74 470 150"/>
-                      <path class="lines__wire" d="M0 150C96 182 168 122 270 160S392 192 470 150"/>
-                      <path class="lines__wire" d="M0 226C128 244 190 178 284 206S402 232 470 150"/>
-                      <path class="lines__rule" d="M470 150H1200"/>
-                    </g>
-                    <g>
-                      <path class="lines__rule" d="M262 112V70"/>
-                      <circle class="lines__dot" cx="262" cy="112" r="2.5"/>
-                      <path class="lines__rule" d="M470 150V196"/>
-                      <circle class="lines__dot" cx="470" cy="150" r="2.5"/>
-                      <path class="lines__rule" d="M640 150V112"/>
-                      <circle class="lines__dot" cx="640" cy="150" r="2.5"/>
-                      <path class="lines__rule" d="M800 150V112"/>
-                      <path class="lines__rule" d="M800 150V196"/>
-                      <circle class="lines__dot" cx="800" cy="150" r="2.5"/>
-                      <path class="lines__rule" d="M960 150V112"/>
-                      <circle class="lines__dot" cx="960" cy="150" r="2.5"/>
-                      <circle class="lines__dot" cx="1120" cy="150" r="2.5"/>
-                    </g>
-                  </svg>
-                  <ul class="lines__marks" role="list">
-                    <li class="lines__mark" style="--x: 21.83%; --y: 23.33%">By hand, every Monday</li>
-                    <li class="lines__mark" data-side="below" style="--x: 39.17%; --y: 34.67%">Approved once</li>
-                    <li class="lines__mark" style="--x: 53.33%; --y: 37.33%">Mon 2 Dec</li>
-                    <li class="lines__mark" style="--x: 66.67%; --y: 37.33%">Mon 9 Dec</li>
-                    <li class="lines__mark" style="--x: 80%; --y: 37.33%">Mon 16 Dec</li>
-                    <li class="lines__mark" data-side="below" style="--x: 66.67%; --y: 34.67%">412 rows, each traced to its source</li>
-                  </ul>
-                </figure>
-              </div>
+          <div class="chapter__art">
+            <div class="feature__stage feature__stage--lines feature__stage--runs">
+              {#- Hand-done weeks, each a little different, settle into one steady line of runs. -#}
+              <figure class="lines lines--runs" aria-hidden="true">
+                <svg class="lines__art" viewBox="0 0 1200 300" focusable="false">
+                  <g>
+                    <path class="lines__wire" d="M0 78C110 58 170 128 262 112S388 74 470 150"/>
+                    <path class="lines__wire" d="M0 150C96 182 168 122 270 160S392 192 470 150"/>
+                    <path class="lines__wire" d="M0 226C128 244 190 178 284 206S402 232 470 150"/>
+                    <path class="lines__rule" d="M470 150H1200"/>
+                  </g>
+                  <g>
+                    <path class="lines__rule" d="M262 112V70"/>
+                    <circle class="lines__dot" cx="262" cy="112" r="2.5"/>
+                    <path class="lines__rule" d="M470 150V196"/>
+                    <circle class="lines__dot" cx="470" cy="150" r="2.5"/>
+                    <path class="lines__rule" d="M640 150V112"/>
+                    <circle class="lines__dot" cx="640" cy="150" r="2.5"/>
+                    <path class="lines__rule" d="M800 150V112"/>
+                    <path class="lines__rule" d="M800 150V196"/>
+                    <circle class="lines__dot" cx="800" cy="150" r="2.5"/>
+                    <path class="lines__rule" d="M960 150V112"/>
+                    <circle class="lines__dot" cx="960" cy="150" r="2.5"/>
+                    <circle class="lines__dot" cx="1120" cy="150" r="2.5"/>
+                  </g>
+                </svg>
+                <ul class="lines__marks" role="list">
+                  <li class="lines__mark" style="--x: 21.83%; --y: 23.33%">By hand, every Monday</li>
+                  <li class="lines__mark" data-side="below" style="--x: 39.17%; --y: 34.67%">Approved once</li>
+                  <li class="lines__mark" style="--x: 53.33%; --y: 37.33%">Mon 2 Dec</li>
+                  <li class="lines__mark" style="--x: 66.67%; --y: 37.33%">Mon 9 Dec</li>
+                  <li class="lines__mark" style="--x: 80%; --y: 37.33%">Mon 16 Dec</li>
+                  <li class="lines__mark" data-side="below" style="--x: 66.67%; --y: 34.67%">412 rows, each traced to its source</li>
+                </ul>
+              </figure>
             </div>
           </div>
-        </div>
+        </li>
+      </ul>
+      <div class="container">
         {#- The same work as the app shows it: a worker written down as plain code. -#}
         <figure class="lake-map__window code-window" data-reveal>
           <img src="{{ get_url(path='images/home/app-code.webp', cachebust=true) }}" width="2320" height="1240" loading="lazy" decoding="async" alt="The Store Replenishment worker’s code: a short run function that reads Stock Levels and returns each store’s shortfall.">
         </figure>
       </div>
     </section>
-
 
     <section id="soon" class="block soon-strip" aria-labelledby="soon-title" data-carousel>
       <div class="container">
