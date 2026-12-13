@@ -13,7 +13,7 @@ summary = "Ask about a sheet or plan a new tool in plain words."
 title = "Ask about <strong>the work in front of you</strong>."
 body = "The Assistant can read a sheet, look across a team’s work or propose a new report. You choose what it sees."
 image = "assistant-hero"
-alt = "The Assistant lists the sheets, board and worker in Nordhem’s Supply Chain operation."
+alt = "The Assistant explains which date to use for late orders and lists the Supply Chain records it can see."
 
 [extra.problem]
 art = "assistant"
