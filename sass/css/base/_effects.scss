@@ -4,7 +4,7 @@
   top: 0;
   left: var(--tile-inset);
   border-radius: var(--radius-card) 0 0 0;
-  box-shadow: 0 0 0 1px var(--ring), var(--shadow);
+  box-shadow: var(--shadow);
 }
 
 // Fade the visible crop, independent of the dimensions of the image inside it.
@@ -15,6 +15,7 @@
   mask-composite: intersect;
 
   &--plan,
+  &--page,
   .sources &--sheet {
     mask-image: var(--fade-bottom);
     -webkit-mask-composite: source-over;

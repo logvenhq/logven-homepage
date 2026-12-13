@@ -10,7 +10,7 @@
   min-height: 31rem;
 }
 
-/* The piece: white, one hairline and a soft shadow, entering from the lower right at the copy's
+/* The piece: white with a soft shadow, entering from the lower right at the copy's
    inset and fading into the tile, like the bento's captures. */
 .mock {
   @include tile-window;
@@ -34,12 +34,12 @@
   right: 0;
   width: auto;
   border-radius: 0;
-  box-shadow: 0 -1px 0 var(--ring);
+  box-shadow: none;
 }
 
 .mock.sheet {
   /* The app's sheet grid at compact density: 28px rows at 13px (here scaled down), header in faint
-     ink with each field's type glyph, hairline row and column dividers, nothing else. */
+     ink with each field's type glyph. */
   display: grid;
   grid-template-columns: 1.1fr 1.4fr 1fr 0.8fr 0.7fr 1fr;
   grid-auto-rows: 2.15em;
@@ -53,11 +53,9 @@
     gap: 0.45em;
     padding: 0 0.7em;
     overflow: hidden;
-    border-bottom: 1px solid var(--line);
     color: var(--ink);
   }
 
-  > :not(:nth-child(6n + 1)) { border-left: 1px solid var(--line); }
   > :nth-child(6n + 1) { padding-left: var(--tile-inset); }
 
   b {
@@ -97,7 +95,7 @@
   }
 }
 
-/* The app's data table: faint medium headers, hairline rows, ink keys. */
+/* The app's data table: faint medium headers, ink keys. */
 .mock__table {
   display: grid;
   padding: 0.3em 1.15em 0;
@@ -109,7 +107,6 @@
     align-items: center;
     min-height: 2.75em;
     padding-right: 1.3em;
-    border-bottom: 1px solid var(--line);
   }
 
   > b {
@@ -129,14 +126,13 @@
 
 .mock__table--orders { grid-template-columns: repeat(4, max-content); }
 
-/* The app's outline badge: a pill with a coloured dot. */
+/* Status labels with a coloured dot. */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 0.45em;
   padding: 0.32em 0.65em;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--line);
   color: var(--text);
   font-size: 0.86em;
   font-style: normal;
@@ -186,10 +182,13 @@
   }
 }
 
-/* The PDF: just the page, white on the wallpaper. */
+/* Keep both top corners of the document visible. */
 .mock.paper {
   display: block;
-  width: min(118%, 30rem);
+  left: 50%;
+  translate: -50% 0;
+  width: min(100% - 2 * var(--tile-inset), 30rem);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
   padding: 2.1em 2.3em;
   font-size: 0.95em;
   line-height: 1.55;
@@ -198,8 +197,8 @@
 .paper__from {
   display: flex;
   justify-content: space-between;
-  padding-bottom: 0.9em;
-  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+  gap: 0.25em 0.75em;
 
   b { color: var(--ink); font-weight: 600; }
   span { color: var(--faint); }
@@ -278,7 +277,6 @@
   /* The window runs off the right and the bottom, its table filling it, no fade. */
   .mock {
     width: calc(100% - var(--tile-inset) + 1.75rem);
-    box-shadow: var(--shadow);
     font-size: 12px;
   }
 

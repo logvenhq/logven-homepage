@@ -84,6 +84,7 @@
 }
 
 .tile__shot--plan::after,
+.tile__shot--page::after,
 .sources .tile__shot--sheet::after {
   mask-image: var(--blur-bottom);
 }
