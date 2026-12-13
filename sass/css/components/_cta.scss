@@ -1,4 +1,4 @@
-/* Call to action: dark type on the site’s light wash panel. */
+/* Call to action: dark type on a cool grey card, like the bento tiles. */
 
 .cta-wrap {
   /* The gap below comes from the next section (the blog strip), so both sides of the panel match. */
@@ -12,9 +12,9 @@
   overflow: hidden;
   row-gap: clamp(2rem, 5vw, 4rem);
   padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   color: var(--ink);
-  background: var(--wash);
+  background: var(--card);
 }
 
 .cta .button {

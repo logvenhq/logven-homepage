@@ -12,14 +12,17 @@ The site sells one idea: **centralise your teams' data work.** Each person gets 
 
 ## Interaction design
 
-- The site is flat. The hero's word fade is the only animation: no scroll reveals, parallax or animated graphics elsewhere.
-- Hovers change colour only. Buttons keep their slight press on click; nothing lifts, scales or slides.
-- One soft shadow (`--shadow`), for app captures and the source windows. No borders-plus-shadows, no elevation.
-- Respect reduced motion.
+- The look is Apple and Linear: minimal, light, one with the app. Keep the hero (photo, title, word fade, buttons), the system type scale and the hand-drawn underlines under `<strong>` keywords as they are.
+- Motion is smooth and quiet, on one ease (`--ease`): the hero's word fade, sections that rise into place as they scroll in (`data-reveal`, staggered with `--i`), the stage's window tilting upright (`data-tilt`), the header's menus and the carousels. Nothing bounces, loops or moves on its own.
+- The header is a frosted bar with Product and Resources menus that share one panel; it resizes and slides between panes like attio.com. Without JS the triggers are plain links; on phones a burger opens a sheet.
+- Hovers change colour only. Buttons keep their slight press on click.
+- Respect reduced motion: everything shows at once and nothing animates. The site works without JS.
 
 ## Graphics
 
-- Every section graphic uses one fineline language: 1px grey hairlines (`--shade-strong`), small solid grey dots (`--faint`) and short ticks with small labels. No filled bands, gradients, blurred ribbons or solid black dots.
-- Every colour is a token in `sass/css/base/_tokens.scss`; no hex or rgb literals in components. Graphics are grey only, except the small square in each source window and the store circles in the housekeeping sheet, which carry soft autumn tints (`--tint-*`). No blue accent: hovers turn grey, focus rings are ink, and the only blue is the logo.
-- Header, hero, blog and footer follow logven-site: chip navigation, the upside-down keyboard photo, a two-up blog strip and a washed footer panel, all in one centred column (`--col`). Type is the system font stack at the site's scale (`--t-*`, `--w-*`).
-- App mockups are welcome when they show the real app: capture it from the running app (2x WebP in `static/images/home/`) rather than redrawing it. Compose them Linear-style on white: real windows overlapping, the back ones quieter, edges fading out, the stage bleeding off the page. Use small radii, a barely-there ring instead of dark borders, one soft wide shadow and faint gradients on and around the surfaces. Use the site font only, with no fake window chrome (no macOS dots). Supporting windows, like a spreadsheet or a document, carry data that matches the capture.
+- The fineline drawings (problem, housekeeping, management, automations, source windows) keep one language: 1px grey hairlines (`--shade-strong`), small solid grey dots (`--faint`) and short ticks with small labels.
+- Every colour is a token in `sass/css/base/_tokens.scss`; no hex or rgb literals in components. Colour comes from the app: its captures, its icons, the logo's blue and the stage's wallpaper. The only tints are the cool `--tint-*` (source window squares, the housekeeping store circles) and the Soon badge. No autumn tones.
+- Icons are the app's own coloured icons (`static/images/icons/`, from the Assistant PR), used large like Apple's emoji objects: on bento tiles, notes, roadmap cards and menu items, with a soft drop shadow.
+- Surfaces are cool grey cards (`--card`) with large radii (`--radius-card`), no borders.
+- App mockups always come from the real app, captured at 2x (1440 × 900) into `static/images/home/` as WebP: never redrawn. The stage shows one in a light browser window on `backdrop.webp`, an original wallpaper in the spirit of macOS (not Apple's). Bento tiles and the map show crops that bleed off their tile and fade out, Linear-style.
+- Header, hero, blog and footer stay in one centred column (`--col`). Type is the system font stack at the site's scale (`--t-*`, `--w-*`).

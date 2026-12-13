@@ -82,8 +82,8 @@
     border-radius: 0;
   }
 
-  /* Phones: the window stays large and runs off the right edge, showing the hub and the Assistant's
-     answer is cropped away; the map and stats read at this size. */
+  /* Phones: the window stays large and runs off the right edge, so the hub's stats and map stay
+     readable; the Assistant's answer is cropped away. */
   .stage__window {
     width: 170%;
     border-radius: 0.6rem 0 0 0;
@@ -109,11 +109,11 @@
 }
 
 .lake-map__window {
+  max-width: 68rem;
   margin: 0 auto;
   overflow: hidden;
   border-radius: 0.75rem;
   background: var(--paper);
-  box-shadow: 0 0 0 1px var(--ring), var(--shadow);
   mask-image: linear-gradient(to bottom, #000 55%, transparent), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   mask-composite: intersect;
   -webkit-mask-composite: source-in;
@@ -121,8 +121,6 @@
   img {
     width: 100%;
     height: auto;
-    /* The sidebar is the app's chrome; the map is the point. */
-    margin-left: -2%;
   }
 }
 
