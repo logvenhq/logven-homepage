@@ -53,9 +53,8 @@ alt = "Nordhem’s invoices with their references, due dates, amounts and paymen
 
 [[extra.how.tiles]]
 icon = "feature-map"
-text = "<b>See what uses the data.</b> The map shows where those sheets feed other records, reports and routines."
-image = "demo-connections"
-alt = "Lines on the workspace map connect each sheet to the work that uses it."
+text = "<b>Trace the connections.</b> Purchase Orders feeds both the inventory board and the worker that finds late orders."
+diagram = "order-links"
 
 [extra.story]
 title = "How Nordhem <strong>checks a supplier invoice</strong>"

@@ -41,21 +41,18 @@ alt = "The nightly review lists items with no path to an output, including Suppl
 
 [[extra.how.tiles]]
 icon = "feature-map"
-text = "<b>Trace the connections.</b> The map shows which sheets supply a board or a worker that sends a result outside Logven."
-image = "demo-connections"
-alt = "Lines on the workspace map connect each sheet to the work that uses it."
+text = "<b>Trace the connections.</b> Purchase Orders feeds both the inventory board and the worker that finds late orders."
+diagram = "order-links"
 
 [[extra.how.tiles]]
 icon = "operation-container"
-text = "<b>Review a move.</b> Compare the suggested home for a sheet with the work in that operation before accepting it."
-image = "demo-sourcing"
-alt = "Supply Chain links Purchase Orders to a follow-up worker and the Supply & Inventory board."
+text = "<b>Review a move.</b> Logven suggests moving Purchase Orders to Supply Chain, where buyers follow up on late deliveries."
+diagram = "order-move"
 
 [[extra.how.tiles]]
 icon = "history-log"
-text = "<b>Check recent runs.</b> A worker can run regularly even when the next step happens outside Logven."
-image = "demo-activity"
-alt = "Supply Chain shows how often its sheets and Purchase Order Follow-up were used."
+text = "<b>Check recent runs.</b> The worker flagged late orders three days in a row. Buyers handled the follow-up by phone."
+diagram = "order-runs"
 
 [extra.story]
 title = "Why Nordhem <strong>keeps a worker on the unused list</strong>"
