@@ -11,7 +11,7 @@
     </div>
     <div class="tile__shot tile__shot--sheet" aria-hidden="true">
       <div class="mock sheet">
-        <b>Container</b><b>Supplier</b><b>Port</b><b>ETA</b><b class="is-num">Units</b><b>Status</b>
+        <b><i>T</i>container</b><b><i>T</i>supplier</b><b><i>T</i>port</b><b><svg viewBox="0 0 12 12"><rect x="1.5" y="2.5" width="9" height="8" rx="1.5"/><path d="M1.5 5h9M4 1.5v2M8 1.5v2"/></svg>eta</b><b class="is-num"><i>#</i>units</b><b><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5"/><path d="m4.2 5.3 1.8 1.8 1.8-1.8"/></svg>status</b>
         {%- for row in [
           "HHU-48259|Anhui Board Co.|Ningbo|16 Dec|459|At sea|info",
           "HHU-48266|Porto Textiles|Leixões|18 Dec|596|At port|warn",
@@ -20,7 +20,11 @@
           "HHU-48287|Izmir Cotton Mills|Izmir|24 Dec|1,007|Booked|mute",
           "HHU-48294|Baltic Timber Works|Klaipėda|26 Dec|1,144|At sea|info",
           "HHU-48301|Anhui Board Co.|Ningbo|28 Dec|1,281|Customs|bad",
-          "HHU-48308|Porto Textiles|Leixões|30 Dec|518|At sea|info"
+          "HHU-48308|Porto Textiles|Leixões|30 Dec|518|At sea|info",
+          "HHU-48315|Saigon Rattan|Ho Chi Minh|1 Jan|655|Booked|mute",
+          "HHU-48322|Gdańsk Metalform|Gdańsk|3 Jan|792|At sea|info",
+          "HHU-48329|Izmir Cotton Mills|Izmir|5 Jan|929|At port|warn",
+          "HHU-48336|Baltic Timber Works|Klaipėda|7 Jan|1,066|Booked|mute"
         ] %}
         {%- set c = row | split(pat="|") %}<span class="is-key">{{ c[0] }}</span><span>{{ c[1] }}</span><span>{{ c[2] }}</span><span>{{ c[3] }}</span><span class="is-num">{{ c[4] }}</span><span><em class="badge badge--{{ c[6] }}">{{ c[5] }}</em></span>
         {%- endfor %}
