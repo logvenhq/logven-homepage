@@ -4,6 +4,7 @@ description = "You should be able to read every automation that runs your work. 
 date = 2026-11-10
 
 [extra]
+carousel_order = 4
 cover = "code"
 cover_width = 1536
 cover_height = 962

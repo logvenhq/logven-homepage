@@ -8,7 +8,7 @@
     </div>
   </div>
   <ul class="journal__track" data-track role="list" data-reveal>
-    {%- for post in journal.pages %}
+    {%- for post in journal.pages | sort(attribute="extra.carousel_order") %}
     {%- if page is defined and post.path == page.path %}{% continue %}{% endif %}
     {%- set e = post.extra %}
     <li>

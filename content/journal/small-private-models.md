@@ -4,6 +4,7 @@ description = "You don’t need a giant model in someone else’s cloud to read 
 date = 2026-10-27
 
 [extra]
+carousel_order = 3
 cover = "marcin"
 cover_width = 2400
 cover_height = 1350

@@ -4,6 +4,7 @@ description = "Most companies already have the data behind their next decision. 
 date = 2026-11-24
 
 [extra]
+carousel_order = 1
 cover = "ledger"
 cover_width = 1536
 cover_height = 1024

@@ -4,10 +4,11 @@ description = "Big rollouts stall. One team with its real data shows what works 
 date = 2026-10-13
 
 [extra]
-cover = "team"
-cover_width = 1448
-cover_height = 1086
-cover_alt = "Two hands typing on a white keyboard"
+carousel_order = 2
+cover = "laptop"
+cover_width = 1536
+cover_height = 1024
+cover_alt = "A laptop switched off on a wooden side table by an armchair, a glass of iced tea and a phone beside it"
 cover_position = "50% 50%"
 +++
 
