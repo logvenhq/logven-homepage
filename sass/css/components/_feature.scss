@@ -90,9 +90,11 @@
   top: 50%;
   left: 50%;
   width: var(--stage, 52rem);
-  translate: -50% -50%;
-  mask-image: linear-gradient(to right, transparent calc(50% - var(--fade-at)), #000 calc(50% - var(--fade-at) + 8rem), #000 calc(50% + var(--fade-at) - 8rem), transparent calc(50% + var(--fade-at)));
-  --fade-at: 50cqw; /* the card's edges */
+  translate: calc(-1 * var(--anchor)) -50%;
+  /* The fade sits on the card's edges, measured from the point of the drawing at the card's
+     centre (--anchor). */
+  mask-image: linear-gradient(to right, transparent calc(var(--anchor) - 50cqw), #000 calc(var(--anchor) - 50cqw + 8rem), #000 calc(var(--anchor) + 50cqw - 8rem), transparent calc(var(--anchor) + 50cqw));
+  --anchor: 50%;
 
   /* The drawings keep their own look; only their page spacing goes. */
   > .flow,
@@ -106,7 +108,7 @@
 
 .feature__stage--flow {
   --stage: 46rem;
-  translate: -46% -50%;
+  --anchor: 46%;
 }
 
 .feature__stage--tidy {
@@ -119,6 +121,12 @@
 
 .feature__stage--lines {
   --stage: 60rem;
+}
+
+/* The runs drawing larger, from its hand-done weeks to the first runs. */
+.feature__stage--runs {
+  --stage: 80rem;
+  --anchor: 40%;
 }
 
 @media (max-width: 1100px) {
