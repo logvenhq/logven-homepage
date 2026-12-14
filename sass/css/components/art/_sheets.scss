@@ -1,188 +1,146 @@
-/* sheets showcase drawings (templates/partials/art/sheets.html). */
+/* sheets showcase drawings (templates/partials/art/sheets.html).
+   Familiar on the surface, structured underneath: a plain sheet drawn straight on the card, each
+   column capped in the flat colour of its type, its rows numbered up to the large count above and
+   running on past the card's bottom and right. */
 
-/* Layers: a sheet's three levels as an exploded view. A spreadsheet on top, the typed columns it
-   rests on, and the links and history at the bottom, stacked with a gap in soft perspective and
-   joined by dashed hairlines. Every plane shares one five-column grid, so each chip sits under its
-   column and each dot under its chip. The lower planes keep their content toward the front edge,
-   the part the plane above leaves in view. */
-
-.cell__art--sheets-layers {
-  --art-fade-bottom: 92%;
-  --art-fade-right: 90%;
+.cell__art--sheets-records {
+  --art-fade-bottom: 70%;
+  --art-fade-right: 82%;
 }
 
-.layers {
-  --layer-gap: 116px;
-  --layer-w: 480px;
-  --layer-h: 260px;
-  --layer-cols: 110px 110px 80px 80px 70px;
+.sr {
   position: absolute;
   inset: 0;
-  perspective: 2400px;
-  perspective-origin: 40% 30%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  padding: var(--tile-inset) 0 0 var(--tile-inset);
 }
 
-.layers__scene {
-  position: absolute;
-  top: 338px;
-  left: 14%;
-  width: var(--layer-w);
-  height: var(--layer-h);
-  transform-style: preserve-3d;
-  transform: scale(0.95) rotateX(60deg) rotateZ(-32deg);
-  transform-origin: 0 0;
-}
+.sr__read { padding-right: var(--tile-inset); }
 
-.layers__plane {
-  position: absolute;
-  inset: 0;
-  padding: 14px;
-  border-radius: var(--radius-menu);
-  box-shadow: 0 28px 48px -16px color-mix(in srgb, var(--ink) 16%, transparent);
-}
-
-.layers__plane--links {
-  padding: 0;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--paper) 60%, var(--card));
-}
-
-.layers__plane--types {
-  transform: translateZ(var(--layer-gap));
-  background: color-mix(in oklch, var(--paper) 94%, var(--app-indigo));
-}
-
-.layers__plane--sheet {
-  transform: translateZ(calc(var(--layer-gap) * 2));
-  background: var(--paper);
-}
-
-/* One caption per plane, bottom-left on its front edge. */
-.layers__caption {
-  position: absolute;
-  left: 22px;
-  bottom: 14px;
-  margin: 0;
-  color: var(--faint);
-  font-size: var(--t-drawn-xs);
-  font-weight: var(--w-medium);
-}
-
-/* Top plane: the spreadsheet itself. */
-.layers__grid {
-  display: grid;
-  grid-template-columns: var(--layer-cols);
-  height: 38px;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
+.sr__value {
   color: var(--ink);
-  font-size: var(--t-drawn-sm);
-  white-space: nowrap;
-
-  span { padding: 0 8px; }
-}
-
-.layers__grid--head {
-  height: 32px;
-  color: var(--faint);
-  font-size: var(--t-drawn-xs);
+  font-size: var(--t-figure-lg);
   font-weight: var(--w-medium);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
-.layers__num { font-variant-numeric: tabular-nums; }
-.layers__file { color: var(--muted); }
+.sr__label {
+  margin-top: 10px !important;
+  color: var(--muted);
+  font-size: var(--t-label);
+}
 
-/* Middle plane: one chip per column, in the app's own colours, and the rule each column keeps. */
-.layers__chips,
-.layers__rules-row {
-  display: grid;
-  grid-template-columns: var(--layer-cols);
-  margin: 0;
+.sr__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
-}
+  color: var(--faint);
+  font-size: var(--t-label);
 
-.layers__chips { margin-top: 112px; }
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
 
-.layers__chip {
-  --tone: var(--app-blue);
-  justify-self: start;
-  margin-left: 8px;
-  padding: 4px 9px 4px 8px;
-  border-radius: var(--radius-pill);
-  background: color-mix(in oklch, var(--tone) 12%, var(--paper));
-  color: color-mix(in oklch, var(--tone) 80%, var(--ink));
-  font-size: var(--t-drawn-xs);
-  font-weight: var(--w-medium);
-  line-height: 1.2;
-
-  &::before {
-    content: "";
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-right: 5px;
-    border-radius: var(--radius-round);
-    background: var(--tone);
-    vertical-align: 1px;
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 1.5px;
+      background: var(--tone);
+    }
   }
 }
 
-.layers__chip--purple { --tone: var(--app-purple); }
-.layers__chip--green { --tone: var(--app-green); }
-.layers__chip--orange { --tone: var(--app-orange); }
-.layers__chip--teal { --tone: var(--app-teal); }
+/* The sheet: hairline rows on the card, six columns wide, wider than the card so it runs off. */
+.sr__sheet {
+  --sr-cols: 3.6rem 10rem 11rem 6.5rem 6.5rem 5.5rem 7rem;
+  width: max-content;
+  font-size: var(--t-drawn);
+}
 
-.layers__rules-row {
-  margin-top: 10px;
+.sr__row {
+  display: grid;
+  grid-template-columns: var(--sr-cols);
+  column-gap: 1.5rem;
+  align-items: center;
+  height: 2.6rem;
+  border-bottom: 1px solid var(--shade);
+  color: var(--ink);
+  white-space: nowrap;
+
+  > span { overflow: hidden; text-overflow: clip; }
+}
+
+/* Each column's head carries its type: a flat bar in the type's colour above a quiet name. */
+.sr__row--head {
+  height: 2.4rem;
+  border-bottom-color: var(--shade-strong);
   color: var(--muted);
-  font-size: var(--t-drawn-xs);
+  font-size: var(--t-drawn-sm);
 
-  li { padding-left: 10px; }
-}
+  > span[style] {
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
 
-/* Bottom plane: a dot under each chip, its link to another sheet, and the history line. */
-.layers__links { display: block; }
-.layers__dot-faint { fill: var(--shade-strong); }
-.layers__wire path { fill: none; stroke: var(--shade-strong); stroke-width: 1; }
-.layers__nodes rect { fill: var(--paper); }
-.layers__node-lines path { fill: none; stroke: var(--shade); stroke-width: 3; stroke-linecap: round; }
-.layers__node-names text { fill: var(--muted); font-size: var(--t-drawn-xs); font-weight: var(--w-medium); }
-.layers__timeline { stroke: var(--shade-strong); stroke-width: 1; }
-.layers__tick { fill: var(--faint); }
-.layers__links .layers__caption { fill: var(--faint); font-size: var(--t-drawn-xs); font-weight: var(--w-medium); }
-
-.layers__d { fill: var(--app-blue); }
-.layers__d--purple { fill: var(--app-purple); }
-.layers__d--green { fill: var(--app-green); }
-.layers__d--orange { fill: var(--app-orange); }
-.layers__d--teal { fill: var(--app-teal); }
-
-/* Dashed hairlines join the planes' corners, bottom to top. */
-.layers__rule {
-  position: absolute;
-  width: 0;
-  height: calc(var(--layer-gap) * 2);
-  border-left: 1px dashed var(--wire-dashed);
-  transform-origin: 0 0;
-  transform: rotateX(90deg);
-}
-
-.layers__rule--a { top: 0; left: 0; }
-.layers__rule--b { top: 0; left: var(--layer-w); }
-.layers__rule--c { top: var(--layer-h); left: 0; }
-.layers__rule--d { top: var(--layer-h); left: var(--layer-w); }
-
-/* Stacked under the copy: the art is shorter, so the scene starts higher. */
-@media (max-width: 1100px) {
-  .cell--full .cell__art--sheets-layers { min-height: 28rem; }
-  .layers__scene { top: 300px; left: max(var(--tile-inset), 50% - 260px); }
-}
-
-@media (max-width: 720px) {
-  .layers__scene {
-    top: 200px;
-    left: var(--tile-inset);
-    transform: scale(0.62) rotateX(60deg) rotateZ(-32deg);
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--tone);
+    }
   }
+
+  > .sr__num { justify-content: flex-end; }
+}
+
+.sr__id {
+  color: var(--faint);
+  font-size: var(--t-drawn-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sr__date,
+.sr__file { color: var(--muted); }
+
+.sr__link,
+.sr__opt {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-style: normal;
+  font-size: var(--t-drawn-sm);
+}
+
+.sr__link {
+  background: color-mix(in oklch, var(--app-purple), var(--paper) 88%);
+  color: color-mix(in oklch, var(--app-purple), var(--ink) 18%);
+}
+
+.sr__opt {
+  background: color-mix(in oklch, var(--tone), var(--paper) 86%);
+  color: color-mix(in oklch, var(--tone), var(--ink) 25%);
+}
+
+/* Stacked under the copy, the figure sits closer to the words above it. */
+@media (max-width: 1100px) {
+  .sr { padding-top: 0.5rem; gap: 2rem; }
 }

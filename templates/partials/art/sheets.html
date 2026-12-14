@@ -1,84 +1,53 @@
 {#- sheets showcase drawings, chosen by f.art. -#}
-{%- if f.art == "sheets-layers" %}
-{#- A spreadsheet on top, a database underneath: three planes in soft perspective, stacked with a gap, aligned by dashed hairlines. -#}
-<div class="layers" role="img" aria-label="An exploded view of a sheet. On top, a familiar spreadsheet of projects, clients and amounts. Under it, a plane of column types: text, reference, number, date and file. At the bottom, a plane of links to other sheets and the history of changes.">
-  <div class="layers__scene" aria-hidden="true">
-    <i class="layers__rule layers__rule--a"></i>
-    <i class="layers__rule layers__rule--b"></i>
-    <i class="layers__rule layers__rule--c"></i>
-    <i class="layers__rule layers__rule--d"></i>
-
-    <div class="layers__plane layers__plane--links">
-      <svg class="layers__links" viewBox="0 0 480 260" width="480" height="260" focusable="false">
-        <pattern id="layers-dots" x="2" y="2" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" class="layers__dot-faint"/></pattern>
-        <rect width="480" height="260" fill="url(#layers-dots)"/>
-        <g class="layers__wire">
-          <path d="M35 130C35 141 60 139 60 150"/>
-          <path d="M145 130C145 141 120 139 120 150"/>
-          <path d="M255 130C255 141 262 139 262 150"/>
-          <path d="M335 130C335 141 312 139 312 150"/>
-          <path d="M415 130V150"/>
-        </g>
-        <g class="layers__nodes">
-          <rect x="22" y="150" width="150" height="46" rx="8"/>
-          <rect x="212" y="150" width="130" height="46" rx="8"/>
-          <rect x="362" y="150" width="104" height="46" rx="8"/>
-        </g>
-        <g class="layers__node-names">
-          <text x="34" y="168">Clients</text>
-          <text x="224" y="168">Invoices</text>
-          <text x="374" y="168">Contracts</text>
-        </g>
-        <g class="layers__node-lines">
-          <path d="M34 180h56M34 188h84"/>
-          <path d="M224 180h44M224 188h72"/>
-          <path d="M374 180h40M374 188h60"/>
-        </g>
-        <g>
-          <circle cx="35" cy="130" r="4.5" class="layers__d"/>
-          <circle cx="145" cy="130" r="4.5" class="layers__d layers__d--purple"/>
-          <circle cx="255" cy="130" r="4.5" class="layers__d layers__d--green"/>
-          <circle cx="335" cy="130" r="4.5" class="layers__d layers__d--orange"/>
-          <circle cx="415" cy="130" r="4.5" class="layers__d layers__d--teal"/>
-        </g>
-        <path d="M22 222H466" class="layers__timeline"/>
-        <g>
-          <circle cx="60" cy="222" r="3" class="layers__tick"/>
-          <circle cx="145" cy="222" r="3" class="layers__tick"/>
-          <circle cx="215" cy="222" r="3" class="layers__tick"/>
-          <circle cx="335" cy="222" r="3" class="layers__tick"/>
-          <circle cx="430" cy="222" r="4.5" class="layers__d layers__d--green"/>
-        </g>
-        <text x="22" y="248" class="layers__caption">Links and history</text>
-      </svg>
+{%- if f.art == "sheets-records" %}
+{#- A plain sheet drawn on the card, its columns capped in the colour of their type, its rows numbered
+    up to the figure above them and running on past the fade. -#}
+{%- set rows = [
+  "48,210|Site redesign|Harbourline Group|€18,400|Active|green|12 Jan|terms.pdf",
+  "48,209|Annual audit|Northwind Ltd|€9,250|Review|orange|20 Jan|scope.pdf",
+  "48,208|Fleet review|Harbourline Group|€24,900|Active|green|3 Feb|fleet.pdf",
+  "48,207|Onboarding|Alder &amp; Finch|€6,800|Draft|gray|7 Feb|plan.docx",
+  "48,206|Brand refresh|Northwind Ltd|€12,300|Active|green|14 Feb|brand.pdf",
+  "48,205|Tax filing|Alder &amp; Finch|€4,150|Review|orange|28 Feb|filing.pdf",
+  "48,204|Office move|Harbourline Group|€31,700|Draft|gray|6 Mar|lease.pdf",
+  "48,203|Data migration|Northwind Ltd|€15,600|Active|green|13 Mar|schema.pdf",
+  "48,202|Supplier terms|Alder &amp; Finch|€7,900|Active|green|20 Mar|terms.pdf",
+  "48,201|Spring forecast|Harbourline Group|€3,200|Review|orange|27 Mar|forecast.xlsx"
+] %}
+<div class="sr" role="img" aria-label="48,210 records in a Projects sheet. It reads like a spreadsheet, and each column keeps a type: text, a link to Clients, a number in euros, an option, a date and a file.">
+  <div class="sr__read" aria-hidden="true">
+    <p class="sr__value">48,210</p>
+    <p class="sr__label">Records in Projects, each one linked across the company</p>
+    <ul class="sr__key">
+      <li style="--tone: var(--app-blue)">Text</li>
+      <li style="--tone: var(--app-purple)">Link</li>
+      <li style="--tone: var(--app-green)">Number</li>
+      <li style="--tone: var(--app-orange)">Option</li>
+      <li style="--tone: var(--app-teal)">Date</li>
+      <li style="--tone: var(--app-indigo)">File</li>
+    </ul>
+  </div>
+  <div class="sr__sheet" aria-hidden="true">
+    <div class="sr__row sr__row--head">
+      <span></span>
+      <span style="--tone: var(--app-blue)">Project</span>
+      <span style="--tone: var(--app-purple)">Client</span>
+      <span class="sr__num" style="--tone: var(--app-green)">Amount</span>
+      <span style="--tone: var(--app-orange)">Status</span>
+      <span style="--tone: var(--app-teal)">Due</span>
+      <span style="--tone: var(--app-indigo)">Contract</span>
     </div>
-
-    <div class="layers__plane layers__plane--types">
-      <ul class="layers__chips">
-        <li class="layers__chip">Text</li>
-        <li class="layers__chip layers__chip--purple">Reference</li>
-        <li class="layers__chip layers__chip--green">Number</li>
-        <li class="layers__chip layers__chip--orange">Date</li>
-        <li class="layers__chip layers__chip--teal">File</li>
-      </ul>
-      <ul class="layers__rules-row">
-        <li>Required</li>
-        <li>Clients</li>
-        <li>Euro</li>
-        <li>Day</li>
-        <li>PDF</li>
-      </ul>
-      <p class="layers__caption">Typed and validated</p>
+    {%- for r in rows %}{% set c = r | split(pat="|") %}
+    <div class="sr__row">
+      <span class="sr__id">{{ c[0] }}</span>
+      <span>{{ c[1] | safe }}</span>
+      <span><em class="sr__link">{{ c[2] | safe }}</em></span>
+      <span class="sr__num">{{ c[3] }}</span>
+      <span><em class="sr__opt" style="--tone: var(--app-{{ c[5] }})">{{ c[4] }}</em></span>
+      <span class="sr__date">{{ c[6] }}</span>
+      <span class="sr__file">{{ c[7] }}</span>
     </div>
-
-    <div class="layers__plane layers__plane--sheet">
-      <div class="layers__grid layers__grid--head"><span>Project</span><span>Client</span><span>Amount</span><span>Due</span><span>Contract</span></div>
-      <div class="layers__grid"><span>Site redesign</span><span>Harbourline Group</span><span class="layers__num">€18,400</span><span>14 Mar</span><span class="layers__file">brief.pdf</span></div>
-      <div class="layers__grid"><span>Annual audit</span><span>Northwind Ltd</span><span class="layers__num">€9,250</span><span>02 Apr</span><span class="layers__file">scope.pdf</span></div>
-      <div class="layers__grid"><span>Fleet review</span><span>Harbourline Group</span><span class="layers__num">€24,900</span><span>21 Apr</span><span class="layers__file">terms.pdf</span></div>
-      <div class="layers__grid"><span>Onboarding</span><span>Alder &amp; Finch</span><span class="layers__num">€6,800</span><span>09 May</span><span class="layers__file">plan.pdf</span></div>
-      <p class="layers__caption">The sheet people see</p>
-    </div>
+    {%- endfor %}
   </div>
 </div>
 {%- endif %}

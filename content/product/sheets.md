@@ -25,7 +25,7 @@ icon = "sheets-cube"
 title = "Familiar on the surface, structured underneath"
 text = "People work the way they already know. Underneath, everything they enter is structured, validated and ready to scale."
 size = "full"
-art = "sheets-layers"
+art = "sheets-records"
 
 [[extra.features]]
 icon = "record-link"
