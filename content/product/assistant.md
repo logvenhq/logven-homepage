@@ -1,114 +1,77 @@
 +++
 title = "Assistant"
-weight = 4
+weight = 8
 template = "feature.html"
-description = "The Assistant can read a sheet, look across a team’s work or propose a new report. You choose what it sees."
+description = "The Assistant searches what you can open in Logven and answers with the records it used. New work starts as a plan you approve."
 
 [extra]
 icon = "agent-cursor"
-group = "tools"
-summary = "Ask about a sheet or review a plan for a new tool."
+group = "teams"
+summary = "Answers and plans drawn from the whole data lake."
+more_title = "Working across <strong>the whole company</strong>"
 
 [extra.hero]
-title = "Ask about <strong>the work in front of you</strong>."
-body = "The Assistant can read a sheet, look across a team’s work or propose a new report. You choose what it sees."
+title = "Ask anything about <strong>how your company runs</strong>."
+body = "The Assistant searches what you can open in Logven and answers with the records it used. New work starts as a plan you approve."
 image = "assistant-hero"
 alt = "The Assistant shows the three sheets it checked and predicts when Aarhus Tilst and Copenhagen Valby will run out of STRAND laundry baskets."
 overlay = "assistant-settings"
 overlay_alt = "Assistant settings show the main agent, its nine tools, three skills and one subagent."
 
 [extra.showcase]
-title = "Answers from <strong>your own sheets</strong>"
-intro = "The Assistant sits inside the sheets and boards your team already opens. It reads what you give it and shows its working."
+title = "Answers grounded in <strong>your own records</strong>"
+intro = "The Assistant works in the same data lake as your teams. It can see across the whole company, explain what it finds and draft new work, while you stay in charge of what gets built."
 
 [[extra.features]]
 icon = "ask-bubble"
-title = "Questions in plain words"
-text = "Ask which orders are late or why a total moved. It reads the sheet you have open and answers right there."
-size = "large"
-piece = "assistant"
+title = "Ask anything the company knows"
+text = "The Assistant finds the relevant information, connects it across teams and shows how it got its answer."
+size = "full"
+art = "assistant-ask"
 
 [[extra.features]]
 icon = "ask-sources"
-title = "The records behind each answer"
-text = "Under each answer, it lists the records it read, so you can check them."
-
-[[extra.features]]
-icon = "ask-scope"
-title = "A scope you set"
-text = "Give it one sheet or a team’s work. It stays inside what you gave it."
+title = "Answers you can verify"
+text = "Every answer points to its sources, so anyone can check it in a click."
+size = "third"
 
 [[extra.features]]
 icon = "ask-plan"
-title = "Plans for new tools"
-text = "Describe a report or a worker and it drafts a plan. Nothing is built until you approve it."
-
-[[extra.features]]
-icon = "ask-links"
-title = "Links between sheets"
-text = "It follows how your teams’ sheets connect, so one answer can cover a whole order."
+title = "From an idea to new work"
+text = "A question can become a new report, process or table, drafted for your approval."
+size = "third"
 
 [[extra.features]]
 icon = "model-chip"
-title = "Private models"
-text = "It runs on small, private models beside your data, on your own servers or in our European cloud."
-
-[extra.compare]
-intro = "When people have a question about the numbers, they ask a chat assistant or a colleague. Here’s how the Assistant compares."
-columns = [
-  { name = "Chat assistants", icon = "cmp-chat" },
-  { name = "Asking a colleague", icon = "cmp-person" },
-]
-
-[[extra.compare.rows]]
-job = "Read the sheet you have open"
-cells = ["yes", "part|If you paste it in", "yes"]
-
-[[extra.compare.rows]]
-job = "Know how your teams’ sheets link up"
-cells = ["yes", "no", "part|Usually"]
-
-[[extra.compare.rows]]
-job = "Show which records it used"
-cells = ["yes", "no", "part|If you ask"]
-
-[[extra.compare.rows]]
-job = "Draft a new report for you to review"
-cells = ["yes", "no", "part|When they have time"]
-
-[[extra.compare.rows]]
-job = "Keep your data on your servers or in our European cloud"
-cells = ["yes", "part|Depends on the plan", "yes"]
-
-[[extra.compare.rows]]
-job = "Answer at eleven at night"
-cells = ["yes", "yes", "no|Not usually"]
+title = "Private by default"
+text = "It works only with what the person asking may see, on models that stay with your data."
+size = "third"
 
 [[extra.faq]]
 question = "What can the Assistant see?"
-answer = "Only what you let it. It reads the sheet you open or a team’s work, and it lists the records it used."
+answer = "Only what you can open yourself. Each answer lists the records it used."
 
 [[extra.faq]]
 question = "Does our data go to an outside company?"
-answer = "No. Logven runs small, private models on your own servers or in our European cloud."
+answer = "No. Logven runs its own models on your servers or in our European cloud."
 
 [[extra.faq]]
 question = "What if it gets an answer wrong?"
-answer = "Check the records it lists under the answer. When it proposes a new report or worker, nothing changes until you approve it."
-
-[[extra.faq]]
-question = "Who can use it?"
-answer = "Anyone with a seat. It works inside the sheets and boards they already open."
+answer = "Check the records it lists under the answer. When it proposes new work, nothing changes until you approve it."
 
 [[extra.more]]
-page = "product/sheets.md"
-text = "Link records and save a different view for each team."
+page = "product/data-lake.md"
+text = "The records and files it searches."
+
+[[extra.more]]
+page = "product/map.md"
+text = "How it finds where things live."
 
 [[extra.more]]
 page = "product/workers.md"
-text = "Turn a repeated check into a job that runs on a schedule."
+text = "Describe a routine and it drafts the plan for a worker."
 
 [[extra.more]]
-page = "product/boards.md"
-text = "Build a report from the views your teams already use."
+page = "product/privacy.md"
+text = "It reads only what the person asking can open."
 +++

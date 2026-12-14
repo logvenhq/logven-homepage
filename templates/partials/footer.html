@@ -8,11 +8,11 @@
     </div>
 
     <nav class="s-foot__links" aria-label="Footer">
-      {% for group in [tools, platform] %}
+      {% for group in [company_pages, team_pages] %}
       <div>
         <h2>
-          {% if loop.first %}<a href="{{ products.permalink | safe }}">Product</a>
-          {% else %}Platform{% endif %}
+          {% if loop.first %}<a href="{{ products.permalink | safe }}">Company</a>
+          {% else %}Teams{% endif %}
         </h2>
         {% for item in group %}
         <a href="{{ item.permalink | safe }}"{% if here == item.path %} aria-current="page"{% endif %}>

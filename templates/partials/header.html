@@ -19,9 +19,9 @@
         <div class="gnav__fly" id="nav-product" data-fly="product">
           <button class="gnav__back" type="button" data-back aria-label="Back to the menu"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg></button>
           <div class="gnav__inner">
-            {% for group in [tools, platform] %}
+            {% for group in [company_pages, team_pages] %}
             <div class="gnav__group">
-              <p class="gnav__head">{% if loop.first %}Your teams’ tools{% else %}The whole company{% endif %}</p>
+              <p class="gnav__head">{% if loop.first %}Company{% else %}Teams{% endif %}</p>
               {% for item in group %}
               <a class="gnav__card" href="{{ item.permalink | safe }}"{% if here == item.path %} aria-current="page"{% endif %}>
                 {{ ui::icon(name=item.extra.icon) }}<b>{{ item.title }}</b>
@@ -57,7 +57,7 @@
               <a class="gnav__more" href="{{ legal.permalink | safe }}">All notices <span aria-hidden="true">→</span></a>
             </div>
             <div class="gnav__group gnav__aside">
-              <p class="gnav__head">Company</p>
+              <p class="gnav__head">Logven</p>
               <a class="gnav__soon" href="{{ home }}#faq">Questions</a>
               <a class="gnav__soon" href="{{ pricing }}"{% if here == "/pricing/" %} aria-current="page"{% endif %}>Pricing</a>
               <a class="gnav__soon" href="{{ contact }}">Contact</a>

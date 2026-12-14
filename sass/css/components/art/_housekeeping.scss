@@ -1,0 +1,197 @@
+/* housekeeping showcase drawings (templates/partials/art/housekeeping.html): items sorting
+   themselves into rows, and a grid of items fading out of use. Drawn straight on the card. */
+
+.cell__art--house-order { --art-fade-bottom: 90%; --art-fade-right: 94%; }
+.cell__art--house-unused { --art-fade-bottom: 94%; --art-fade-right: 98%; }
+
+/* These two cards are a little taller than the default so the graphic has room under the copy. */
+.cell:has(.hk) { min-height: 40rem; }
+
+.hk {
+  position: absolute;
+  inset: 0 0 0 var(--tile-inset);
+}
+
+.hk__read {
+  position: relative;
+  z-index: var(--z-raised);
+
+  p { margin: 0; }
+}
+
+.hk__value {
+  color: var(--ink);
+  font-size: var(--t-figure-lg);
+  font-weight: var(--w-medium);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hk__label {
+  margin-top: 8px !important;
+  color: var(--muted);
+  font-size: var(--t-label);
+}
+
+.hk__key {
+  display: flex;
+  gap: 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--faint);
+  font-size: var(--t-caption);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-round);
+    background: var(--tone);
+  }
+}
+
+.hk__key--use { --tone: var(--chart-2); }
+.hk__key--quiet { --tone: var(--chart-4); }
+.hk__key--off { --tone: var(--shade-strong); }
+
+/* Order: a chaos of dots on the left, fine lines carrying them into rows grouped by colour. */
+.hko {
+  position: absolute;
+  top: 108px;
+  left: 0;
+  width: min(520px, 100%);
+  height: auto;
+  overflow: visible;
+}
+
+.hko__flow {
+  fill: none;
+  stroke-width: 1;
+  opacity: 0.4;
+}
+
+.hko__flow--blue { stroke: var(--app-blue); }
+.hko__flow--green { stroke: var(--app-green); }
+.hko__flow--orange { stroke: var(--app-orange); }
+.hko__flow--purple { stroke: var(--app-purple); }
+.hko__flow--teal { stroke: var(--app-teal); }
+
+.hko__dot--blue { fill: var(--app-blue); }
+.hko__dot--green { fill: var(--app-green); }
+.hko__dot--orange { fill: var(--app-orange); }
+.hko__dot--purple { fill: var(--app-purple); }
+.hko__dot--teal { fill: var(--app-teal); }
+.hko__dot--moving { opacity: 0.75; }
+.hko__dot--lost { opacity: 0.45; }
+
+/* Unused: a timeline from today to 90 days and beyond. Items rise from the axis as thin bars, tall
+   and blue while in use, shorter, paler and sparser as they age; three forgotten ones float free. */
+.hku {
+  position: absolute;
+  top: 108px;
+  left: 0;
+  width: calc(100% - var(--tile-inset));
+  aspect-ratio: 520 / 250;
+}
+
+.hku__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hku__axis {
+  fill: none;
+  stroke: var(--shade-strong);
+  stroke-width: 1;
+}
+
+.hku__limit {
+  fill: none;
+  stroke: var(--wire-dashed);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.hku__bar--a { fill: var(--chart-2); }
+.hku__bar--b { fill: var(--chart-3); }
+.hku__bar--c { fill: var(--chart-4); }
+.hku__bar--d { fill: var(--shade-strong); }
+
+.hku__tick {
+  position: absolute;
+  top: 82.5%;
+  margin: 0;
+  color: var(--faint);
+  font-size: var(--t-caption);
+  white-space: nowrap;
+}
+
+.hku__tick--mid { translate: -50% 0; }
+
+.hku__chip {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 7px 12px 7px 24px;
+  border-radius: var(--radius-menu);
+  background: var(--paper);
+  outline: 1px dashed var(--shade-strong);
+  outline-offset: -1px;
+  box-shadow: var(--shadow-lift);
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 11px;
+    width: 5px;
+    height: 5px;
+    border-radius: var(--radius-round);
+    background: var(--app-orange);
+  }
+}
+
+.hku__name {
+  color: var(--ink);
+  font-size: var(--t-label);
+  font-weight: var(--w-medium);
+}
+
+.hku__cap {
+  color: var(--faint);
+  font-size: var(--t-caption);
+}
+
+/* Phones: the card is as tall as its drawing needs. */
+@media (max-width: 720px) {
+  .cell:has(.hk) { min-height: 0; }
+  .cell__art--house-order { min-height: 19rem; }
+  .cell__art--house-unused { min-height: 19rem; }
+
+  /* The chips settle on the right half and drop their captions to fit the narrow drawing. */
+  .hku__chip {
+    top: var(--my);
+    left: var(--mx);
+    padding: 5px 10px 5px 20px;
+
+    &::before { top: 11px; left: 9px; }
+  }
+
+  .hku__cap { display: none; }
+}

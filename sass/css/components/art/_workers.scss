@@ -1,0 +1,300 @@
+/* workers showcase drawings (templates/partials/art/workers.html). */
+
+/* Build: a plain sentence flows down a fine line into a stack of code, drawn as bars, and ends
+   in the figure that matters: every test passing. */
+
+.cell__art--workers-build {
+  --art-fade-bottom: 100%;
+  --art-fade-right: 97%;
+}
+
+.build {
+  position: absolute;
+  top: 0.25rem;
+  left: var(--tile-inset);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  p { margin: 0; }
+}
+
+.build__ask {
+  max-width: 21rem;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: var(--w-medium);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.build__flow {
+  display: block;
+  width: 1px;
+  height: 22px;
+  margin: 9px 0 9px 5px;
+  background: var(--shade-strong);
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: -2px;
+    width: 5px;
+    height: 5px;
+    border-radius: var(--radius-round);
+    background: var(--app-blue);
+  }
+}
+
+.build__code {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 6px;
+    padding-left: calc(var(--in) * 22px);
+  }
+}
+
+.build__bar {
+  --tone: var(--app-blue);
+  display: block;
+  width: var(--w);
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--tone) 78%, var(--paper));
+}
+
+.build__bar--purple { --tone: var(--app-purple); }
+.build__bar--teal { --tone: var(--app-teal); }
+.build__bar--green { --tone: var(--app-green); }
+.build__bar--orange { --tone: var(--app-orange); }
+.build__bar--grey { background: var(--shade-strong); }
+
+.build__out {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.build__link {
+  flex: none;
+  width: 40px;
+  height: 1px;
+  margin: 0 12px 0 14px;
+  background: var(--shade-strong);
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: -2px;
+    top: -2px;
+    width: 5px;
+    height: 5px;
+    border-radius: var(--radius-round);
+    background: var(--app-green);
+  }
+}
+
+.build__result {
+  p { white-space: nowrap; }
+}
+
+.build__check {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-round);
+  background: var(--app-green);
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--paper);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.build__figure {
+  color: color-mix(in oklch, var(--app-green) 80%, var(--ink));
+  font-size: 60px;
+  font-weight: var(--w-medium);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.build__label {
+  margin-top: 6px !important;
+  color: var(--muted);
+  font-size: var(--t-label);
+}
+
+/* Dial: a day on a clock face. Ninety-six ticks mark the quarter hours; the ring carries the
+   runs, green when they completed and orange for the one retried. The face runs off the bottom
+   into the fade and the lens. */
+
+.cell__art--workers-schedule {
+  --art-fade-bottom: 88%;
+  --art-fade-right: 96%;
+}
+
+.dial {
+  --dial-r: 212px;
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 440px;
+  height: 440px;
+  translate: -50% 0;
+  scale: 0.92;
+}
+
+.dial__face {
+  position: absolute;
+  inset: 0;
+}
+
+.dial__ticks i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 7px;
+  margin: -3.5px 0 0 -0.5px;
+  background: var(--shade-strong);
+  transform: rotate(calc(var(--i) * 3.75deg + 180deg)) translateY(calc(var(--dial-r) * -1));
+}
+
+.dial__ticks .dial__hour {
+  height: 13px;
+  margin-top: -6.5px;
+  background: var(--faint);
+}
+
+.dial__label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--faint);
+  font-size: var(--t-caption);
+  font-variant-numeric: tabular-nums;
+  transform: translate(-50%, -50%) rotate(var(--a)) translateY(-160px) rotate(calc(var(--a) * -1));
+}
+
+.dial__runs {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+
+  circle {
+    fill: none;
+    stroke-linecap: round;
+  }
+}
+
+.dial__track {
+  stroke: var(--shade);
+  stroke-width: 1;
+}
+
+.dial__run {
+  stroke: var(--app-green);
+  stroke-width: 10;
+}
+
+.dial__run--retry { stroke: var(--app-orange); }
+
+/* A hairline from the centre to the 07:00 run. */
+.dial__hand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 58px;
+  margin: -184px 0 0 -0.5px;
+  background: var(--app-green);
+  transform-origin: 50% 184px;
+  transform: rotate(285deg) translateY(14px);
+}
+
+.dial__read {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  translate: 0 -54%;
+  text-align: center;
+
+  p { margin: 0; }
+}
+
+.dial__value {
+  color: var(--ink);
+  font-size: 60px;
+  font-weight: var(--w-medium);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dial__caption {
+  margin-top: 8px !important;
+  color: var(--muted);
+  font-size: var(--t-label);
+}
+
+.dial__key {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--faint);
+  font-size: var(--t-caption);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-round);
+    background: var(--tone);
+  }
+}
+
+.dial__key--ok { --tone: var(--tone-ok); }
+.dial__key--warn { --tone: var(--tone-warn); }
+
+@media (max-width: 720px) {
+  .dial { scale: 0.7; }
+  .build { right: var(--tile-inset); }
+  .build__out { flex-direction: column; align-items: flex-start; }
+  .build__link { width: 1px; height: 22px; margin: 9px 0 9px 5px; background: var(--shade-strong); }
+  .build__link::after { right: auto; top: auto; left: -2px; bottom: -3px; }
+}
+
+/* Phones: the build card needs the height of its whole stack. */
+@media (max-width: 720px) {
+  .cell__art--workers-build { min-height: 27rem; }
+}

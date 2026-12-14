@@ -1,9 +1,11 @@
-/* Showcase: a bento of capabilities. One large cell holds a small piece of the app that bleeds off
-   and fades out; the others carry a custom icon at the top and one sentence at the bottom. */
+/* Showcase: each page's bento of ideas on a 12-column grid. One or two cells per page carry a
+   drawn graphic (`.cell__art`, templates/partials/art/), drawn straight on the card like the
+   homepage's chart and gauge: large figures, the app's colours, soft fades and the lens blur where
+   it leaves the card. The other cells are an icon and one sentence (`.cell--text`).
+   Sizes: full (copy beside the graphic), half (6), wide + narrow (7 + 5), third (4), quarter (3). */
 .showcase__grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-flow: dense;
   gap: clamp(0.75rem, 1.2vw, 1.25rem);
 }
 
@@ -12,34 +14,39 @@
   display: flex;
   flex-direction: column;
   grid-column: span 4;
-  min-height: 14.5rem;
+  min-height: 34rem;
   overflow: hidden;
   @include card;
 }
 
-.cell--large {
-  grid-column: span 7;
-  grid-row: span 2;
-  min-height: 34rem;
-}
+.cell--quarter { grid-column: span 3; }
+.cell--half { grid-column: span 6; }
+.cell--wide { grid-column: span 7; }
+.cell--narrow { grid-column: span 5; }
 
-.cell--large ~ .cell:nth-child(-n + 3) {
-  grid-column: span 5;
+/* Text cells: an icon and one sentence, as tall as their words. */
+.cell--text { min-height: 15rem; }
+
+/* The page's lead idea: copy on the left, the graphic large on the right. */
+.cell--full {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  min-height: 34rem;
+
+  .cell__copy {
+    flex: none;
+    width: min(36%, 24rem);
+    padding-right: 0;
+  }
 }
 
 .cell__copy {
+  position: relative;
+  z-index: var(--z-raised);
   display: flex;
-  flex: 1;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: var(--tile-inset);
-}
-
-.cell--large .cell__copy {
-  flex: none;
-  justify-content: flex-start;
   gap: 0.9rem;
+  padding: var(--tile-inset);
 }
 
 .cell__text {
@@ -47,43 +54,60 @@
   @include text-card;
 }
 
-/* The piece enters from the lower right at the copy's inset, its far edges fading into the cell
-   with the lens blur; its top-left corner stays whole. */
-.cell__stage {
+/* The graphic fills the rest of the card. Pages place their drawing inside it (absolute, bleeding
+   off where they choose); it fades out at the bottom and right with the lens blur. Override the
+   masks per graphic with `.cell__art--<name>`. */
+.cell__art {
+  --art-fade-bottom: 78%;
+  --art-fade-right: 84%;
   position: relative;
   flex: 1;
-  min-height: 15rem;
-  mask-image: linear-gradient(to bottom, var(--ink) 70%, transparent), linear-gradient(to right, var(--ink) 80%, transparent);
+  min-height: 18rem;
+  mask-image: linear-gradient(to bottom, var(--ink) var(--art-fade-bottom), transparent), linear-gradient(to right, var(--ink) var(--art-fade-right), transparent);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 
   &::after {
-    @include lens;
+    @include lens(3px);
     inset: 0;
     z-index: var(--z-raised);
-    mask-image: linear-gradient(to bottom, transparent 72%, var(--ink)), linear-gradient(to right, transparent 80%, var(--ink));
+    mask-image: linear-gradient(to bottom, transparent calc(var(--art-fade-bottom) + 4%), var(--ink)), linear-gradient(to right, transparent calc(var(--art-fade-right) + 2%), var(--ink));
   }
+
+  p { margin: 0; }
 }
 
 @media (max-width: 1100px) {
-  .cell--large {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    min-height: 30rem;
-  }
-
-  .cell--large ~ .cell:nth-child(-n + 3) {
+  .cell,
+  .cell--wide,
+  .cell--narrow,
+  .cell--half {
     grid-column: span 6;
   }
+
+  .cell--full {
+    grid-column: 1 / -1;
+    flex-direction: column;
+
+    .cell__copy { width: auto; padding-right: var(--tile-inset); }
+    .cell__art { min-height: 24rem; }
+  }
+}
+
+/* Tablets: text thirds stay three across, so none is left alone on a row. */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .cell--text.cell--third { grid-column: span 4; }
 }
 
 @media (max-width: 720px) {
   .cell,
-  .cell--large,
-  .cell--large ~ .cell:nth-child(-n + 3) {
+  .cell--quarter,
+  .cell--wide,
+  .cell--narrow,
+  .cell--half {
     grid-column: 1 / -1;
-    min-height: 0;
+    min-height: 30rem;
   }
 
-  .cell--large { min-height: 27rem; }
+  .cell--text { min-height: 0; }
 }

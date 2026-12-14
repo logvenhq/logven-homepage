@@ -1,120 +1,86 @@
 +++
 title = "Workers"
-weight = 2
+weight = 6
 template = "feature.html"
-description = "Logven turns your instructions into a worker with tested code, a list of permissions and a record of each run."
+description = "Describe a job the way you’d explain it to a colleague. Logven plans it, writes and tests the code, and runs it on your data the same way every time."
 
 [extra]
 icon = "workers-cube"
-group = "tools"
-summary = "Turn a repeated check into a job that runs on a schedule."
+group = "teams"
+summary = "Repeated work turned into tested, permissioned software."
+more_title = "Every run <strong>leaves a trace</strong>"
 
 [extra.hero]
-title = "Describe a job once and <strong>it runs whenever it’s due</strong>."
-body = "Logven turns your instructions into a worker with tested code, a list of permissions and a record of each run."
+title = "Turn a team’s routine <strong>into reliable software</strong>."
+body = "Describe a job the way you’d explain it to a colleague. Logven plans it, writes and tests the code, and runs it on your data the same way every time."
 image = "workers-hero"
 alt = "The Store Replenishment worker shows five steps for calculating order quantities and permission to read Product Range, Store Stock and Suppliers."
 
 [extra.showcase]
-title = "Jobs that run <strong>the way you described them</strong>"
-intro = "A worker does one repeated job for a team, like checking stock each morning. You write the job down once and Logven does the rest."
+title = "Your routines, <strong>running as software</strong>"
+intro = "Every company runs on routines that live in someone’s head. A worker turns one into tested software that runs on the company’s live data, the same way every time, whoever is on holiday."
 
 [[extra.features]]
 icon = "spec-note"
-title = "A job described once"
-text = "Write what the job should do, the way you’d explain it to a new colleague. Logven turns that into a worker."
-size = "large"
-piece = "workers"
-
-[[extra.features]]
-icon = "worker-code"
-title = "Tested code"
-text = "Logven writes the code and tests it before the worker runs. A developer can read every line."
+title = "From a description to dependable software"
+text = "A process described in plain words becomes tested software that runs the same way every time."
+size = "half"
+art = "workers-build"
 
 [[extra.features]]
 icon = "trigger-clock"
-title = "On your schedule"
-text = "Run it every morning at seven, every Monday, or whenever someone presses start."
+title = "Work that happens on its own"
+text = "Processes run at the right moment, without anyone having to remember them."
+size = "half"
+art = "workers-schedule"
 
 [[extra.features]]
 icon = "permissions-shield"
-title = "A list of permissions"
-text = "Each worker lists what it may read, change or send."
+title = "Within limits you set"
+text = "Automation works inside an approved scope, and pauses for a person where judgement matters."
+size = "third"
 
 [[extra.features]]
-icon = "wait-hand"
-title = "Approval when it matters"
-text = "A worker can wait for your yes before anything leaves the company."
+icon = "workers-cube"
+title = "Processes that connect teams"
+text = "One team’s process can feed the next team’s, all on the same live data."
+size = "third"
 
 [[extra.features]]
-icon = "history-log"
-title = "A record of every run"
-text = "Each run keeps what went in, the steps it took and what came out."
-
-[extra.compare]
-intro = "Repeated jobs usually end up in an automation tool, or in a script someone wrote years ago and nobody wants to touch."
-columns = [
-  { name = "Automation tools", icon = "cmp-flow" },
-  { name = "Scripts", icon = "cmp-script" },
-]
-
-[[extra.compare.rows]]
-job = "Set it up by describing the job"
-cells = ["yes", "part|Drag-and-drop flows", "no|Needs a developer"]
-
-[[extra.compare.rows]]
-job = "Get tested code you can read"
-cells = ["yes", "no", "part|If someone wrote tests"]
-
-[[extra.compare.rows]]
-job = "Keep a record of every run"
-cells = ["yes", "part|Recent runs only", "part|If someone adds logs"]
-
-[[extra.compare.rows]]
-job = "See what it may read, change or send"
-cells = ["yes", "part|Per connection", "no"]
-
-[[extra.compare.rows]]
-job = "Change it when the job changes"
-cells = ["yes", "yes", "part|Back to the developer"]
-
-[[extra.compare.rows]]
-job = "Run without a charge per task"
-cells = ["yes", "no|Often priced per task", "yes"]
-
-[[extra.compare.rows]]
-job = "Run on your own servers"
-cells = ["yes", "part|Some do", "yes"]
+icon = "revisions-stack"
+title = "Processes that evolve safely"
+text = "Improve a process whenever you need to. Each version is reviewed before it runs, and the history stays."
+size = "third"
 
 [[extra.faq]]
 question = "Do we need a developer?"
 answer = "No. You describe the job and Logven writes and tests the code. A developer can read it if they’d like to."
 
 [[extra.faq]]
+question = "What if the data it uses changes?"
+answer = "If a sheet or column it relies on is renamed or removed, the worker pauses for review while Logven re-runs its tests."
+
+[[extra.faq]]
 question = "What if a worker gets something wrong?"
-answer = "Every run keeps its inputs and steps, so you can see where it went wrong. Change the instructions and Logven updates the code."
+answer = "Every run is recorded step by step, so you can see where. Change the plan and Logven rewrites the code."
 
 [[extra.faq]]
 question = "Can a worker send emails or change data on its own?"
-answer = "Only if you let it. Each worker has a list of permissions, and it can wait for your approval before anything leaves the company."
-
-[[extra.faq]]
-question = "When does a worker run?"
-answer = "On the schedule you set, such as every morning at seven, or whenever someone starts it."
-
-[[extra.faq]]
-question = "Does it replace our automation tool?"
-answer = "It can, for jobs that touch your teams’ data. Keep the old tool for anything else as long as it’s useful."
-
-[[extra.more]]
-page = "product/assistant.md"
-text = "Ask about a sheet or review a plan for a new tool."
+answer = "Only with the access you approved, and it can wait for a person before anything leaves the company."
 
 [[extra.more]]
 page = "product/observability.md"
-text = "Trace a result back to the steps and figures behind it."
+text = "Every run is recorded, down to each call it made."
 
 [[extra.more]]
-page = "product/sheets.md"
-text = "Link records and save a different view for each team."
+page = "product/data-lake.md"
+text = "Each record a worker writes shows the run that wrote it."
+
+[[extra.more]]
+page = "product/map.md"
+text = "Each worker appears with the sheets it reads and writes."
+
+[[extra.more]]
+page = "product/privacy.md"
+text = "Its access is approved before it first runs."
 +++

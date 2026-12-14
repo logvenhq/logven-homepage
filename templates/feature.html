@@ -25,8 +25,6 @@
     <div class="story">
       {% if e.features %}{% include "partials/showcase.html" %}{% endif %}
 
-      {% if e.compare %}{% include "partials/compare.html" %}{% endif %}
-
       {% if e.faq %}
       <section class="block feature-faq" aria-labelledby="faq-title">
         <div class="container grid" data-reveal>
@@ -40,7 +38,7 @@
       <section class="block soon-strip" aria-labelledby="more-title" data-carousel>
         <div class="container">
           <div class="section-head" data-reveal>
-            <h2 id="more-title" class="block__title">See other <strong>features</strong></h2>
+            <h2 id="more-title" class="block__title">{{ e.more_title | default(value="See other <strong>features</strong>") | safe }}</h2>
             {{ ui::carousel_nav() }}
           </div>
         </div>

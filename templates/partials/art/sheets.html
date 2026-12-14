@@ -1,0 +1,84 @@
+{#- sheets showcase drawings, chosen by f.art. -#}
+{%- if f.art == "sheets-layers" %}
+{#- A spreadsheet on top, a database underneath: three planes in soft perspective, stacked with a gap, aligned by dashed hairlines. -#}
+<div class="layers" role="img" aria-label="An exploded view of a sheet. On top, a familiar spreadsheet of projects, clients and amounts. Under it, a plane of column types: text, reference, number, date and file. At the bottom, a plane of links to other sheets and the history of changes.">
+  <div class="layers__scene" aria-hidden="true">
+    <i class="layers__rule layers__rule--a"></i>
+    <i class="layers__rule layers__rule--b"></i>
+    <i class="layers__rule layers__rule--c"></i>
+    <i class="layers__rule layers__rule--d"></i>
+
+    <div class="layers__plane layers__plane--links">
+      <svg class="layers__links" viewBox="0 0 480 260" width="480" height="260" focusable="false">
+        <pattern id="layers-dots" x="2" y="2" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" class="layers__dot-faint"/></pattern>
+        <rect width="480" height="260" fill="url(#layers-dots)"/>
+        <g class="layers__wire">
+          <path d="M35 130C35 141 60 139 60 150"/>
+          <path d="M145 130C145 141 120 139 120 150"/>
+          <path d="M255 130C255 141 262 139 262 150"/>
+          <path d="M335 130C335 141 312 139 312 150"/>
+          <path d="M415 130V150"/>
+        </g>
+        <g class="layers__nodes">
+          <rect x="22" y="150" width="150" height="46" rx="8"/>
+          <rect x="212" y="150" width="130" height="46" rx="8"/>
+          <rect x="362" y="150" width="104" height="46" rx="8"/>
+        </g>
+        <g class="layers__node-names">
+          <text x="34" y="168">Clients</text>
+          <text x="224" y="168">Invoices</text>
+          <text x="374" y="168">Contracts</text>
+        </g>
+        <g class="layers__node-lines">
+          <path d="M34 180h56M34 188h84"/>
+          <path d="M224 180h44M224 188h72"/>
+          <path d="M374 180h40M374 188h60"/>
+        </g>
+        <g>
+          <circle cx="35" cy="130" r="4.5" class="layers__d"/>
+          <circle cx="145" cy="130" r="4.5" class="layers__d layers__d--purple"/>
+          <circle cx="255" cy="130" r="4.5" class="layers__d layers__d--green"/>
+          <circle cx="335" cy="130" r="4.5" class="layers__d layers__d--orange"/>
+          <circle cx="415" cy="130" r="4.5" class="layers__d layers__d--teal"/>
+        </g>
+        <path d="M22 222H466" class="layers__timeline"/>
+        <g>
+          <circle cx="60" cy="222" r="3" class="layers__tick"/>
+          <circle cx="145" cy="222" r="3" class="layers__tick"/>
+          <circle cx="215" cy="222" r="3" class="layers__tick"/>
+          <circle cx="335" cy="222" r="3" class="layers__tick"/>
+          <circle cx="430" cy="222" r="4.5" class="layers__d layers__d--green"/>
+        </g>
+        <text x="22" y="248" class="layers__caption">Links and history</text>
+      </svg>
+    </div>
+
+    <div class="layers__plane layers__plane--types">
+      <ul class="layers__chips">
+        <li class="layers__chip">Text</li>
+        <li class="layers__chip layers__chip--purple">Reference</li>
+        <li class="layers__chip layers__chip--green">Number</li>
+        <li class="layers__chip layers__chip--orange">Date</li>
+        <li class="layers__chip layers__chip--teal">File</li>
+      </ul>
+      <ul class="layers__rules-row">
+        <li>Required</li>
+        <li>Clients</li>
+        <li>Euro</li>
+        <li>Day</li>
+        <li>PDF</li>
+      </ul>
+      <p class="layers__caption">Typed and validated</p>
+    </div>
+
+    <div class="layers__plane layers__plane--sheet">
+      <div class="layers__grid layers__grid--head"><span>Project</span><span>Client</span><span>Amount</span><span>Due</span><span>Contract</span></div>
+      <div class="layers__grid"><span>Site redesign</span><span>Harbourline Group</span><span class="layers__num">€18,400</span><span>14 Mar</span><span class="layers__file">brief.pdf</span></div>
+      <div class="layers__grid"><span>Annual audit</span><span>Northwind Ltd</span><span class="layers__num">€9,250</span><span>02 Apr</span><span class="layers__file">scope.pdf</span></div>
+      <div class="layers__grid"><span>Fleet review</span><span>Harbourline Group</span><span class="layers__num">€24,900</span><span>21 Apr</span><span class="layers__file">terms.pdf</span></div>
+      <div class="layers__grid"><span>Onboarding</span><span>Alder &amp; Finch</span><span class="layers__num">€6,800</span><span>09 May</span><span class="layers__file">plan.pdf</span></div>
+      <p class="layers__caption">The sheet people see</p>
+    </div>
+  </div>
+</div>
+{%- endif %}

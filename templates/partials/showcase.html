@@ -1,5 +1,5 @@
-{#- What the feature gives you: a bento of capabilities. The large cell holds a small piece of the
-    app drawn with its own parts; the others carry a custom icon and one sentence. -#}
+{#- What the feature gives you: a bento of ideas. One or two cells carry a drawn graphic
+    (`art`, in templates/partials/art/); the rest are an icon and one sentence. -#}
 {% import "partials/macros/ui.html" as ui %}
 {%- set s = page.extra.showcase %}
 <section class="block showcase" aria-labelledby="showcase-title">
@@ -10,14 +10,14 @@
     </div>
     <div class="showcase__grid">
       {%- for f in page.extra.features %}
-      <article class="cell{% if f.size %} cell--{{ f.size }}{% endif %}">
+      <article class="cell{% if f.size %} cell--{{ f.size }}{% endif %}{% if not f.art %} cell--text{% endif %}">
         <div class="cell__copy">
           {{ ui::icon(name=f.icon, size=24) }}
           <p class="cell__text"><b>{{ f.title }}.</b> {{ f.text }}</p>
         </div>
-        {%- if f.piece %}
-        <div class="cell__stage" aria-hidden="true">
-          {% include "partials/pieces.html" %}
+        {%- if f.art %}
+        <div class="cell__art cell__art--{{ f.art }}">
+          {% include "partials/art/show.html" %}
         </div>
         {%- endif %}
       </article>

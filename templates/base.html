@@ -33,8 +33,8 @@
     {% set legal = get_section(path="legal/_index.md") %}
     {% set contact = get_url(path="@/contact.md") %}
     {% set here = current_path | default(value="") %}
-    {% set tools = products.pages | filter(attribute="extra.group", value="tools") %}
-    {% set platform = products.pages | filter(attribute="extra.group", value="platform") %}
+    {% set company_pages = products.pages | filter(attribute="extra.group", value="company") %}
+    {% set team_pages = products.pages | filter(attribute="extra.group", value="teams") %}
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     {% include "partials/header.html" %}

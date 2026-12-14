@@ -1,6 +1,6 @@
 +++
 title = "Product"
-description = "Each team gets its own tools. Their work comes together in one data lake."
+description = "Logven gives the whole company one foundation: a data lake that maps and tidies itself, on servers you choose. Teams build on it with sheets, workers, boards and the Assistant."
 template = "product/index.html"
 page_template = "feature.html"
 sort_by = "weight"

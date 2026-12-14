@@ -8,14 +8,14 @@
       <p>{{ section.description }}</p>
     </header>
     <div data-reveal>
-      <div class="directory__groups" style="--entries: {{ [tools | length, platform | length] | sort | last }}">
+      <div class="directory__groups" style="--entries: {{ [company_pages | length, team_pages | length] | sort | last }}">
         <section>
-          <h2>Tools</h2>
-          {{ directory::entries(items=tools) }}
+          <h2>Company</h2>
+          {{ directory::entries(items=company_pages) }}
         </section>
         <section>
-          <h2>Platform</h2>
-          {{ directory::entries(items=platform) }}
+          <h2>Teams</h2>
+          {{ directory::entries(items=team_pages) }}
         </section>
       </div>
     </div>

@@ -1,112 +1,72 @@
 +++
 title = "Housekeeping"
-weight = 9
+weight = 3
 template = "feature.html"
-description = "Each night Logven checks how sheets, workers and boards are used. You get suggested moves and a list of items to review."
+description = "Each night Logven reviews every sheet, worker and board. By morning you have a short list of moves and archives to approve."
 
 [extra]
 icon = "feature-housekeeping"
-group = "platform"
-summary = "Review unused lists and suggested moves each morning."
+group = "company"
+summary = "A nightly review that keeps the lake organised."
+more_title = "What housekeeping <strong>looks after</strong>"
 
 [extra.hero]
-title = "Keep <strong>your data lake</strong> in order."
-body = "Each night Logven checks how sheets, workers and boards are used. You get suggested moves and a list of items to review."
+title = "Keep the company’s data <strong>in order every day</strong>."
+body = "Each night Logven reviews every sheet, worker and board. By morning you have a short list of moves and archives to approve."
 image = "housekeeping-hero"
 alt = "Nordhem’s nightly review shows 21 of 30 items in use and nine unused items to review."
 
 [extra.showcase]
-title = "A tidy data lake <strong>without a clean-up day</strong>"
-intro = "Shared files get messy because nobody has time to tidy them. Housekeeping checks everything at night and asks you in the morning."
+title = "A workspace that gets <strong>clearer as it grows</strong>"
+intro = "Shared data usually decays: copies pile up, reports go stale and nobody knows what’s safe to delete. Logven studies how everything is used and keeps the whole lake in order, with you deciding each step."
 
 [[extra.features]]
 icon = "checklist-clipboard"
-title = "A short list each morning"
-text = "Each night Logven checks how things are used. By morning you have a few items to go through."
-size = "large"
-piece = "housekeeping"
-
-[[extra.features]]
-icon = "house-moon"
-title = "Nightly checks"
-text = "Every sheet, worker and board gets a look while nobody’s working."
-
-[[extra.features]]
-icon = "move-tray"
-title = "Suggested moves"
-text = "A sheet in the wrong process? It suggests where it belongs."
+title = "Order without a clean-up day"
+text = "Logven keeps the company’s data in order as you work, so there is never a clean-up project to plan."
+size = "half"
+art = "house-order"
 
 [[extra.features]]
 icon = "house-idle"
-title = "Flags on unused items"
-text = "Lists nobody has opened in months come up for a yes or a no."
+title = "What nobody needs comes to light"
+text = "Duplicates and forgotten work surface on their own, before they mislead anyone."
+size = "half"
+art = "house-unused"
 
 [[extra.features]]
-icon = "house-deps"
-title = "A look at what depends on it"
-text = "Before you archive something, see which workers and boards still use it."
+icon = "move-tray"
+title = "Everything finds its place"
+text = "Information settles where it belongs, based on how the work actually connects."
+size = "half"
 
 [[extra.features]]
 icon = "approve-check"
-title = "Your call on each item"
-text = "It never moves or deletes anything without your say."
-
-[extra.compare]
-intro = "Most companies tidy their shared files once a year, if that. Housekeeping checks every night and asks before anything moves."
-columns = [
-  { name = "Manual clean-ups", icon = "cmp-broom" },
-  { name = "Leaving it", icon = "cmp-hourglass" },
-]
-
-[[extra.compare.rows]]
-job = "Check how every sheet, worker and board is used"
-cells = ["yes", "part|By hand", "no"]
-
-[[extra.compare.rows]]
-job = "Run every night"
-cells = ["yes", "no|Once a year, if that", "no"]
-
-[[extra.compare.rows]]
-job = "Suggest where things belong"
-cells = ["yes", "yes", "no"]
-
-[[extra.compare.rows]]
-job = "List unused items to review"
-cells = ["yes", "part|After a long afternoon", "no"]
-
-[[extra.compare.rows]]
-job = "Show what depends on an item before you archive it"
-cells = ["yes", "part|If you remember", "no"]
-
-[[extra.compare.rows]]
-job = "Leave everyone’s afternoon free"
-cells = ["yes", "no", "yes"]
+title = "People stay in charge"
+text = "Every suggestion comes with what depends on it, and nothing moves until someone decides."
+size = "half"
 
 [[extra.faq]]
 question = "Will it delete anything on its own?"
-answer = "No. It suggests moves and lists items to review, and you decide what happens to each one."
+answer = "No. It suggests moves and archives, and you decide on each one."
 
 [[extra.faq]]
-question = "What does it look at?"
-answer = "How each sheet, worker and board is used, and where it sits. It runs at night, so the list is ready in the morning."
+question = "Who reviews the list?"
+answer = "Whoever looks after your workspace."
 
 [[extra.faq]]
-question = "Who sees the review?"
-answer = "Whoever looks after your data lake, usually an operations or team lead."
-
-[[extra.faq]]
-question = "How long does the review take?"
-answer = "A few minutes on most mornings. Most items need a yes or a no."
-
-[[extra.more]]
-page = "product/workers.md"
-text = "Turn a repeated check into a job that runs on a schedule."
+question = "What if we disagree with a suggestion?"
+answer = "Reject it. The sheet stays where it is, and Logven won’t suggest that move again."
 
 [[extra.more]]
 page = "product/map.md"
-text = "Find the workers and reports that depend on a sheet."
+text = "The dependencies each night’s review is based on."
 
 [[extra.more]]
 page = "product/data-lake.md"
-text = "Connect orders, files and invoices across teams."
+text = "The records and files it keeps in order."
+
+[[extra.more]]
+page = "product/sheets.md"
+text = "Copies and forgotten sheets come up for review."
 +++
