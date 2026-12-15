@@ -1,4 +1,8 @@
-/* The inline Logven lockup: the wordmark takes the text colour, the star its gradient. */
+/* The inline Logven lockup: the wordmark takes the text colour, the star its mesh gradient. */
 .logo__word { fill: currentColor; }
-.logo__stop--top { stop-color: var(--logo-top); }
-.logo__stop--bottom { stop-color: var(--logo-bottom); }
+.logo__base { fill: var(--logo-base); }
+.logo__glow { fill: var(--logo-glow); }
+.logo__sky { fill: var(--logo-sky); }
+.logo__deep { fill: var(--logo-deep); }
+.logo__mid { fill: var(--logo-mid); }
+.logo__soft { fill: var(--logo-soft); }
