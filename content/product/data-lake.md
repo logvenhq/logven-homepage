@@ -25,14 +25,14 @@ icon = "workspace"
 title = "One shared state of the company"
 text = "Every team works on the same records, so the company has one current picture of itself. What changes in one place is true everywhere."
 size = "half"
-art = "lake-state"
+heights = [588, 588, 672, 512]
 
 [[extra.features]]
 icon = "lake-chain"
 title = "Connected across every boundary"
 text = "Information keeps its connections as it moves between teams, processes and systems. Nothing has to be matched up by hand."
 size = "half"
-art = "lake-connect"
+heights = [588, 588, 672, 512]
 
 [[extra.features]]
 icon = "lake-files"

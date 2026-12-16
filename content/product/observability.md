@@ -26,14 +26,14 @@ icon = "run-page"
 title = "Everything on the record"
 text = "Everything automated work does is recorded as it happens, without anyone setting it up."
 size = "half"
-art = "runs-gauge"
+heights = [476, 476, 544, 480]
 
 [[extra.features]]
 icon = "run-trace"
 title = "Every number has a history"
 text = "Any figure can be traced back to the process that produced it."
 size = "half"
-art = "runs-lineage"
+heights = [476, 476, 544, 480]
 
 [[extra.features]]
 icon = "run-fail"

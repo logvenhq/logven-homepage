@@ -114,7 +114,6 @@
   --shadow-tile: 0 1.5rem 3.5rem -1.5rem rgb(29 32 39 / 0.2);
   --shadow-soft: 0 0.75rem 2.5rem -0.25rem rgb(29 32 39 / 0.12);
   --shadow-drop: 0 0.75rem 1.75rem rgb(29 32 39 / 0.1);
-  --shadow-lift: 0 0.15rem 0.5rem rgb(29 32 39 / 0.05), 0 0.5rem 1.25rem -0.25rem rgb(29 32 39 / 0.1);
   --shadow-knob: 0 1px 2px var(--scrim);
   --shadow-node: drop-shadow(0 1px 3px var(--scrim));
 
@@ -188,7 +187,6 @@
   --t-label: 12px;
   --t-caption: 11px;
   /* The drawn app parts: the map's node labels, the sources sheet and the map piece. */
-  --t-drawn: 12.5px;
   --t-drawn-sm: 11.5px;
   --t-drawn-xs: 10.5px;
   --w-text: 400;

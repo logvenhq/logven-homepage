@@ -1,5 +1,4 @@
-{#- What the feature gives you: a bento of ideas. One or two cells carry a drawn graphic
-    (`art`, in templates/partials/art/); the rest are an icon and one sentence. -#}
+{#- What the feature gives you: a bento of ideas, each an icon and one sentence. -#}
 {% import "partials/macros/ui.html" as ui %}
 {%- set s = page.extra.showcase %}
 <section class="block showcase" aria-labelledby="showcase-title">
@@ -10,16 +9,11 @@
     </div>
     <div class="showcase__grid">
       {%- for f in page.extra.features %}
-      <article class="cell{% if f.size %} cell--{{ f.size }}{% endif %}{% if not f.art %} cell--text{% endif %}">
+      <article class="cell{% if f.size %} cell--{{ f.size }}{% endif %}{% if not f.heights %} cell--text{% endif %}"{% if f.heights %} style="--cell-h-a: {{ f.heights[0] }}px; --cell-h-b: {{ f.heights[1] }}px; --cell-h-c: {{ f.heights[2] }}px; --cell-h-d: {{ f.heights[3] }}px"{% endif %}>
         <div class="cell__copy">
           {{ ui::icon(name=f.icon, size=24) }}
           <p class="cell__text"><b>{{ f.title }}.</b> {{ f.text }}</p>
         </div>
-        {%- if f.art %}
-        <div class="cell__art cell__art--{{ f.art }}">
-          {% include "partials/art/show.html" %}
-        </div>
-        {%- endif %}
       </article>
       {%- endfor %}
     </div>

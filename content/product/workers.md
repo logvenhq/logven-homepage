@@ -25,14 +25,14 @@ icon = "spec-note"
 title = "From a description to dependable software"
 text = "A process described in plain words becomes tested software that runs the same way every time."
 size = "half"
-art = "workers-build"
+heights = [476, 476, 544, 624]
 
 [[extra.features]]
 icon = "trigger-clock"
 title = "Work that happens on its own"
 text = "Processes run at the right moment, without anyone having to remember them."
 size = "half"
-art = "workers-schedule"
+heights = [476, 476, 544, 480]
 
 [[extra.features]]
 icon = "permissions-shield"

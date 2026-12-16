@@ -25,14 +25,14 @@ icon = "server-rack"
 title = "Everything inside your boundary"
 text = "The data, the models and every automated process run on your own servers or in our European cloud. Nothing reaches an outside model."
 size = "half"
-art = "privacy-boundary"
+heights = [560, 560, 640, 602]
 
 [[extra.features]]
 icon = "priv-lock"
 title = "Seen by team, never by person"
 text = "Managers see how work flows across the company, measured by team."
 size = "half"
-art = "privacy-teams"
+heights = [560, 560, 640, 501]
 
 [[extra.features]]
 icon = "priv-list"

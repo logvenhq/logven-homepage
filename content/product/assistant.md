@@ -27,7 +27,7 @@ icon = "ask-bubble"
 title = "Ask anything the company knows"
 text = "The Assistant finds the relevant information, connects it across teams and shows how it got its answer."
 size = "full"
-art = "assistant-ask"
+heights = [476, 521, 549, 594]
 
 [[extra.features]]
 icon = "ask-sources"

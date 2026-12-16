@@ -1,8 +1,6 @@
-/* Showcase: each page's bento of ideas on a 12-column grid. One or two cells per page carry a
-   drawn graphic (`.cell__art`, templates/partials/art/), drawn straight on the card like the
-   homepage's chart and gauge: large figures, the app's colours, soft fades and the lens blur where
-   it leaves the card. The other cells are an icon and one sentence (`.cell--text`).
-   Sizes: full (copy beside the graphic), half (6), wide + narrow (7 + 5), third (4), quarter (3). */
+/* Showcase: each page's bento of ideas on a 12-column grid. Each cell is an icon and one sentence
+   (`.cell--text`), or a card whose height is set per breakpoint from its `heights` front matter.
+   Sizes: full, half, wide + narrow (7 + 5), third (4), quarter (3). */
 .showcase__grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -14,9 +12,16 @@
   display: flex;
   flex-direction: column;
   grid-column: span 4;
-  min-height: 34rem;
   overflow: hidden;
   @include card;
+}
+
+.cell[style] {
+  min-height: var(--cell-h-a);
+
+  @media (max-width: 1100px) { min-height: var(--cell-h-b); }
+  @media (max-width: 833px) { min-height: var(--cell-h-c); }
+  @media (max-width: 720px) { min-height: var(--cell-h-d); }
 }
 
 .cell--quarter { grid-column: span 3; }
@@ -27,11 +32,10 @@
 /* Text cells: an icon and one sentence, as tall as their words. */
 .cell--text { min-height: 15rem; }
 
-/* The page's lead idea: copy on the left, the graphic large on the right. */
+/* The page's lead idea: copy on the left, the rest of the card on the right. */
 .cell--full {
   grid-column: 1 / -1;
   flex-direction: row;
-  min-height: 34rem;
 
   .cell__copy {
     flex: none;
@@ -54,29 +58,6 @@
   @include text-card;
 }
 
-/* The graphic fills the rest of the card. Pages place their drawing inside it (absolute, bleeding
-   off where they choose); it fades out at the bottom and right with the lens blur. Override the
-   masks per graphic with `.cell__art--<name>`. */
-.cell__art {
-  --art-fade-bottom: 78%;
-  --art-fade-right: 84%;
-  position: relative;
-  flex: 1;
-  min-height: 18rem;
-  mask-image: linear-gradient(to bottom, var(--ink) var(--art-fade-bottom), transparent), linear-gradient(to right, var(--ink) var(--art-fade-right), transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-
-  &::after {
-    @include lens(3px);
-    inset: 0;
-    z-index: var(--z-raised);
-    mask-image: linear-gradient(to bottom, transparent calc(var(--art-fade-bottom) + 4%), var(--ink)), linear-gradient(to right, transparent calc(var(--art-fade-right) + 2%), var(--ink));
-  }
-
-  p { margin: 0; }
-}
-
 @media (max-width: 1100px) {
   .cell,
   .cell--wide,
@@ -90,7 +71,6 @@
     flex-direction: column;
 
     .cell__copy { width: auto; padding-right: var(--tile-inset); }
-    .cell__art { min-height: 24rem; }
   }
 }
 
@@ -106,7 +86,6 @@
   .cell--narrow,
   .cell--half {
     grid-column: 1 / -1;
-    min-height: 30rem;
   }
 
   .cell--text { min-height: 0; }

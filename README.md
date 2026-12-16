@@ -46,7 +46,7 @@ sass/css/
   base/                   tokens, reset, a11y helpers, mixins (window crops, fades, lens blur), motion
   primitives/             type styles, button, link, icon, card, badge, carousel, segmented control, logo
   layout/                 container and grid, sections and section heads, header, footer, the phone stack rule
-  components/             one file per block: hero, bento, chapter, soon, faq, pricing, cta, showcase, …; art/ holds each product page's showcase graphics
+  components/             one file per block: hero, bento, chapter, soon, faq, pricing, cta, showcase, …
   pages/                  rules for one page only: feature pages, legal, pricing
   deck/                   the sales deck
 static/
@@ -61,7 +61,7 @@ static/
 - Every colour, shadow, radius, ease, duration, z-index and type size is a token in `sass/css/base/_tokens.scss`: raw greys, brand and app palette first, then the semantic tokens components use (`--ink`, `--card`, `--line`, …). Components never use literals.
 - Primitives are the only buttons, links, badges, icons, cards and type styles. `.button` is the app's `.btn` (28px, 7px corners, blue that lightens on hover, like the app's `.btn-primary`) and `.button--tint` the app's `.btn-secondary` grey; components place them but never restyle them. Text styles are mixins in `primitives/_type.scss` (`text-title`, `text-body`, `text-card`, …).
 - `templates/base.html` reads the product and legal sections for the shared navigation and footer. Weights control link order. The product groups are `company` (listed first) and `teams`.
-- To add a feature page, copy `content/product/workers.md`, set its `icon`, `group`, `more_title`, `hero.image` (a file in `images/captures/`, without extension), `[[extra.features]]`, `[[extra.faq]]` and `[[extra.more]]` (the closing carousel: how the page connects to the others). `templates/feature.html` renders it; each showcase card sets a `size` (full, half, wide, narrow, third or quarter; rows add up to 12 columns). One or two cards per page set `art`, a drawn graphic in `templates/partials/art/<page>.html` styled in `sass/css/components/art/`; the rest are an icon and one sentence.
+- To add a feature page, copy `content/product/workers.md`, set its `icon`, `group`, `more_title`, `hero.image` (a file in `images/captures/`, without extension), `[[extra.features]]`, `[[extra.faq]]` and `[[extra.more]]` (the closing carousel: how the page connects to the others). `templates/feature.html` renders it; each showcase card sets a `size` (full, half, wide, narrow, third or quarter; rows add up to 12 columns). Cards with a fixed height set `heights = [a, b, c, d]` (pixel heights at 1440, 900, 721 and 390 px); the rest are an icon and one sentence.
 - `templates/partials/plans.html` and `pricing.html` supply the same billing switch and prices on the homepage and the pricing page.
 - The legal notices are public review drafts with placeholders. Confirm the entity, providers, retention rules and terms before approval. Then update the draft copy and label in `templates/legal.html`, remove the legal noindex flags and update the sitemap exclusion.
 - `tidy.js` draws the housekeeping graphic. The problem, automations and management drawings are static SVG in `templates/index.html`; the last two share `components/_lines.scss`.

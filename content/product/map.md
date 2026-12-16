@@ -25,7 +25,7 @@ icon = "map-nodes"
 title = "Drawn from how you actually work"
 text = "Logven sees how information flows between teams and draws the company’s real structure. Nobody maintains it, so it never goes stale."
 size = "full"
-art = "map-clusters"
+heights = [560, 521, 576, 602]
 
 [[extra.features]]
 icon = "map-impact"

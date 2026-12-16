@@ -25,7 +25,7 @@ icon = "board-describe"
 title = "Describe it and see it"
 text = "Ask for the picture you need and it’s built from the company’s live data in minutes."
 size = "full"
-art = "boards-describe"
+heights = [476, 495, 544, 549]
 
 [[extra.features]]
 icon = "board-blend"

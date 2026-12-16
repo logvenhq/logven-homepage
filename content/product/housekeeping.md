@@ -25,14 +25,14 @@ icon = "checklist-clipboard"
 title = "Order without a clean-up day"
 text = "Logven keeps the company’s data in order as you work, so there is never a clean-up project to plan."
 size = "half"
-art = "house-order"
+heights = [560, 560, 640, 496]
 
 [[extra.features]]
 icon = "house-idle"
 title = "What nobody needs comes to light"
 text = "Duplicates and forgotten work surface on their own, before they mislead anyone."
 size = "half"
-art = "house-unused"
+heights = [560, 560, 640, 496]
 
 [[extra.features]]
 icon = "move-tray"
