@@ -92,10 +92,10 @@
 }
 
 .js-words .s-hero__title .word {
-  animation: s-word-in var(--dur-reveal) ease-out both;
+  animation: s-word-in var(--dur-reveal) ease-out backwards;
 }
 
 @media (max-width: 720px) {
   .s-hero__window { min-width: 760px; }
-  .s-hero__preview { padding-top: 2rem; }
+  .s-hero__preview { padding-top: 2rem; overflow-x: clip; }
 }

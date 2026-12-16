@@ -47,5 +47,5 @@
     &:hover { color: var(--ink); }
   }
 
-  @media print { display: none; }
+  @media print, (max-width: 720px) { display: none; }
 }
