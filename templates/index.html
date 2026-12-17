@@ -43,35 +43,35 @@
         <div class="bento">
           <article id="sheets" class="tile tile--wide" data-reveal>
             <div class="tile__copy">
-              {{ ui::icon(name="sheets-cube", size=24, class="tile__icon") }}
+              {{ ui::icon(name="sheets-cube", class="tile__icon icon-quiet") }}
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/sheets.md') }}">Sheets</a>.</b> A database your team uses like a spreadsheet. It checks every value, links every row and grows with you.</p>
             </div>
             <div class="tile__shot tile__shot--sheet"><img src="{{ get_url(path='images/captures/app-sheet.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Nordhem’s Store Stock sheet with store references, product codes, stock counts and reorder points."></div>
           </article>
           <article id="assistant" class="tile tile--tall" data-reveal>
             <div class="tile__copy">
-              {{ ui::icon(name="agent-cursor", size=24, class="tile__icon") }}
+              {{ ui::icon(name="agent-cursor", class="tile__icon icon-quiet") }}
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/assistant.md') }}">Assistant</a>.</b> Ask about your data in plain words. It answers from your sheets and drafts a plan you check before anything is built.</p>
             </div>
             <div class="tile__shot tile__shot--plan"><img src="{{ get_url(path='images/captures/assistant-answer.webp', cachebust=true) }}" width="1338" height="1226" loading="lazy" decoding="async" alt="The Assistant checks Store Stock, Weekly Store Sales and Purchase Orders. Aarhus Tilst runs out on 14 December and Copenhagen Valby on 15 December."></div>
           </article>
           <article id="workers" class="tile" data-reveal>
             <div class="tile__copy">
-              {{ ui::icon(name="workers-cube", size=24, class="tile__icon") }}
+              {{ ui::icon(name="workers-cube", class="tile__icon icon-quiet") }}
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/workers.md') }}">Workers</a>.</b> Describe a task once. It becomes plain code that runs on a schedule or with every new record.</p>
             </div>
             <div class="tile__shot tile__shot--worker"><img src="{{ get_url(path='images/captures/workers-spec.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Store Replenishment’s goal, steps and permission to read three sheets."></div>
           </article>
           <article id="boards" class="tile" data-reveal>
             <div class="tile__copy">
-              {{ ui::icon(name="boards-cube", size=24, class="tile__icon") }}
+              {{ ui::icon(name="boards-cube", class="tile__icon icon-quiet") }}
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/boards.md') }}">Boards</a>.</b> Charts and numbers from your sheets, built from one sentence.</p>
             </div>
             <div class="tile__shot tile__shot--chart">{% include "partials/art-chart.html" %}</div>
           </article>
           <article id="observability" class="tile" data-reveal>
             <div class="tile__copy">
-              {{ ui::icon(name="runs-ticket", size=24, class="tile__icon") }}
+              {{ ui::icon(name="runs-ticket", class="tile__icon icon-quiet") }}
               <p class="tile__text"><b><a href="{{ get_url(path='@/product/observability.md') }}">Observability</a>.</b> Every run shows what went in and what came out, step by step.</p>
             </div>
             <div class="tile__shot tile__shot--gauge">{% include "partials/art-gauge.html" %}</div>

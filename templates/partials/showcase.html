@@ -11,7 +11,7 @@
       {%- for f in page.extra.features %}
       <article class="cell{% if f.size %} cell--{{ f.size }}{% endif %}{% if not f.heights %} cell--text{% endif %}"{% if f.heights %} style="--cell-h-a: {{ f.heights[0] }}px; --cell-h-b: {{ f.heights[1] }}px; --cell-h-c: {{ f.heights[2] }}px; --cell-h-d: {{ f.heights[3] }}px"{% endif %}>
         <div class="cell__copy">
-          {{ ui::icon(name=f.icon, size=24) }}
+          {{ ui::icon(name=f.icon, class="icon-quiet") }}
           <p class="cell__text"><b>{{ f.title }}.</b> {{ f.text }}</p>
         </div>
       </article>
