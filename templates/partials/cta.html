@@ -1,13 +1,17 @@
-<div class="container">
-  <section id="pilot" class="cta grid" data-reveal aria-labelledby="cta-title">
-    <img class="cta__logo" src="{{ get_url(path='brand/hero-logo.svg') }}" alt="" width="122" height="117">
-
+{#- The closing call: a dark band the full width of the page, the title on the left, the words and
+    the button on the right, a grainy dusk horizon rising from the bottom edge. -#}
+<section id="pilot" class="cta" aria-labelledby="cta-title">
+  <div class="col grid cta__inner" data-reveal>
+    <div class="cta__head">
+      <p class="cta__eyebrow">Getting started</p>
+      <h2 id="cta-title" class="cta__title">Start with one team and its real data</h2>
+    </div>
     <div class="cta__copy">
-      <h2 id="cta-title" class="cta__title">Start with <strong>one team</strong> and its <strong>real data</strong>. We’ll grow from there.</h2>
+      <p class="cta__lead">Pick one team and the work it repeats. Within days it runs on Logven, from the data the team already has.</p>
+      <p class="cta__body">We grow from there, one team at a time. No data project, no month-long setup, and a founder answers every message.</p>
       <div class="actions">
-        <a class="button" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
+        <a class="button button--lg button--light" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
       </div>
     </div>
-
-  </section>
-</div>
+  </div>
+</section>

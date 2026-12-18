@@ -1,94 +1,32 @@
-/* The header, like apple.com's globalnav. A 44px frosted bar in the site's column: the star and the
-   links (the site's small size and weight) on the left, the pilot button on the right. Product and Resources each drop a full-width flyout: the backdrop
-   (.gnav__sheet) grows to the flyout's height (--fly-n, from site.js) and turns solid, the flyout's
-   links fade down one after another, and a blurred curtain covers the page. Phones get a
-   two-line button that opens every link full screen. */
+/* The header, like apple.com's globalnav: a 44px frosted bar in the site's column, the star on
+   the left, the small links in the centre, the pilot button on the right. Phones get a two-line button that
+   opens the links full screen. */
 
 .gnav {
-  --nav-width: var(--col);
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-header);
   height: var(--header-height);
-}
 
-@media (min-width: 1001px) {
-  .gnav.is-wide { --nav-width: var(--hero-width); }
-
-  .gnav__bar { transition: width var(--nav-resize); }
-
-  .gnav__inner {
-    transition: width var(--nav-resize), margin-left var(--nav-resize);
+  /* The frost sits on its own layer: a backdrop filter on the header itself would trap the phone
+     menu's fixed full-screen list inside the bar. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-behind);
+    background: var(--nav);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
   }
 }
 
-/* The bar's frosted backdrop. */
-.gnav__bg {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: var(--z-behind);
-  height: var(--header-height);
-  background: var(--nav);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  transition: background-color var(--dur-slow) var(--ease-nav);
-}
-
-/* Opening a flyout turns the bar solid at once, together with the sheet below it, so the two
-   never show a seam; closing fades back. */
-.gnav.is-open .gnav__bg {
-  background: var(--nav-solid);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  transition: none;
-}
-
-/* The flyout's backdrop: one solid pixel stretched to the open flyout's height (--fly-n, from
-   site.js), so resizing is a composited transform on the same ease as the content's slide. */
-.gnav__sheet {
-  position: absolute;
-  top: var(--header-height);
-  left: 0;
-  right: 0;
-  z-index: var(--z-behind);
-  height: 1px;
-  background: var(--nav-solid);
-  transform: scaleY(var(--fly-n, 0));
-  transform-origin: 50% 0;
-  transition: transform var(--dur-menu) var(--ease-nav);
-  will-change: transform;
-}
-
-.gnav:not(.is-open) .gnav__sheet {
-  transition: transform var(--dur-menu) var(--ease-nav) var(--dur-close-delay);
-}
-
-/* The page behind an open flyout blurs under a pale veil. */
-.gnav__curtain {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-curtain);
-  visibility: hidden;
-  background: var(--curtain);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  opacity: 0;
-  transition: opacity var(--dur-menu) var(--ease-nav) var(--dur-close-delay), visibility 0s linear calc(var(--dur-menu) + var(--dur-close-delay));
-}
-
-.gnav.is-open .gnav__curtain {
-  visibility: visible;
-  opacity: 1;
-  transition-delay: 0s;
-}
-
 .gnav__bar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
-  width: var(--nav-width);
   height: var(--header-height);
-  margin-inline: auto;
 }
 
 /* The list's items sit in the bar's row with the logo. */
@@ -130,247 +68,59 @@
   transition: color var(--feedback);
 
   &:hover,
-  &[aria-expanded="true"],
   &[aria-current] {
     color: var(--ink);
   }
 }
 
 /* The call to action keeps the hero's button, alone on the right. */
-.gnav__item:has(.gnav__pilot) {
+.gnav__item--pilot {
   margin-left: auto;
+  transition: opacity var(--dur-slow) var(--ease), visibility 0s;
 }
 
 .gnav__pilot {
   margin-block: auto;
 }
 
-/* No chevron on the plain links served without JavaScript. */
-html:not(.js) .gnav__caret { display: none; }
-
-/* The menus' chevron turns over while its flyout is open. */
-.gnav__caret {
-  width: 10px;
-  height: 10px;
-  margin-left: 3px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform var(--dur-slow) var(--ease);
-}
-
-[aria-expanded="true"] > .gnav__caret {
-  transform: rotate(180deg);
-}
-
-/* A flyout: full width under the bar, its groups starting at the logo's left edge. */
-.gnav__fly {
-  position: absolute;
-  top: var(--header-height);
-  left: 0;
-  right: 0;
-  display: none;
-  visibility: hidden;
-}
-
-.js .gnav__fly {
-  display: block;
-}
-
-.gnav__fly {
-  transition: visibility 0s linear var(--dur-menu);
-}
-
-.gnav__fly.is-active {
-  visibility: visible;
-  transition: none;
-}
-
-.gnav__inner {
-  display: flex;
-  gap: 8px;
-  width: calc(var(--nav-width) + 8px);
-  margin-left: calc((100% - var(--nav-width)) / 2 - 8px);
-  padding: 28px 0 44px;
-}
-
-.gnav__group {
-  display: flex;
-  flex: 0 1 auto;
-  flex-direction: column;
-  width: 18.5rem;
-}
-
-.gnav__head {
-  margin: 0 0 6px;
-  padding: 0 8px;
-  color: var(--muted);
-  font-size: var(--t-label);
-}
-
-/* A menu item pairs the app icon with its name. */
-.gnav__card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px;
-  border-radius: var(--radius-item);
-  color: var(--ink);
-  text-decoration: none;
-  transition: background-color var(--feedback);
-
-  b {
-    font-size: var(--t-small);
-    font-weight: var(--w-button);
-  }
-
-  &:hover,
-  &[aria-current] {
-    background: var(--card-hover);
-  }
-}
-
-/* Coming soon and Company: a grey card on the right with plain rows. */
-.gnav__aside {
-  width: auto;
-  flex: 1;
-  margin-left: auto;
-  align-self: flex-start;
-  min-width: 184px;
-  max-width: 16rem;
-  padding: 10px 14px 12px;
-  border-radius: var(--radius-card);
-  background: var(--card);
-
-  .gnav__head {
-    padding: 0;
-  }
-}
-
-.gnav__soon,
-.gnav__more {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 4px 0;
-  color: var(--text);
-  font-size: var(--t-small);
-  text-decoration: none;
-  transition: color var(--feedback);
-
-  &:hover {
-    color: var(--ink);
-  }
-}
-
-.gnav__more {
-  justify-content: flex-start;
-  margin-top: 6px;
-  color: var(--ink);
-  font-weight: var(--w-button);
-}
-
-.gnav__group:not(.gnav__aside) .gnav__more {
-  padding-inline: 8px;
-
-  &:hover { color: var(--link-hover); }
-}
-
-/* Opening, each line fades down after the one before (--i, from site.js); closing, they fade at
-   once. */
-.gnav__head,
-.gnav__card,
-.gnav__soon,
-.gnav__more {
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity var(--dur-menu) var(--ease), transform var(--dur-menu) var(--ease), background-color var(--feedback), color var(--feedback);
-}
-
-.gnav__fly.is-active :is(.gnav__head, .gnav__card, .gnav__soon, .gnav__more) {
-  opacity: 1;
-  transform: none;
-  transition-duration: var(--dur-slow), var(--dur-slow), var(--dur-fast), var(--dur-fast);
-  transition-delay: calc(var(--dur-delay) + var(--i, 0) * var(--dur-stagger)), calc(var(--dur-delay) + var(--i, 0) * var(--dur-stagger)), 0s, 0s;
-}
-
-/* The Coming soon box fades with its lines, so its grey card never outlasts them. */
-.gnav__aside {
-  opacity: 0;
-  transition: opacity var(--dur-menu) var(--ease);
-}
-
-.gnav__fly.is-active .gnav__aside {
-  opacity: 1;
-  transition: opacity var(--dur-slow) var(--ease-nav) var(--dur-delay);
-}
-
-/* Inside it, the lines come with the box as one block, not after the columns. */
-.gnav__aside :is(.gnav__head, .gnav__soon, .gnav__more) {
-  opacity: 1;
-  transform: none;
-  transition: background-color var(--feedback), color var(--feedback);
-}
-
-/* Park each menu on its side of the active menu. Transitions reverse from the current
-   frame when the pointer changes direction during a swap. */
+/* Wide screens: the star and the button hold the two ends, so the links sit in the true centre. On
+   the homepage, until the hero's buttons scroll away, the links wait on the right and the button is
+   out of sight; then the links glide to the centre (site.js) and the button fades in. */
 @media (min-width: 834px) {
-  .gnav__aside {
-    align-self: stretch;
+  .gnav__bar { justify-content: center; }
 
-    .gnav__soon { padding-block: 5px; }
+  .gnav__logo {
+    position: absolute;
+    left: 0;
+    margin-right: 0;
   }
 
-  .gnav__fly {
-    max-height: calc(100dvh - var(--header-height));
-    overflow: hidden auto;
-    overscroll-behavior: contain;
+  .gnav__item--pilot {
+    position: absolute;
+    right: 0;
+    height: 100%;
   }
 
-  .gnav__fly:not(.is-active) { pointer-events: none; }
+  .js .gnav.is-top {
+    .gnav__bar { justify-content: flex-end; }
 
-  .gnav__fly:not(.is-active, .is-closing) .gnav__inner {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateX(var(--offset, 200px));
-  }
+    /* The last link's text, not its padding, ends on the column's edge. */
+    .gnav__item:nth-last-child(2) { margin-right: -8px; }
 
-  .gnav__item:has(~ .gnav__item .gnav__fly.is-active) { --offset: -200px; }
-
-  .gnav.is-swapping {
-    .gnav__inner {
-      transition: transform var(--nav-swap), opacity var(--nav-swap), filter var(--nav-swap), width var(--nav-resize), margin-left var(--nav-resize);
-    }
-
-    .gnav__sheet { transition: transform var(--dur-fast) var(--ease-swap); }
-
-    .gnav__fly :is(.gnav__head, .gnav__card, .gnav__soon, .gnav__more, .gnav__aside) {
-      opacity: 1;
-      transform: none;
-      transition: background-color var(--feedback), color var(--feedback);
+    .gnav__item--pilot {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity var(--dur-fast) var(--ease), visibility 0s linear var(--dur-fast);
     }
   }
 }
 
-.gnav__fallback,
-.gnav__back,
 .gnav__burger {
   display: none;
 }
 
-/* Phones: logo and the two-line button; the list opens full screen. */
+/* Phones: the star and the two-line button; the list opens full screen. */
 @media (max-width: 833px) {
-  .js .gnav__item:has(.gnav__pilot) {
-    margin-left: 0;
-  }
-
-  .js .gnav__caret {
-    display: none;
-  }
-
   .js .gnav__list {
     position: fixed;
     inset: var(--header-height) 0 0;
@@ -382,22 +132,17 @@ html:not(.js) .gnav__caret { display: none; }
     background: var(--nav-solid);
   }
 
+  .js .gnav.is-menu::before {
+    background: var(--nav-solid);
+  }
+
   .js .gnav.is-menu .gnav__list {
     display: flex;
   }
 
-  .js .gnav.is-menu .gnav__bg {
-    background: var(--nav-solid);
-  }
-
-  .gnav__sheet {
-    display: none;
-  }
-
-  /* The links fade down one after another (on the links, not their items, so a menu's fixed
-     screen isn't caught by the animation's transform). */
+  /* The links fade down one after another. */
   .js .gnav.is-menu .gnav__link {
-    animation: gnav-in var(--dur-slow) var(--ease-nav) both;
+    animation: gnav-in var(--dur-slow) var(--ease) both;
     animation-delay: calc(var(--i, 0) * var(--dur-stagger));
   }
 
@@ -411,6 +156,10 @@ html:not(.js) .gnav__caret { display: none; }
     letter-spacing: -0.01em;
   }
 
+  .js .gnav__item--pilot {
+    margin-left: 0;
+  }
+
   .js .gnav__pilot {
     margin-top: 16px;
   }
@@ -420,13 +169,8 @@ html:not(.js) .gnav__caret { display: none; }
     display: none;
   }
 
-  html:not(.js) .gnav__list {
-    display: flex;
-    margin-left: auto;
-    gap: 4px;
-  }
-
-  .gnav__fallback { display: inline-flex; }
+  html:not(.js) .gnav__item--keep:not(.gnav__item--pilot) { margin-left: auto; }
+  html:not(.js) .gnav__item--pilot { margin-left: 8px; }
 
   .js .gnav__burger {
     display: grid;
@@ -448,77 +192,12 @@ html:not(.js) .gnav__caret { display: none; }
       height: 1.2px;
       border-radius: var(--radius-hair);
       background: currentColor;
-      transition: transform var(--dur-slow) var(--ease-nav);
+      transition: transform var(--dur-slow) var(--ease);
     }
   }
 
   .gnav.is-menu .gnav__burger span:first-child { transform: translateY(3.6px) rotate(45deg); }
   .gnav.is-menu .gnav__burger span:last-child { transform: translateY(-3.6px) rotate(-45deg); }
-
-  /* A menu's own screen slides in over the list, with a back chevron. */
-  .js .gnav__fly {
-    position: fixed;
-    inset: var(--header-height) 0 0;
-    z-index: var(--z-over);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: var(--nav-solid);
-    transform: translateX(100%);
-    transition: transform var(--dur-slow) var(--ease-nav), visibility var(--dur-slow) steps(1);
-  }
-
-  .js .gnav__fly.is-active {
-    transform: none;
-    transition: transform var(--dur-slow) var(--ease-nav);
-  }
-
-  .gnav__inner {
-    width: auto;
-    margin-left: 0;
-    flex-direction: column;
-    gap: 24px;
-    padding: 8px 20px calc(48px + env(safe-area-inset-bottom));
-  }
-
-  .gnav__group,
-  .gnav__aside {
-    width: auto;
-    align-self: stretch;
-    flex: none;
-    max-width: none;
-    margin-left: 0;
-  }
-
-  .gnav__card b { font-size: var(--t-text); }
-
-  .gnav__card,
-  .gnav__soon,
-  .gnav__more {
-    min-height: 44px;
-  }
-
-  .js .gnav__back {
-    display: grid;
-    place-content: center;
-    width: 44px;
-    height: 44px;
-    margin: 4px 0 0 12px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--muted);
-    cursor: pointer;
-
-    svg {
-      width: 10px;
-      height: 16px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-  }
 }
 
 @keyframes gnav-in {

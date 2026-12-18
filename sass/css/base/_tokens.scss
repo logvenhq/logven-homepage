@@ -21,13 +21,11 @@
   --grey-10: #fafafc;
   --white: #ffffff;
 
-  /* Brand: the buttons' blue, the logo star's mesh gradient and the Soon badge. */
+  /* Brand: the buttons' blue, and the logo star's mesh gradient. */
   --blue-primary: #0171e3;
   --blue-primary-hover: oklch(from var(--blue-primary) calc(l + 0.04) calc(c - 0.005) h);
   --control-secondary: #eeeeee;
   --control-secondary-hover: #e7e7e7;
-  --blue-soon: #3c5fd0;
-  --blue-soon-bg: #e8eefc;
   --logo-base: #5093ef;
   --logo-glow: #96cdff;
   --logo-sky: #69b7fc;
@@ -58,7 +56,6 @@
   --paper: var(--white);
   --wash: var(--grey-25);
   --card: var(--grey-50);
-  --card-hover: var(--grey-75);
   --mist: var(--grey-100);
   --line: var(--grey-150);
   --shade: var(--grey-200);
@@ -72,8 +69,17 @@
   --button-primary-hover: var(--blue-primary-hover);
   --button-secondary: var(--control-secondary);
   --button-secondary-hover: var(--control-secondary-hover);
-  --soon-ink: var(--blue-soon);
-  --soon-bg: var(--blue-soon-bg);
+
+  /* The closing band: near-black, white type, the logo's blues glowing up from its bottom edge. */
+  --band: var(--grey-950);
+  --on-band: var(--white);
+  --on-band-muted: rgb(255 255 255 / 0.6);
+  /* Its horizon, bottom up: a pale sand line, the logo's blue dimmed to slate, then night blue. */
+  --horizon-sand: oklch(0.78 0.04 70);
+  --horizon-slate: color-mix(in oklch, var(--logo-base) 45%, var(--band));
+  --horizon-night: color-mix(in oklch, var(--logo-deep) 22%, var(--band));
+  --button-light: var(--white);
+  --button-light-hover: var(--grey-100);
 
   /* Text on the wallpaper tile. */
   --on-wall: var(--white);
@@ -95,10 +101,9 @@
   --term-ink: var(--grey-250);
   --term-dim: var(--grey-500);
 
-  /* The header: a frosted bar, solid while a flyout is open, and the blurred curtain. */
+  /* The header: a frosted bar, solid while the phone menu is open. */
   --nav: rgb(255 255 255 / 0.8);
   --nav-solid: var(--grey-10);
-  --curtain: rgb(232 232 237 / 0.4);
 
   /* Drawn charts and the map: the app blue from dark to pale, the map's dots and team areas. */
   --chart-1: color-mix(in oklch, var(--app-blue), var(--ink) 28%);
@@ -113,50 +118,37 @@
      part, a switch knob and a map node. */
   --shadow-tile: 0 1.5rem 3.5rem -1.5rem rgb(29 32 39 / 0.2);
   --shadow-soft: 0 0.75rem 2.5rem -0.25rem rgb(29 32 39 / 0.12);
-  --shadow-drop: 0 0.75rem 1.75rem rgb(29 32 39 / 0.1);
   --shadow-knob: 0 1px 2px var(--scrim);
   --shadow-node: drop-shadow(0 1px 3px var(--scrim));
 
-  /* Radii follow the app: cards 10px, menus 13px. */
+  /* Radii: tighter than the app's, so cards read as quiet rectangles. */
   --radius-hair: 1px;
   --radius-swatch: 2px;
   --radius-tag: 4px;
   --radius-ctl: 0.3125rem;
   --radius-button: 7px;
-  --radius-item: 8px;
-  --radius-sm: 0.5rem;
-  --radius-card: 10px;
-  --radius-menu: 13px;
+  --radius-sm: 4px;
+  --radius-card: 6px;
+  --radius-menu: 8px;
   --radius-pill: 999px;
   --radius-round: 50%;
 
-  /* Motion: one ease for the site, the header's eases, and the durations. */
+  /* Motion: one ease for the site and the durations. */
   --ease: cubic-bezier(0.22, 0.7, 0.18, 1);
-  --ease-nav: cubic-bezier(0.4, 0, 0.6, 1);
-  --ease-swap: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-stagger: 20ms;
-  --dur-delay: 80ms;
-  --dur-close-delay: 120ms;
   --dur-fast: 150ms;
   --dur-skip: 180ms;
-  --dur-swap: 200ms;
-  --dur-menu: 240ms;
   --dur-slow: 320ms;
   --dur-roll: 420ms;
-  --dur-resize: 560ms;
   --dur-reveal: 700ms;
   --dur-rise: 800ms;
   --feedback: var(--dur-fast) var(--ease);
-  --nav-resize: var(--dur-resize) var(--ease);
-  --nav-swap: var(--dur-swap) var(--ease-swap);
 
   /* Stacking. */
-  --z-curtain: -2;
   --z-behind: -1;
   --z-raised: 1;
   --z-over: 2;
   --z-top: 3;
-  --z-cookie: 20;
   --z-header: 50;
   --z-skip: 100;
 
@@ -164,22 +156,19 @@
   --header-height: 44px;
   --gap: clamp(1rem, 2vw, 2rem);
   --tile-inset: clamp(1.5rem, 2.4vw, 2.25rem);
-  --hero-pad: clamp(20px, 3vw, 3rem);
-  --hero-width: min(1440px, 100vw - 2 * var(--hero-pad));
-  --col: min(84rem, 100vw - 6rem);
+  --col: min(1080px, 100vw - 80px);
 
-  /* Type, in px so the 87.5% root (layout scale) doesn't shrink it. Display is the only large size;
-     section titles are body size at --w-strong. The figure sizes are the drawn chart and gauge. */
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  /* Type, in px so the 87.5% root (layout scale) doesn't shrink it. DM Sans (self-hosted,
+     static/fonts), kept small and light: display for page titles, headline for section titles. The figure
+     sizes are the drawn chart and gauge. */
+  --font: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
-  --t-display: clamp(36px, 5vw, 52px);
-  --t-headline: clamp(28px, 3vw, 36px);
-  --t-hero-feature: clamp(26px, 2.4vw, 36px);
-  --t-hero-home: clamp(24px, 2.2vw, 28px);
+  --t-display: clamp(30px, 2.8vw, 37px);
+  --t-headline: clamp(23px, 2.1vw, 28px);
   --t-figure-lg: 44px;
   --t-figure: 40px;
   --t-menu: 24px;
-  --t-body: 21px;
+  --t-body: 17px;
   --t-text: 17px;
   --t-ui: 16px;
   --t-small: 14px;
@@ -194,17 +183,17 @@
   --w-medium: 500;
   --w-strong: 550;
   --w-bold: 600;
-  --lh-body: 1.6;
+  --lh-body: 1.5;
   --lh-text: 1.55;
 
-  /* Icons: the app's icons at two sizes. */
-  --icon: 20px;
-  --icon-lg: 24px;
+  /* Icons: the app's icons, small, at two sizes. */
+  --icon: 18px;
+  --icon-lg: 20px;
 }
 
 @media (max-width: 720px) {
   :root {
     --col: calc(100vw - 40px);
-    --t-body: 18px;
+    --t-body: 17px;
   }
 }

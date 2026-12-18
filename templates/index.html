@@ -1,14 +1,16 @@
 {% extends "base.html" %}
 {% import "partials/macros/ui.html" as ui %}
 {% block content %}
+  {#- The hero, left-aligned in the column: title, two lines and the buttons, then the app on the
+      desktop photo in one card, the window bleeding off its right and bottom edges. -#}
   <section class="col s-hero s-hero--home" aria-labelledby="hero-title">
     <h1 id="hero-title" class="s-hero__title" data-words>Bring your teams’ data work into <strong>one place</strong>.</h1>
     <p class="s-hero__body">Logven gathers what your teams already work with into one tidy data lake, then runs the work they repeat.</p>
     <div class="actions">
-      <a class="button" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
-      <a class="button button--tint" href="#how-it-works">How it works</a>
+      <a class="button button--lg" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
+      <a class="button button--lg button--tint" href="#how-it-works">How it works</a>
     </div>
-    <div class="s-hero__preview">
+    <div class="s-hero__preview" style="--wall: url('{{ get_url(path='images/backdrops/desktop.webp') }}')">
       <div class="s-hero__window">
         <img src="{{ get_url(path='images/captures/app-hero.webp', cachebust=true) }}" width="4320" height="2700" fetchpriority="high" alt="Nordhem’s dashboard shows activity by team. The Assistant checks three sheets to forecast STRAND stock-outs in Aarhus and Copenhagen.">
       </div>
@@ -43,36 +45,36 @@
         <div class="bento">
           <article id="sheets" class="tile tile--wide" data-reveal>
             <div class="tile__copy">
-              {{ ui::icon(name="sheets-cube", class="tile__icon icon-quiet") }}
-              <p class="tile__text"><b><a href="{{ get_url(path='@/product/sheets.md') }}">Sheets</a>.</b> A database your team uses like a spreadsheet. It checks every value, links every row and grows with you.</p>
+              {{ ui::icon(name="sheets-cube", class="tile__icon") }}
+              <p class="tile__text"><b>Sheets.</b> A database your team uses like a spreadsheet. It checks every value, links every row and grows with you.</p>
             </div>
             <div class="tile__shot tile__shot--sheet"><img src="{{ get_url(path='images/captures/app-sheet.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Nordhem’s Store Stock sheet with store references, product codes, stock counts and reorder points."></div>
           </article>
           <article id="assistant" class="tile tile--tall" data-reveal>
             <div class="tile__copy">
-              {{ ui::icon(name="agent-cursor", class="tile__icon icon-quiet") }}
-              <p class="tile__text"><b><a href="{{ get_url(path='@/product/assistant.md') }}">Assistant</a>.</b> Ask about your data in plain words. It answers from your sheets and drafts a plan you check before anything is built.</p>
+              {{ ui::icon(name="agent-cursor", class="tile__icon") }}
+              <p class="tile__text"><b>Assistant.</b> Ask about your data in plain words. It answers from your sheets and drafts a plan you check before anything is built.</p>
             </div>
             <div class="tile__shot tile__shot--plan"><img src="{{ get_url(path='images/captures/assistant-answer.webp', cachebust=true) }}" width="1338" height="1226" loading="lazy" decoding="async" alt="The Assistant checks Store Stock, Weekly Store Sales and Purchase Orders. Aarhus Tilst runs out on 14 December and Copenhagen Valby on 15 December."></div>
           </article>
           <article id="workers" class="tile" data-reveal>
             <div class="tile__copy">
-              {{ ui::icon(name="workers-cube", class="tile__icon icon-quiet") }}
-              <p class="tile__text"><b><a href="{{ get_url(path='@/product/workers.md') }}">Workers</a>.</b> Describe a task once. It becomes plain code that runs on a schedule or with every new record.</p>
+              {{ ui::icon(name="workers-cube", class="tile__icon") }}
+              <p class="tile__text"><b>Workers.</b> Describe a task once. It becomes plain code that runs on a schedule or with every new record.</p>
             </div>
             <div class="tile__shot tile__shot--worker"><img src="{{ get_url(path='images/captures/workers-spec.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Store Replenishment’s goal, steps and permission to read three sheets."></div>
           </article>
           <article id="boards" class="tile" data-reveal>
             <div class="tile__copy">
-              {{ ui::icon(name="boards-cube", class="tile__icon icon-quiet") }}
-              <p class="tile__text"><b><a href="{{ get_url(path='@/product/boards.md') }}">Boards</a>.</b> Charts and numbers from your sheets, built from one sentence.</p>
+              {{ ui::icon(name="boards-cube", class="tile__icon") }}
+              <p class="tile__text"><b>Boards.</b> Charts and numbers from your sheets, built from one sentence.</p>
             </div>
             <div class="tile__shot tile__shot--chart">{% include "partials/art-chart.html" %}</div>
           </article>
           <article id="observability" class="tile" data-reveal>
             <div class="tile__copy">
-              {{ ui::icon(name="runs-ticket", class="tile__icon icon-quiet") }}
-              <p class="tile__text"><b><a href="{{ get_url(path='@/product/observability.md') }}">Observability</a>.</b> Every run shows what went in and what came out, step by step.</p>
+              {{ ui::icon(name="runs-ticket", class="tile__icon") }}
+              <p class="tile__text"><b>Observability.</b> Every run shows what went in and what came out, step by step.</p>
             </div>
             <div class="tile__shot tile__shot--gauge">{% include "partials/art-gauge.html" %}</div>
           </article>
@@ -145,68 +147,6 @@
       </ul>
     </section>
 
-    <section id="soon" class="block soon-strip" aria-labelledby="soon-title" data-carousel>
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <h2 id="soon-title" class="block__title">What we’re <strong>building next</strong></h2>
-            <p class="block__body section-head__intro">We build Logven with the teams who use it. This is what’s on the way.</p>
-          </div>
-          {{ ui::carousel_nav() }}
-        </div>
-      </div>
-      <ul class="carousel-track soon-strip__track" data-track role="list" data-reveal>
-          <li class="soon">
-            {{ ui::icon(name="revisions-stack", size=24) }}
-            {{ ui::soon(tag="p") }}
-            <h3 class="soon__name">Libraries</h3>
-            <p class="soon__text">Manuals, contracts and price lists in one library the Assistant reads, with a source for every answer.</p>
-          </li>
-          <li class="soon">
-            {{ ui::icon(name="trigger-clock", size=24) }}
-            {{ ui::soon(tag="p") }}
-            <h3 class="soon__name">Forecasts</h3>
-            <p class="soon__text">Next month’s demand, and early warnings when a number starts to look off.</p>
-          </li>
-          <li class="soon">
-            {{ ui::icon(name="tool-case", size=24) }}
-            {{ ui::soon(tag="p") }}
-            <h3 class="soon__name">Photos and calls</h3>
-            <p class="soon__text">Workers that read a photo of a delivery note or the notes from a phone call.</p>
-          </li>
-          <li class="soon">
-            {{ ui::icon(name="views-funnel", size=24) }}
-            {{ ui::soon(tag="p") }}
-            <h3 class="soon__name">Matching</h3>
-            <p class="soon__text">Find the record that means the same thing, however each team spelled it.</p>
-          </li>
-          <li class="soon">
-            {{ ui::icon(name="boards-cube", size=24) }}
-            {{ ui::soon(tag="p") }}
-            <h3 class="soon__name">Targets</h3>
-            <p class="soon__text">Set a target or a limit on any number, and hear about it the moment it slips.</p>
-          </li>
-          <li class="soon">
-            {{ ui::icon(name="workspace", size=24) }}
-            {{ ui::soon(tag="p") }}
-            <h3 class="soon__name">Cross-team questions</h3>
-            <p class="soon__text">Ask across every team’s data at once, still counted by team.</p>
-          </li>
-          <li class="soon">
-            {{ ui::icon(name="sheets-cube", size=24) }}
-            {{ ui::soon(tag="p") }}
-            <h3 class="soon__name">Smart columns</h3>
-            <p class="soon__text">Columns that fill themselves, from a formula or a short instruction.</p>
-          </li>
-          <li class="soon">
-            {{ ui::icon(name="skill-package", size=24) }}
-            {{ ui::soon(tag="p") }}
-            <h3 class="soon__name">Your own skills</h3>
-            <p class="soon__text">Teach the Assistant how your company works, in your teams’ own words.</p>
-          </li>
-      </ul>
-    </section>
-
     <section id="private" class="block" aria-labelledby="private-title">
       <div class="container lake-copy" data-reveal>
         <h2 id="private-title" class="block__title">Your data <strong>stays yours</strong></h2>
@@ -214,17 +154,17 @@
       </div>
       <div class="container trio">
         <div class="trio__item" data-reveal>
-          {{ ui::icon(name="gateway-tower", size=24, class="icon-grey") }}
+          {{ ui::icon(name="gateway-tower", size=24) }}
           <h3>On your own servers</h3>
           <p>Logven runs inside your network, next to the data it reads.</p>
         </div>
         <div class="trio__item" data-reveal>
-          {{ ui::icon(name="skill-package", size=24, class="icon-grey") }}
+          {{ ui::icon(name="skill-package", size=24) }}
           <h3>Or in our European cloud</h3>
           <p>Hosted in Europe, with European data residency.</p>
         </div>
         <div class="trio__item" data-reveal>
-          {{ ui::icon(name="permissions-shield", size=24, class="icon-grey") }}
+          {{ ui::icon(name="permissions-shield", size=24) }}
           <h3>Small, private models</h3>
           <p>Models small enough to run beside your data. Nothing goes to someone else’s AI.</p>
         </div>

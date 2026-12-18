@@ -1,49 +1,4 @@
-/* The product directory: tools and platform side by side, one row per page. */
-
-.directory {
-  padding-top: calc(var(--header-height) + clamp(3rem, 6vw, 6rem));
-}
-
-.directory__head {
-  margin-bottom: clamp(2rem, 4vw, 3.5rem);
-
-  h1 { font-size: var(--t-headline); }
-
-  p {
-    margin: 0.8rem 0 0;
-    max-width: 56ch;
-    color: var(--muted);
-    font-size: var(--t-text);
-    line-height: var(--lh-text);
-    text-wrap: pretty;
-  }
-}
-
-.directory__groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(2rem, 5vw, 5rem);
-
-  @media (min-width: 821px) {
-    grid-template-rows: auto repeat(var(--entries), auto);
-
-    section, .directory__list {
-      display: grid;
-      grid-template-rows: subgrid;
-    }
-
-    section { grid-row: 1 / -1; }
-    .directory__list { grid-row: 2 / -1; }
-    .directory__link { height: 100%; }
-  }
-
-  h2 {
-    margin: 0 0 1rem;
-    color: var(--muted);
-    font-size: var(--t-small);
-    font-weight: var(--w-strong);
-  }
-}
+/* A list of pages, one row each: icon, name, summary and an arrow. The legal index. */
 
 .directory__list {
   margin: 0;
@@ -56,10 +11,10 @@
 
 .directory__link {
   display: grid;
-  grid-template-columns: 24px minmax(12rem, 22%) 1fr auto;
+  grid-template-columns: 20px minmax(12rem, 30%) 1fr auto;
   align-items: center;
   gap: 0.3rem 1.25rem;
-  padding-block: 1.75rem;
+  padding-block: 1.5rem;
   font-size: var(--t-text);
   line-height: 1.4;
   text-decoration: none;
@@ -78,10 +33,12 @@
 
 .directory__arrow, .directory__name { transition: color var(--feedback); }
 
-@mixin stacked-entry {
-  grid-template-columns: 24px 1fr auto;
-  padding-block: 1.25rem;
-  column-gap: 1rem;
+@media (max-width: 820px) {
+  .directory__link {
+    grid-template-columns: 20px 1fr auto;
+    padding-block: 1.25rem;
+    column-gap: 1rem;
+  }
 
   .directory__summary {
     grid-column: 2;
@@ -90,11 +47,4 @@
   }
 
   .directory__arrow { grid-column: 3; grid-row: 1; }
-}
-
-.directory__groups .directory__link { @include stacked-entry; }
-
-@media (max-width: 820px) {
-  .directory__groups { grid-template-columns: 1fr; row-gap: 2.5rem; }
-  .directory__link { @include stacked-entry; }
 }

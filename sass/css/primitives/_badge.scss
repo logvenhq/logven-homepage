@@ -24,15 +24,3 @@
 .badge--info { --status-tone: var(--tone-info); }
 .badge--warn { --status-tone: var(--tone-warn); }
 .badge--bad { --status-tone: var(--tone-bad); }
-
-/* The Soon badge: the only accent besides the app's colours. */
-.soon-badge {
-  justify-self: start;
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--radius-pill);
-  color: var(--soon-ink);
-  background: var(--soon-bg);
-  font-size: var(--t-label);
-  font-style: normal;
-  font-weight: var(--w-strong);
-}

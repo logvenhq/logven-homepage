@@ -1,4 +1,4 @@
-/* Three short promises side by side, each under a grey icon. */
+/* Three short promises side by side, each under a grey icon, left-aligned. */
 .trio {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -8,9 +8,8 @@
 
 .trio__item {
   display: grid;
-  justify-items: center;
+  justify-items: start;
   align-content: start;
-  text-align: center;
 
   .icon {
     margin-bottom: 0.9rem;

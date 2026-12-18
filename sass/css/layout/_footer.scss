@@ -1,7 +1,7 @@
-/* A brand rail and three stacks of links, aligned with the legal row below. */
+/* The footer: the lockup, one sentence and the cookie line on the left, one row of links on the right, all at the top;
+   the legal row with the founders' signatures sits at the bottom, the free space between them. */
 .s-foot {
-  --footer-rail: 26%;
-  margin-top: clamp(4rem, 7vw, 7rem);
+  margin-top: clamp(5rem, 9vw, 9rem);
   background: var(--wash);
   color: var(--text);
   font-size: var(--t-small);
@@ -16,22 +16,21 @@
   a[aria-current] {
     color: var(--ink);
   }
+}
 
-  h2 {
-    margin: 0 0 0.65rem;
-    color: var(--ink);
-    font-size: inherit;
-    font-weight: var(--w-strong);
-  }
-
-  h2 a:hover { color: var(--link-hover); }
+/* After the dark closing band the footer follows at once. */
+main:has(> .cta:last-child) + .s-foot {
+  margin-top: 0;
 }
 
 .s-foot__inner {
   display: grid;
-  grid-template-columns: var(--footer-rail) 1fr;
-  gap: clamp(2.5rem, 4vw, 4rem) var(--gap);
-  padding-block: clamp(3rem, 5vw, 5rem) 2rem;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr auto;
+  align-items: start;
+  gap: 4rem var(--gap);
+  min-height: 30rem;
+  padding-block: 3rem 2.5rem;
 }
 
 .s-foot__brand {
@@ -40,53 +39,44 @@
 
   svg {
     width: auto;
-    height: 26px;
+    height: 22px;
   }
 }
 
 .s-foot__blurb {
-  max-width: 29ch;
-  margin: 1.15rem 0;
+  max-width: 32ch;
+  margin: 1rem 0 0;
+  color: var(--muted);
   text-wrap: pretty;
 }
 
-.s-foot__email {
-  display: inline-flex;
+/* The site's one cookie, as a pun: a line, not a banner. */
+.s-foot__cookie {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  font-weight: var(--w-button);
+  gap: 8px;
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: var(--t-button);
+
+  b {
+    color: var(--text);
+    font-weight: var(--w-medium);
+  }
 }
 
 .s-foot__links {
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: space-between;
-  gap: 2.5rem var(--gap);
-  margin-top: 5px;
-
-  > div {
-    display: grid;
-    align-content: start;
-    justify-items: start;
-  }
-
-  > div > a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 34px;
-    padding-block: 4px;
-  }
-
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
 }
 
 .s-foot__end {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: var(--footer-rail) 1fr auto;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: var(--gap);
-  padding-top: 2rem;
   font-size: var(--t-button);
 }
 
@@ -103,7 +93,7 @@
 
 /* Two pencil signatures, bottom right: thin grey strokes. */
 .s-foot__sign {
-  width: 152px;
+  width: 132px;
   height: auto;
   overflow: visible;
 }
@@ -116,32 +106,14 @@
   stroke-linejoin: round;
 }
 
-@media (max-width: 900px) {
-  .s-foot__inner { grid-template-columns: 1fr; }
-  .s-foot__top {
-    display: grid;
-    align-items: center;
-    justify-items: start;
-    grid-template-columns: 1fr auto;
+@media (max-width: 833px) {
+  .s-foot__inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 2.5rem;
   }
-  .s-foot__blurb { grid-column: 1 / -1; max-width: 44ch; margin-bottom: 0; }
-  .s-foot__email { grid-area: 1 / 2; }
-  .s-foot__end { grid-template-columns: auto 1fr auto; }
-}
-
-@media (max-width: 720px) {
-  .s-foot__links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    > div > a { gap: 8px; min-height: 40px; }
-  }
-
+  .s-foot__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s-foot__links a { min-height: 36px; }
   .s-foot__end { grid-template-columns: 1fr auto; }
   .s-foot__legal { grid-area: 1 / 1 / 2 / -1; }
-  .s-foot__sign { width: min(38vw, 152px); }
-}
-
-@media (max-width: 480px) {
-  .s-foot__top { grid-template-columns: 1fr; }
-  .s-foot__email { grid-area: auto; margin-top: 0.75rem; }
 }

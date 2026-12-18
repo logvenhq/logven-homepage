@@ -1,28 +1,42 @@
 /* The workspace map, drawn like the app's: a dotted canvas with each team's sheets, workers and
    boards as pill cards in a soft team area, joined by hairlines with dot ends. The drawing keeps
-   one size; the canvas crops it and fades into the page on every side, the lens blurring the edge. */
+   one size; the dots end in a soft blob around the teams. */
 
 .map {
   position: relative;
   height: 660px;
   margin: 0;
   overflow: hidden;
-  background-image: radial-gradient(var(--map-dot) 1px, transparent 1.5px);
-  background-size: 16px 16px;
-  background-position: center;
-  mask-image: linear-gradient(to right, transparent, var(--ink) 9%, var(--ink) 91%, transparent),
-    linear-gradient(to bottom, transparent, var(--ink) 9%, var(--ink) 82%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
 
-  &::after {
-    @include lens;
+  /* The dotted canvas, cut as a soft blob: overlapping ellipses around the teams, each fading out,
+     so the dots thin away unevenly instead of ending on a straight edge. */
+  &::before {
+    content: "";
+    position: absolute;
     inset: 0;
-    z-index: var(--z-over);
-    mask-image: linear-gradient(to right, var(--ink), transparent 8%, transparent 92%, var(--ink)),
-      linear-gradient(to bottom, var(--ink), transparent 8%, transparent 80%, var(--ink));
-    -webkit-mask-composite: source-over;
-    mask-composite: add;
+    background-image: radial-gradient(var(--map-dot) 1px, transparent 1.5px);
+    background-size: 16px 16px;
+    background-position: center;
+    mask-image:
+      radial-gradient(ellipse 24% 36% at 17% 34%, var(--ink) 30%, transparent 100%),
+      radial-gradient(ellipse 26% 34% at 37% 70%, var(--ink) 30%, transparent 100%),
+      radial-gradient(ellipse 30% 42% at 56% 42%, var(--ink) 35%, transparent 100%),
+      radial-gradient(ellipse 22% 32% at 83% 26%, var(--ink) 30%, transparent 100%),
+      radial-gradient(ellipse 22% 30% at 82% 68%, var(--ink) 30%, transparent 100%),
+      radial-gradient(ellipse 18% 22% at 68% 82%, var(--ink) 20%, transparent 100%),
+      radial-gradient(ellipse 16% 20% at 30% 14%, var(--ink) 20%, transparent 100%);
+  }
+}
+
+/* The map is wider than the column, so the blob has room around the teams. Where the screen is
+   narrower than the drawing, its sides fade out. */
+.lake-map {
+  width: min(1320px, 100vw);
+}
+
+@media (max-width: 1320px) {
+  .map {
+    mask-image: linear-gradient(to right, transparent, var(--ink) 6%, var(--ink) 94%, transparent);
   }
 }
 
@@ -129,7 +143,6 @@
 @media (max-width: 720px) {
   .map {
     height: 520px;
-    margin-inline: -20px;
   }
 
   .map__stage {

@@ -1,6 +1,6 @@
-/* Buttons, as in the app (.btn): 28px tall, 7px corners, 13px medium type, a slight press on click.
+/* Buttons, as in the app (.btn): 28px tall (38px with .button--lg), 7px corners, 13px medium type, a slight press on click.
    Primary is blue and lightens on hover, as the app's .btn-primary; .button--tint is the secondary, a grey that
-   darkens one step on hover. Every button on the site is one of these two. */
+   darkens one step on hover. Every button on the site is one of these two, except .button--light on the dark closing band. */
 
 .actions {
   display: flex;
@@ -46,4 +46,19 @@
   background: var(--button-secondary);
 
   &:hover { background: var(--button-secondary-hover); }
+}
+
+/* The hero's larger buttons. */
+.button--lg {
+  height: 34px;
+  padding: 0 15px;
+  font-size: var(--t-small);
+}
+
+/* The white button, for the dark closing band only. */
+.button--light {
+  color: var(--ink);
+  background: var(--button-light);
+
+  &:hover { background: var(--button-light-hover); }
 }

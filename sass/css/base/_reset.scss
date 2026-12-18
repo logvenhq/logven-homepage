@@ -1,5 +1,14 @@
 /* Reset and document defaults. */
 
+/* DM Sans, self-hosted (SIL OFL, static/fonts/DM-Sans-OFL.txt): latin, variable weight and optical size. */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("../fonts/dm-sans.woff2") format("woff2-variations"), url("../fonts/dm-sans.woff2") format("woff2");
+}
+
 *,
 *::before,
 *::after {

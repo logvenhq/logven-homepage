@@ -1,6 +1,6 @@
 .legal {
   max-width: 46rem;
-  margin-inline: auto;
+  margin-inline: calc((100vw - var(--col)) / 2) auto;
   padding-top: calc(var(--header-height) + clamp(2rem, 5vw, 4rem));
 }
 

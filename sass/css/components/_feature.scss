@@ -1,4 +1,4 @@
-/* The problem drawing sits to the left of the copy on wide screens. */
+/* The problem: the copy on the left, its drawing to the right on wide screens. */
 .feature {
   align-items: center;
   row-gap: 2.5rem;
@@ -6,7 +6,7 @@
 
 .feature__copy {
   display: grid;
-  grid-column: 8 / -1;
+  grid-column: 1 / 6;
   grid-row: 1;
   gap: 1.1rem;
 
@@ -23,7 +23,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  grid-column: 1 / 8;
+  grid-column: 6 / -1;
   grid-row: 1;
   min-height: min(25rem, 68vw);
   overflow: hidden;

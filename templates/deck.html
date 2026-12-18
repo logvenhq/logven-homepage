@@ -60,7 +60,7 @@
                 <p class="slide__body">No data project and no month-long setup. A team can start this week.</p>
                 <ul class="slide__tools" role="list">
                   {%- for tool in ["sheets-cube|Sheets", "agent-cursor|Assistant", "workers-cube|Workers", "boards-cube|Boards", "runs-ticket|Observability"] %}{% set t = tool | split(pat="|") %}
-                  <li>{{ ui::icon(name=t[0], class="icon-grey") }}{{ t[1] }}</li>
+                  <li>{{ ui::icon(name=t[0]) }}{{ t[1] }}</li>
                   {%- endfor %}
                 </ul>
               </div>
@@ -112,7 +112,7 @@
                 "worker-code|Repeated work becomes software|Steps your team repeats every week come back as a suggested automation. Approve it and it runs."
               ] %}{% set n = note | split(pat="|") %}
               <li class="slide__card">
-                {{ ui::icon(name=n[0], size=24, class="icon-grey") }}
+                {{ ui::icon(name=n[0], size=24) }}
                 <p><b>{{ n[1] }}.</b> {{ n[2] }}</p>
               </li>
               {%- endfor %}
@@ -170,7 +170,7 @@
                 "lake-chain|Every number|Each one traces back to its source."
               ] %}{% set r = row | split(pat="|") %}
               <div class="trio__item">
-                {{ ui::icon(name=r[0], size=24, class="icon-grey") }}
+                {{ ui::icon(name=r[0], size=24) }}
                 <h3>{{ r[1] }}</h3>
                 <p>{{ r[2] }}</p>
               </div>
