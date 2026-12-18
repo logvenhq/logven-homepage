@@ -1,18 +1,14 @@
-{#- The header, like apple.com's globalnav: one thin frosted bar in the site's column, the star on the
-    left, the small links in the centre, the pilot button on the right. On phones a two-line button opens the
-    links full screen; without JS the bar keeps Contact and Start a pilot. -#}
-<header class="gnav" data-head>
+{#- The header: one thin frosted bar in the site's column, the star on the left and the small links
+    on the right. -#}
+<header class="gnav">
   <nav class="col gnav__bar" aria-label="Main">
     <a class="gnav__logo" href="{{ home }}" aria-label="Logven home">{% set logo_id = "head-logo-star" %}{% set logo_mark = true %}{% include "partials/logo.html" %}</a>
 
-    <ul class="gnav__list" id="gnav-list">
+    <ul class="gnav__list">
       <li class="gnav__item"><a class="gnav__link" href="{{ home }}#how-it-works">How it works</a></li>
       <li class="gnav__item"><a class="gnav__link" href="{{ home }}#private">Your data</a></li>
       <li class="gnav__item"><a class="gnav__link" href="{{ pricing }}"{% if here == "/pricing/" %} aria-current="page"{% endif %}>Pricing</a></li>
-      <li class="gnav__item gnav__item--keep"><a class="gnav__link" href="{{ contact }}"{% if here == "/contact/" %} aria-current="page"{% endif %}>Contact</a></li>
-      <li class="gnav__item gnav__item--keep gnav__item--pilot"><a class="button gnav__pilot" href="{{ contact }}">Start a pilot</a></li>
+      <li class="gnav__item"><a class="gnav__link" href="{{ contact }}"{% if here == "/contact/" %} aria-current="page"{% endif %}>Contact</a></li>
     </ul>
-
-    <button class="gnav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="gnav-list" data-burger><span></span><span></span></button>
   </nav>
 </header>

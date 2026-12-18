@@ -1,5 +1,5 @@
-// The site's small behaviours. The page works without any of them: the phone menu falls back to Contact, and
-// revealed content is only hidden once this script has marked the page.
+// The site's small behaviours. The page works without any of them: revealed content is only hidden once
+// this script has marked the page.
 (() => {
   const root = document.documentElement;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,65 +26,6 @@
       .join("");
     [...title.children].forEach((child) => child.setAttribute("aria-hidden", "true"));
     root.classList.add("js-words");
-  }
-
-  // Header. On the homepage it starts with the links on the right and no button; once the hero's
-  // buttons scroll under the bar, the links glide to the centre and the button fades in.
-  // Phones: the button opens the links full screen, fading down one after another.
-  function header() {
-    const head = document.querySelector("[data-head]");
-    if (!head) return;
-    headerTop(head);
-    const burger = head.querySelector("[data-burger]");
-    if (!burger) return;
-    const links = [...head.querySelectorAll(".gnav__link, .gnav__pilot")];
-    links.forEach((el, i) => el.style.setProperty("--i", i));
-    const behindMenu = document.querySelectorAll(".skip-link, .gnav__logo, #main-content, #footer");
-    const phone = window.matchMedia("(max-width: 833px)");
-    const setMenu = (on) => {
-      burger.setAttribute("aria-expanded", String(on));
-      burger.setAttribute("aria-label", on ? "Close menu" : "Menu");
-      head.classList.toggle("is-menu", on);
-      root.style.overflow = on ? "hidden" : "";
-      behindMenu.forEach((el) => el.inert = on);
-      if (on) links[0].focus();
-    };
-    burger.addEventListener("click", () => setMenu(!head.classList.contains("is-menu")));
-    head.addEventListener("click", (e) => e.target.closest(".gnav__list a") && head.classList.contains("is-menu") && setMenu(false));
-    document.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape" || !head.classList.contains("is-menu")) return;
-      setMenu(false);
-      burger.focus();
-    });
-    phone.addEventListener("change", () => setMenu(false));
-  }
-
-  function headerTop(head) {
-    const heroActions = document.querySelector(".s-hero--home .actions");
-    if (!heroActions || !("IntersectionObserver" in window)) return;
-    const items = [...head.querySelectorAll(".gnav__item:not(.gnav__item--pilot)")];
-    const wide = window.matchMedia("(min-width: 834px)");
-    let settled = false; // The first reading (e.g. a reload mid-page) places the links at once.
-    let glides = [];
-    const setTop = (on) => {
-      const first = !settled;
-      settled = true;
-      if (head.classList.contains("is-top") === on) return;
-      // Glide the links from where they are, even mid-glide, to where they land (FLIP).
-      const before = items.map((el) => el.getBoundingClientRect().left);
-      glides.forEach((g) => g.cancel());
-      head.classList.toggle("is-top", on);
-      if (first || still || !wide.matches) return;
-      const shifts = items.map((el, i) => before[i] - el.getBoundingClientRect().left);
-      glides = items.map((el, i) =>
-        el.animate([{ transform: `translateX(${shifts[i]}px)` }, { transform: "none" }], { duration: 560, easing: "cubic-bezier(0.22, 0.7, 0.18, 1)" }),
-      );
-    };
-    head.classList.add("is-top");
-    const io = new IntersectionObserver(([entry]) => setTop(entry.isIntersecting || entry.boundingClientRect.top > 0), {
-      rootMargin: `-${head.offsetHeight}px 0px 0px`,
-    });
-    io.observe(heroActions);
   }
 
   // Prices roll like an odometer when the billing period changes: each digit is a column of 0–9
@@ -165,7 +106,6 @@
   }
 
   wordFade();
-  header();
   rollingPrices();
   reveal();
   carousels();

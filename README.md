@@ -48,7 +48,7 @@ sass/css/
   pages/                  rules for one page only: legal, pricing
   deck/                   the sales deck
 static/
-  js/                     site.js (word fade, header, prices, reveals, carousels), tidy.js, deck.js
+  js/                     site.js (word fade, prices, reveals, carousels), tidy.js, deck.js
   images/captures/        real app captures, WebP
   images/backdrops/       the desktop photos behind captures
   images/icons/           the app's icons
@@ -58,7 +58,7 @@ static/
 ```
 
 - Every colour, shadow, radius, ease, duration, z-index and type size is a token in `sass/css/base/_tokens.scss`: raw greys, brand and app palette first, then the semantic tokens components use (`--ink`, `--card`, `--line`, …). Components never use literals.
-- Primitives are the only buttons, links, badges, icons, cards and type styles. `.button` is the app's `.btn` (28px, 34px with `.button--lg` in heroes, 7px corners, blue that lightens on hover, like the app's `.btn-primary`) and `.button--tint` the app's `.btn-secondary` grey (`.button--light`, white, only on the dark closing band); components place them but never restyle them. Text styles are mixins in `primitives/_type.scss` (`text-display`, `text-headline`, `text-title`, `text-body`, `text-card`, …).
+- Primitives are the only buttons, links, badges, icons, cards and type styles. `.button` is a pill (28px, 34px with `.button--lg` in heroes) with a carbon-black primary that lightens on hover and a grey `.button--tint` secondary; components place them but never restyle them. Text styles are mixins in `primitives/_type.scss` (`text-display`, `text-headline`, `text-title`, `text-body`, `text-card`, …).
 - `templates/base.html` reads the legal section for the footer; weights control link order. The header and footer links point to homepage anchors, pricing and contact.
 - `templates/partials/plans.html` and `pricing.html` supply the same billing switch and prices on the homepage and the pricing page.
 - The legal notices are public review drafts with placeholders. Confirm the entity, providers, retention rules and terms before approval. Then update the draft copy and label in `templates/legal.html`, remove the legal noindex flags and update the sitemap exclusion.

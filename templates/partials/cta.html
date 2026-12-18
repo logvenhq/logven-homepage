@@ -1,17 +1,10 @@
-{#- The closing call: a dark band the full width of the page, the title on the left, the words and
-    the button on the right, a grainy dusk horizon rising from the bottom edge. -#}
+{#- The closing call: plain white, the title, one short paragraph and the dark pill button centred. -#}
 <section id="pilot" class="cta" aria-labelledby="cta-title">
-  <div class="col grid cta__inner" data-reveal>
-    <div class="cta__head">
-      <p class="cta__eyebrow">Getting started</p>
-      <h2 id="cta-title" class="cta__title">Start with one team and its real data</h2>
-    </div>
-    <div class="cta__copy">
-      <p class="cta__lead">Pick one team and the work it repeats. Within days it runs on Logven, from the data the team already has.</p>
-      <p class="cta__body">We grow from there, one team at a time. No data project, no month-long setup, and a founder answers every message.</p>
-      <div class="actions">
-        <a class="button button--lg button--light" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
-      </div>
+  <div class="col cta__panel" data-reveal>
+    <h2 id="cta-title" class="cta__title">Start with one team and its real data</h2>
+    <p class="cta__body">Pick one team and the work it repeats. Within days it runs on Logven, from the data the team already has. No data project, no month-long setup, and a founder answers every message.</p>
+    <div class="actions">
+      <a class="button button--lg" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
     </div>
   </div>
 </section>

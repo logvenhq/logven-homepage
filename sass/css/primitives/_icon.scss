@@ -1,6 +1,5 @@
 /* The app's icons, small, flat and light grey, without shadow: 18px in lists, 20px on cards. Every
-   icon on the site is one grey silhouette of the app's shape; .icon--color keeps the app's colours
-   (the footer's cookie). */
+   icon on the site is one grey silhouette of the app's shape. */
 .icon {
   flex: none;
   width: var(--icon);
@@ -11,8 +10,4 @@
 .icon--lg {
   width: var(--icon-lg);
   height: var(--icon-lg);
-}
-
-.icon--color {
-  filter: none;
 }

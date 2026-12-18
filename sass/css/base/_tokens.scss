@@ -15,23 +15,27 @@
   --grey-200: #e2e3e8;
   --grey-150: #e9eaee;
   --grey-100: #eeeff2;
-  --grey-75: #efeff2;
   --grey-50: #f5f5f7;
   --grey-25: #f7f7f9;
-  --grey-10: #fafafc;
   --white: #ffffff;
 
-  /* Brand: the buttons' blue, and the logo star's mesh gradient. */
-  --blue-primary: #0171e3;
-  --blue-primary-hover: oklch(from var(--blue-primary) calc(l + 0.04) calc(c - 0.005) h);
-  --control-secondary: #eeeeee;
-  --control-secondary-hover: #e7e7e7;
+  /* Brand: the logo star's mesh gradient. */
   --logo-base: #5093ef;
   --logo-glow: #96cdff;
   --logo-sky: #69b7fc;
   --logo-deep: #3064d7;
   --logo-mid: #3978e5;
   --logo-soft: #65abfa;
+
+  /* The secondary button's grey. */
+  --control-secondary: #eeeeee;
+  --control-secondary-hover: #e7e7e7;
+
+  /* The browser toolbar's window controls, as macOS draws them. */
+  --mac-close: #ff5f57;
+  --mac-minimize: #febc2e;
+  --mac-zoom: #28c840;
+  --mac-rim: rgb(29 32 39 / 0.14);
 
   /* The app's own palette (light mode): its option dots and badges. */
   --app-blue: oklch(0.575 0.165 259);
@@ -61,25 +65,12 @@
   --shade: var(--grey-200);
   --shade-strong: var(--grey-300);
   --wire-dashed: color-mix(in srgb, var(--faint) 45%, var(--shade-strong));
-  --scrim: rgb(29 32 39 / 0.18);
-  --glint: rgb(255 255 255 / 0.08);
 
-  /* Actions. */
-  --button-primary: var(--blue-primary);
-  --button-primary-hover: var(--blue-primary-hover);
+  /* Actions: a carbon-black primary and a grey secondary, both pills. */
+  --button-primary: var(--grey-950);
+  --button-primary-hover: color-mix(in oklch, var(--grey-950), var(--white) 12%);
   --button-secondary: var(--control-secondary);
   --button-secondary-hover: var(--control-secondary-hover);
-
-  /* The closing band: near-black, white type, the logo's blues glowing up from its bottom edge. */
-  --band: var(--grey-950);
-  --on-band: var(--white);
-  --on-band-muted: rgb(255 255 255 / 0.6);
-  /* Its horizon, bottom up: a pale sand line, the logo's blue dimmed to slate, then night blue. */
-  --horizon-sand: oklch(0.78 0.04 70);
-  --horizon-slate: color-mix(in oklch, var(--logo-base) 45%, var(--band));
-  --horizon-night: color-mix(in oklch, var(--logo-deep) 22%, var(--band));
-  --button-light: var(--white);
-  --button-light-hover: var(--grey-100);
 
   /* Text on the wallpaper tile. */
   --on-wall: var(--white);
@@ -91,19 +82,13 @@
   --tone-warn: var(--app-orange);
   --tone-bad: var(--app-red);
 
-  /* The comparison's answers: yes, partly and no. */
-  --mark-yes: var(--app-green);
-  --mark-part: var(--app-orange);
-  --mark-no: var(--shade-strong);
-
   /* The terminal in the sources tiles. */
   --term: var(--grey-950);
   --term-ink: var(--grey-250);
   --term-dim: var(--grey-500);
 
-  /* The header: a frosted bar, solid while the phone menu is open. */
+  /* The header: a frosted bar. */
   --nav: rgb(255 255 255 / 0.8);
-  --nav-solid: var(--grey-10);
 
   /* Drawn charts and the map: the app blue from dark to pale, the map's dots and team areas. */
   --chart-1: color-mix(in oklch, var(--app-blue), var(--ink) 28%);
@@ -114,28 +99,23 @@
   --map-team: rgb(29 32 39 / 0.03);
   --map-label: var(--mist);
 
-  /* Shadows, ring-free: a capture entering a tile, a raised card, a floating notice, a small lifted
-     part, a switch knob and a map node. */
+  /* Shadows, ring-free: a capture entering a tile and a raised card. */
   --shadow-tile: 0 1.5rem 3.5rem -1.5rem rgb(29 32 39 / 0.2);
   --shadow-soft: 0 0.75rem 2.5rem -0.25rem rgb(29 32 39 / 0.12);
-  --shadow-knob: 0 1px 2px var(--scrim);
-  --shadow-node: drop-shadow(0 1px 3px var(--scrim));
 
   /* Radii: tighter than the app's, so cards read as quiet rectangles. */
-  --radius-hair: 1px;
   --radius-swatch: 2px;
   --radius-tag: 4px;
-  --radius-ctl: 0.3125rem;
-  --radius-button: 7px;
+  --radius-button: var(--radius-pill);
   --radius-sm: 4px;
   --radius-card: 6px;
   --radius-menu: 8px;
+  --radius-window: 10px;
   --radius-pill: 999px;
   --radius-round: 50%;
 
   /* Motion: one ease for the site and the durations. */
   --ease: cubic-bezier(0.22, 0.7, 0.18, 1);
-  --dur-stagger: 20ms;
   --dur-fast: 150ms;
   --dur-skip: 180ms;
   --dur-slow: 320ms;
@@ -148,7 +128,6 @@
   --z-behind: -1;
   --z-raised: 1;
   --z-over: 2;
-  --z-top: 3;
   --z-header: 50;
   --z-skip: 100;
 
@@ -167,10 +146,8 @@
   --t-headline: clamp(23px, 2.1vw, 28px);
   --t-figure-lg: 44px;
   --t-figure: 40px;
-  --t-menu: 24px;
   --t-body: 17px;
   --t-text: 17px;
-  --t-ui: 16px;
   --t-small: 14px;
   --t-button: 13px;
   --t-label: 12px;

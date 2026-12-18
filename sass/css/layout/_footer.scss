@@ -1,4 +1,4 @@
-/* The footer: the lockup, one sentence and the cookie line on the left, one row of links on the right, all at the top;
+/* The footer: the lockup and one sentence on the left, one row of links on the right, all at the top;
    the legal row with the founders' signatures sits at the bottom, the free space between them. */
 .s-foot {
   margin-top: clamp(5rem, 9vw, 9rem);
@@ -16,11 +16,6 @@
   a[aria-current] {
     color: var(--ink);
   }
-}
-
-/* After the dark closing band the footer follows at once. */
-main:has(> .cta:last-child) + .s-foot {
-  margin-top: 0;
 }
 
 .s-foot__inner {
@@ -48,21 +43,6 @@ main:has(> .cta:last-child) + .s-foot {
   margin: 1rem 0 0;
   color: var(--muted);
   text-wrap: pretty;
-}
-
-/* The site's one cookie, as a pun: a line, not a banner. */
-.s-foot__cookie {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 1.5rem 0 0;
-  color: var(--muted);
-  font-size: var(--t-button);
-
-  b {
-    color: var(--text);
-    font-weight: var(--w-medium);
-  }
 }
 
 .s-foot__links {

@@ -1,6 +1,5 @@
-/* The header, like apple.com's globalnav: a 44px frosted bar in the site's column, the star on
-   the left, the small links in the centre, the pilot button on the right. Phones get a two-line button that
-   opens the links full screen. */
+/* The header: a 44px frosted bar in the site's column, the star on the left and the small links
+   on the right. */
 
 .gnav {
   position: fixed;
@@ -8,8 +7,6 @@
   z-index: var(--z-header);
   height: var(--header-height);
 
-  /* The frost sits on its own layer: a backdrop filter on the header itself would trap the phone
-     menu's fixed full-screen list inside the bar. */
   &::before {
     content: "";
     position: absolute;
@@ -25,33 +22,33 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 14px;
   height: var(--header-height);
-}
-
-/* The list's items sit in the bar's row with the logo. */
-.gnav__list {
-  display: contents;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gnav__item {
-  display: flex;
 }
 
 .gnav__logo {
   display: inline-flex;
+  flex: none;
   align-items: center;
   height: var(--header-height);
-  margin-right: 14px;
   color: var(--ink);
 
   .logo {
     width: auto;
     height: 18px;
   }
+}
+
+.gnav__list {
+  display: flex;
+  align-items: center;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.gnav__item {
+  display: flex;
 }
 
 .gnav__link {
@@ -73,136 +70,18 @@
   }
 }
 
-/* The call to action keeps the hero's button, alone on the right. */
-.gnav__item--pilot {
-  margin-left: auto;
-  transition: opacity var(--dur-slow) var(--ease), visibility 0s;
+/* The last link's text, not its padding, ends on the column's edge. */
+.gnav__item:last-child .gnav__link {
+  margin-right: -8px;
 }
 
-.gnav__pilot {
-  margin-block: auto;
-}
+@media (max-width: 520px) {
+  .gnav__bar { gap: 8px; }
 
-/* Wide screens: the star and the button hold the two ends, so the links sit in the true centre. On
-   the homepage, until the hero's buttons scroll away, the links wait on the right and the button is
-   out of sight; then the links glide to the centre (site.js) and the button fades in. */
-@media (min-width: 834px) {
-  .gnav__bar { justify-content: center; }
-
-  .gnav__logo {
-    position: absolute;
-    left: 0;
-    margin-right: 0;
+  .gnav__link {
+    padding: 0 5px;
+    font-size: var(--t-button);
   }
 
-  .gnav__item--pilot {
-    position: absolute;
-    right: 0;
-    height: 100%;
-  }
-
-  .js .gnav.is-top {
-    .gnav__bar { justify-content: flex-end; }
-
-    /* The last link's text, not its padding, ends on the column's edge. */
-    .gnav__item:nth-last-child(2) { margin-right: -8px; }
-
-    .gnav__item--pilot {
-      visibility: hidden;
-      opacity: 0;
-      transition: opacity var(--dur-fast) var(--ease), visibility 0s linear var(--dur-fast);
-    }
-  }
-}
-
-.gnav__burger {
-  display: none;
-}
-
-/* Phones: the star and the two-line button; the list opens full screen. */
-@media (max-width: 833px) {
-  .js .gnav__list {
-    position: fixed;
-    inset: var(--header-height) 0 0;
-    display: none;
-    flex-direction: column;
-    padding: 12px 28px calc(48px + env(safe-area-inset-bottom));
-    overscroll-behavior: contain;
-    overflow-y: auto;
-    background: var(--nav-solid);
-  }
-
-  .js .gnav.is-menu::before {
-    background: var(--nav-solid);
-  }
-
-  .js .gnav.is-menu .gnav__list {
-    display: flex;
-  }
-
-  /* The links fade down one after another. */
-  .js .gnav.is-menu .gnav__link {
-    animation: gnav-in var(--dur-slow) var(--ease) both;
-    animation-delay: calc(var(--i, 0) * var(--dur-stagger));
-  }
-
-  .js .gnav__link {
-    height: auto;
-    padding: 8px 0;
-    color: var(--ink);
-    font-size: var(--t-menu);
-    font-weight: var(--w-strong);
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-
-  .js .gnav__item--pilot {
-    margin-left: 0;
-  }
-
-  .js .gnav__pilot {
-    margin-top: 16px;
-  }
-
-  /* Without JS the bar keeps Contact and Start a pilot. */
-  html:not(.js) .gnav__item:not(.gnav__item--keep) {
-    display: none;
-  }
-
-  html:not(.js) .gnav__item--keep:not(.gnav__item--pilot) { margin-left: auto; }
-  html:not(.js) .gnav__item--pilot { margin-left: 8px; }
-
-  .js .gnav__burger {
-    display: grid;
-    margin-left: auto;
-    margin-right: -12px;
-    place-content: center;
-    gap: 6px;
-    width: 44px;
-    height: var(--header-height);
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink);
-    cursor: pointer;
-
-    span {
-      display: block;
-      width: 17px;
-      height: 1.2px;
-      border-radius: var(--radius-hair);
-      background: currentColor;
-      transition: transform var(--dur-slow) var(--ease);
-    }
-  }
-
-  .gnav.is-menu .gnav__burger span:first-child { transform: translateY(3.6px) rotate(45deg); }
-  .gnav.is-menu .gnav__burger span:last-child { transform: translateY(-3.6px) rotate(-45deg); }
-}
-
-@keyframes gnav-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
+  .gnav__item:last-child .gnav__link { margin-right: -5px; }
 }

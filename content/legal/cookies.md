@@ -24,3 +24,5 @@ Opening an email link starts your mail app. Following an external link takes you
 ## Browser controls
 
 Your browser’s privacy settings let you inspect, block or clear stored site data. For information about web requests and email, read the [privacy notice](@/legal/privacy.md).
+
+**Our only cookie** is this line. We don’t track your visit.
