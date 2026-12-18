@@ -85,6 +85,38 @@
     }
   }
 
+  // Hero: the app mockup leans a hair towards the cursor, like a card.
+  function heroTilt() {
+    const shot = document.querySelector("[data-tilt]");
+    if (!shot || still || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let targetX = 0;
+    let targetY = 0;
+    let x = 0;
+    let y = 0;
+    let frame = 0;
+    const render = () => {
+      x += (targetX - x) * 0.12;
+      y += (targetY - y) * 0.12;
+      shot.style.setProperty("--tilt-x", x.toFixed(3));
+      shot.style.setProperty("--tilt-y", y.toFixed(3));
+      frame = Math.abs(targetX - x) > 0.001 || Math.abs(targetY - y) > 0.001 ? requestAnimationFrame(render) : 0;
+    };
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(render);
+    };
+    shot.addEventListener("pointermove", (e) => {
+      const r = shot.getBoundingClientRect();
+      targetX = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+      targetY = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+      start();
+    });
+    shot.addEventListener("pointerleave", () => {
+      targetX = 0;
+      targetY = 0;
+      start();
+    });
+  }
+
   // Move one card at a time in each carousel.
   function carousels() {
     document.querySelectorAll("[data-carousel]").forEach((box) => {
@@ -106,6 +138,7 @@
   }
 
   wordFade();
+  heroTilt();
   rollingPrices();
   reveal();
   carousels();

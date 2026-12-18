@@ -10,7 +10,7 @@
       <a class="button button--lg" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
       <a class="button button--lg button--tint" href="#how-it-works">How it works</a>
     </div>
-    <div class="s-hero__shot">
+    <div class="s-hero__shot" data-tilt style="--shot: url('{{ get_url(path='images/captures/app-hero.webp', cachebust=true) }}')">
       <div class="s-hero__bar" aria-hidden="true">
         <span class="s-hero__lights"><i></i><i></i><i></i></span>
         <span class="s-hero__nav">
@@ -34,6 +34,7 @@
         </span>
       </div>
       <img src="{{ get_url(path='images/captures/app-hero.webp', cachebust=true) }}" width="4320" height="2700" fetchpriority="high" alt="Nordhem’s dashboard shows activity by team. The Assistant checks three sheets to forecast STRAND stock-outs in Aarhus and Copenhagen.">
+      <span class="s-hero__lens" aria-hidden="true"></span>
     </div>
   </section>
 

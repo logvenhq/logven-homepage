@@ -67,10 +67,20 @@
   isolation: isolate;
   align-self: stretch;
   margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  --shot-bar: 36px;
   overflow: hidden;
   border-radius: var(--radius-window);
   box-shadow: var(--shadow-tile);
   mask-image: linear-gradient(to bottom, var(--ink) 78%, transparent);
+
+  &[data-tilt] {
+    transform: perspective(1400px)
+      translate3d(calc(var(--tilt-x, 0) * 1.5px), calc(var(--tilt-y, 0) * 1.5px), 0)
+      rotateX(calc(var(--tilt-y, 0) * -0.8deg))
+      rotateY(calc(var(--tilt-x, 0) * 1deg));
+    transform-origin: center;
+    will-change: transform;
+  }
 
   img {
     display: block;
@@ -83,26 +93,31 @@
     content: "";
     position: absolute;
     inset: 0;
-    z-index: var(--z-raised);
+    z-index: var(--z-over);
     border-radius: inherit;
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent);
     pointer-events: none;
   }
+}
 
-  &::after {
-    @include lens(3px);
-    inset: 0;
-    z-index: var(--z-raised);
-    border-radius: inherit;
-    mask-image: linear-gradient(to bottom, transparent 72%, var(--ink));
-  }
+/* A blurred copy of the capture, fading in over the bottom of the mockup. It uses a filter rather
+   than a backdrop-filter lens so the card stays sharp while it tilts. */
+.s-hero__lens {
+  position: absolute;
+  inset: var(--shot-bar) 0 auto;
+  aspect-ratio: 4320 / 2700;
+  z-index: var(--z-raised);
+  background: var(--shot) center / cover no-repeat;
+  filter: blur(3px);
+  mask-image: linear-gradient(to bottom, transparent 72%, var(--ink));
+  pointer-events: none;
 }
 
 .s-hero__bar {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  height: 36px;
+  height: var(--shot-bar);
   padding: 0 0.75rem;
   background: var(--paper);
   color: var(--faint);
@@ -208,8 +223,9 @@
 }
 
 @media (max-width: 720px) {
+  .s-hero__shot { --shot-bar: 32px; }
+
   .s-hero__bar {
-    height: 32px;
     gap: 0.5rem;
     padding: 0 0.5rem;
   }
