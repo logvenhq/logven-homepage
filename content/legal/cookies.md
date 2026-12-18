@@ -15,7 +15,7 @@ The website code sets no cookies and includes no advertising pixels or analytics
 
 ## While you browse
 
-When you dismiss the cookie notice, this tab remembers that choice in session storage. The site uses it only to keep the notice closed as you browse. The pricing switch resets when you reload the page.
+The site stores nothing in your browser. The pricing switch resets when you reload the page.
 
 ## Other services
 

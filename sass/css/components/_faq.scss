@@ -1,14 +1,14 @@
-/* FAQ, as on logven-site: every question open, the question in strong ink, the answer muted below.
-   No rows, rules or toggles. The title and the questions sit side by side, centred in the column. */
+/* FAQ: every question open, the question in strong ink, the answer muted below. No rows, rules or
+   toggles. The title on the left, the questions beside it. */
 
 .faq__label {
-  grid-column: 3 / 5;
+  grid-column: 1 / 6;
 }
 
 .faq {
   display: grid;
-  grid-column: 5 / 11;
-  gap: 1.75rem;
+  grid-column: 6 / -1;
+  gap: 2rem;
   max-width: 42rem;
   margin: 0;
 }
@@ -26,16 +26,6 @@
 
 .faq__answer {
   @include text-card;
-}
-
-@media (max-width: 1100px) {
-  .faq__label {
-    grid-column: 1 / 4;
-  }
-
-  .faq {
-    grid-column: 4 / -1;
-  }
 }
 
 @media (max-width: 922px) {

@@ -1,10 +1,11 @@
-/* The app's icons, small and without shadow: 20px in lists and menus, 24px on cards. In colour by
-   default; .icon-grey makes a flat light grey silhouette. .icon-quiet is the bento tiles' quieter
-   neutral, only slightly darker than the card behind it. */
+/* The app's icons, small, flat and light grey, without shadow: 18px in lists, 20px on cards. Every
+   icon on the site is one grey silhouette of the app's shape; .icon--color keeps the app's colours
+   (the footer's cookie). */
 .icon {
   flex: none;
   width: var(--icon);
   height: var(--icon);
+  filter: brightness(0) invert(0.83);
 }
 
 .icon--lg {
@@ -12,11 +13,6 @@
   height: var(--icon-lg);
 }
 
-.icon-grey {
-  filter: brightness(0) invert(0.8);
-}
-
-.icon-quiet {
-  filter: brightness(0) saturate(0);
-  opacity: 0.14;
+.icon--color {
+  filter: none;
 }

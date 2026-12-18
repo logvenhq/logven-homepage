@@ -6,8 +6,8 @@
     <h1 id="page-title" class="s-hero__title">{{ c.heading | markdown(inline=true) | safe }}</h1>
     <p class="s-hero__body">{{ c.lede }}</p>
     <div class="actions">
-      <a class="button" href="mailto:{{ c.email }}">Email us</a>
-      <a class="button button--tint" href="mailto:{{ c.email }}">{{ c.email }}</a>
+      <a class="button button--lg" href="mailto:{{ c.email }}">Email us</a>
+      <a class="button button--lg button--tint" href="mailto:{{ c.email }}">{{ c.email }}</a>
     </div>
   </section>
 {% endblock content %}

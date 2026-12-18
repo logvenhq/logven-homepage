@@ -7,7 +7,7 @@
     {% set e = item.extra %}
     <li>
       <a class="directory__link" href="{{ item.permalink | safe }}">
-        {{ ui::icon(name=e.icon, size=24) }}
+        {{ ui::icon(name=e.icon) }}
         <span class="directory__name">{{ item.title }}</span>
         <span class="directory__summary">{{ e.summary | default(value=item.description) }}</span>
         <svg class="directory__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">

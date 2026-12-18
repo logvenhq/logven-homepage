@@ -21,6 +21,7 @@
     <meta name="description" content="{{ meta_description }}">
     <meta name="robots" content="{% if current_url is defined and not noindex %}index,follow{% else %}noindex{% endif %}">
     {% include "partials/social.html" %}
+    <link rel="preload" href="{{ get_url(path='fonts/dm-sans.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ get_url(path='css/style.css', cachebust=true) }}">
     <title>{{ meta_title }}</title>
     <script>document.documentElement.classList.add("js")</script>
@@ -29,12 +30,9 @@
     {% set home = get_url(path="@/_index.md") %}
     {% set pricing = get_url(path="@/pricing.md") %}
     {% set icons = get_url(path="images/icons") ~ "/" %}
-    {% set products = get_section(path="product/_index.md") %}
     {% set legal = get_section(path="legal/_index.md") %}
     {% set contact = get_url(path="@/contact.md") %}
     {% set here = current_path | default(value="") %}
-    {% set company_pages = products.pages | filter(attribute="extra.group", value="company") %}
-    {% set team_pages = products.pages | filter(attribute="extra.group", value="teams") %}
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     {% include "partials/header.html" %}
@@ -44,17 +42,6 @@
     </main>
 
     {% include "partials/footer.html" %}
-
-    <details class="cookie-card" open>
-      <summary aria-label="Dismiss cookie notice">
-        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-      </summary>
-      {{ ui::icon(name="cookie", size=24) }}
-      <strong>Our only cookie.</strong>
-      <p>We don’t track your visit.</p>
-    </details>
 
     <script src="{{ get_url(path='js/site.js', cachebust=true) }}" defer></script>
     {% block scripts %}{% endblock scripts %}

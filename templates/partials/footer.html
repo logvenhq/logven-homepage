@@ -4,44 +4,20 @@
     <div class="s-foot__top">
       <a class="s-foot__brand" href="{{ home }}" aria-label="Logven home">{% include "partials/logo.html" %}</a>
       <p class="s-foot__blurb">Bring your teams’ data work into one place, on your own servers or in our European cloud.</p>
-      <a class="s-foot__email" href="mailto:info@logven.com">info@logven.com <span aria-hidden="true">↗</span></a>
+      <p class="s-foot__cookie">{{ ui::icon(name="cookie", class="icon--color") }}<span><b>Our only cookie</b> is this line. We don’t track your visit.</span></p>
     </div>
 
     <nav class="s-foot__links" aria-label="Footer">
-      {% for group in [company_pages, team_pages] %}
-      <div>
-        <h2>
-          {% if loop.first %}<a href="{{ products.permalink | safe }}">Company</a>
-          {% else %}Teams{% endif %}
-        </h2>
-        {% for item in group %}
-        <a href="{{ item.permalink | safe }}"{% if here == item.path %} aria-current="page"{% endif %}>
-          {{ ui::icon(name=item.extra.icon) }}{{ item.title }}
-        </a>
-        {% endfor %}
-      </div>
-      {% endfor %}
-
-      <div>
-        <h2>Get started</h2>
-        <a href="{{ home }}#how-it-works">How it works</a>
-        <a href="{{ pricing }}"{% if here == "/pricing/" %} aria-current="page"{% endif %}>Pricing</a>
-        <a href="{{ home }}#faq">Questions</a>
-        <a href="{{ contact }}"{% if here == "/contact/" %} aria-current="page"{% endif %}>Contact</a>
-      </div>
-
-      <div class="s-foot__explore">
-        <h2>Explore Logven</h2>
-        <a href="{{ home }}#sources">Data sources</a>
-        <a href="{{ home }}#automations">Automations</a>
-        <a href="{{ home }}#soon">What’s next</a>
-      </div>
+      <a href="{{ home }}#how-it-works">How it works</a>
+      <a href="{{ home }}#private">Your data</a>
+      <a href="{{ pricing }}"{% if here == "/pricing/" %} aria-current="page"{% endif %}>Pricing</a>
+      <a href="{{ contact }}"{% if here == "/contact/" %} aria-current="page"{% endif %}>Contact</a>
+      <a href="mailto:info@logven.com">info@logven.com</a>
     </nav>
 
     <div class="s-foot__end">
       <p class="s-foot__copy">© {{ now() | date(format="%Y") }} Logven</p>
       <nav class="s-foot__legal" aria-label="Legal">
-        <a href="{{ legal.permalink | safe }}">Legal</a>
         {% for item in legal.pages %}
         <a href="{{ item.permalink | safe }}"{% if here == item.path %} aria-current="page"{% endif %}>{{ item.title }}</a>
         {% endfor %}

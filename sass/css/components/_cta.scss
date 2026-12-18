@@ -1,37 +1,95 @@
-/* Call to action: dark type on a cool grey card, like the bento tiles. */
+/* The closing call, as a dark band across the whole page: a small eyebrow and the title on the
+   left, a lead, a quieter paragraph and the light button on the right. A grainy dusk horizon rises
+   from the bottom edge. */
 
 .cta {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  row-gap: clamp(2rem, 5vw, 4rem);
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  @include card;
-  color: var(--ink);
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(4rem, 7vw, 6rem) clamp(6.5rem, 11vw, 9.5rem);
+  background: var(--band);
+  color: var(--on-band);
+
+  /* The horizon: bands of colour rising from the bottom edge as at dusk, on one wide ellipse so the
+     line curves like the edge of a planet. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-behind);
+    background:
+      radial-gradient(ellipse 125% 78% at 50% 118%, color-mix(in oklch, var(--horizon-sand) 60%, var(--horizon-slate)) 28%, var(--horizon-slate) 42%, var(--horizon-night) 64%, transparent 92%);
+  }
+
+  /* A fine grain over the horizon, as on a photograph. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-behind);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+    mask-image: linear-gradient(to top, var(--ink), transparent 70%);
+    pointer-events: none;
+  }
 }
 
-.cta__logo {
-  grid-column: 1 / -1;
-  width: 1.5rem;
-  height: auto;
+.cta__inner {
+  row-gap: 2rem;
+  align-items: start;
 }
 
-.cta__copy {
-  display: grid;
+.cta__head {
   grid-column: 1 / 7;
-  align-content: end;
-  gap: 1.5rem;
+}
+
+.cta__eyebrow {
+  margin: 0 0 1rem;
+  color: var(--on-band-muted);
+  font-size: var(--t-small);
 }
 
 .cta__title {
-  max-width: 14em;
+  max-width: 11em;
   margin: 0;
-  @include text-title;
+  @include text-display;
+  color: var(--on-band);
   text-wrap: balance;
 }
 
+.cta__copy {
+  grid-column: 8 / -1;
+  padding-top: 2.6rem;
+}
+
+.cta__lead {
+  margin: 0;
+  color: var(--on-band);
+  font-size: var(--t-body);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.cta__body {
+  margin: 1.25rem 0 0;
+  color: var(--on-band-muted);
+  font-size: var(--t-text);
+  line-height: var(--lh-text);
+  text-wrap: pretty;
+}
+
+.cta .actions {
+  margin-top: 2rem;
+}
+
 @media (max-width: 922px) {
+  .cta__head,
   .cta__copy {
     grid-column: 1 / -1;
   }
+
+  .cta__copy { padding-top: 0; }
 }

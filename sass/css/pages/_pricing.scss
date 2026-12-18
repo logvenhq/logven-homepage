@@ -1,4 +1,7 @@
-/* The pricing page's introduction: the inner pages' hero, centred, without the photo. */
+/* The pricing page's introduction: the inner pages' hero, without the photo. */
 .catalog-head {
   .s-hero__body { max-width: 52ch; }
 }
+
+/* The plans follow the introduction closely. */
+.catalog-head + .pricing { padding-top: 0; }

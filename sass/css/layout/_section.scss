@@ -6,7 +6,7 @@
 }
 
 .block {
-  padding-block: clamp(3rem, 5.5vw, 5rem);
+  padding-block: clamp(4rem, 8vw, 7rem);
 }
 
 /* A title with a control on the right of the same row: a carousel's paging or a switch. */
@@ -28,7 +28,7 @@
 .section-top {
   row-gap: 1rem;
   align-items: end;
-  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
 }
 
 .section-top__title {
@@ -40,18 +40,15 @@
   color: var(--muted);
 }
 
-/* A short centred statement. */
+/* A short statement: the title, then a paragraph, left in the column. */
 .lake-copy {
   display: grid;
-  gap: 0.75rem;
-  max-width: 40rem;
-  text-align: center;
+  gap: 1.25rem;
 
-  .block__body {
-    max-width: none;
-  }
+  .block__title { max-width: 16em; }
+  .block__body { max-width: 36rem; }
 }
 
 .lake-map {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
