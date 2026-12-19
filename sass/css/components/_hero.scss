@@ -222,32 +222,39 @@
   color: var(--faint);
 }
 
+/* Phones: the same window, seen closer. It keeps its desktop width and so every proportion of its bar,
+   then scales as one piece to well beyond the column. Its top-left corner stays whole under the
+   hero's buttons; the rest runs off the right edge and fades out at the bottom of the crop. */
 @media (max-width: 720px) {
-  .s-hero__shot { --shot-bar: 32px; }
+  @supports (scale: calc(1px / 1px)) {
+    .s-hero--home .s-hero__shot {
+      --shot-width: 1080px;
+      --shot-scale: calc(min(var(--col) * 2.8, 1500px) / var(--shot-width));
+      --shot-crop: calc(var(--col) * 0.95);
+      align-self: start;
+      flex: none;
+      width: var(--shot-width);
+      height: calc(var(--shot-crop) / var(--shot-scale));
+      margin-bottom: calc(var(--shot-crop) - var(--shot-crop) / var(--shot-scale));
+      scale: var(--shot-scale);
+      transform-origin: 0 0;
+    }
 
-  .s-hero__bar {
-    gap: 0.5rem;
-    padding: 0 0.5rem;
-  }
+    .s-hero--home {
+      box-sizing: border-box;
+      width: calc(var(--col) + 20px);
+      margin-inline: calc((100vw - var(--col)) / 2) 0;
+      padding-right: 20px;
+      overflow-x: clip;
+    }
 
-  .s-hero__nav,
-  .s-hero__shield,
-  .s-hero__tools {
-    display: none;
-  }
-
-  .s-hero__lights {
-    gap: 5px;
-
-    i {
-      width: 8px;
-      height: 8px;
+    .s-hero__lens {
+      bottom: 0;
+      aspect-ratio: auto;
+      background-size: 100% auto;
+      background-position: top left;
     }
   }
-
-  .s-hero__field { height: 22px; }
-
-  .s-hero__url { font-size: 11px; }
 }
 
 .s-hero__window {
