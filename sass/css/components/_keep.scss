@@ -1,0 +1,164 @@
+/* "Your data stays yours": three bento tiles, each a sentence over a small drawing in the data lake
+   map's language (components/_map.scss): soft areas with a grey label, white pill nodes, hairlines
+   with dot ends, on a dotted canvas that thins away. The drawings keep one size and run off both
+   sides through the feature stage's fade and lens. */
+
+.keep-set {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.keep-set__tile {
+  grid-column: span 4;
+  min-height: 27rem;
+  container-type: inline-size;
+
+  .tile__text {
+    font-weight: var(--w-text);
+  }
+
+  .feature__art {
+    min-height: 18rem;
+  }
+}
+
+.keep-set__stage {
+  --stage: 360px;
+  --edge: 2rem;
+}
+
+.keep {
+  position: relative;
+  width: 360px;
+  height: 250px;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--map-dot) 1px, transparent 1.5px);
+    background-size: 16px 16px;
+    background-position: center;
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 54%, var(--ink) 30%, transparent 100%);
+  }
+
+}
+
+.keep__area,
+.keep__node {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+}
+
+.keep__area {
+  width: var(--w);
+  height: var(--h);
+  border-radius: var(--radius-menu);
+  background: var(--map-team);
+
+  span {
+    position: absolute;
+    bottom: 100%;
+    left: 64px;
+    margin-bottom: 6px;
+    padding: 2px 8px;
+    border-radius: var(--radius-tag);
+    background: var(--map-label);
+    color: var(--ink);
+    font-size: var(--t-caption);
+    font-weight: var(--w-medium);
+    white-space: nowrap;
+  }
+}
+
+.keep__edges {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.keep__edge {
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 1;
+}
+
+.keep__ends { fill: var(--faint); }
+
+.keep__node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: var(--w, auto);
+  height: 36px;
+  padding: 0 14px 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+  white-space: nowrap;
+
+  b {
+    color: var(--ink);
+    font-size: var(--t-label);
+    font-weight: var(--w-strong);
+  }
+
+  small {
+    color: var(--faint);
+    font-size: var(--t-drawn-xs);
+  }
+}
+
+/* Outside AI: there, but never joined. */
+.keep__node--away {
+  box-shadow: none;
+  background: var(--paper);
+  opacity: 0.55;
+}
+
+.keep__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-round);
+  background: var(--faint);
+}
+
+.keep__dot--blue { background: var(--app-blue); }
+.keep__dot--purple { background: var(--app-purple); }
+
+/* The map fills the tile below the sentence at its own size and fades in under the copy. */
+.keep-map {
+  position: relative;
+  flex: 1;
+  min-height: 18rem;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, var(--ink) 55%);
+}
+
+.keep-map__dots {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.europe__sea,
+.europe__land {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.europe__sea {
+  stroke: var(--map-dot);
+  stroke-width: 1.4;
+}
+
+.europe__land { stroke: var(--faint); }
+
+@media (max-width: 900px) {
+  .keep-set__tile {
+    grid-column: 1 / -1;
+    min-height: 26rem;
+  }
+}

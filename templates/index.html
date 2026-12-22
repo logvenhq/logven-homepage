@@ -173,22 +173,27 @@
         <h2 id="private-title" class="block__title">Your data <strong>stays yours</strong></h2>
         <p class="block__body">Run Logven on your own servers or in our European cloud. It uses small, private AI models, so your data never leaves your control.</p>
       </div>
-      <div class="container trio">
-        <div class="trio__item" data-reveal>
-          {{ ui::icon(name="gateway-tower", size=24) }}
-          <h3>On your own servers</h3>
-          <p>Logven runs inside your network, next to the data it reads.</p>
-        </div>
-        <div class="trio__item" data-reveal>
-          {{ ui::icon(name="skill-package", size=24) }}
-          <h3>Or in our European cloud</h3>
-          <p>Hosted in Europe, with European data residency.</p>
-        </div>
-        <div class="trio__item" data-reveal>
-          {{ ui::icon(name="permissions-shield", size=24) }}
-          <h3>Small, private models</h3>
-          <p>Models small enough to run beside your data. Nothing goes to someone else’s AI.</p>
-        </div>
+      <div class="container bento keep-set" data-reveal>
+        {%- for row in [
+          "network|On your own servers.|Logven runs inside your network, next to the data it reads.",
+          "europe|Or in our European cloud.|Hosted in Europe, with European data residency.",
+          "models|Small, private models.|Models small enough to run beside your data. Nothing goes to someone else’s AI."
+        ] %}{% set r = row | split(pat="|") %}
+        <article class="tile keep-set__tile">
+          <div class="tile__copy">
+            <h3 class="tile__text"><b>{{ r[1] }}</b> {{ r[2] }}</h3>
+          </div>
+          {%- if r[0] == "europe" %}
+          {% include "partials/art-europe.html" %}
+          {%- else %}
+          <div class="feature__art">
+            <div class="feature__stage keep-set__stage">
+              {% if r[0] == "network" %}{% include "partials/art-network.html" %}{% else %}{% include "partials/art-models.html" %}{% endif %}
+            </div>
+          </div>
+          {%- endif %}
+        </article>
+        {%- endfor %}
       </div>
     </section>
 
