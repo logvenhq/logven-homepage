@@ -1,15 +1,32 @@
-/* Pricing: the site's original outline look. One hairline frame with the app's 10px radius, plans
-   split by hairlines, no fills; a note above, right-aligned. Each column: the name with who it's
-   for, the price, label and value rows, then the action. */
+/* Pricing: a centred two-line section title over the billing switch, then three filled cards side by side.
+   Each card: the name with who it's for, the large price, label and value rows, and the action at
+   the foot. */
 
-.plans__bar {
+.pricing__head {
   display: flex;
-  justify-content: flex-end;
-  padding: 0 0 0.6rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  text-align: center;
+
+  .block__title span {
+    display: block;
+    margin-top: 0.15em;
+  }
+}
+
+/* The launch offer: the app's blue status badge on a faint blue pill, sitting close above the title. */
+.pricing__badge {
+  margin: 0 0 -0.75rem;
+  background: color-mix(in oklch, var(--app-blue), var(--paper) 90%);
+  color: var(--app-blue);
+  font-size: var(--t-small);
 }
 
 .plans__note {
-  margin: 0;
+  text-align: center;
+  margin: 1.25rem 0 0;
   color: var(--muted);
   font-size: var(--t-small);
 }
@@ -17,21 +34,17 @@
 .plans__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
+  gap: 0.5rem;
 }
 
 .plan {
   display: flex;
   flex-direction: column;
-  min-height: 19rem;
-  padding: 1.25rem 1.25rem 1rem;
+  min-height: 21rem;
+  padding: 1.75rem;
+  @include card;
   font-size: var(--t-text);
   line-height: var(--lh-text);
-}
-
-.plan + .plan {
-  border-left: 1px solid var(--line);
 }
 
 .plan__head {
@@ -44,6 +57,7 @@
 .plan__name {
   margin: 0;
   @include text-name;
+  font-weight: var(--w-text);
 }
 
 .plan__for {
@@ -54,23 +68,23 @@
 .plan__price {
   display: flex;
   align-items: baseline;
-  gap: 0.3rem;
+  gap: 0.4rem;
   margin: 1.25rem 0 0;
   color: var(--muted);
-  font-size: var(--t-text);
+  font-size: var(--t-small);
 }
 
 .plan__price strong {
   color: var(--ink);
-  font-size: var(--t-body);
+  font-size: var(--t-headline);
   font-weight: var(--w-text);
   line-height: 1.3;
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.016em;
 }
 
 .plan__facts {
   display: grid;
+  font-size: var(--t-small);
   margin: 1.25rem 0 0;
 }
 
@@ -78,8 +92,7 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.45rem 0;
-  border-top: 1px solid var(--line);
+  padding: 0.25rem 0;
 }
 
 .plan__facts dt {
@@ -94,10 +107,8 @@
 }
 
 .plan__action {
-  align-self: start;
   margin-top: auto;
   padding-top: 1.25rem;
-  font-size: var(--t-text);
 }
 
 @media (max-width: 922px) {
@@ -109,9 +120,8 @@
     min-height: 0;
   }
 
-  .plan + .plan {
-    border-left: 0;
-    border-top: 1px solid var(--line);
+  .plan__facts {
+    margin-bottom: 2rem;
   }
 }
 
@@ -135,6 +145,11 @@
 /* The rolling price (site.js): digit columns, one line tall, each a strip of 0–9. */
 .roll {
   display: inline-flex;
+}
+
+/* Each column is as wide as its widest digit, so the columns close up to match set type. */
+.roll > * + * {
+  margin-left: -0.045em;
 }
 
 .roll__col {

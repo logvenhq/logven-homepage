@@ -1,9 +1,6 @@
-{#- Pricing: three plan cards inset in one frame. Each price carries both billing values; the
+{#- Pricing: three filled plan cards side by side. Each price carries both billing values; the
   switch in the section head (plans.html) picks one via CSS :has. -#}
 <div class="plans">
-  <div class="plans__bar">
-    <p class="plans__note">Prices exclude VAT</p>
-  </div>
   <div class="plans__grid">
     <article class="plan" aria-labelledby="plan-pro">
       <div class="plan__head"><h3 class="plan__name" id="plan-pro">Pro</h3><p class="plan__for">For one team</p></div>
@@ -20,8 +17,8 @@
       <p class="plan__price"><strong data-billing="annual">€899</strong><strong data-billing="monthly">€999</strong><span>/month</span></p>
       <dl class="plan__facts">
         <div><dt>Seats</dt><dd>30</dd></div>
-        <div><dt>Extra seats</dt><dd>€30/month each</dd></div>
         <div><dt>Billing</dt><dd><span data-billing="annual">Annual</span><span data-billing="monthly">Monthly</span></dd></div>
+        <div><dt>Extra seats</dt><dd>€30/month each</dd></div>
       </dl>
       <a class="text-link plan__action" href="{{ get_url(path='@/contact.md') }}">Start a pilot <span aria-hidden="true">→</span></a>
     </article>
@@ -36,4 +33,5 @@
       <a class="text-link plan__action" href="mailto:info@logven.com?subject=Logven%20Enterprise">Talk to us <span aria-hidden="true">→</span></a>
     </article>
   </div>
+  <p class="plans__note">Launch offer: these prices may go up after our launch campaign ends. Prices exclude VAT.</p>
 </div>

@@ -1,7 +1,8 @@
 <section id="pricing" class="block pricing" aria-labelledby="pricing-title">
   <div class="container">
-    <div class="section-head">
-      <h2 id="pricing-title" class="block__title">{% if page is defined %}Compare plans{% else %}Pricing{% endif %}</h2>
+    <div class="pricing__head">
+      <p class="badge badge--info pricing__badge">Launch offer</p>
+      {% if page is defined %}<h1 id="pricing-title" class="block__title">Pricing that grows with you <span>Start with one team, add more later</span></h1>{% else %}<h2 id="pricing-title" class="block__title">Pricing that grows with you <span>Start with one team, add more later</span></h2>{% endif %}
       <fieldset class="segmented">
         <legend class="visually-hidden">Billing period</legend>
         <label><input type="radio" name="billing" value="annual" checked><span>Annual</span></label>

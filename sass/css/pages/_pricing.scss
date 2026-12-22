@@ -1,7 +1,4 @@
-/* The pricing page's introduction: the inner pages' hero, without the photo. */
-.catalog-head {
-  .s-hero__body { max-width: 52ch; }
+/* The pricing page opens on the plans, so they clear the header like the inner pages' heroes. */
+main > .pricing:first-child {
+  padding-top: calc(var(--header-height) + clamp(4rem, 9vw, 8rem));
 }
-
-/* The plans follow the introduction closely. */
-.catalog-head + .pricing { padding-top: 0; }
