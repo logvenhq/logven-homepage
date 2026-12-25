@@ -277,20 +277,14 @@
   .s-hero__window { top: 7%; left: 7%; width: 260%; }
 }
 
-/* The title's swell of weight, drawn on a canvas laid over the text (set up in site.js). */
-.s-hero__title[data-swell] {
+/* The title's swell of weight, drawn on a canvas over the hidden text (set up in site.js). */
+.s-hero__title.is-swelling {
   position: relative;
-  transition: color var(--dur-fast) linear;
+  color: transparent;
 
   canvas {
     position: absolute;
     max-width: none;
     pointer-events: none;
-    opacity: 0;
-    transition: opacity var(--dur-fast) linear;
   }
-
-  canvas.is-on { opacity: 1; }
-
-  &.is-swelling { color: transparent; }
 }

@@ -115,12 +115,6 @@
       });
     };
 
-    // The canvas fades in over the text before the text fades out under it, and the reverse on the
-    // way back, so the swap never shows.
-    const fade = async (element, name, on) => {
-      element.classList.toggle(name, on);
-      await Promise.allSettled(element.getAnimations().map((animation) => animation.finished));
-    };
     const resized = new ResizeObserver(() => {
       if (title.getBoundingClientRect().width !== box.width) settle();
     });
@@ -129,33 +123,25 @@
       canvas.remove();
       title.classList.remove("is-swelling");
     };
-    const wave = () =>
-      new Promise((done) => {
-        const duration = 3900;
-        let spent = 0;
-        let last;
-        const frame = (now) => {
-          spent = Math.min(spent + Math.min(now - (last ?? now), 32), duration);
-          last = now;
-          draw(spent / duration);
-          if (spent < duration && canvas.isConnected) requestAnimationFrame(frame);
-          else done();
-        };
-        requestAnimationFrame(frame);
-      });
+    const duration = 3900;
+    let spent = 0;
+    let last;
+    const frame = (now) => {
+      if (!canvas.isConnected) return;
+      spent += Math.min(now - (last ?? now), 32);
+      last = now;
+      if (spent >= duration) return settle();
+      draw(spent / duration);
+      requestAnimationFrame(frame);
+    };
 
-    setTimeout(async () => {
+    setTimeout(() => {
       if (title.getBoundingClientRect().width !== box.width) return;
       draw(0);
       title.append(canvas);
+      title.classList.add("is-swelling");
       resized.observe(title);
-      canvas.getBoundingClientRect();
-      await fade(canvas, "is-on", true);
-      await fade(title, "is-swelling", true);
-      await wave();
-      await fade(title, "is-swelling", false);
-      await fade(canvas, "is-on", false);
-      settle();
+      requestAnimationFrame(frame);
     }, 300);
   }
 

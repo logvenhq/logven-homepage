@@ -7,7 +7,7 @@ from fontTools.ttLib import TTFont
 
 FONTS = Path(__file__).resolve().parent.parent / "static" / "fonts"
 SIZES = (24, 40)
-WEIGHTS = (400, 900)
+WEIGHTS = (400, 600)
 CHARACTERS = string.ascii_letters + string.digits + ".,:;!?'\"’‘“”-–—&()"
 
 
