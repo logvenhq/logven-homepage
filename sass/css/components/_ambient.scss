@@ -95,7 +95,7 @@
   --dash: 9;
   fill: none;
   stroke: var(--wire-dashed);
-  stroke-width: 1.5;
+  stroke-width: 1;
   stroke-dasharray: var(--dash) 200;
   stroke-dashoffset: var(--dash);
 }
@@ -103,6 +103,7 @@
 .keep__edges .pulse {
   --dash: 22;
   stroke: var(--app-blue);
+  stroke-width: 1.5;
 }
 
 .is-live {
