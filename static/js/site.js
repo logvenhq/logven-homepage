@@ -85,6 +85,109 @@
     }
   }
 
+  // Calls step every few seconds, only while its card is on screen, and never in step with another.
+  let stepped = 0;
+  function nowAndThen(pace, step) {
+    let timer = 0;
+    const wait = (delay = pace + Math.random() * 1500) => {
+      timer = setTimeout(() => {
+        const gap = stepped + 1500 - performance.now();
+        if (gap > 0) return wait(gap);
+        stepped = performance.now();
+        step();
+        wait();
+      }, delay);
+    };
+    return (live) => {
+      clearTimeout(timer);
+      if (live) wait();
+    };
+  }
+
+  const timing = (node) => {
+    const style = getComputedStyle(node);
+    return { duration: parseFloat(style.getPropertyValue("--dur-reveal")), easing: style.getPropertyValue("--ease").trim() };
+  };
+
+  const fadeIn = (node) => node.animate({ opacity: [0, 1] }, timing(node));
+
+  // The sensor terminal: the oldest reading comes back as the newest and eases in.
+  function readingStream(log) {
+    const after = (time, seconds) => {
+      const total = time.split(":").reduce((sum, part) => sum * 60 + Number(part), 0) + seconds;
+      return [total / 3600, total / 60, total].map((n, i) => String(Math.floor(n % (i ? 60 : 24))).padStart(2, "0")).join(":");
+    };
+    return nowAndThen(2500, () => {
+      const lines = [...log.querySelectorAll(".term__line")];
+      const reading = lines.shift();
+      const newest = lines[lines.length - 1];
+      reading.firstElementChild.textContent = after(newest.firstElementChild.textContent, 4 + Math.floor(Math.random() * 6));
+      newest.after(reading);
+      const rise = { translate: [`0 ${reading.offsetHeight}px`, "0 0"] };
+      lines.forEach((line) => line.animate(rise, timing(log)));
+      reading.animate({ ...rise, opacity: [0, 1] }, timing(log));
+    });
+  }
+
+  // The shop: a new order arrives as pending, then turns paid.
+  function orderFeed(table) {
+    const count = table.parentElement.querySelector(".mock__tabs small");
+    let waiting = null;
+    const mark = (cell, label, tone) => {
+      const badge = cell.querySelector(".badge");
+      badge.className = `badge badge--${tone}`;
+      badge.textContent = label;
+      fadeIn(badge);
+    };
+    return nowAndThen(4200, () => {
+      if (waiting) {
+        mark(waiting, "Paid", "ok");
+        waiting = null;
+        return;
+      }
+      const cells = [...table.querySelectorAll(":scope > span")];
+      const row = cells.splice(-4);
+      row[0].textContent = `#${Number(cells[0].textContent.slice(1)) + 1}`;
+      mark(row[2], "Pending", "warn");
+      cells[0].before(...row);
+      count.textContent = Number(count.textContent) + 1;
+      const drop = { translate: [`0 -${row[0].offsetHeight}px`, "0 0"] };
+      cells.forEach((cell) => cell.animate(drop, timing(table)));
+      row.forEach((cell) => cell.animate({ ...drop, opacity: [0, 1] }, timing(table)));
+      waiting = row[2];
+    });
+  }
+
+  // Each card's drawing loops while it is on screen; a copy of each line carries its pulse.
+  function liveCards() {
+    if (still || !("IntersectionObserver" in window)) return;
+    const streams = new Map();
+    const io = new IntersectionObserver((entries) =>
+      entries.forEach(({ isIntersecting, target }) => {
+        target.classList.toggle("is-live", isIntersecting);
+        streams.get(target)?.(isIntersecting);
+      }),
+    );
+    document.querySelectorAll(".tile, .chapter, .feature__card").forEach((card, index) => {
+      card.style.setProperty("--phase", `${((index * 2.3) % 5).toFixed(1)}s`);
+      card.querySelectorAll(".flow__wires > path, .keep__edge, .lines__art > g:first-child > path").forEach((wire, i) => {
+        const pulse = wire.cloneNode();
+        pulse.setAttribute("class", "pulse");
+        pulse.setAttribute("pathLength", "100");
+        pulse.style.setProperty("--i", i);
+        wire.after(pulse);
+      });
+      [
+        [".term", readingStream],
+        [".mock__table--orders", orderFeed],
+      ].forEach(([selector, start]) => {
+        const node = card.querySelector(selector);
+        if (node) streams.set(card, start(node));
+      });
+      io.observe(card);
+    });
+  }
+
   // Hero: the app mockup leans a hair towards the cursor, like a card.
   function heroTilt() {
     const shot = document.querySelector("[data-tilt]");
@@ -141,5 +244,6 @@
   heroTilt();
   rollingPrices();
   reveal();
+  liveCards();
   carousels();
 })();

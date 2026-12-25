@@ -1,7 +1,7 @@
 // Housekeeping, inside the content column: dashed grey wires come in from the left, unevenly
 // spaced: one sits in the wrong lane and crosses over to its own, two copies of a list merge,
 // and one nobody uses stops at a dashed ring. A hairline is the nightly check. Past it the lanes
-// become the rows of a plain sheet that ends on its last whole column. Nothing moves.
+// become the rows of a plain sheet that ends on its last whole column.
 // Small hairline ticks, like the hero ledger's rules, tie each finding to its note.
 // Everything is drawn at the size it's shown, so lines, dots and dashes stay crisp. Below 720px
 // the drawing runs edge to edge and the notes become a plain list under it.
@@ -79,7 +79,7 @@
     const ticks = el("g", { class: "tidy__ticks" });
 
     // Incoming wires, from the window edge into their lanes.
-    WIRES.forEach((wire) => {
+    WIRES.forEach((wire, i) => {
       const s = Y(wire.from);
       const lane = Y(LANES[wire.lane]);
       const bend = wire.moved
@@ -90,6 +90,7 @@
       const visible = wire.merge ? `M0 ${s}${bend}L${X(SETTLE)} ${lane}` : d;
       // Before the check every wire is dashed; past it the sheet is solid.
       el("path", { d: visible, class: "tidy__wire tidy__wire--before" }, wires);
+      el("path", { d: visible, class: "pulse", pathLength: 100, style: `--i:${i}` }, wires);
     });
 
     // The wire nobody uses: dashed, fading, ending in a dashed ring.

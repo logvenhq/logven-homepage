@@ -50,9 +50,9 @@
   stroke-linecap: round;
 }
 
-.gauge__seg--ok { stroke: var(--app-green); }
-.gauge__seg--warn { stroke: var(--app-orange); }
-.gauge__seg--bad { stroke: var(--app-red); }
+.gauge__seg--ok { stroke: var(--app-green); stroke-dasharray: 162 999; }
+.gauge__seg--warn { stroke: var(--app-orange); stroke-dasharray: 24 999; stroke-dashoffset: -174; }
+.gauge__seg--bad { stroke: var(--app-red); stroke-dasharray: 30 999; stroke-dashoffset: -210; }
 
 .gauge__read {
   position: absolute;

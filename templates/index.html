@@ -40,7 +40,7 @@
 
   <div class="story">
     <section id="product" class="block" aria-labelledby="problem-title">
-      <div class="container grid feature" data-reveal>
+      <div class="container grid feature">
         <div class="feature__card">
           <div class="feature__art">
             <div class="feature__stage feature__stage--flow">
@@ -48,7 +48,7 @@
             </div>
           </div>
         </div>
-        <div class="feature__copy">
+        <div class="feature__copy" data-reveal>
           <h2 id="problem-title" class="block__title">Before every decision, someone spends <strong>days chasing data</strong></h2>
           <p class="block__body">It sits in inboxes, shared drives and a dozen spreadsheets. Someone has to find it, clean it up and stitch it together by hand, every time.</p>
           <p class="block__body">AI assistants find bits of it, but you can’t trust the answers. Big data platforms need a data team most companies don’t have.</p>
@@ -64,35 +64,35 @@
         </div>
         {#- Bento: one tile per tool, each with the app's own icon and a real capture fading out. -#}
         <div class="bento">
-          <article id="sheets" class="tile tile--wide" data-reveal>
+          <article id="sheets" class="tile tile--wide">
             <div class="tile__copy">
               {{ ui::icon(name="sheets-cube", class="tile__icon") }}
               <p class="tile__text"><b>Sheets.</b> A database your team uses like a spreadsheet. It checks every value, links every row and grows with you.</p>
             </div>
             <div class="tile__shot tile__shot--sheet"><img src="{{ get_url(path='images/captures/app-sheet.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Nordhem’s Store Stock sheet with store references, product codes, stock counts and reorder points."></div>
           </article>
-          <article id="assistant" class="tile tile--tall" data-reveal>
+          <article id="assistant" class="tile tile--tall">
             <div class="tile__copy">
               {{ ui::icon(name="agent-cursor", class="tile__icon") }}
               <p class="tile__text"><b>Assistant.</b> Ask about your data in plain words. It answers from your sheets and drafts a plan you check before anything is built.</p>
             </div>
             <div class="tile__shot tile__shot--plan"><img src="{{ get_url(path='images/captures/assistant-answer.webp', cachebust=true) }}" width="1338" height="1226" loading="lazy" decoding="async" alt="The Assistant checks Store Stock, Weekly Store Sales and Purchase Orders. Aarhus Tilst runs out on 14 December and Copenhagen Valby on 15 December."></div>
           </article>
-          <article id="workers" class="tile" data-reveal>
+          <article id="workers" class="tile">
             <div class="tile__copy">
               {{ ui::icon(name="workers-cube", class="tile__icon") }}
               <p class="tile__text"><b>Workers.</b> Describe a task once. It becomes plain code that runs on a schedule or with every new record.</p>
             </div>
             <div class="tile__shot tile__shot--worker"><img src="{{ get_url(path='images/captures/workers-spec.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Store Replenishment’s goal, steps and permission to read three sheets."></div>
           </article>
-          <article id="boards" class="tile" data-reveal>
+          <article id="boards" class="tile">
             <div class="tile__copy">
               {{ ui::icon(name="boards-cube", class="tile__icon") }}
               <p class="tile__text"><b>Boards.</b> Charts and numbers from your sheets, built from one sentence.</p>
             </div>
             <div class="tile__shot tile__shot--chart">{% include "partials/art-chart.html" %}</div>
           </article>
-          <article id="observability" class="tile" data-reveal>
+          <article id="observability" class="tile">
             <div class="tile__copy">
               {{ ui::icon(name="runs-ticket", class="tile__icon") }}
               <p class="tile__text"><b>Observability.</b> Every run shows what went in and what came out, step by step.</p>
@@ -133,7 +133,7 @@
           {{ ui::carousel_nav() }}
         </div>
       </div>
-      <ul class="carousel-track chapter-strip__track" data-track role="list" data-reveal>
+      <ul class="carousel-track chapter-strip__track" data-track role="list">
         <li id="housekeeping" class="chapter" aria-labelledby="housekeeping-title">
           <p class="chapter__text"><b id="housekeeping-title">It stays tidy as it grows.</b> Every night Logven checks your data and suggests fixes. Nothing changes until you say yes.</p>
           <div class="chapter__art">
@@ -173,7 +173,7 @@
         <h2 id="private-title" class="block__title">Your data <strong>stays yours</strong></h2>
         <p class="block__body">Run Logven on your own servers or in our European cloud. It uses small, private AI models, so your data never leaves your control.</p>
       </div>
-      <div class="container bento keep-set" data-reveal>
+      <div class="container bento keep-set">
         {%- for row in [
           "network|On your own servers.|Logven runs inside your network, next to the data it reads.",
           "europe|Or in our European cloud.|Hosted in Europe, with European data residency.",

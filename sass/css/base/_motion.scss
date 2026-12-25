@@ -1,6 +1,7 @@
-/* Motion, kept few and quiet, on one ease: the hero's word fade, each section fading up as one block
-   as it scrolls in, the billing switch's
-   pill and the prices rolling. Reduced motion shows everything at once. */
+/* Motion, kept few and quiet, on one ease: the hero's word fade, headings and copy fading up
+   as they scroll in (never the cards), the card drawings'
+   slow loops (components/_ambient.scss), the billing switch's pill and the prices rolling. Reduced
+   motion shows everything at once. */
 
 .js-reveal [data-reveal] {
   opacity: 0;

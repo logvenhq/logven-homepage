@@ -65,6 +65,7 @@
   --shade: var(--grey-200);
   --shade-strong: var(--grey-300);
   --wire-dashed: color-mix(in srgb, var(--faint) 45%, var(--shade-strong));
+  --read-mark: color-mix(in srgb, var(--app-blue) 16%, transparent);
 
   /* Actions: a carbon-black primary and a grey secondary, both pills. */
   --button-primary: var(--grey-950);
@@ -122,6 +123,7 @@
   --dur-roll: 420ms;
   --dur-reveal: 700ms;
   --dur-rise: 800ms;
+  --dur-loop: 8s;
   --feedback: var(--dur-fast) var(--ease);
 
   /* Stacking. */
