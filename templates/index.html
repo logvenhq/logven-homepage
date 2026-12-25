@@ -4,7 +4,7 @@
   {#- The hero, left-aligned in the column: title, two lines and the buttons, then the app on the
       desktop photo in one card, the window bleeding off its right and bottom edges. -#}
   <section class="col s-hero s-hero--home" aria-labelledby="hero-title">
-    <h1 id="hero-title" class="s-hero__title" data-swell>Bring your teams’ data work into <strong>one place</strong>.</h1>
+    <h1 id="hero-title" class="s-hero__title" data-swell="{{ get_url(path='fonts/dm-sans-outlines.json', cachebust=true) }}">Bring your teams’ data work into <strong>one place</strong>.</h1>
     <p class="s-hero__body">Logven gathers what your teams already work with into one tidy data lake, then runs the work they repeat.</p>
     <div class="actions">
       <a class="button button--lg" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>

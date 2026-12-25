@@ -2,65 +2,161 @@
 (() => {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Hero: a swell of weight crosses the title once. The text keeps its layout and turns transparent
-  // while a copy of each letter, held in place, plays over it.
+  // Hero: a swell of weight crosses the title once. Meanwhile the text turns transparent and its
+  // letters are drawn on a canvas from the font's own outlines, morphing from regular to heavy.
   async function titleSwell() {
     const title = document.querySelector("[data-swell]");
     if (!title || still) return;
-    const { font, letterSpacing, lineHeight } = getComputedStyle(title);
-    const leading = parseFloat(lineHeight);
-    await document.fonts.load(font);
-    const pen = document.createElement("canvas").getContext("2d");
-    pen.font = font;
-    const wide = (text) => pen.measureText(text).width + text.length * parseFloat(letterSpacing);
-    const { width } = title.getBoundingClientRect();
+    const style = getComputedStyle(title);
+    const size = parseFloat(style.fontSize);
+    const [font] = await Promise.all([
+      fetch(title.dataset.swell).then((response) => response.json()),
+      document.fonts.load(style.font),
+    ]).catch(() => []);
+    if (!font) return;
+
+    const probe = document.createElement("span");
+    probe.style.display = "inline-block";
+    title.prepend(probe);
+    const baseline = probe.getBoundingClientRect().top;
+    probe.remove();
+
+    const box = title.getBoundingClientRect();
+    const optical = Math.min(Math.max((size - font.sizes[0]) / (font.sizes[1] - font.sizes[0]), 0), 1);
+    const between = (a, b) => a + (b - a) * optical;
     const range = document.createRange();
     const texts = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
-    const letters = [];
-    let line = "";
-    let top = -Infinity;
-    let row = -1;
+    const lines = new Map();
+    let ascent;
     while (texts.nextNode()) {
       const text = texts.currentNode;
-      [...text.data].forEach((ch, i) => {
+      const { color } = getComputedStyle(text.parentElement);
+      for (let i = 0; i < text.data.length; i += 1) {
+        if (!text.data[i].trim()) continue;
+        const glyph = font.glyphs[text.data[i]];
+        if (!glyph) return;
         range.setStart(text, i);
         range.setEnd(text, i + 1);
-        const at = range.getBoundingClientRect().top;
-        if (at - top > leading / 2) {
-          top = at;
-          row += 1;
-          line = "";
-        }
-        line = (line + ch).trimStart();
-        if (ch.trim()) letters.push({ ch, x: wide(line) - wide(ch), y: row * leading });
-      });
+        const at = range.getBoundingClientRect();
+        ascent ??= baseline - at.top;
+        const [commands, widths, ...points] = glyph;
+        const top = Math.round(at.top);
+        if (!lines.has(top)) lines.set(top, []);
+        lines.get(top).push({
+          commands,
+          color,
+          x: at.left - box.left,
+          y: at.top - box.top + ascent,
+          end: at.right - box.left,
+          light: points[0].map((v, n) => between(v, points[2][n])),
+          heavy: points[1].map((v, n) => between(v, points[3][n])),
+          grow: ((between(widths[1], widths[3]) - between(widths[0], widths[2])) * size) / font.upm,
+        });
+      }
     }
-    const fronts = letters.map(({ x, y }) => x + y * 1.5);
-    const first = Math.min(...fronts);
-    const reach = Math.max(...fronts) - first;
-    const layer = document.createElement("span");
-    layer.className = "swell";
-    layer.setAttribute("aria-hidden", "true");
-    letters.forEach(({ ch, x, y }, i) => {
-      const p = (fronts[i] - first) / reach;
-      const at = (p + Math.acos(1 - 2 * p) / Math.PI) / 2;
-      const letter = document.createElement("span");
-      letter.textContent = ch;
-      letter.style.cssText = `left:${x}px;top:${y}px;width:${wide(ch)}px;--at:${at.toFixed(4)}`;
-      layer.append(letter);
-    });
+
+    const rows = [...lines.values()];
+    rows.forEach((row, n) => row.forEach((l) => (l.along = (l.x + l.end) / 2 + n * size * 1.8)));
+    const alongs = rows.flat().map((l) => l.along);
+    const ahead = size * 4.5;
+    const behind = size * 6.5;
+    const from = Math.min(...alongs) - ahead;
+    const to = Math.max(...alongs) + behind;
+    const liftAt = (letter, front) => {
+      const gap = letter.along - front;
+      const u = Math.abs(gap) / (gap > 0 ? ahead : behind);
+      return u < 1 ? Math.cos((u * Math.PI) / 2) ** 4 : 0;
+    };
+
+    const canvas = document.createElement("canvas");
+    const pen = canvas.getContext("2d");
+    const dpr = window.devicePixelRatio;
+    const pad = Math.ceil(size);
+    canvas.width = Math.floor((pad + Math.min(box.width + size * 4, document.documentElement.clientWidth - box.left)) * dpr);
+    canvas.height = Math.ceil((box.height + pad * 2) * dpr);
+    canvas.style.cssText = `left:${-pad}px;top:${-pad}px;width:${canvas.width / dpr}px;height:${canvas.height / dpr}px`;
+    canvas.setAttribute("aria-hidden", "true");
+    const snap = (v, origin) => Math.round((v + origin) * dpr) / dpr - origin;
+    const scale = size / font.upm;
+
+    const draw = (progress) => {
+      const eased = progress - (0.4 * Math.sin(2 * Math.PI * progress)) / (2 * Math.PI);
+      const front = from + (to - from) * eased;
+      pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pen.clearRect(0, 0, canvas.width, canvas.height);
+      rows.forEach((row) => {
+        let pushed = 0;
+        row.forEach(({ commands, color, x, y, light, heavy, grow, along }) => {
+          const lift = liftAt({ along }, front);
+          const left = pad + x + pushed;
+          const base = pad + snap(y, box.top);
+          pushed += grow * lift;
+          let k = 0;
+          const px = () => left + (light[k] + (heavy[k] - light[k]) * lift) * scale;
+          const py = () => base - (light[k + 1] + (heavy[k + 1] - light[k + 1]) * lift) * scale;
+          pen.beginPath();
+          for (const command of commands) {
+            if (command === "Z") {
+              pen.closePath();
+            } else if (command === "Q") {
+              const cx = px();
+              const cy = py();
+              k += 2;
+              pen.quadraticCurveTo(cx, cy, px(), py());
+              k += 2;
+            } else {
+              pen[command === "M" ? "moveTo" : "lineTo"](px(), py());
+              k += 2;
+            }
+          }
+          pen.fillStyle = color;
+          pen.fill();
+        });
+      });
+    };
+
+    // The canvas fades in over the text before the text fades out under it, and the reverse on the
+    // way back, so the swap never shows.
+    const fade = async (element, name, on) => {
+      element.classList.toggle(name, on);
+      await Promise.allSettled(element.getAnimations().map((animation) => animation.finished));
+    };
     const resized = new ResizeObserver(() => {
-      if (title.getBoundingClientRect().width !== width) settle();
+      if (title.getBoundingClientRect().width !== box.width) settle();
     });
     const settle = () => {
       resized.disconnect();
-      layer.remove();
+      canvas.remove();
       title.classList.remove("is-swelling");
     };
-    title.append(layer);
-    title.classList.add("is-swelling");
-    resized.observe(title);
-    Promise.allSettled(layer.getAnimations({ subtree: true }).map((a) => a.finished)).then(settle);
+    const wave = () =>
+      new Promise((done) => {
+        const duration = 3900;
+        let spent = 0;
+        let last;
+        const frame = (now) => {
+          spent = Math.min(spent + Math.min(now - (last ?? now), 32), duration);
+          last = now;
+          draw(spent / duration);
+          if (spent < duration && canvas.isConnected) requestAnimationFrame(frame);
+          else done();
+        };
+        requestAnimationFrame(frame);
+      });
+
+    setTimeout(async () => {
+      if (title.getBoundingClientRect().width !== box.width) return;
+      draw(0);
+      title.append(canvas);
+      resized.observe(title);
+      canvas.getBoundingClientRect();
+      await fade(canvas, "is-on", true);
+      await fade(title, "is-swelling", true);
+      await wave();
+      await fade(title, "is-swelling", false);
+      await fade(canvas, "is-on", false);
+      settle();
+    }, 300);
   }
 
   // Prices roll like an odometer when the billing period changes: each digit is a column of 0–9

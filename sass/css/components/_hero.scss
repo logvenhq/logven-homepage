@@ -277,24 +277,20 @@
   .s-hero__window { top: 7%; left: 7%; width: 260%; }
 }
 
-/* The title's swell of weight: letters laid over the hidden text, each growing from its own centre
-   (set up in site.js). */
-.s-hero__title.is-swelling {
+/* The title's swell of weight, drawn on a canvas laid over the text (set up in site.js). */
+.s-hero__title[data-swell] {
   position: relative;
-  color: transparent;
-}
+  transition: color var(--dur-fast) linear;
 
-.swell {
-  position: absolute;
-  inset: 0;
-  color: var(--ink);
-  pointer-events: none;
-  user-select: none;
-
-  span {
+  canvas {
     position: absolute;
-    display: flex;
-    justify-content: center;
-    animation: s-swell var(--dur-swell) calc(var(--dur-slow) + var(--at) * 0.75 * var(--dur-swell));
+    max-width: none;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-fast) linear;
   }
+
+  canvas.is-on { opacity: 1; }
+
+  &.is-swelling { color: transparent; }
 }

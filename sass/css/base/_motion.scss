@@ -14,17 +14,6 @@
   }
 }
 
-@keyframes s-swell {
-  from {
-    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
-  }
-
-  40% {
-    font-weight: var(--w-bold);
-    animation-timing-function: cubic-bezier(0.35, 0, 0.3, 1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
 
   html {
