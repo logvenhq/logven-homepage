@@ -1,30 +1,66 @@
 // The site's small behaviours. The page works without any of them.
 (() => {
-  const root = document.documentElement;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Hero: the title's words fade in one after another.
-  function wordFade() {
-    if (still) return;
-    const title = document.querySelector("[data-words]");
-    if (!title) return;
-    title.setAttribute("aria-label", title.textContent.trim());
-    let i = 0;
-    const split = (text) =>
-      text
-        .split(/(\s+)/)
-        .map((w) => (w.trim() ? `<span class="word" style="animation-delay:${(i++ * 0.06).toFixed(2)}s">${w}</span>` : w))
-        .join("");
-    // A <strong> keeps its words together.
-    title.innerHTML = [...title.childNodes]
-      .map((node) => {
-        if (node.nodeType === Node.TEXT_NODE) return split(node.textContent);
-        const inner = split(node.textContent);
-        return `<${node.localName}>${inner}</${node.localName}>`;
-      })
-      .join("");
-    [...title.children].forEach((child) => child.setAttribute("aria-hidden", "true"));
-    root.classList.add("js-words");
+  // Hero: a swell of weight crosses the title once. The text keeps its layout and turns transparent
+  // while a copy of each letter, held in place, plays over it.
+  async function titleSwell() {
+    const title = document.querySelector("[data-swell]");
+    if (!title || still) return;
+    const { font, letterSpacing, lineHeight } = getComputedStyle(title);
+    const leading = parseFloat(lineHeight);
+    await document.fonts.load(font);
+    const pen = document.createElement("canvas").getContext("2d");
+    pen.font = font;
+    const wide = (text) => pen.measureText(text).width + text.length * parseFloat(letterSpacing);
+    const { width } = title.getBoundingClientRect();
+    const range = document.createRange();
+    const texts = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+    const letters = [];
+    let line = "";
+    let top = -Infinity;
+    let row = -1;
+    while (texts.nextNode()) {
+      const text = texts.currentNode;
+      [...text.data].forEach((ch, i) => {
+        range.setStart(text, i);
+        range.setEnd(text, i + 1);
+        const at = range.getBoundingClientRect().top;
+        if (at - top > leading / 2) {
+          top = at;
+          row += 1;
+          line = "";
+        }
+        line = (line + ch).trimStart();
+        if (ch.trim()) letters.push({ ch, x: wide(line) - wide(ch), y: row * leading });
+      });
+    }
+    const fronts = letters.map(({ x, y }) => x + y * 1.5);
+    const first = Math.min(...fronts);
+    const reach = Math.max(...fronts) - first;
+    const layer = document.createElement("span");
+    layer.className = "swell";
+    layer.setAttribute("aria-hidden", "true");
+    letters.forEach(({ ch, x, y }, i) => {
+      const p = (fronts[i] - first) / reach;
+      const at = (p + Math.acos(1 - 2 * p) / Math.PI) / 2;
+      const letter = document.createElement("span");
+      letter.textContent = ch;
+      letter.style.cssText = `left:${x}px;top:${y}px;width:${wide(ch)}px;--at:${at.toFixed(4)}`;
+      layer.append(letter);
+    });
+    const resized = new ResizeObserver(() => {
+      if (title.getBoundingClientRect().width !== width) settle();
+    });
+    const settle = () => {
+      resized.disconnect();
+      layer.remove();
+      title.classList.remove("is-swelling");
+    };
+    title.append(layer);
+    title.classList.add("is-swelling");
+    resized.observe(title);
+    Promise.allSettled(layer.getAnimations({ subtree: true }).map((a) => a.finished)).then(settle);
   }
 
   // Prices roll like an odometer when the billing period changes: each digit is a column of 0–9
@@ -219,7 +255,7 @@
     });
   }
 
-  wordFade();
+  titleSwell();
   heroTilt();
   rollingPrices();
   liveCards();

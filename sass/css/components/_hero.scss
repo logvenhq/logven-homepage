@@ -277,11 +277,24 @@
   .s-hero__window { top: 7%; left: 7%; width: 260%; }
 }
 
-/* Words fade in from a blur, one after another (set up in site.js). */
-.s-hero__title .word {
-  display: inline-block;
+/* The title's swell of weight: letters laid over the hidden text, each growing from its own centre
+   (set up in site.js). */
+.s-hero__title.is-swelling {
+  position: relative;
+  color: transparent;
 }
 
-.js-words .s-hero__title .word {
-  animation: s-word-in var(--dur-reveal) ease-out backwards;
+.swell {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  pointer-events: none;
+  user-select: none;
+
+  span {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    animation: s-swell var(--dur-swell) calc(var(--dur-slow) + var(--at) * 0.75 * var(--dur-swell));
+  }
 }

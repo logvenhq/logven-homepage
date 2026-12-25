@@ -1,6 +1,6 @@
-/* Motion, kept few and quiet: the hero's word fade (the only entrance), the card drawings' slow
-   loops (components/_ambient.scss), the billing switch's pill and the prices rolling. Reduced motion
-   shows everything at once. */
+/* Motion, kept few and quiet: the swell of weight crossing the hero title once on load, the card
+   drawings' slow loops (components/_ambient.scss), the billing switch's pill and the prices rolling.
+   Reduced motion shows everything at once. */
 
 @keyframes s-word-in {
   from {
@@ -11,6 +11,17 @@
   to {
     opacity: 1;
     filter: blur(0);
+  }
+}
+
+@keyframes s-swell {
+  from {
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+
+  40% {
+    font-weight: var(--w-bold);
+    animation-timing-function: cubic-bezier(0.35, 0, 0.3, 1);
   }
 }
 
