@@ -8,7 +8,7 @@
   --gauge-column: linear-gradient(to right, transparent calc(50% - var(--gauge-clear) - 20px), var(--ink) calc(50% - var(--gauge-clear)), var(--ink) calc(50% + var(--gauge-clear)), transparent calc(50% + var(--gauge-clear) + 20px));
   --gauge-sides: linear-gradient(to right, transparent, var(--ink) 16%, var(--ink) 84%, transparent);
   --gauge-edges: linear-gradient(to right, var(--ink), transparent 18%, transparent 82%, var(--ink));
-  mask-image: var(--gauge-column), linear-gradient(to bottom, var(--ink) 74%, transparent), var(--gauge-sides);
+  mask-image: var(--gauge-column), linear-gradient(to bottom, var(--ink) 74%, var(--gauge-foot, transparent)), var(--gauge-sides);
   -webkit-mask-composite: source-over, source-in;
   mask-composite: add, intersect;
 
@@ -114,10 +114,9 @@
   .gauge { scale: 1; }
 }
 
-/* Phones: the drawn tiles keep the height their graphic needs. */
+/* Phones: the tile keeps the height the gauge needs, and the arc's ends run off the bottom edge. */
 @media (max-width: 720px) {
-  .tile:has(.tile__shot--gauge),
-  .tile:has(.tile__shot--chart) {
-    min-height: 28rem;
-  }
+  .tile:has(.tile__shot--gauge) { min-height: 27rem; }
+  .tile__shot--gauge { --gauge-foot: color-mix(in srgb, var(--ink) 45%, transparent); }
+  .gauge { bottom: -1rem; }
 }

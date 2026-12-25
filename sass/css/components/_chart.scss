@@ -81,3 +81,14 @@
     mask-image: linear-gradient(to bottom, transparent 82%, var(--ink)), linear-gradient(to right, transparent 86%, var(--ink));
   }
 }
+
+/* Phones: the chart sets the tile's height and its bars run off the bottom edge. */
+@media (max-width: 720px) {
+  .chart {
+    position: relative;
+    margin: 0 0 -1rem var(--tile-inset);
+    left: 0;
+  }
+
+  .tile__shot--chart { --fade-bottom: linear-gradient(to bottom, var(--ink) 80%, color-mix(in srgb, var(--ink) 45%, transparent)); }
+}
