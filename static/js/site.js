@@ -1,5 +1,4 @@
-// The site's small behaviours. The page works without any of them: revealed content is only hidden once
-// this script has marked the page.
+// The site's small behaviours. The page works without any of them.
 (() => {
   const root = document.documentElement;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -59,30 +58,10 @@
       });
     const checked = () => pricing.querySelector('input[name="billing"]:checked')?.value || "annual";
     set(checked());
-    pricing.addEventListener("change", () => set(checked()));
-  }
-
-  // Each section fades up as one block as it scrolls in.
-  function reveal() {
-    const sections = new Set();
-    document.querySelectorAll("[data-reveal], .block__title strong, .cta__title strong").forEach((el) => {
-      const s = el.closest("section, [data-reveal]");
-      if (s) sections.add(s.closest("section") || s);
+    pricing.addEventListener("change", () => {
+      pricing.classList.add("is-switched");
+      set(checked());
     });
-    if (sections.size && "IntersectionObserver" in window) {
-      root.classList.add("js-reveal");
-      const io = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((e) => {
-            if (!e.isIntersecting) return;
-            e.target.classList.add("is-in");
-            e.target.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-in"));
-            io.unobserve(e.target);
-          }),
-        { rootMargin: "0px 0px -10% 0px", threshold: 0.05 },
-      );
-      sections.forEach((el) => io.observe(el));
-    }
   }
 
   // Calls step every few seconds, only while its card is on screen, and never in step with another.
@@ -243,7 +222,6 @@
   wordFade();
   heroTilt();
   rollingPrices();
-  reveal();
   liveCards();
   carousels();
 })();

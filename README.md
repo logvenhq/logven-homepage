@@ -68,7 +68,7 @@ static/
 - `/deck/` is the unlisted sales deck: `content/deck.md`, `templates/deck.html`, `sass/css/deck.scss` (its own `/css/deck.css`) and `static/js/deck.js`. Nothing links to it, it's `noindex` and `templates/sitemap.xml` leaves it out. Keys: arrows to move, O for every slide, F for full screen; printing gives a 16:9 PDF, one slide per page.
 - The logo files come from [`logvenhq/logven-identity`](https://github.com/logvenhq/logven-identity). `brand/logven-lockup.png` isn't referenced by the site; it's published for the email signature. Assets in `static/` are copied directly into the build.
 
-The site is light-only, minimal and Apple-like: smooth, quiet motion (the hero's word fade, headings fading up, each card's drawing moving in a slow loop, the rolling prices), hovers that only change colour, cool grey cards with small radii, DM Sans and the app's own icons, in grey, and captures. Every colour is a token in `sass/css/base/_tokens.scss`. The fineline graphics stay grey. It supports reduced motion, and its content and navigation also work without JavaScript.
+The site is light-only, minimal and Apple-like: smooth, quiet motion (the hero title's word fade, each card's drawing moving in a slow loop, the rolling prices), hovers that only change colour, cool grey cards with small radii, DM Sans and the app's own icons, in grey, and captures. Every colour is a token in `sass/css/base/_tokens.scss`. The fineline graphics stay grey. It supports reduced motion, and its content and navigation also work without JavaScript.
 
 ## Sharing and icons
 

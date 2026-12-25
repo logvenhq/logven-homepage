@@ -1,20 +1,6 @@
-/* Motion, kept few and quiet, on one ease: the hero's word fade, headings and copy fading up
-   as they scroll in (never the cards), the card drawings'
-   slow loops (components/_ambient.scss), the billing switch's pill and the prices rolling. Reduced
-   motion shows everything at once. */
-
-.js-reveal [data-reveal] {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity var(--dur-reveal) var(--ease),
-    transform var(--dur-rise) var(--ease);
-}
-
-.js-reveal [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
-}
+/* Motion, kept few and quiet: the hero's word fade (the only entrance), the card drawings' slow
+   loops (components/_ambient.scss), the billing switch's pill and the prices rolling. Reduced motion
+   shows everything at once. */
 
 @keyframes s-word-in {
   from {
@@ -39,10 +25,5 @@
   *::after {
     transition: none !important;
     animation: none !important;
-  }
-
-  .js-reveal [data-reveal] {
-    opacity: 1;
-    transform: none;
   }
 }

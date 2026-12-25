@@ -132,15 +132,13 @@
   display: none;
 }
 
-.pricing [data-billing="annual"] {
-  display: inline-block;
-  animation: price-down var(--dur-roll) var(--ease) both;
-}
-
+.pricing [data-billing="annual"],
 .pricing:has(input[value="monthly"]:checked) [data-billing="monthly"] {
   display: inline-block;
-  animation: price-up var(--dur-roll) var(--ease) both;
 }
+
+.pricing.is-switched [data-billing="annual"] { animation: price-down var(--dur-roll) var(--ease) both; }
+.pricing.is-switched:has(input[value="monthly"]:checked) [data-billing="monthly"] { animation: price-up var(--dur-roll) var(--ease) both; }
 
 /* The rolling price (site.js): digit columns, one line tall, each a strip of 0–9. */
 .roll {
