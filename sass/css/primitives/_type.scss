@@ -64,15 +64,6 @@
   text-wrap: pretty;
 }
 
-/* A small label on a drawing's tick. */
-@mixin text-mark {
-  padding-left: 0.6rem;
-  color: var(--muted);
-  font-size: var(--t-label);
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
 .block__title {
   margin: 0;
   @include text-headline;
@@ -91,18 +82,4 @@
   max-width: 38rem;
   margin: 0;
   @include text-body;
-}
-
-/* The way back: a page's icon and name above its title, plain text. */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--muted);
-  font-size: var(--t-small);
-  font-weight: var(--w-strong);
-  text-decoration: none;
-  transition: color var(--feedback);
-
-  &:hover { color: var(--ink); }
 }

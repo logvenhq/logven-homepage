@@ -48,7 +48,7 @@ sass/css/
   pages/                  rules for one page only: legal, pricing
   deck/                   the sales deck
 static/
-  js/                     site.js (title swell, prices, reveals, carousels), tidy.js, deck.js
+  js/                     site.js (title swell, prices, carousels), tidy.js, deck.js
   images/captures/        real app captures, WebP
   images/backdrops/       the desktop photos behind captures
   images/icons/           the app's icons

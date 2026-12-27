@@ -101,10 +101,6 @@
     margin-left: -128px;
     mask-image: linear-gradient(to right, transparent 12%, var(--ink) 19%, var(--ink) 80%, transparent 95%);
   }
-
-  .block:has(> .intro > .flow) {
-    overflow-x: clip;
-  }
 }
 
 /* Keep all four ticks inside the fade as the column narrows. */
