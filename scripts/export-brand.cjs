@@ -1,4 +1,5 @@
-// Optional asset export after zola build. Run from the repository root.
+// Optional asset export after zola build. Run from the repository root. The share card is the homepage's
+// own hero, photographed in the light theme; pass --social to refresh it alone and leave the icons.
 const { chromium } = require("playwright-core");
 const { execFileSync } = require("node:child_process");
 const { pathToFileURL } = require("node:url");
@@ -9,26 +10,33 @@ const { join } = require("node:path");
 (async () => {
   const browser = await chromium.launch({ executablePath: process.argv[2] });
   try {
-    const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-    await page.route("https://**/*", route => route.abort());
-    await page.goto(pathToFileURL("public/index.html").href);
-    const title = await page.locator("#hero-title").textContent();
+    const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: "light", reducedMotion: "reduce" });
     const asset = path => pathToFileURL("static/" + path).href;
-    await page.setContent(`<!doctype html>
-      <style>
-        body { margin: 0; text-align: center; background: var(--paper); color: var(--ink); }
-        .brand { display: block; width: 158px; margin: 40px auto 28px; }
-        h1 { font: 600 62px/1.04 var(--font); letter-spacing: -.045em;
-             max-width: 820px; margin: 0 auto 48px; text-wrap: balance; }
-        .dashboard { display: block; width: 1060px; margin: auto;
-                     border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
-      </style>
-      <img class="brand" src="${asset("brand/logven-lockup.svg")}">
-      <h1></h1>
-      <img class="dashboard" src="${asset("images/captures/app-hero.webp")}">`);
-    await page.addStyleTag({ path: "public/css/style.css" });
-    await page.locator("h1").evaluate((el, text) => el.textContent = text, title);
+    const site = "https://logven.com/";
+    await page.route("**/*", route => {
+      const url = route.request().url();
+      if (!url.startsWith(site)) return route.abort();
+      const path = new URL(url).pathname;
+      return route.fulfill({ path: join("public", path.endsWith("/") ? path + "index.html" : path) });
+    });
+    await page.goto(site);
+    await page.locator(".s-hero--home").evaluate((hero, lockup) => {
+      const brand = Object.assign(new Image(), { src: lockup, className: "card-brand" });
+      hero.prepend(brand);
+      return brand.decode();
+    }, site + "brand/logven-lockup.svg");
+    await page.addStyleTag({ content: `
+      :root { --col: 1040px; }
+      body { overflow: hidden; }
+      .gnav, .skip-link, .s-hero__body, .s-hero .actions { display: none !important; }
+      .s-hero.s-hero--home { padding-top: 52px; }
+      .card-brand { display: block; width: 132px; margin-bottom: 30px; }
+      .s-hero--home .s-hero__title { font-size: 60px; line-height: 1.08; }
+      .s-hero .s-hero__shot { margin-top: 44px; }` });
+    await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: "static/images/social/social-preview.png" });
+    if (process.argv.includes("--social")) return;
+    await page.unrouteAll();
 
     const dir = mkdtempSync(join(tmpdir(), "logven-icons-"));
     const frames = [];

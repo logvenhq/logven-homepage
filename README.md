@@ -75,4 +75,4 @@ The site follows the system's light or dark theme and is minimal and Apple-like:
 
 The shared Open Graph and Twitter tags live in `templates/partials/social.html`.
 
-To refresh the main 1200 × 630 card and raster icons, run `zola build`, then `node scripts/export-brand.cjs /path/to/chromium` and rebuild. This optional export uses Node with `playwright-core`, Chromium and ImageMagick. It reads the homepage title, compiled styles, hero capture, lockup and SVG favicon. The typeface is the self-hosted DM Sans in `static/fonts/`.
+To refresh the main 1200 × 630 card and raster icons, run `zola build`, then `node scripts/export-brand.cjs /path/to/chromium` and rebuild. This optional export uses Node with `playwright-core`, Chromium and ImageMagick. The card is the homepage’s own hero, photographed in the light theme with the lockup above the title; add `--social` to refresh it alone. The icons come from the SVG favicon. The typeface is the self-hosted DM Sans in `static/fonts/`.
