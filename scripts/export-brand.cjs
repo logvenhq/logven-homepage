@@ -37,6 +37,8 @@ const { join } = require("node:path");
     await page.screenshot({ path: "static/images/social/social-preview.png" });
     if (process.argv.includes("--social")) return;
     await page.unrouteAll();
+    await page.route("https://**/*", route => route.abort());
+    await page.goto(pathToFileURL("public/index.html").href);
 
     const dir = mkdtempSync(join(tmpdir(), "logven-icons-"));
     const frames = [];
