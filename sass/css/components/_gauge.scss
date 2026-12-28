@@ -13,8 +13,8 @@
   mask-composite: add, intersect;
 
   &::after {
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(var(--lens-drawing));
+    backdrop-filter: blur(var(--lens-drawing));
     mask-image: linear-gradient(to bottom, transparent 80%, var(--ink)), var(--gauge-column);
     -webkit-mask-composite: source-out;
     mask-composite: subtract;
@@ -22,7 +22,7 @@
 
   /* The lens on the sides: the arc blurs softly as it fades into the tile's left and right. */
   &::before {
-    @include lens(3px);
+    @include lens(var(--lens-drawing));
     inset: 0;
     z-index: var(--z-raised);
     mask-image: var(--gauge-edges);

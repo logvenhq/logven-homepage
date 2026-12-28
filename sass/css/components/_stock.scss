@@ -1,0 +1,107 @@
+/* Sheets: the app's grid drawn straight on the tile, with the list that links a row to its product
+   open over it. It enters at the copy's inset and runs off the right and bottom. */
+.stock {
+  --row: 33px;
+  position: absolute;
+  inset: 0 0 auto var(--tile-inset);
+}
+
+.stock__grid {
+  display: grid;
+  grid-template-columns: 208px 142px 132px 96px minmax(128px, 1fr);
+  grid-auto-rows: var(--row);
+  min-width: 100%;
+  width: max-content;
+  margin-top: 14px;
+  color: var(--ink);
+  font-size: var(--t-button);
+  white-space: nowrap;
+
+  > * {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  > :not(:nth-child(5n + 1)) { border-left: 1px solid var(--line); }
+  > :nth-child(5n + 1) { padding-left: 0; }
+
+  > b {
+    border-left: 0 !important;
+    color: var(--faint);
+    font-weight: var(--w-text);
+  }
+
+  .is-num {
+    justify-content: flex-end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .is-picked {
+    margin-left: -10px;
+    padding-left: 10px;
+    outline: 2px solid var(--app-blue);
+    outline-offset: -2px;
+  }
+}
+
+.stock__tag {
+  padding: 4px 7px;
+  border-radius: var(--radius-tag);
+  background: var(--tag-tone);
+  color: var(--tag-ink);
+  font-size: var(--t-label);
+  font-style: normal;
+  font-weight: var(--w-medium);
+  line-height: 1;
+}
+
+.stock__tag--yes { --tag-tone: var(--tag-yes); --tag-ink: var(--tag-yes-ink); }
+.stock__tag--no { --tag-tone: var(--tag-no); --tag-ink: var(--tag-no-ink); }
+
+.stock__picker {
+  --option: 28px;
+  position: absolute;
+  top: calc(100% - 6 * var(--row) + 6px);
+  left: -10px;
+  width: 217px;
+  padding: 4px;
+  border-radius: var(--radius-menu);
+  background: var(--raised);
+  box-shadow: var(--shadow-soft);
+  color: var(--text);
+  font-size: var(--t-button);
+
+  ul {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: var(--option);
+      border-radius: var(--radius-sm);
+      background: var(--picker-mark);
+    }
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: var(--option);
+    padding: 0 8px;
+
+    &:first-child { color: var(--ink); }
+  }
+}
+
+/* Phones: tall enough for the open list. */
+@media (max-width: 720px) {
+  .tile:has(.stock) { min-height: 34rem; }
+}

@@ -1,0 +1,20 @@
+{#- Assistant: a question, the sheets it read and its answer, as the app shows a conversation. -#}
+{% import "partials/macros/ui.html" as ui %}
+<div class="answer" role="img" aria-label="Asked whether STRAND will run out before the delivery, the Assistant reads three sheets and answers: Aarhus Tilst runs out on 14 December and Copenhagen Valby on 15 December.">
+  <p class="answer__question" aria-hidden="true">Will STRAND run out before the delivery?</p>
+  <div class="answer__steps" aria-hidden="true">
+    <p>Worked through 3 steps {{ ui::glyph(name="chevron") }}</p>
+    <ol>
+      <li><img src="{{ get_url(path='images/icons/tool-case.svg') }}" alt="" width="14" height="14"><span>Read 8 records of <b>Store Stock</b></span></li>
+      <li><img src="{{ get_url(path='images/icons/tool-case.svg') }}" alt="" width="14" height="14"><span>Read 32 records of <b>Weekly Store Sales</b></span></li>
+      <li><img src="{{ get_url(path='images/icons/tool-case.svg') }}" alt="" width="14" height="14"><span>Read 1 record of <b>Purchase Orders</b></span></li>
+    </ol>
+  </div>
+  <p class="answer__reply" aria-hidden="true">Two stores will run out before the next delivery reaches Copenhagen on 18 December.</p>
+  <div class="answer__table" aria-hidden="true">
+    <b>Store</b><b>On hand</b><b>Sells per day</b><b>Runs out</b>
+    <span>Aarhus Tilst</span><span>12</span><span>3.1</span><span>14 Dec</span>
+    <span>Copenhagen Valby</span><span>13</span><span>2.6</span><span>15 Dec</span>
+  </div>
+  <p aria-hidden="true">The other six stores have enough to last until then. Moving 24 baskets from Jönköping would cover the gap.</p>
+</div>

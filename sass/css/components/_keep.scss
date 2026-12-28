@@ -78,11 +78,11 @@
 
 .keep__edge {
   fill: none;
-  stroke: var(--faint);
+  stroke: var(--mark);
   stroke-width: 1;
 }
 
-.keep__ends { fill: var(--faint); }
+.keep__ends { fill: var(--mark); }
 
 .keep__node {
   display: flex;
@@ -92,7 +92,7 @@
   height: 36px;
   padding: 0 14px 0 12px;
   border-radius: var(--radius-pill);
-  background: var(--paper);
+  background: var(--raised);
   box-shadow: var(--shadow-soft);
   white-space: nowrap;
 
@@ -111,7 +111,7 @@
 /* Outside AI: there, but never joined. */
 .keep__node--away {
   box-shadow: none;
-  background: var(--paper);
+  background: var(--raised);
   opacity: 0.55;
 }
 
@@ -154,7 +154,7 @@
   stroke-width: 1.4;
 }
 
-.europe__land { stroke: var(--faint); }
+.europe__land { stroke: var(--mark); }
 
 @media (max-width: 900px) {
   .keep-set__tile {

@@ -2,6 +2,12 @@ $canvas-w: 1440px;
 $canvas-h: 810px;
 $pad-x: 96px;
 
+/* Slides are presented and printed, so they stay light whatever the system says. */
+:root {
+  --icon-filter: brightness(0) invert(0.83);
+  color-scheme: light;
+}
+
 html {
   font-size: 87.5%;
 }

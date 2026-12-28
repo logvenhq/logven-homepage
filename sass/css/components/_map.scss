@@ -85,7 +85,7 @@
 
 .map__edge {
   fill: none;
-  stroke: var(--faint);
+  stroke: var(--mark);
   stroke-width: 1;
 }
 
@@ -94,7 +94,7 @@
   stroke-dasharray: 4 3;
 }
 
-.map__ends { fill: var(--faint); }
+.map__ends { fill: var(--mark); }
 
 .map__node {
   display: flex;
@@ -104,7 +104,7 @@
   height: 46px;
   padding: 0 16px 0 14px;
   border-radius: var(--radius-pill);
-  background: var(--paper);
+  background: var(--raised);
   box-shadow: var(--shadow-soft);
   white-space: nowrap;
 

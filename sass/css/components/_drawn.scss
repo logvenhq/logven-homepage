@@ -1,0 +1,33 @@
+/* What the app's drawn parts share: a title and its small line, set like the chart's, and the app's
+   line icons in the colour of the text beside them. */
+.drawn__head p { margin: 0; }
+
+.drawn__title {
+  color: var(--ink);
+  font-size: var(--t-drawn-title);
+  font-weight: var(--w-medium);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.drawn__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--t-label);
+  line-height: 1.4;
+
+  .drawn__title + & { margin-top: 6px; }
+}
+
+.glyph {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

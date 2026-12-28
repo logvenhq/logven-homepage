@@ -1,10 +1,10 @@
-/* The app's icons, small, flat and light grey, without shadow: 18px in lists, 20px on cards. Every
+/* The app's icons, small, flat and quiet grey, without shadow: 18px in lists, 20px on cards. Every
    icon on the site is one grey silhouette of the app's shape. */
 .icon {
   flex: none;
   width: var(--icon);
   height: var(--icon);
-  filter: brightness(0) invert(0.83);
+  filter: var(--icon-filter);
 }
 
 .icon--lg {

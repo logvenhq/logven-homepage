@@ -22,7 +22,7 @@
   left: var(--track-pad);
   width: calc(50% - var(--track-pad));
   border-radius: calc(var(--radius-card) - var(--track-pad));
-  background: var(--paper);
+  background: var(--raised);
   transition: transform var(--dur-slow) var(--ease);
 }
 

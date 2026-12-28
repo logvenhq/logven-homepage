@@ -1,5 +1,5 @@
 /* Bento: one cool grey tile per tool. Each carries the app's own icon, a Linear-style sentence (the
-   name in ink, the rest in grey) and a real capture that bleeds off the tile and fades out. */
+   name in ink, the rest in grey) and a piece of the app drawn on the tile, running off it and fading. */
 
 .bento {
   display: grid;
@@ -20,7 +20,7 @@
 
 .tile--wide {
   grid-column: span 7;
-  min-height: 34rem;
+  min-height: 36.5rem;
 }
 
 .tile--tall {
@@ -51,23 +51,13 @@
   }
 }
 
-/* The capture: a window that enters from the lower right, its far edges fading into the tile. */
+/* The piece: it enters at the copy's inset, its far edges fading into the tile. */
 .tile__shot {
   position: relative;
   flex: 1;
   min-height: 12rem;
 
   @include tile-fade;
-
-  img {
-    @include tile-window;
-    width: 150%;
-    max-width: none;
-    height: auto;
-    min-height: 100%;
-    object-fit: cover;
-    object-position: top left;
-  }
 }
 
 /* Keep the visible corner sharp and soften only the edges that bleed. */
@@ -79,7 +69,6 @@
   mask-image: var(--blur-bottom), linear-gradient(to right, transparent 70%, var(--ink));
 }
 
-.tile__shot--plan::after,
 .sources .tile__shot--sheet::after {
   mask-image: var(--blur-bottom);
 }
@@ -92,23 +81,19 @@
   mask-image: linear-gradient(to left, transparent 86%, var(--term)), linear-gradient(to top, transparent 75%, var(--term));
 }
 
-.tile__shot--sheet img {
-  width: 125%;
+/* The app's parts, drawn straight on the tile: they only soften where they leave it. */
+.tile__shot--drawn {
+  --fade-bottom: linear-gradient(to bottom, var(--ink) 78%, transparent);
+  mask-image: var(--fade-bottom), linear-gradient(to right, var(--ink) 82%, transparent);
+
+  &::after {
+    -webkit-backdrop-filter: blur(var(--lens-drawing));
+    backdrop-filter: blur(var(--lens-drawing));
+    mask-image: linear-gradient(to bottom, transparent 82%, var(--ink)), linear-gradient(to right, transparent 86%, var(--ink));
+  }
 }
 
-.tile__shot--plan img {
-  left: 50%;
-  width: min(82%, 24rem);
-  min-height: 0;
-  border-radius: var(--radius-card) var(--radius-card) 0 0;
-  translate: -50% 0;
-}
-
-.tile__shot--worker img {
-  width: 190%;
-}
-
-/* The three small tiles match: three lines of copy each, so their captures start on one line and
+/* The three small tiles match: three lines of copy each, so their pieces start on one line and
    bleed off the same corner. */
 .tile:not(.tile--wide, .tile--tall) .tile__text {
   min-height: calc(var(--lh-text) * 3em);
@@ -132,11 +117,5 @@
   .tile--tall {
     grid-column: 1 / -1;
     min-height: 24rem;
-  }
-
-  /* Phones: the captures stay large enough to read, and run off the tile's right edge. */
-  .tile__shot--sheet img,
-  .tile__shot--worker img {
-    width: 230%;
   }
 }

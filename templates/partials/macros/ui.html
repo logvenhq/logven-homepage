@@ -5,6 +5,19 @@
 <img class="icon{% if size == 24 %} icon--lg{% endif %}{% if class %} {{ class }}{% endif %}" src="{{ get_url(path='images/icons/' ~ name ~ '.svg') }}" alt="" width="{{ size }}" height="{{ size }}">
 {%- endmacro %}
 
+{#- One of the app's line icons, drawn inline so it takes the text's colour. -#}
+{% macro glyph(name) -%}
+<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  {%- if name == "text" %}<path d="M12 4v16M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2M9 20h6"/>
+  {%- elif name == "number" %}<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>
+  {%- elif name == "toggle" %}<circle cx="9" cy="12" r="3"/><rect width="20" height="14" x="2" y="5" rx="7"/>
+  {%- elif name == "link" %}<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+  {%- elif name == "clock" %}<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+  {%- elif name == "chevron" %}<path d="m6 9 6 6 6-6"/>
+  {%- endif %}
+</svg>
+{%- endmacro %}
+
 {#- A carousel's round paging buttons (static/js/site.js). -#}
 {% macro carousel_nav() -%}
 <div class="carousel-nav">

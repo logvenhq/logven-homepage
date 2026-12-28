@@ -1,7 +1,7 @@
 /* Design tokens. Primitives first (raw palette, brand, app palette), then the semantic tokens the
-   components use. Light only. */
+   components use, each with its light and dark value. The theme follows the system. */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
   /* Greys, darkest to lightest. */
   --grey-950: #1c1d22;
@@ -18,6 +18,25 @@
   --grey-50: #f5f5f7;
   --grey-25: #f7f7f9;
   --white: #ffffff;
+
+  /* The dark theme's greys, set by hand from one shade: the page is exactly --night, and every step
+     keeps its cool cast, red and green equal and blue a little ahead, more so as they lighten. Plain
+     hex: --night is so close to grey that some browsers drop its hue in oklch(from ...) and turn
+     the steps warm. Lightest to darkest, the page last. */
+  --night-50: #ededf0;
+  --night-100: #d4d4da;
+  --night-200: #b3b3bc;
+  --night-300: #9797a1;
+  --night-400: #80808a;
+  --night-450: #52525b;
+  --night-500: #3d3d44;
+  --night-600: #303036;
+  --night-650: #27272c;
+  --night-700: #232328;
+  --night-750: #1d1d21;
+  --night-800: #17171a;
+  --night-850: #131316;
+  --night: #0f0f11;
 
   /* Brand: the logo star's mesh gradient. */
   --logo-base: #5093ef;
@@ -37,43 +56,55 @@
   --mac-zoom: #28c840;
   --mac-rim: rgb(29 32 39 / 0.14);
 
-  /* The app's own palette (light mode): its option dots and badges. */
-  --app-blue: oklch(0.575 0.165 259);
-  --app-green: oklch(0.69 0.15 145);
-  --app-purple: oklch(0.56 0.17 318);
-  --app-teal: oklch(0.68 0.115 195);
-  --app-orange: oklch(0.73 0.165 52);
-  --app-red: oklch(0.57 0.175 27);
-  --app-yellow: oklch(0.84 0.16 87);
-  --app-pink: oklch(0.68 0.165 2);
-  --app-indigo: oklch(0.52 0.18 275);
-  --app-gray: #8b8b8b;
+  /* The app's own palette: its option dots and badges, a step lighter in the dark. */
+  --app-blue: light-dark(oklch(0.575 0.165 259), oklch(0.65 0.16 259));
+  --app-green: light-dark(oklch(0.69 0.15 145), oklch(0.75 0.15 145));
+  --app-purple: light-dark(oklch(0.56 0.17 318), oklch(0.66 0.16 318));
+  --app-teal: light-dark(oklch(0.68 0.115 195), oklch(0.75 0.115 195));
+  --app-orange: light-dark(oklch(0.73 0.165 52), oklch(0.765 0.155 52));
+  --app-red: light-dark(oklch(0.57 0.175 27), oklch(0.64 0.175 27));
+  --app-yellow: light-dark(oklch(0.84 0.16 87), oklch(0.86 0.155 87));
+  --app-pink: light-dark(oklch(0.68 0.165 2), oklch(0.73 0.155 2));
+  --app-indigo: light-dark(oklch(0.52 0.18 275), oklch(0.63 0.165 275));
+  --app-gray: light-dark(#8b8b8b, #8b8b95);
 
-  /* Text, darkest to lightest. */
-  --ink: var(--grey-900);
-  --text: var(--grey-700);
-  --muted: var(--grey-600);
-  --faint: var(--grey-400);
+  /* Text, strongest to faintest. */
+  --ink: light-dark(var(--grey-900), var(--night-50));
+  --text: light-dark(var(--grey-700), var(--night-200));
+  --muted: light-dark(var(--grey-600), var(--night-300));
+  --faint: light-dark(var(--grey-400), var(--night-400));
   --link-hover: var(--text);
 
-  /* Surfaces and lines, lightest to darkest. */
-  --paper: var(--white);
-  --wash: var(--grey-25);
-  --card: var(--grey-50);
-  --mist: var(--grey-100);
-  --line: var(--grey-150);
-  --shade: var(--grey-200);
-  --shade-strong: var(--grey-300);
-  --wire-dashed: color-mix(in srgb, var(--faint) 45%, var(--shade-strong));
+  /* Surfaces and lines, from the page outwards. --raised is a piece lying on a card or on the page:
+     white in the light, lighter than what it lies on in the dark. */
+  --paper: light-dark(var(--white), var(--night));
+  --raised: light-dark(var(--white), var(--night-700));
+  --wash: light-dark(var(--grey-25), var(--night-850));
+  --card: light-dark(var(--grey-50), var(--night-800));
+  --mist: light-dark(var(--grey-100), var(--night-800));
+  --line: light-dark(var(--grey-150), var(--night-650));
+  --shade: light-dark(var(--grey-200), var(--night-600));
+  --shade-strong: light-dark(var(--grey-300), var(--night-500));
+  --mark: light-dark(var(--grey-400), var(--night-450));
+  --wire-dashed: light-dark(color-mix(in srgb, var(--grey-400) 45%, var(--grey-300)), var(--night-450));
   --read-mark: color-mix(in srgb, var(--app-blue) 16%, transparent);
+  --offer: light-dark(color-mix(in oklch, var(--app-blue), var(--paper) 90%), color-mix(in oklab, var(--app-blue), var(--paper) 84%));
+  --browser: light-dark(var(--white), var(--night-850));
+  --browser-field: light-dark(var(--grey-50), var(--night-750));
+  --window-rim: light-dark(color-mix(in srgb, var(--ink) 6%, transparent), color-mix(in srgb, var(--ink) 10%, transparent));
 
-  /* Actions: a carbon-black primary and a grey secondary, both pills. */
-  --button-primary: var(--grey-950);
-  --button-primary-hover: color-mix(in oklch, var(--grey-950), var(--white) 12%);
-  --button-secondary: var(--control-secondary);
-  --button-secondary-hover: var(--control-secondary-hover);
+  /* Actions: a carbon-black primary (near-white in the dark) and a grey secondary, both pills. */
+  --button-primary: light-dark(var(--grey-950), var(--night-50));
+  --button-primary-hover: light-dark(
+    color-mix(in oklch, var(--grey-950), var(--white) 12%),
+    var(--night-100)
+  );
+  --button-secondary: light-dark(var(--control-secondary), var(--night-700));
+  --button-round: light-dark(var(--grey-50), var(--night-700));
+  --button-secondary-hover: light-dark(var(--control-secondary-hover), var(--night-600));
 
-  /* Text on the wallpaper tile. */
+  /* The wallpaper tile: its text, and the shade the wallpaper takes in the dark. */
+  --wall-shade: light-dark(transparent, color-mix(in srgb, var(--night) 45%, transparent));
   --on-wall: var(--white);
   --on-wall-muted: rgb(255 255 255 / 0.78);
 
@@ -84,25 +115,38 @@
   --tone-bad: var(--app-red);
 
   /* The terminal in the sources tiles. */
-  --term: var(--grey-950);
-  --term-ink: var(--grey-250);
-  --term-dim: var(--grey-500);
+  --term: light-dark(var(--grey-950), var(--night));
+  --term-ink: light-dark(var(--grey-250), var(--night-100));
+  --term-dim: light-dark(var(--grey-500), var(--night-400));
+
+  /* The app's menu: the option it stands on. */
+  --picker-mark: light-dark(var(--grey-100), var(--night-600));
+
+  /* The app's code block: its surface and the line it is running. */
+  --code: light-dark(var(--white), var(--night-750));
+  --code-mark: light-dark(var(--grey-50), var(--night-600));
+
+  /* The app's Yes and No tags. */
+  --tag-yes: color-mix(in oklab, var(--app-green) 16%, transparent);
+  --tag-yes-ink: light-dark(color-mix(in oklab, var(--app-green), var(--ink) 38%), var(--app-green));
+  --tag-no: color-mix(in oklab, var(--app-red) 12%, transparent);
+  --tag-no-ink: light-dark(var(--app-red), color-mix(in oklab, var(--app-red), var(--ink) 25%));
 
   /* The header: a frosted bar. */
-  --nav: rgb(255 255 255 / 0.8);
+  --nav: color-mix(in srgb, var(--paper) 80%, transparent);
 
-  /* Drawn charts and the map: the app blue from dark to pale, the map's dots and team areas. */
-  --chart-1: color-mix(in oklch, var(--app-blue), var(--ink) 28%);
+  /* Drawn charts and the map: the app blue from strongest to faintest, the map's dots and team areas. */
+  --chart-1: light-dark(color-mix(in oklch, var(--app-blue), var(--ink) 28%), color-mix(in oklab, var(--app-blue), var(--ink) 45%));
   --chart-2: var(--app-blue);
-  --chart-3: color-mix(in oklch, var(--app-blue), var(--paper) 45%);
-  --chart-4: color-mix(in oklch, var(--app-blue), var(--paper) 78%);
+  --chart-3: light-dark(color-mix(in oklch, var(--app-blue), var(--paper) 45%), color-mix(in oklab, var(--app-blue), var(--paper) 30%));
+  --chart-4: light-dark(color-mix(in oklch, var(--app-blue), var(--paper) 78%), color-mix(in oklab, var(--app-blue), var(--paper) 54%));
   --map-dot: var(--shade);
-  --map-team: rgb(29 32 39 / 0.03);
-  --map-label: var(--mist);
+  --map-team: light-dark(rgb(29 32 39 / 0.03), color-mix(in srgb, var(--ink) 2.5%, transparent));
+  --map-label: light-dark(var(--grey-100), var(--night-750));
 
   /* Shadows, ring-free: a capture entering a tile and a raised card. */
-  --shadow-tile: 0 1.5rem 3.5rem -1.5rem rgb(29 32 39 / 0.2);
-  --shadow-soft: 0 0.75rem 2.5rem -0.25rem rgb(29 32 39 / 0.12);
+  --shadow-tile: 0 1.5rem 3.5rem -1.5rem light-dark(rgb(29 32 39 / 0.2), rgb(0 0 0 / 0.6));
+  --shadow-soft: 0 0.75rem 2.5rem -0.25rem light-dark(rgb(29 32 39 / 0.12), rgb(0 0 0 / 0.4));
 
   /* Radii: tighter than the app's, so cards read as quiet rectangles. */
   --radius-swatch: 2px;
@@ -148,6 +192,7 @@
   --t-headline: clamp(23px, 2.1vw, 28px);
   --t-figure-lg: 44px;
   --t-figure: 40px;
+  --t-drawn-title: 20px;
   --t-body: 17px;
   --t-text: 17px;
   --t-small: 14px;
@@ -165,9 +210,21 @@
   --lh-body: 1.5;
   --lh-text: 1.55;
 
-  /* Icons: the app's icons, small, at two sizes. */
+  /* Icons: the app's icons, small, at two sizes, in one grey. */
+  --icon-filter: brightness(0) invert(0.83);
   --icon: 18px;
   --icon-lg: 20px;
+
+  /* The blur where a drawn chart or gauge leaves its tile, tighter in the dark, where it would glow. */
+  --lens-drawing: 3px;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Flat --night-450, #52525b, spelled as a filter: the icons are images, so black is tinted to it. */
+  :root {
+    --icon-filter: brightness(0) invert(0.266) sepia(1) hue-rotate(202deg) saturate(0.41);
+    --lens-drawing: 1px;
+  }
 }
 
 @media (max-width: 720px) {

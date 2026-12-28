@@ -10,7 +10,7 @@
       <a class="button button--lg" href="{{ get_url(path='@/contact.md') }}">Start a pilot</a>
       <a class="button button--lg button--tint" href="#how-it-works">How it works</a>
     </div>
-    <div class="s-hero__shot" data-tilt style="--shot: url('{{ get_url(path='images/captures/app-hero.webp', cachebust=true) }}')">
+    <div class="s-hero__shot" data-tilt style="--shot-light: url('{{ get_url(path='images/captures/app-hero.webp', cachebust=true) }}'); --shot-dark: url('{{ get_url(path='images/captures/app-hero-dark.webp', cachebust=true) }}')">
       <div class="s-hero__bar" aria-hidden="true">
         <span class="s-hero__lights"><i></i><i></i><i></i></span>
         <span class="s-hero__nav">
@@ -33,7 +33,10 @@
           <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="10.5" height="10" rx="2.4"/><path d="M5.75 5v-.5A1.75 1.75 0 0 1 7.5 2.75h6.25A1.75 1.75 0 0 1 15.5 4.5v6.25A1.75 1.75 0 0 1 13.75 12.5H13"/></svg>
         </span>
       </div>
-      <img src="{{ get_url(path='images/captures/app-hero.webp', cachebust=true) }}" width="4320" height="2700" fetchpriority="high" alt="Nordhem’s dashboard shows activity by team. The Assistant checks three sheets to forecast STRAND stock-outs in Aarhus and Copenhagen.">
+      <picture>
+        <source srcset="{{ get_url(path='images/captures/app-hero-dark.webp', cachebust=true) }}" media="(prefers-color-scheme: dark)">
+        <img src="{{ get_url(path='images/captures/app-hero.webp', cachebust=true) }}" width="4320" height="2700" fetchpriority="high" alt="Nordhem’s home shows what needs approval and each team’s runs. The Assistant reads three sheets, forecasts STRAND stock-outs in Aarhus and Copenhagen, and plans a check every Monday.">
+      </picture>
       <span class="s-hero__lens" aria-hidden="true"></span>
     </div>
   </section>
@@ -62,35 +65,35 @@
           <h2 id="tools-title" class="block__title section-top__title">Give each team <strong>simple tools</strong> for <strong>its own data work</strong></h2>
           <p class="block__body section-top__intro">Teams keep working the way they do now, minus the copying, pasting and chasing. The repetitive steps run on their own. No data project and no month-long setup: a team can start this week.</p>
         </div>
-        {#- Bento: one tile per tool, each with the app's own icon and a real capture fading out. -#}
+        {#- Bento: one tile per tool, each with the app's own icon and a piece of the app drawn on the tile. -#}
         <div class="bento">
           <article id="sheets" class="tile tile--wide">
             <div class="tile__copy">
               {{ ui::icon(name="sheets-cube", class="tile__icon") }}
               <p class="tile__text"><b>Sheets.</b> A database your team uses like a spreadsheet. It checks every value, links every row and grows with you.</p>
             </div>
-            <div class="tile__shot tile__shot--sheet"><img src="{{ get_url(path='images/captures/app-sheet.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Nordhem’s Store Stock sheet with store references, product codes, stock counts and reorder points."></div>
+            <div class="tile__shot tile__shot--drawn">{% include "partials/art-stock.html" %}</div>
           </article>
           <article id="assistant" class="tile tile--tall">
             <div class="tile__copy">
               {{ ui::icon(name="agent-cursor", class="tile__icon") }}
               <p class="tile__text"><b>Assistant.</b> Ask about your data in plain words. It answers from your sheets and drafts a plan you check before anything is built.</p>
             </div>
-            <div class="tile__shot tile__shot--plan"><img src="{{ get_url(path='images/captures/assistant-answer.webp', cachebust=true) }}" width="1338" height="1226" loading="lazy" decoding="async" alt="The Assistant checks Store Stock, Weekly Store Sales and Purchase Orders. Aarhus Tilst runs out on 14 December and Copenhagen Valby on 15 December."></div>
+            <div class="tile__shot tile__shot--drawn">{% include "partials/art-answer.html" %}</div>
           </article>
           <article id="workers" class="tile">
             <div class="tile__copy">
               {{ ui::icon(name="workers-cube", class="tile__icon") }}
               <p class="tile__text"><b>Workers.</b> Describe a task once. It becomes plain code that runs on a schedule or with every new record.</p>
             </div>
-            <div class="tile__shot tile__shot--worker"><img src="{{ get_url(path='images/captures/workers-spec.webp', cachebust=true) }}" width="2320" height="1520" loading="lazy" decoding="async" alt="Store Replenishment’s goal, steps and permission to read three sheets."></div>
+            <div class="tile__shot tile__shot--drawn">{% include "partials/art-worker.html" %}</div>
           </article>
           <article id="boards" class="tile">
             <div class="tile__copy">
               {{ ui::icon(name="boards-cube", class="tile__icon") }}
               <p class="tile__text"><b>Boards.</b> Charts and numbers from your sheets, built from one sentence.</p>
             </div>
-            <div class="tile__shot tile__shot--chart">{% include "partials/art-chart.html" %}</div>
+            <div class="tile__shot tile__shot--drawn tile__shot--chart">{% include "partials/art-chart.html" %}</div>
           </article>
           <article id="observability" class="tile">
             <div class="tile__copy">

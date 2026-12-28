@@ -1,0 +1,32 @@
+{#- Sheets: Nordhem's stock by store in the app's grid, choosing which product a row links to. -#}
+{% import "partials/macros/ui.html" as ui %}
+<div class="stock" role="img" aria-label="Nordhem’s Store Stock sheet. Each row links a product and a store, and shows whether it needs a reorder. A list of products is open to pick from.">
+  <div class="drawn__head" aria-hidden="true">
+    <p class="drawn__title">Store Stock</p>
+    <p class="drawn__label">208 records</p>
+  </div>
+  <div class="stock__grid" aria-hidden="true">
+    <b>{{ ui::glyph(name="link") }}product</b><b>{{ ui::glyph(name="link") }}store</b><b>{{ ui::glyph(name="toggle") }}needs_reorder</b><b>{{ ui::glyph(name="number") }}on_hand</b><b>{{ ui::glyph(name="number") }}reorder_point</b>
+    {%- for row in [
+      "VIDE oak-effect sideboard|Aarhus Tilst|36|34|No",
+      "STRAND laundry basket|Aarhus Tilst|12|54|Yes",
+      "VIKEN drop-leaf table|Aarhus Tilst|105|44|No",
+      "LYNG underbed drawer pair|Copenhagen Valby|88|34|No",
+      "STRAND laundry basket|Copenhagen Valby|13|54|Yes",
+      "MOLN cotton throw|Copenhagen Valby|19|24|Yes",
+      "ALVA nesting tables|Malmö|71|24|No",
+      "JUNO paper floor lamp|Malmö|20|34|Yes"
+    ] %}
+    {%- set c = row | split(pat="|") %}
+    <span{% if loop.index == 2 %} class="is-picked"{% endif %}>{{ c[0] }}</span><span>{{ c[1] }}</span><span><em class="stock__tag stock__tag--{{ c[4] | lower }}">{{ c[4] }}</em></span><span class="is-num">{{ c[2] }}</span><span class="is-num">{{ c[3] }}</span>
+    {%- endfor %}
+  </div>
+  <div class="stock__picker" aria-hidden="true">
+    <ul>
+      <li>STRAND laundry basket</li>
+      <li>VIDE flat-pack bookcase</li>
+      <li>VIKEN birch dining chair</li>
+      <li>MOLN woven runner</li>
+    </ul>
+  </div>
+</div>

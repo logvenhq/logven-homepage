@@ -1,0 +1,23 @@
+{#- Workers: Store Replenishment, when it runs and the code it became, in the app's code block. -#}
+{% import "partials/macros/ui.html" as ui %}
+<div class="worker" role="img" aria-label="Store Replenishment runs every Monday at 07:00. Its code lists the stock that needs a reorder and creates a request for each.">
+  <div class="drawn__head" aria-hidden="true">
+    <p class="drawn__title worker__title">Store Replenishment</p>
+    <p class="drawn__label">{{ ui::glyph(name="clock") }}Every Monday at 07:00</p>
+  </div>
+  <ol class="worker__code" aria-hidden="true">
+    <li><i>async function</i> <b>run</b>(input, ctx) {</li>
+    <li>&#160;&#160;<i>const</i> low <i>=</i> ctx.sheets</li>
+    <li>&#160;&#160;&#160;&#160;.<b>list_records</b>(<q>"store_stock"</q>)</li>
+    <li>&#160;&#160;&#160;&#160;.<b>filter</b>((row) <i>=&gt;</i> row.needs_reorder)</li>
+    <li></li>
+    <li>&#160;&#160;<i>for</i> (<i>const</i> row <i>of</i> low) {</li>
+    <li>&#160;&#160;&#160;&#160;ctx.sheets.<b>create_record</b>(<q>"requests"</q>, {</li>
+    <li>&#160;&#160;&#160;&#160;&#160;&#160;store: row.store,</li>
+    <li>&#160;&#160;&#160;&#160;&#160;&#160;product: row.product,</li>
+    <li>&#160;&#160;&#160;&#160;&#160;&#160;quantity: row.reorder_point <i>*</i> <u>2</u> <i>-</i> row.on_hand,</li>
+    <li>&#160;&#160;&#160;&#160;})</li>
+    <li>&#160;&#160;}</li>
+    <li>}</li>
+  </ol>
+</div>

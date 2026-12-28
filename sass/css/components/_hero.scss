@@ -95,7 +95,7 @@
     inset: 0;
     z-index: var(--z-over);
     border-radius: inherit;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent);
+    box-shadow: inset 0 0 0 1px var(--window-rim);
     pointer-events: none;
   }
 }
@@ -107,10 +107,14 @@
   inset: var(--shot-bar) 0 auto;
   aspect-ratio: 4320 / 2700;
   z-index: var(--z-raised);
-  background: var(--shot) center / cover no-repeat;
+  background: var(--shot-light) center / cover no-repeat;
   filter: blur(3px);
   mask-image: linear-gradient(to bottom, transparent 72%, var(--ink));
   pointer-events: none;
+
+  @media (prefers-color-scheme: dark) {
+    background-image: var(--shot-dark);
+  }
 }
 
 .s-hero__bar {
@@ -119,7 +123,7 @@
   gap: 0.625rem;
   height: var(--shot-bar);
   padding: 0 0.75rem;
-  background: var(--paper);
+  background: var(--browser);
   color: var(--faint);
 
   svg {
@@ -183,7 +187,7 @@
   min-width: 0;
   padding: 0 1.375rem;
   border-radius: var(--radius-card);
-  background: var(--card);
+  background: var(--browser-field);
 }
 
 .s-hero__lock,

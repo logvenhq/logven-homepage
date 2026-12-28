@@ -37,7 +37,7 @@ templates/
   index.html              the homepage
   legal.html, pricing.html, contact.html, 404.html, deck.html
   partials/               header, footer, sections and drawings shared by the pages
-  partials/macros/ui.html         icon(), capture(), carousel_nav()
+  partials/macros/ui.html         icon(), glyph(), carousel_nav()
   partials/macros/directory.html  entries(): the legal list
 sass/css/
   style.scss, deck.scss   entry points, importing in cascade order (Zola compiles /css/style.css and /css/deck.css)
@@ -63,13 +63,13 @@ static/
 - `templates/partials/plans.html` and `pricing.html` supply the same billing switch and prices on the homepage and the pricing page.
 - The legal notices are public review drafts with placeholders. Confirm the entity, providers, retention rules and terms before approval. Then update the draft copy and label in `templates/legal.html`, remove the legal noindex flags and update the sitemap exclusion.
 - `tidy.js` draws the housekeeping graphic. The problem, automations and management drawings are static SVG in `templates/index.html`; the last two share `components/_lines.scss`.
-- Capture the Nordhem demo in light mode at 1440 × 900 with a 3× scale. Wait for the UI to settle, crop the real capture and save it as WebP in `static/images/captures/`. The map comes from Optimization → Advanced → Model. The hero includes the Map sidebar entry from the workspace map branch. The homepage, deck cover and social preview show Nordhem’s operations alongside the Assistant. Refresh related captions, sample quantities and intrinsic dimensions when recapturing.
+- Capture the hero from the Nordhem demo at 1440 × 900 with a 3× scale, once in light (`app-hero.webp`) and once in dark (`app-hero-dark.webp`), with the same content and scroll. Wait for the UI to settle and save it as WebP in `static/images/captures/`. The tool cards are not captures: they are drawn in `templates/partials/art-*.html` from the app's own parts. The map comes from Optimization → Advanced → Model. The hero includes the Map sidebar entry from the workspace map branch. The homepage, deck cover and social preview show Nordhem’s operations alongside the Assistant. Refresh related captions, sample quantities and intrinsic dimensions when recapturing.
 - `static/images/icons/` holds the app's icons. The site shows every one as a small flat grey silhouette (`.icon`, 18–20px). The included licence covers the Lucide-based icons.
 - `/deck/` is the unlisted sales deck: `content/deck.md`, `templates/deck.html`, `sass/css/deck.scss` (its own `/css/deck.css`) and `static/js/deck.js`. Nothing links to it, it's `noindex` and `templates/sitemap.xml` leaves it out. Keys: arrows to move, O for every slide, F for full screen; printing gives a 16:9 PDF, one slide per page.
 - The title's swell of weight is drawn from `static/fonts/dm-sans-outlines.json`, the font's regular and heavy letter shapes. If the font changes, rebuild it with `python3 scripts/export-title-outlines.py` (needs `fonttools` and `brotli`).
 - The logo files come from [`logvenhq/logven-identity`](https://github.com/logvenhq/logven-identity). `brand/logven-lockup.png` isn't referenced by the site; it's published for the email signature. Assets in `static/` are copied directly into the build.
 
-The site is light-only, minimal and Apple-like: smooth, quiet motion (a soft swell of weight crossing the hero title once, each card's drawing moving in a slow loop, the rolling prices), hovers that only change colour, cool grey cards with small radii, DM Sans and the app's own icons, in grey, and captures. Every colour is a token in `sass/css/base/_tokens.scss`. The fineline graphics stay grey. It supports reduced motion, and its content and navigation also work without JavaScript.
+The site follows the system's light or dark theme and is minimal and Apple-like: smooth, quiet motion (a soft swell of weight crossing the hero title once, each card's drawing moving in a slow loop, the rolling prices), hovers that only change colour, cool grey cards with small radii, DM Sans and the app's own icons, in grey, and captures. Every colour is a token in `sass/css/base/_tokens.scss`. The fineline graphics stay grey. It supports reduced motion, and its content and navigation also work without JavaScript.
 
 ## Sharing and icons
 

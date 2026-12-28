@@ -1,0 +1,109 @@
+/* Assistant: the app's conversation drawn on the tile between the copy's two insets, so only its foot
+   fades. */
+.answer {
+  position: absolute;
+  inset: 0 var(--tile-inset) auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  color: var(--text);
+  font-size: var(--t-button);
+  line-height: 20px;
+
+  p { margin: 0; }
+}
+
+.tile__shot--drawn:has(.answer) {
+  mask-image: var(--fade-bottom);
+
+  &::after { mask-image: linear-gradient(to bottom, transparent 82%, var(--ink)); }
+}
+
+.answer__question {
+  justify-self: end;
+  max-width: 88%;
+  padding: 7px 12px;
+  border-radius: var(--radius-menu);
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.answer__steps {
+  color: var(--faint);
+  font-size: var(--t-label);
+
+  p {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  ol {
+    margin: 5px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 2px 0;
+  }
+
+  b {
+    color: var(--muted);
+    font-weight: var(--w-text);
+  }
+
+  img { flex: none; }
+}
+
+.answer__table {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, max-content);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  > * {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 33px;
+    padding-left: 18px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  > :nth-child(4n + 1) {
+    justify-content: flex-start;
+    padding-left: 0;
+  }
+
+  > :nth-last-child(-n + 4) { border-bottom: 0; }
+
+  > b {
+    height: 28px;
+    color: var(--faint);
+    font-size: var(--t-label);
+    font-weight: var(--w-text);
+  }
+}
+
+/* Two columns: tall enough for the answer. */
+@media (max-width: 1100px) {
+  .tile:has(.answer) { min-height: 36.5rem; }
+}
+
+/* Narrow tiles: one column fewer. */
+@media (max-width: 900px) {
+  .answer__table {
+    grid-template-columns: 1fr repeat(2, max-content);
+
+    > :nth-child(4n + 3) { display: none; }
+  }
+}
+
+@media (max-width: 720px) {
+  .tile:has(.answer) { min-height: 38rem; }
+}

@@ -19,7 +19,7 @@
   width: 130%;
   height: 30rem;
   overflow: hidden;
-  background: var(--paper);
+  background: var(--raised);
   color: var(--text);
   font-size: var(--t-caption);
   line-height: 1.3;
@@ -145,7 +145,7 @@
   }
 
   .is-on {
-    background: var(--paper);
+    background: var(--raised);
     color: var(--ink);
   }
 
@@ -245,7 +245,7 @@
 
 /* The software you use: the window sits on a desktop wallpaper, the sentence in white. */
 .tile--wall {
-  background: var(--card) var(--wall) center / cover no-repeat;
+  background: linear-gradient(var(--wall-shade), var(--wall-shade)), var(--card) var(--wall) center / cover no-repeat;
 
   /* The window runs off the right and the bottom, its table filling it, no fade. */
   .mock {

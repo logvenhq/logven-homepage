@@ -19,7 +19,7 @@
 /* The launch offer: the app's blue status badge on a faint blue pill, sitting close above the title. */
 .pricing__badge {
   margin: 0 0 -0.75rem;
-  background: color-mix(in oklch, var(--app-blue), var(--paper) 90%);
+  background: var(--offer);
   color: var(--app-blue);
   font-size: var(--t-small);
 }

@@ -1,0 +1,82 @@
+/* Workers: the worker's name and schedule over the app's code block, which keeps its top-left corner
+   and runs off the right and bottom. */
+.worker {
+  position: absolute;
+  inset: 0.25rem 0 0 var(--tile-inset);
+  display: flex;
+  flex-direction: column;
+}
+
+.worker__title::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  border-radius: var(--radius-round);
+  background: var(--tone-ok);
+  vertical-align: 0.14em;
+}
+
+.worker__code {
+  --code-line: 19px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1;
+  margin: 18px 0 0;
+  padding: 12px 0 0;
+  border-radius: var(--radius-card) 0 0 0;
+  background: var(--code);
+  color: var(--text);
+  counter-reset: line;
+  font-family: var(--font-mono);
+  font-size: var(--t-caption);
+  line-height: var(--code-line);
+  list-style: none;
+  white-space: pre;
+
+  li {
+    height: var(--code-line);
+    counter-increment: line;
+
+    &::before {
+      content: counter(line);
+      display: inline-block;
+      width: 30px;
+      margin-right: 14px;
+      color: var(--faint);
+      text-align: right;
+    }
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 12px 0 auto;
+    z-index: var(--z-behind);
+    height: var(--code-line);
+    background: var(--code-mark);
+    opacity: 0;
+  }
+
+  /* Highlighted in greys: what it does in ink, the words around it quieter. */
+  i,
+  q {
+    color: var(--muted);
+    font-style: normal;
+    quotes: none;
+  }
+
+  b,
+  u {
+    color: var(--ink);
+    font-weight: var(--w-text);
+    text-decoration: none;
+  }
+}
+
+/* Phones: tall enough for the first lines of code. */
+@media (max-width: 720px) {
+  .tile:has(.worker) { min-height: 30rem; }
+}
