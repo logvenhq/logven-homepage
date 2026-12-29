@@ -1,22 +1,23 @@
-/* Observability: one gauge of a week's runs, drawn straight on the tile like the chart beside it.
-   The readout sits on the arc's centre (180, 165 in the drawing), low in the tile; the arc sweeps
-   240° and the gauge sits 1rem past the bottom edge, so its two ends and their round caps run off
-   the bottom, the fade reaching transparent just before the edge and dissolving into the lens as
-   the bars do. A clear column down the middle keeps the readout out of both. */
+/* Observability: one gauge of a week's runs, drawn straight on the tile like the chart beside it,
+   with the chart's own bottom fade and lens so the two taper off the card the same way. The readout
+   sits on the arc's centre (180, 165 in the drawing), low in the tile; the arc sweeps 240° and the
+   gauge sits 1rem past the bottom edge, so its two ends and their round caps run off the bottom
+   into that fade. A clear column down the middle keeps the readout out of both the fade and the lens. */
 
 .tile__shot--gauge {
+  --fade-bottom: linear-gradient(to bottom, var(--ink) 78%, transparent);
   --gauge-clear: 110px;
   --gauge-column: linear-gradient(to right, transparent calc(50% - var(--gauge-clear) - 20px), var(--ink) calc(50% - var(--gauge-clear)), var(--ink) calc(50% + var(--gauge-clear)), transparent calc(50% + var(--gauge-clear) + 20px));
   --gauge-sides: linear-gradient(to right, transparent, var(--ink) 16%, var(--ink) 84%, transparent);
   --gauge-edges: linear-gradient(to right, var(--ink), transparent 18%, transparent 82%, var(--ink));
-  mask-image: var(--gauge-column), linear-gradient(to bottom, var(--ink) 74%, transparent 97%), var(--gauge-sides);
+  mask-image: var(--gauge-column), var(--fade-bottom), var(--gauge-sides);
   -webkit-mask-composite: source-over, source-in;
   mask-composite: add, intersect;
 
   &::after {
     -webkit-backdrop-filter: blur(var(--lens-drawing));
     backdrop-filter: blur(var(--lens-drawing));
-    mask-image: linear-gradient(to bottom, transparent 80%, var(--ink)), var(--gauge-column);
+    mask-image: linear-gradient(to bottom, transparent 82%, var(--ink)), var(--gauge-column);
     -webkit-mask-composite: source-out;
     mask-composite: subtract;
   }
@@ -115,7 +116,8 @@
   .gauge { scale: 1; }
 }
 
-/* Phones: the tile keeps the height the gauge needs. */
+/* Phones: the tile keeps the height the gauge needs, and the fade is the chart's phone fade. */
 @media (max-width: 720px) {
   .tile:has(.tile__shot--gauge) { min-height: 27rem; }
+  .tile__shot--gauge { --fade-bottom: linear-gradient(to bottom, var(--ink) 80%, color-mix(in srgb, var(--ink) 45%, transparent)); }
 }
